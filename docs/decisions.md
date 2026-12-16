@@ -11,6 +11,21 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-16 — Admins cannot edit floor plans in release 0.1
+Why: Floor plans rarely change (developer's reasoning). Plans are prepared in advance and admins only assign shops to places. Confirms point 8 of "Where release 0.1 deviates from the TZ", which was an ASSUMPTION.
+Rejected: A floor plan editor in the admin panel (a large task for something that is rarely used).
+Revisit when: The mall changes its layout often, or the stakeholder requires floor editing.
+
+## 2026-12-16 — The bot answers opening hours, contacts and address itself; categories and promotions open the site
+Why: Developer's choice; the reason was not stated. Supersedes point 7 of "Where release 0.1 deviates from the TZ", where address and contacts also opened the site. Only category search and promotions inside the bot still deviate from the TZ.
+Rejected: Everything inside the bot, as the TZ asks (more work in 10 days); every button opening the site (an extra step for a one-line answer).
+Revisit when: Visitors use the bot much more than the site, or the stakeholder requires categories and promotions inside the bot.
+
+## 2026-12-16 — If simplifying analytics is not enough, reduce the admin roles to 2; the bot is not cut
+Why: The developer considers 2 roles enough and keeps the buyer search in the bot. The developer also expects to finish 0.1 in 10 days without cuts. Extends the entry "If time runs short, simplify analytics first and never cut search or the map".
+Rejected: Cutting the buyer search in the bot (proposed by the AI, declined by the developer).
+Revisit when: The stage plan in Phase 3 does not fit the remaining days. Fewer roles would be one more deviation from the TZ; which 2 roles stay is open (question 23).
+
 ## 2026-12-16 — Where release 0.1 deviates from the TZ
 Why: The release is due in 10 days and has no real mall data. Each deviation has its own reason below. "Developer" means the developer decided it; "ASSUMPTION" means it was proposed by the AI and is still open in `docs/OPEN_QUESTIONS.md` (number in brackets).
 
