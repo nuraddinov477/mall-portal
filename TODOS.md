@@ -1,9 +1,10 @@
 ## Now
-Phase 0: the template is forked, nothing started yet. Next step: choose a project in projects/ and start Phase 1 (brainstorm) with the AI.
+Phase 1 (brainstorm) for the mall portal: the scope of 0.1 is confirmed, see docs/brainstorm/01-birinchi-suhbat.md and docs/decisions.md.
+Next step: write docs/PRD.md v1. Target for 0.1: 2026-12-26.
 
 ## Open
-- [ ] Choose a project (projects/SUGGESTED_PROJECTS.md)
-- [ ] Phase 1: brainstorm with AI (guide/01-brainstorm.md)
+- [ ] Phase 1: write docs/PRD.md v1 (what and why, no tech stack)
+- [ ] Phase 1: developer answers questions 15 and 18-22 in docs/OPEN_QUESTIONS.md
 
 ## Phases
 - [ ] 1. Brainstorm: docs/brainstorm/, docs/OPEN_QUESTIONS.md, docs/PRD.md v1
@@ -15,3 +16,6 @@ Phase 0: the template is forked, nothing started yet. Next step: choose a projec
 
 ## Done
 - [x] Fork the template (0.0.0)
+- [x] Choose a project: mall-portal (0.0.0)
+- [x] Phase 1: first brainstorm discussion (0.0.0)
+- [x] Phase 1: confirm the scope of 0.1 and what gets cut first (0.0.0)
