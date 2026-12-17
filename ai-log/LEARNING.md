@@ -94,3 +94,11 @@
 - **Muqobil:** Xaridorni ro'yxatdan o'tkazish. Shaxsiy takliflar uchun foydali, lekin rozilik, himoya va qonun talablari qo'shiladi, QR dan kirgan odam esa ketib qoladi.
 - **Tekshiruv savoli:** Qaysi QR ko'p ishlashini bilish uchun nega xaridorning ismi kerak emas?
 - **Holat:** needs review
+
+## 2026-12-17 — Har qadam alohida versiya (incremental release)
+- **Faza / stage:** 1 (PRD)
+- **Qaror / vaziyat:** Qurish tartibini dasturchi tanladi, AI har qadamni alohida versiya qilishni taklif qildi: 0.1, 0.2, 0.3.
+- **Nega:** Bitta katta versiyada oxirgi ish tugamaguncha hech narsa chiqmaydi. Kichik versiyalarda muddat kelganda oxirgi tayyor versiya ishlab turadi, xato chiqsa, oldingisiga qaytish ham oson.
+- **Muqobil:** Hammasini bitta 0.1 da chiqarish. Qismlari bir-birisiz foydasiz bo'lgan mahsulot uchun to'g'ri.
+- **Tekshiruv savoli:** Nega analitika emas, sayt va qidiruv birinchi versiyada?
+- **Holat:** needs review
