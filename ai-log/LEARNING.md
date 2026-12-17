@@ -102,3 +102,11 @@
 - **Muqobil:** Hammasini bitta 0.1 da chiqarish. Qismlari bir-birisiz foydasiz bo'lgan mahsulot uchun to'g'ri.
 - **Tekshiruv savoli:** Nega analitika emas, sayt va qidiruv birinchi versiyada?
 - **Holat:** needs review
+
+## 2026-12-17 — Kuzatuv va o'lchov farqi
+- **Faza / stage:** 2 (Research)
+- **Qaror / vaziyat:** Dasturchi Tashkent City Mall telefonda qotganini ko'rdi, lekin sababi o'z telefonida bo'lishi mumkin dedi. AI sekin telefon va internetni taqlid qilib, har sahifani 3 marta o'lchadi. Sekinlik u yerda ham chiqdi.
+- **Nega:** Bitta qurilmadagi kuzatuv muammo borligini ko'rsatadi, lekin sababini aytmaydi. Bir xil sharoitda bir necha marta o'lchasak, saytlarni solishtirsa bo'ladi.
+- **Muqobil:** Faqat kuzatuvga ishonish. Tez va foydali boshlanish, lekin "bu saytnikimi yoki telefonnikimi" degan savol ochiq qoladi.
+- **Tekshiruv savoli:** Nega bitta sahifani bir marta emas, 3 marta o'lchadik?
+- **Holat:** needs review
