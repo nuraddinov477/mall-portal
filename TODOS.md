@@ -1,13 +1,13 @@
 ## Now
-Phase 1 (brainstorm) for the mall portal: the scope of 0.1 is confirmed and so is the design direction (docs/brainstorm/, docs/decisions.md).
-Next step: write docs/PRD.md v1 on 2026-12-17. Target for 0.1: 2026-12-26.
+Phase 1 (brainstorm) is finished: docs/PRD.md v1 is reviewed by the developer and checked against the TZ.
+Next step: Phase 2 (research), docs/RESEARCH.md with sources.
+Target for 0.1: 2026-12-26. The biggest risk is that 37 Must requirements do not fit.
 
 ## Open
-- [ ] Phase 1: write docs/PRD.md v1 (what and why, no tech stack)
+- [ ] Phase 2: check personal data storage law, free hosting limits and the 2.5 second target with sources
 - [ ] Phase 3: decide admin 2FA and CSV/Excel import (question 21) and the second thing to cut (question 26)
 
 ## Phases
-- [ ] 1. Brainstorm: docs/brainstorm/, docs/OPEN_QUESTIONS.md, docs/PRD.md v1
 - [ ] 2. Research: docs/RESEARCH.md (similar products, tools, stack, with sources)
 - [ ] 3. Planning: detailed PRD, docs/ARCHITECTURE.md, docs/STAGES.md, docs/decisions.md, project README
 - [ ] 4. Build: stage by stage, VERSION + CHANGELOG + git tag per stage
@@ -22,3 +22,7 @@ Next step: write docs/PRD.md v1 on 2026-12-17. Target for 0.1: 2026-12-26.
 - [x] Phase 1: decide the bot content, floor editing and the second thing to cut (0.0.0)
 - [x] Phase 1: discuss the design before the PRD (0.0.0)
 - [x] Phase 1: developer answers questions 15, 18, 23, 24 and 25 (0.0.0)
+- [x] Phase 1: PRD part 1, problem, goals and users (0.0.0)
+- [x] Phase 1: PRD part 2, stories, requirements and screens (0.0.0)
+- [x] Phase 1: PRD part 3, non-functional requirements, out of scope and risks (0.0.0)
+- [x] Phase 1: Brainstorm, with docs/brainstorm/, docs/OPEN_QUESTIONS.md and docs/PRD.md v1 (0.0.0)

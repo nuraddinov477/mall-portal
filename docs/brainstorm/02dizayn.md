@@ -42,7 +42,7 @@ Bu TZ dagi "2–3 bosish" mezoniga to'g'ri keladi.
 
 | Ekran | Nimalar bor (tepadan pastga) |
 |---|---|
-| Bosh sahifa | Til tugmasi, qidiruv, kichik rasm, 6 ta bo'lim, "Xarita" tugmasi, aksiyalar, ish vaqti, manzil, aloqa |
+| Bosh sahifa | Til tugmasi, bugungi ish vaqti (bitta qator), qidiruv, kichik rasm, 6 ta bo'lim, "Xarita" tugmasi, aksiyalar, manzil, aloqa |
 | Bo'lim | Qavat filtri, do'konlar ro'yxati: nomi, rasmi, qavati |
 | Do'kon | Nomi, nima sotiladi, joyi so'z bilan, ish vaqti, telefon, Telegram, xaritada ajratib ko'rsatilgan joyi |
 | Aksiyalar | Muddat, shart, qaysi do'kon yoki butun markaz |

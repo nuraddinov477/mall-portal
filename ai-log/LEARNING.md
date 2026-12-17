@@ -61,3 +61,36 @@
 - **Muqobil:** Faqat Lighthouse ballini olish (TZ da ≥80). Bitta umumiy ball qulay, lekin odam necha soniya kutishini aytmaydi.
 - **Tekshiruv savoli:** Sayt sizning noutbukingizda 1 soniyada ochilsa, markazdagi xaridorda ham shunday bo'ladimi? Nega?
 - **Holat:** needs review
+
+## 2026-12-17 — Test vazifasi nimani tekshirishini belgilaydi
+- **Faza / stage:** 1 (PRD, 1-qism)
+- **Qaror / vaziyat:** AI M1 testida har kim 2 ta do'kon topishini taklif qildi: birini nomi bilan, birini bo'lim orqali.
+- **Nega:** Faqat nom berilsa, odam qidiruvga yozadi va bo'limlar umuman tekshirilmaydi. Bosh sahifaning eng ko'zga tashlanadigan qismi esa aynan bo'limlar.
+- **Muqobil:** Bitta vazifa. Test tezroq o'tadi, lekin saytning yarmi sinalmay qoladi.
+- **Tekshiruv savoli:** Nega test qatnashchisi saytni oldin ko'rmagan bo'lishi kerak?
+- **Holat:** needs review
+
+## 2026-12-17 — Must, Should, Could (MoSCoW): nimani qisqartirish mumkinligini oldindan bilish
+- **Faza / stage:** 1 (PRD, 2-qism)
+- **Qaror / vaziyat:** AI 34 ta talabning har biriga daraja taklif qildi. Kun, hafta, oy hisoboti TZ da majburiy bo'lsa ham Should bo'ldi, umumiy sonlar esa Must.
+- **Nega:** Must degani "busiz versiya chiqmaydi". Hamma narsa Must bo'lsa, muddat siqilganda nimani tashlash noma'lum bo'ladi. "Analitikani soddalashtiramiz" degan qaror shu yerda aniq ma'no oldi: davr bo'yicha hisobot qisqaradi, sonlar qoladi.
+- **Muqobil:** Talablarni 1 dan 34 gacha tartiblash. Aniqroq, lekin ko'p vaqt oladi va tez o'zgaradi.
+- **Tekshiruv savoli:** Banner TZ da majburiy bo'lsa ham, nega uni Should qildik va qisqartirsak nima yozishimiz kerak?
+- **Yangilandi (2026-12-17):** dasturchi bannerni Must qildi, chunki u TZ da majburiy va oson. Savol endi kun/hafta/oy hisoboti (F33) haqida.
+- **Holat:** needs review
+
+## 2026-12-17 — Huquqni har amalda tekshirish: tugmani yashirish himoya emas
+- **Faza / stage:** 1 (PRD, 3-qism)
+- **Qaror / vaziyat:** AI N13 talabini qo'shdi: kontent-menejer "Kirish huquqlari" sahifasining manzilini qo'lda yozsa ham kira olmasligi kerak.
+- **Nega:** Yashirilgan tugma faqat ko'rinishni o'zgartiradi. Manzilni bilgan odam sahifani baribir ochishi yoki so'rovni o'zi yuborishi mumkin. Shuning uchun tizim har so'rovda "bu odamga mumkinmi?" deb tekshiradi.
+- **Muqobil:** Faqat tugmani yashirish. Qulaylik uchun foydali, lekin himoya o'rnini bosmaydi.
+- **Tekshiruv savoli:** Do'konchi boshqa do'kon nomidan aksiya yubormasligi uchun tekshiruv qayerda turishi kerak: bot menyusidami yoki so'rovni qabul qiladigan joydami?
+- **Holat:** needs review
+
+## 2026-12-17 — Shaxsiy ma'lumotni kam yig'ish
+- **Faza / stage:** 1 (PRD, 3-qism)
+- **Qaror / vaziyat:** Xaridordan hech narsa so'ralmaydi, hisobotda faqat sonlar saqlanadi (N16). Do'konchidan faqat botga kirish uchun kerakli ma'lumot olinadi.
+- **Nega:** Yig'ilmagan ma'lumot o'g'irlanmaydi, uni himoya qilish va o'chirish ham shart emas. TZ ham telefon va Telegram ID ni faqat zarurda yig'ishni aytgan.
+- **Muqobil:** Xaridorni ro'yxatdan o'tkazish. Shaxsiy takliflar uchun foydali, lekin rozilik, himoya va qonun talablari qo'shiladi, QR dan kirgan odam esa ketib qoladi.
+- **Tekshiruv savoli:** Qaysi QR ko'p ishlashini bilish uchun nega xaridorning ismi kerak emas?
+- **Holat:** needs review

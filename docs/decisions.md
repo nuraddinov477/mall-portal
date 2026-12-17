@@ -11,6 +11,56 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-17 — Deviation from the TZ: tenants do not update their shop info, the content manager does
+Why: Phone numbers and opening hours rarely change (developer's reasoning). The TZ (section 5) lets tenants edit the data of their own shop; in 0.1 they only send promotions through the bot. Adds to "Where release 0.1 deviates from the TZ".
+Rejected: Editing shop info in the bot (one more bot flow and one more approval queue for rarely changed data).
+Revisit when: The content manager cannot keep up with the changes, or the stakeholder requires it.
+
+## 2026-12-17 — Mall info is edited in the panel, a category can be shown on the map, and today's opening hours are on top
+Why: Found while comparing the PRD with the TZ. Mall info (opening hours, address, contacts, banner) is a Must so that a developer is not needed for every change. Showing all shops of a category on the map is a Should because the stakeholder asked for it (voice message 1, TZ section 2). Today's opening hours move to one line at the top because visitors must see them at once. Supersedes the home page order in `docs/brainstorm/02dizayn.md`, which is updated. All three are the developer's reasons.
+Rejected: Mall info fixed in the code; only single shops on the map; opening hours below the promotions.
+Revisit when: The stage plan in Phase 3 does not fit. Then the category view on the map can be cut, as one more deviation from the TZ.
+
+## 2026-12-17 — Tenants can cancel a promotion and send a corrected one; it is approved again
+Why: The TZ (section 4) lets tenants edit promotions. Cancel and resend gives the same result through the existing approval step (developer's choice). It is a Should. Closes question 31.
+Rejected: Editing a published promotion directly (unchecked text would reach visitors); no correction by the tenant at all (the AI's first proposal, further from the TZ).
+Revisit when: Tenants often correct small typos and the repeated approval slows them down.
+
+## 2026-12-17 — The home page banner is a Must, and the bot menu gets a "Floor map" button that opens the site
+Why: Both are in the TZ (sections 3 and 4) and the banner is easy to build (developer's reasoning). The map button extends "The bot answers opening hours, contacts and address itself; categories and promotions open the site".
+Rejected: The banner as a Should (the AI's proposal, which could have led to one more deviation from the TZ); a map inside the bot (the TZ allows opening the mobile site).
+Revisit when: The banner makes the home page miss the loading target (N1).
+
+## 2026-12-17 — The superadmin can approve promotions as a backup; the content manager can also edit and translate them
+Why: Without a backup, promotions wait whenever the content manager is away (developer's reasoning). A promotion is shown in the language it was sent in until someone adds a translation, so a missing translation never blocks it. Extends "The content manager approves promotions; the superadmin grants access and can also edit content" and answers its "Revisit when". Closes question 30.
+Rejected: Only the content manager approves (one person becomes a bottleneck); requiring both languages from the tenant (fewer promotions would be sent).
+Revisit when: Tenants complain that their text was changed, or many visitors see promotions in the wrong language.
+
+## 2026-12-17 — Release 0.2 first finishes what was left over from 0.1, then adds the "You are here" marker to the map
+Why: Work that was started must not stay half-finished (developer's reasoning). Closes question 29.
+Rejected: Starting with new features while Should and Could items of 0.1 are still open.
+Revisit when: The stakeholder asks for products and prices first (question 3), or the usability test shows a more urgent problem.
+
+## 2026-12-17 — The content manager approves promotions; the superadmin grants access and can also edit content
+Why: The content manager runs the daily work (developer's reasoning), so promotions do not wait for a second person. Answers question 28 and confirms the reading in "Superadmin grants access, the content manager runs shops and promotions, both see reports". The stakeholder still has to confirm it (question 6).
+Rejected: The superadmin approves every promotion (promotions would go stale while the superadmin is busy).
+Revisit when: A wrong promotion gets published, or the content manager is away and nobody else can approve.
+
+## 2026-12-17 — Every QR code is counted separately
+Why: It shows which location works (developer's reasoning); section 12 of the TZ recommends the same. Each code gets its own link, but it is still a plain link that opens the home page.
+Rejected: One QR code for all locations (cheaper to print, but it only gives a total).
+Revisit when: There are too many codes to manage, or stage 2 adds "You are here".
+
+## 2026-12-17 — Release 0.1 is due by 2026-12-26; if it is finished earlier, work on 0.2 starts
+Why: Developer's choice. Spare days go into a new release instead of growing the scope of 0.1.
+Rejected: Adding more features to 0.1 when time is left (the release would never be finished).
+Revisit when: The stage plan in Phase 3 shows that the Must requirements do not fit the deadline. The content of 0.2 is open (question 29).
+
+## 2026-12-17 — Superadmin grants access, the content manager runs shops and promotions, both see reports
+Why: Each role has its own job (developer's reasoning). Since the analyst role is dropped, reports stay visible to both remaining roles. Extends "The admin panel has 2 roles from the start".
+Rejected: Reports for the superadmin only (the person who runs promotions would not see how they perform).
+Revisit when: Question 28 is answered: "grants access" is read as access rights, not as approval of promotions, and that reading is an ASSUMPTION.
+
 ## 2026-12-17 — The admin panel has 2 roles from the start: superadmin and content manager
 Why: Developer's choice; 2 roles are enough for 0.1 (the developer said so on 2026-12-16). Supersedes "If simplifying analytics is not enough, reduce the admin roles to 2; the bot is not cut": the roles are no longer a fallback cut, so the second cut is open again (question 26). The bot is still not cut.
 Rejected: All TZ roles. The analyst role is dropped, which is one more deviation from the TZ (section 5); tenants work only through the Telegram bot.
