@@ -109,4 +109,4 @@
 - **Nega:** Bitta qurilmadagi kuzatuv muammo borligini ko'rsatadi, lekin sababini aytmaydi. Bir xil sharoitda bir necha marta o'lchasak, saytlarni solishtirsa bo'ladi.
 - **Muqobil:** Faqat kuzatuvga ishonish. Tez va foydali boshlanish, lekin "bu saytnikimi yoki telefonnikimi" degan savol ochiq qoladi.
 - **Tekshiruv savoli:** Nega bitta sahifani bir marta emas, 3 marta o'lchadik?
-- **Holat:** needs review
+- **Holat:** understood (2026-12-17: dasturchi "birinchisi 8, ikkinchisi 15 soniya bo'lishi mumkin, faqat birinchisini olsak muammoni payqamay qolamiz" deb to'g'ri javob berdi)
