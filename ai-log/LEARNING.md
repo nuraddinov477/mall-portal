@@ -13,3 +13,92 @@
 - **Tekshiruv savoli:** ...
 - **Holat:** needs review | understood
 -->
+
+## 2026-12-16 — Asosiy foydalanuvchi, boshqa foydalanuvchilar va buyurtmachi farqi
+- **Faza / stage:** 1 (Brainstorm)
+- **Qaror / vaziyat:** "Sayt xaridor uchun, chunki do'konchi va xodimlar qayerda nima borligini biladi" degan fikr muhokama qilindi.
+- **Nega:** Bu dalil do'konchiga xarita kerak emasligini ko'rsatadi, lekin u saytdan umuman foydalanmasligini emas. Asosiy foydalanuvchi (xaridor) uchun qulaylik yaratamiz, boshqa foydalanuvchilar (do'konchi, admin) ma'lumotni yangilab turadi, buyurtmachi (savdo markazi) esa pul to'laydi va o'z foydasini kutadi.
+- **Muqobil:** Faqat xaridorni hisobga olish. Ma'lumot deyarli o'zgarmaydigan oddiy tanishtiruv sayti uchun bu yetarli bo'lardi.
+- **Tekshiruv savoli:** Do'konchiga xarita kerak bo'lmasa ham, nega uni loyihada hisobga olishimiz kerak?
+- **Holat:** understood (2026-12-16: dasturchi do'konchi ma'lumotni bot orqali yuborishini, chunki xodim hammasini yangilab ulgurmasligini o'zi aytdi)
+
+## 2026-12-16 — MVP hajmi: hamma modul kichikmi yoki kam modul to'liqmi
+- **Faza / stage:** 1 (Brainstorm)
+- **Qaror / vaziyat:** Dasturchi 8 ta modulning hammasini 10 kunda kichik ko'rinishda qilishni tanladi. TZ to'liq MVP ga 8–13 hafta beradi.
+- **Nega:** Shunda butun yo'l ko'rinadi: do'konchi yuboradi, admin tasdiqlaydi, xaridor topadi. Lekin "kichik" so'zi har bir modulda aniq yozilmasa, hajm sezilmasdan kattalashadi (scope creep).
+- **Muqobil:** 4–5 ta modulni to'liq qilish. Muddat qattiq bo'lsa yoki bitta modul juda murakkab bo'lsa, shu yaxshiroq.
+- **Tekshiruv savoli:** 7-kuni ulgurmayotganingizni ko'rsangiz, nimani birinchi qisqartirasiz va nega xaritani emas?
+- **Holat:** understood (2026-12-16: avval analitika, chunki usiz ham xaridor do'konni topadi; qidiruv va xarita esa saytning asosiy vazifasi)
+
+## 2026-12-16 — Responsive design va mobile-first
+- **Faza / stage:** 1 (Brainstorm)
+- **Qaror / vaziyat:** Sayt telefon, planshet, noutbuk va katta monitorga moslashadi. AI har bir sahifani avval telefon uchun o'ylashni taklif qildi.
+- **Nega:** Asosiy foydalanuvchi QR kodni markaz ichida telefonda ochadi. Kichik ekranga sig'gan sahifani kattalashtirish oson, katta sahifani telefonga siqish qiyin.
+- **Muqobil:** Avval katta ekran uchun qilish (desktop-first). Asosan kompyuterda ishlatiladigan sahifalar, masalan admin panel uchun qulayroq bo'lishi mumkin.
+- **Tekshiruv savoli:** Nega xaridor sahifalarini telefondan, admin panelni esa kompyuterdan boshlab o'ylash mumkin?
+- **Holat:** needs review
+
+## 2026-12-17 — O'lchanadigan talab (acceptance criteria)
+- **Faza / stage:** 1 (Brainstorm)
+- **Qaror / vaziyat:** "Sodda, lekin juda sodda emas" degan talab "3 kishi yordamsiz 1 daqiqada do'konni topadi" degan testga aylandi.
+- **Nega:** Noaniq talabni har kim o'zicha tushunadi va ish tugaganini isbotlab bo'lmaydi. Odam soni, vaqt va vazifa yozilsa, natija "o'tdi" yoki "o'tmadi" bo'ladi.
+- **Muqobil:** Dizaynni o'z didimiz bilan baholash. Tez, lekin saytni qilgan odam hamma narsa qayerdaligini biladi va qiyin joyni sezmaydi.
+- **Tekshiruv savoli:** Kursdoshlaringiz 20 soniyada topsa-yu, ustozingiz topa olmasa, test o'tgan bo'ladimi? Nega?
+- **Holat:** understood (2026-12-17: dasturchi "test o'tmaydi" deb to'g'ri javob berdi; sababini aytmadi, uni AI qo'shimcha qildi)
+
+## 2026-12-17 — Bir xil ishlaydigan ekranlar (consistency)
+- **Faza / stage:** 1 (Brainstorm)
+- **Qaror / vaziyat:** Har bo'limda boshqa funksiya chiqishi o'rniga hamma bo'lim bir xil ishlaydi: ro'yxat → do'kon va xarita.
+- **Nega:** Xaridor bitta yo'lni bir marta o'rganadi. Dasturchi ham har bo'lim uchun alohida emas, bitta umumiy ekran qiladi.
+- **Muqobil:** Har bo'limga o'z funksiyasi (masalan, kiyimda o'lcham bo'yicha filtr). Mahsulotlar katalogi qo'shilganda foydali bo'lishi mumkin.
+- **Tekshiruv savoli:** 7-bo'lim "Kafelar" qo'shilsa, nimani yangidan qilish kerak, nimani yo'q?
+- **Holat:** needs review
+
+## 2026-12-17 — Sayt tezligini raqam bilan o'lchash (LCP)
+- **Faza / stage:** 1 (Brainstorm)
+- **Qaror / vaziyat:** "QR dan kirgan odam kutmasligi kerak" degan talabga AI taxminiy raqam taklif qildi: asosiy qism 2.5 soniyagacha chiqadi.
+- **Nega:** LCP (Largest Contentful Paint) ekrandagi eng katta element qachon ko'ringanini o'lchaydi, ya'ni odam his qiladigan kutishga yaqin. Uni Lighthouse ko'rsatadi, TZ da ham shu vosita aytilgan.
+- **Muqobil:** Faqat Lighthouse ballini olish (TZ da ≥80). Bitta umumiy ball qulay, lekin odam necha soniya kutishini aytmaydi.
+- **Tekshiruv savoli:** Sayt sizning noutbukingizda 1 soniyada ochilsa, markazdagi xaridorda ham shunday bo'ladimi? Nega?
+- **Holat:** needs review
+
+## 2026-12-17 — Test vazifasi nimani tekshirishini belgilaydi
+- **Faza / stage:** 1 (PRD, 1-qism)
+- **Qaror / vaziyat:** AI M1 testida har kim 2 ta do'kon topishini taklif qildi: birini nomi bilan, birini bo'lim orqali.
+- **Nega:** Faqat nom berilsa, odam qidiruvga yozadi va bo'limlar umuman tekshirilmaydi. Bosh sahifaning eng ko'zga tashlanadigan qismi esa aynan bo'limlar.
+- **Muqobil:** Bitta vazifa. Test tezroq o'tadi, lekin saytning yarmi sinalmay qoladi.
+- **Tekshiruv savoli:** Nega test qatnashchisi saytni oldin ko'rmagan bo'lishi kerak?
+- **Holat:** needs review
+
+## 2026-12-17 — Must, Should, Could (MoSCoW): nimani qisqartirish mumkinligini oldindan bilish
+- **Faza / stage:** 1 (PRD, 2-qism)
+- **Qaror / vaziyat:** AI 34 ta talabning har biriga daraja taklif qildi. Kun, hafta, oy hisoboti TZ da majburiy bo'lsa ham Should bo'ldi, umumiy sonlar esa Must.
+- **Nega:** Must degani "busiz versiya chiqmaydi". Hamma narsa Must bo'lsa, muddat siqilganda nimani tashlash noma'lum bo'ladi. "Analitikani soddalashtiramiz" degan qaror shu yerda aniq ma'no oldi: davr bo'yicha hisobot qisqaradi, sonlar qoladi.
+- **Muqobil:** Talablarni 1 dan 34 gacha tartiblash. Aniqroq, lekin ko'p vaqt oladi va tez o'zgaradi.
+- **Tekshiruv savoli:** Banner TZ da majburiy bo'lsa ham, nega uni Should qildik va qisqartirsak nima yozishimiz kerak?
+- **Yangilandi (2026-12-17):** dasturchi bannerni Must qildi, chunki u TZ da majburiy va oson. Savol endi kun/hafta/oy hisoboti (F33) haqida.
+- **Holat:** needs review
+
+## 2026-12-17 — Huquqni har amalda tekshirish: tugmani yashirish himoya emas
+- **Faza / stage:** 1 (PRD, 3-qism)
+- **Qaror / vaziyat:** AI N13 talabini qo'shdi: kontent-menejer "Kirish huquqlari" sahifasining manzilini qo'lda yozsa ham kira olmasligi kerak.
+- **Nega:** Yashirilgan tugma faqat ko'rinishni o'zgartiradi. Manzilni bilgan odam sahifani baribir ochishi yoki so'rovni o'zi yuborishi mumkin. Shuning uchun tizim har so'rovda "bu odamga mumkinmi?" deb tekshiradi.
+- **Muqobil:** Faqat tugmani yashirish. Qulaylik uchun foydali, lekin himoya o'rnini bosmaydi.
+- **Tekshiruv savoli:** Do'konchi boshqa do'kon nomidan aksiya yubormasligi uchun tekshiruv qayerda turishi kerak: bot menyusidami yoki so'rovni qabul qiladigan joydami?
+- **Holat:** needs review
+
+## 2026-12-17 — Shaxsiy ma'lumotni kam yig'ish
+- **Faza / stage:** 1 (PRD, 3-qism)
+- **Qaror / vaziyat:** Xaridordan hech narsa so'ralmaydi, hisobotda faqat sonlar saqlanadi (N16). Do'konchidan faqat botga kirish uchun kerakli ma'lumot olinadi.
+- **Nega:** Yig'ilmagan ma'lumot o'g'irlanmaydi, uni himoya qilish va o'chirish ham shart emas. TZ ham telefon va Telegram ID ni faqat zarurda yig'ishni aytgan.
+- **Muqobil:** Xaridorni ro'yxatdan o'tkazish. Shaxsiy takliflar uchun foydali, lekin rozilik, himoya va qonun talablari qo'shiladi, QR dan kirgan odam esa ketib qoladi.
+- **Tekshiruv savoli:** Qaysi QR ko'p ishlashini bilish uchun nega xaridorning ismi kerak emas?
+- **Holat:** needs review
+
+## 2026-12-17 — Har qadam alohida versiya (incremental release)
+- **Faza / stage:** 1 (PRD)
+- **Qaror / vaziyat:** Qurish tartibini dasturchi tanladi, AI har qadamni alohida versiya qilishni taklif qildi: 0.1, 0.2, 0.3.
+- **Nega:** Bitta katta versiyada oxirgi ish tugamaguncha hech narsa chiqmaydi. Kichik versiyalarda muddat kelganda oxirgi tayyor versiya ishlab turadi, xato chiqsa, oldingisiga qaytish ham oson.
+- **Muqobil:** Hammasini bitta 0.1 da chiqarish. Qismlari bir-birisiz foydasiz bo'lgan mahsulot uchun to'g'ri.
+- **Tekshiruv savoli:** Nega analitika emas, sayt va qidiruv birinchi versiyada?
+- **Holat:** needs review

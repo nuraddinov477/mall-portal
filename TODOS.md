@@ -1,12 +1,13 @@
 ## Now
-Phase 0: the template is forked, nothing started yet. Next step: choose a project in projects/ and start Phase 1 (brainstorm) with the AI.
+Phase 1 (brainstorm) is finished: docs/PRD.md v1 is reviewed by the developer and checked against the TZ.
+Next step: Phase 2 (research), docs/RESEARCH.md with sources.
+By 2026-12-26 the goal is 0.3 (analytics), the minimum is 0.2 (admin, bot and promotions). 0.1 is the site with search and map.
 
 ## Open
-- [ ] Choose a project (projects/SUGGESTED_PROJECTS.md)
-- [ ] Phase 1: brainstorm with AI (guide/01-brainstorm.md)
+- [ ] Phase 2: check personal data storage law, free hosting limits and the 2.5 second target with sources
+- [ ] Phase 3: decide admin 2FA and CSV/Excel import (question 21)
 
 ## Phases
-- [ ] 1. Brainstorm: docs/brainstorm/, docs/OPEN_QUESTIONS.md, docs/PRD.md v1
 - [ ] 2. Research: docs/RESEARCH.md (similar products, tools, stack, with sources)
 - [ ] 3. Planning: detailed PRD, docs/ARCHITECTURE.md, docs/STAGES.md, docs/decisions.md, project README
 - [ ] 4. Build: stage by stage, VERSION + CHANGELOG + git tag per stage
@@ -15,3 +16,13 @@ Phase 0: the template is forked, nothing started yet. Next step: choose a projec
 
 ## Done
 - [x] Fork the template (0.0.0)
+- [x] Choose a project: mall-portal (0.0.0)
+- [x] Phase 1: first brainstorm discussion (0.0.0)
+- [x] Phase 1: confirm the scope of 0.1 and what gets cut first (0.0.0)
+- [x] Phase 1: decide the bot content, floor editing and the second thing to cut (0.0.0)
+- [x] Phase 1: discuss the design before the PRD (0.0.0)
+- [x] Phase 1: developer answers questions 15, 18, 23, 24 and 25 (0.0.0)
+- [x] Phase 1: PRD part 1, problem, goals and users (0.0.0)
+- [x] Phase 1: PRD part 2, stories, requirements and screens (0.0.0)
+- [x] Phase 1: PRD part 3, non-functional requirements, out of scope and risks (0.0.0)
+- [x] Phase 1: Brainstorm, with docs/brainstorm/, docs/OPEN_QUESTIONS.md and docs/PRD.md v1 (0.0.0)
