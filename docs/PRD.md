@@ -53,11 +53,20 @@ yordamsiz va tez topadi.
 
 Saytga kirish markazga kelish degani emas, ularni alohida hisoblaymiz (TZ, 10-bo'lim).
 
-**Muddat (QAROR):** 0.1 versiya 2026-12-26 gacha tayyor bo'ladi. Undan oldin tugasa, 0.2 ni boshlaymiz.
-**ASSUMPTION:** "tugadi" degani hamma Must tekshiruvdan o'tgan, M1–M5 bajarilgan va sayt ishga tushgan.
+**Versiyalar (QAROR):** har qadam alohida versiya, har biridan keyin ishlaydigan sayt bo'ladi.
 
-**0.2 da (QAROR):** avval 0.1 dan qolib ketgan ishlar tugatiladi, chunki boshlangan ish chala qolmasligi kerak.
-Keyin xaritaga "Siz shu yerdasiz" belgisi qo'shiladi.
+| Versiya | Nima kiradi | Talablar | Mezon |
+|---|---|---|---|
+| 0.1 | Sayt: bosh sahifa, qidiruv, xarita, do'kon sahifasi (aksiyalarsiz) | F1–F17, F37 | M1–M4 |
+| 0.2 | Admin panel, bot, aksiyalar | F18–F30, F35, F36 | M5 |
+| 0.3 | Analitika | F31–F34, F38 | — |
+| 0.4 | Avval qolib ketgan ishlar, keyin xaritada "Siz shu yerdasiz" belgisi | — | — |
+
+QR kodlar 0.1 da ham ishlaydi, har birining o'z havolasi bo'ladi. Sanash 0.3 da qo'shiladi (F32).
+
+**Muddat (QAROR):** 2026-12-26 gacha maqsad 0.3, eng kami 0.2, chunki TZ da bot va admin panel majburiy.
+Ulgurmagan versiya keyin chiqadi, Must qisqarmaydi.
+**ASSUMPTION:** versiya "tugadi" degani uning hamma Must talabi tekshiruvdan o'tgan, mezoni bajarilgan va sayt ishga tushgan.
 
 ## 3. Foydalanuvchilar (personas)
 | Rol | Kim | Asosiy ehtiyoj | Qayerda ishlaydi |
@@ -107,9 +116,9 @@ Buyurtmachi buni hali tasdiqlamagan (savol 6).
 - **S12.** Men superadmin yoki kontent-menejer sifatida hisobotni ko'rmoqchiman, chunki odamlar nimani qidirishini va qaysi QR ishlashini bilmoqchiman.
 
 ## 5. Funksional talablar
-- **Must** — busiz 0.1 chiqmaydi. Har birining tekshiruvi yozilgan.
-- **Should** — 0.1 rejasida bor, lekin ulgurmasak birinchi bo'lib qisqaradi.
-- **Could** — faqat vaqt ortsa qilinadi, aks holda 0.2 ga o'tadi.
+- **Must** — busiz o'z versiyasi chiqmaydi (versiyalar 2-bo'limda). Har birining tekshiruvi yozilgan.
+- **Should** — o'z versiyasi rejasida bor, lekin ulgurmasak 0.4 ga qoladi.
+- **Could** — faqat vaqt ortsa qilinadi, aks holda 0.4 ga qoladi.
 
 Muhimlik darajalarini AI taklif qildi, dasturchi ko'rib chiqib, tuzatdi (2026-12-17). Yulduzcha (*) — TZ da majburiy, lekin bu yerda Should.
 Qisqarsa, TZ dan chetga chiqish sifatida `decisions.md` ga yoziladi.
@@ -231,7 +240,7 @@ N17 demo uchun Should, lekin **haqiqiy do'konchilar ulanishidan oldin shart**.
 | So'rovlarni cheklash · kiritilgan ma'lumotni tekshirish | N14 · N15 |
 | Telefon va Telegram ID faqat zarurda | N16; do'konchidan faqat bot huquqi uchun olinadi |
 | Rozilik, maxfiylik siyosati, saqlash muddati | N17 (savol 32) |
-| Qonunchilikni yurist tekshirishi | 0.1 da yo'q, 7-bo'lim |
+| Qonunchilikni yurist tekshirishi | Qilmaymiz, 7-bo'lim |
 | Zaxira nusxa va tiklash · xatolar kuzatuvi | N5 · N4 |
 | Xodim ketsa, huquqni bekor qilish | F27 |
 | 360 px, brauzerlar · klaviatura va ekran o'qigich | N7, N8 · N9 |
@@ -240,15 +249,15 @@ N17 demo uchun Should, lekin **haqiqiy do'konchilar ulanishidan oldin shart**.
 | Sinovlar: ikki til, aksiya muddati, do'konchi huquqi, botdan saytga o'tish | F4, F23 · F19 · F24 · F21 |
 | CSV/Excel import | Hali hal qilinmagan (savol 21) |
 | Qo'llanma | N11 |
-| 2 soatlik trening, 30 kunlik kafolat | 0.1 da yo'q, 7-bo'lim |
+| 2 soatlik trening, 30 kunlik kafolat | Qilmaymiz, 7-bo'lim |
 
 ## 7. Doiradan tashqari (Out of scope)
-0.1 da bularni **qilmaymiz**:
+0.1, 0.2 va 0.3 da bularni **qilmaymiz**:
 
 | Nima | Nega | Qachon |
 |---|---|---|
-| Xaritada "Siz shu yerdasiz" belgisi | TZ da ham 2-bosqich | 0.2 (QAROR) |
-| Do'kongacha yo'l chizib berish | TZ da ham 2-bosqich | 0.2 dan keyin |
+| Xaritada "Siz shu yerdasiz" belgisi | TZ da ham 2-bosqich | 0.4 (QAROR) |
+| Do'kongacha yo'l chizib berish | TZ da ham 2-bosqich | 0.4 dan keyin |
 | Mahsulotlar katalogi va narxlar | Do'kon topish uchun nima sotilishi yetadi (savol 3) | Buyurtmachi javobidan keyin |
 | Onlayn savdo, to'lov, yetkazib berish, bonus dasturi, promokod | TZ da 3-bosqich yoki ixtiyoriy | Rejada yo'q |
 | Do'konchi uchun alohida kabinet va hisobot | Do'konchi faqat bot orqali ishlaydi | Rejada yo'q |
@@ -299,7 +308,7 @@ Batafsil: `ARCHITECTURE.md`, `decisions.md`.
 ## 10. Xavf va taxminlar
 | # | Xavf | Ehtimol | Zarar | Nima qilamiz |
 |---|---|---|---|---|
-| X1 | 37 ta Must muddatga sig'maydi | Yuqori | Yuqori | Must qisqartirilmaydi, 3 qadamda quramiz (QAROR): 1) sayt, qidiruv, xarita; 2) admin, bot, aksiyalar; 3) analitika. Phase 3 da kunlarga bo'lamiz. Vaqt yetmasa: avval Should, keyin savol 26 |
+| X1 | 37 ta Must muddatga sig'maydi | Yuqori | Yuqori | Must qisqarmaydi, lekin 3 ta versiyaga bo'lingan. 2026-12-26 gacha maqsad 0.3, eng kami 0.2. Kunlarga Phase 3 da bo'lamiz |
 | X2 | Tajribasiz odam xaritani tushunmaydi | O'rta | Yuqori | Joy so'z bilan ham yoziladi. M1 testini oxirgi kunga qoldirmaymiz |
 | X3 | Markaz ichida internet yomon | O'rta | Yuqori | Sahifalar yengil (N1, N2). Internetning o'zini biz tuzata olmaymiz (savol 9) |
 | X4 | Ma'lumot eskiradi, xaridor ishonmay qo'yadi | O'rta | Yuqori | Aksiya o'zi yo'qoladi (F19), superadmin zaxirada tasdiqlaydi (F29) |

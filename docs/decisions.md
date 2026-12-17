@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-17 — Each build step is its own version: 0.1 site, 0.2 admin, bot and promotions, 0.3 analytics, 0.4 leftovers and "You are here"
+Why: By 2026-12-26 the goal is 0.3 and the minimum is 0.2, because the TZ calls the bot and the admin panel mandatory (developer's reasoning). A version that is not ready comes out later, so nothing looks half-finished. It also matches the rule in AGENTS.md that every stage is a release. Proposed by the AI, accepted by the developer. Supersedes the version numbers in "No Must requirement is cut; 0.1 is built in 3 steps", "Release 0.1 is due by 2026-12-26; if it is finished earlier, work on 0.2 starts" and "Release 0.2 first finishes what was left over from 0.1". Closes question 26.
+Rejected: One release 0.1 with all 37 Must requirements (nothing could be released until the last one is done).
+Revisit when: Phase 3 shows that even 0.2 does not fit before 2026-12-26.
+
 ## 2026-12-17 — No Must requirement is cut; 0.1 is built in 3 steps: site, search and map; then admin, bot and promotions; then analytics
 Why: There is a working site after every step (developer's reasoning). Analytics comes last, which fits the earlier decision to simplify it first if time runs short.
 Rejected: Cutting about half of the 37 Must requirements before research (proposed by the AI, declined by the developer).

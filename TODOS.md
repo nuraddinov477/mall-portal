@@ -1,11 +1,11 @@
 ## Now
 Phase 1 (brainstorm) is finished: docs/PRD.md v1 is reviewed by the developer and checked against the TZ.
 Next step: Phase 2 (research), docs/RESEARCH.md with sources.
-Target for 0.1: 2026-12-26. The biggest risk is that 37 Must requirements do not fit.
+By 2026-12-26 the goal is 0.3 (analytics), the minimum is 0.2 (admin, bot and promotions). 0.1 is the site with search and map.
 
 ## Open
 - [ ] Phase 2: check personal data storage law, free hosting limits and the 2.5 second target with sources
-- [ ] Phase 3: decide admin 2FA and CSV/Excel import (question 21) and the second thing to cut (question 26)
+- [ ] Phase 3: decide admin 2FA and CSV/Excel import (question 21)
 
 ## Phases
 - [ ] 2. Research: docs/RESEARCH.md (similar products, tools, stack, with sources)
