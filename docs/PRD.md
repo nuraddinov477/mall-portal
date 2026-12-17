@@ -299,7 +299,7 @@ Batafsil: `ARCHITECTURE.md`, `decisions.md`.
 ## 10. Xavf va taxminlar
 | # | Xavf | Ehtimol | Zarar | Nima qilamiz |
 |---|---|---|---|---|
-| X1 | 37 ta Must muddatga sig'maydi | Yuqori | Yuqori | Phase 3 da kunlarga bo'lamiz. Avval Should qisqaradi, yetmasa savol 26 |
+| X1 | 37 ta Must muddatga sig'maydi | Yuqori | Yuqori | Must qisqartirilmaydi, 3 qadamda quramiz (QAROR): 1) sayt, qidiruv, xarita; 2) admin, bot, aksiyalar; 3) analitika. Phase 3 da kunlarga bo'lamiz. Vaqt yetmasa: avval Should, keyin savol 26 |
 | X2 | Tajribasiz odam xaritani tushunmaydi | O'rta | Yuqori | Joy so'z bilan ham yoziladi. M1 testini oxirgi kunga qoldirmaymiz |
 | X3 | Markaz ichida internet yomon | O'rta | Yuqori | Sahifalar yengil (N1, N2). Internetning o'zini biz tuzata olmaymiz (savol 9) |
 | X4 | Ma'lumot eskiradi, xaridor ishonmay qo'yadi | O'rta | Yuqori | Aksiya o'zi yo'qoladi (F19), superadmin zaxirada tasdiqlaydi (F29) |

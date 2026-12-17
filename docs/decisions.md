@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-17 — No Must requirement is cut; 0.1 is built in 3 steps: site, search and map; then admin, bot and promotions; then analytics
+Why: There is a working site after every step (developer's reasoning). Analytics comes last, which fits the earlier decision to simplify it first if time runs short.
+Rejected: Cutting about half of the 37 Must requirements before research (proposed by the AI, declined by the developer).
+Revisit when: The stage plan in Phase 3 shows that the 3 steps do not fit before 2026-12-26.
+
 ## 2026-12-17 — Deviation from the TZ: tenants do not update their shop info, the content manager does
 Why: Phone numbers and opening hours rarely change (developer's reasoning). The TZ (section 5) lets tenants edit the data of their own shop; in 0.1 they only send promotions through the bot. Adds to "Where release 0.1 deviates from the TZ".
 Rejected: Editing shop info in the bot (one more bot flow and one more approval queue for rarely changed data).
