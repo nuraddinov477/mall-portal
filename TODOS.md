@@ -1,10 +1,10 @@
 ## Now
-Phase 1 (brainstorm) for the mall portal: the discussion is finished and the scope of 0.1 is confirmed (docs/brainstorm/01-birinchi-suhbat.md, docs/decisions.md).
+Phase 1 (brainstorm) for the mall portal: the scope of 0.1 is confirmed and so is the design direction (docs/brainstorm/, docs/decisions.md).
 Next step: write docs/PRD.md v1 on 2026-12-17. Target for 0.1: 2026-12-26.
 
 ## Open
 - [ ] Phase 1: write docs/PRD.md v1 (what and why, no tech stack)
-- [ ] Phase 1: developer answers questions 15, 18, 21 and 23 in docs/OPEN_QUESTIONS.md
+- [ ] Phase 3: decide admin 2FA and CSV/Excel import (question 21) and the second thing to cut (question 26)
 
 ## Phases
 - [ ] 1. Brainstorm: docs/brainstorm/, docs/OPEN_QUESTIONS.md, docs/PRD.md v1
@@ -20,3 +20,5 @@ Next step: write docs/PRD.md v1 on 2026-12-17. Target for 0.1: 2026-12-26.
 - [x] Phase 1: first brainstorm discussion (0.0.0)
 - [x] Phase 1: confirm the scope of 0.1 and what gets cut first (0.0.0)
 - [x] Phase 1: decide the bot content, floor editing and the second thing to cut (0.0.0)
+- [x] Phase 1: discuss the design before the PRD (0.0.0)
+- [x] Phase 1: developer answers questions 15, 18, 23, 24 and 25 (0.0.0)

@@ -33,7 +33,7 @@ biladi" edi. Bu ularga xarita kerak emasligini ko'rsatadi, lekin ma'lumotni ular
 5. **TZ dagi 8 ta MVP moduli ham bo'ladi, lekin kichik ko'rinishda.** Sabab: TZ da hammasi majburiy. Muddat: 10 kun (2026-12-26 gacha).
 6. **Ulgurmasak, avval analitika soddalashtiriladi.** Analitikasiz ham xaridor do'konni topa oladi.
 7. **Qidiruv va xaritaga tegilmaydi.** Saytning asosiy vazifasi — do'konni topish.
-8. **Bot qisqarmaydi.** Analitikani soddalashtirish yetmasa, admin rollari 2 taga qisqaradi (qaysilari → savol 23).
+8. **Bot qisqarmaydi.** Admin rollari boshidanoq 2 ta: superadmin va kontent-menejer (2026-12-17 da o'zgardi). Analitikadan keyin nima qisqarishi → savol 26.
 9. **Botda ish vaqti, aloqa va manzilni bot o'zi yozadi**, kategoriya va aksiyalar saytni ochadi.
 10. **Admin qavat rejasini o'zgartirmaydi**, chunki u kam o'zgaradi.
 
@@ -45,9 +45,9 @@ biladi" edi. Bu ularga xarita kerak emasligini ko'rsatadi, lekin ma'lumotni ular
 | Do'konchi kabineti | Faqat bot | Batafsil yozilgan, MVP jadvalida yo'q | QAROR 3: faqat bot |
 | Aksiyalar | Markazning o'z aksiyalari ham bor | Har biri bitta do'konga bog'langan | → savol 4 |
 | Yangiliklar | So'ralgan | MVP da yo'q | → savol 5 |
-| QR kod | Aytilmagan | Joylashtirish tavsiya qilingan, "Siz shu yerdasiz" 2-bosqichda | QAROR 2. Turi → savol 15 |
+| QR kod | Aytilmagan | Joylashtirish tavsiya qilingan, "Siz shu yerdasiz" 2-bosqichda | QAROR 2. Turi: oddiy havola (2026-12-17) |
 | Hajm | Aytilmagan | MVP da qavat tanlash, pilot esa 1 qavat va 10–15 do'kon | → savol 2 |
-| Muddat | Aytilmagan | 8–13 hafta | 10 kun: QAROR 5. Nimalar kirishi → savol 18 |
+| Muddat | Aytilmagan | 8–13 hafta | 10 kun: QAROR 5. Research, planning va deploy ham kiradi (2026-12-17) |
 
 ## Transkripsiya talqini
 - **ASSUMPTION:** "to'lov moslashgan" — transkripsiya xatosi, gap to'lov haqida emas. Ma'nosi: sayt har xil ekranga
@@ -67,7 +67,7 @@ solishtirganda topgan, birinchi jadvalda tushib qolgan majburiy talablar.
 | Do'kon kartochkasi | Nima sotiladi, rasm, qavat, telefon, Telegram, *ish vaqti* | Mahsulot va narxlar |
 | Aksiyalar | *Muddat, shart, banner*; muddati o'tgani o'zi yashiriladi | Promokod |
 | Telegram bot | Do'konchi aksiya yuboradi. **Xaridor do'kon nomini yozib qidiradi, kartochka va "Xaritada ko'rish" tugmasi chiqadi. Ish vaqti, aloqa va manzilni bot yozadi; kategoriya va aksiyalar saytni ochadi** | Bot ichida kategoriya qidiruvi va aksiyalar, Mini App |
-| Admin panel | Do'konni tahrirlash, aksiyani tasdiqlash yoki rad etish, **rollar, o'zgarishlar jurnali** | Qavat rejasini tahrirlash |
+| Admin panel | Do'konni tahrirlash, aksiyani tasdiqlash yoki rad etish, **2 ta rol, o'zgarishlar jurnali** | Qavat rejasini tahrirlash |
 | Analitika | Qidiruv, kartochka, aloqa bosishlari, *sayt tashriflari*; **kun, hafta, oy hisoboti** | Do'konchi uchun analitika |
 
 **2 til** (o'zbek va rus) sayt va botga tegishli. TZ ga ko'ra qidiruv o'zbekcha lotin va kirill yozuvini tushunadi.

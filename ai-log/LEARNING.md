@@ -37,3 +37,27 @@
 - **Muqobil:** Avval katta ekran uchun qilish (desktop-first). Asosan kompyuterda ishlatiladigan sahifalar, masalan admin panel uchun qulayroq bo'lishi mumkin.
 - **Tekshiruv savoli:** Nega xaridor sahifalarini telefondan, admin panelni esa kompyuterdan boshlab o'ylash mumkin?
 - **Holat:** needs review
+
+## 2026-12-17 — O'lchanadigan talab (acceptance criteria)
+- **Faza / stage:** 1 (Brainstorm)
+- **Qaror / vaziyat:** "Sodda, lekin juda sodda emas" degan talab "3 kishi yordamsiz 1 daqiqada do'konni topadi" degan testga aylandi.
+- **Nega:** Noaniq talabni har kim o'zicha tushunadi va ish tugaganini isbotlab bo'lmaydi. Odam soni, vaqt va vazifa yozilsa, natija "o'tdi" yoki "o'tmadi" bo'ladi.
+- **Muqobil:** Dizaynni o'z didimiz bilan baholash. Tez, lekin saytni qilgan odam hamma narsa qayerdaligini biladi va qiyin joyni sezmaydi.
+- **Tekshiruv savoli:** Kursdoshlaringiz 20 soniyada topsa-yu, ustozingiz topa olmasa, test o'tgan bo'ladimi? Nega?
+- **Holat:** understood (2026-12-17: dasturchi "test o'tmaydi" deb to'g'ri javob berdi; sababini aytmadi, uni AI qo'shimcha qildi)
+
+## 2026-12-17 — Bir xil ishlaydigan ekranlar (consistency)
+- **Faza / stage:** 1 (Brainstorm)
+- **Qaror / vaziyat:** Har bo'limda boshqa funksiya chiqishi o'rniga hamma bo'lim bir xil ishlaydi: ro'yxat → do'kon va xarita.
+- **Nega:** Xaridor bitta yo'lni bir marta o'rganadi. Dasturchi ham har bo'lim uchun alohida emas, bitta umumiy ekran qiladi.
+- **Muqobil:** Har bo'limga o'z funksiyasi (masalan, kiyimda o'lcham bo'yicha filtr). Mahsulotlar katalogi qo'shilganda foydali bo'lishi mumkin.
+- **Tekshiruv savoli:** 7-bo'lim "Kafelar" qo'shilsa, nimani yangidan qilish kerak, nimani yo'q?
+- **Holat:** needs review
+
+## 2026-12-17 — Sayt tezligini raqam bilan o'lchash (LCP)
+- **Faza / stage:** 1 (Brainstorm)
+- **Qaror / vaziyat:** "QR dan kirgan odam kutmasligi kerak" degan talabga AI taxminiy raqam taklif qildi: asosiy qism 2.5 soniyagacha chiqadi.
+- **Nega:** LCP (Largest Contentful Paint) ekrandagi eng katta element qachon ko'ringanini o'lchaydi, ya'ni odam his qiladigan kutishga yaqin. Uni Lighthouse ko'rsatadi, TZ da ham shu vosita aytilgan.
+- **Muqobil:** Faqat Lighthouse ballini olish (TZ da ≥80). Bitta umumiy ball qulay, lekin odam necha soniya kutishini aytmaydi.
+- **Tekshiruv savoli:** Sayt sizning noutbukingizda 1 soniyada ochilsa, markazdagi xaridorda ham shunday bo'ladimi? Nega?
+- **Holat:** needs review

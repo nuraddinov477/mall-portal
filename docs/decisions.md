@@ -11,6 +11,31 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-17 — The admin panel has 2 roles from the start: superadmin and content manager
+Why: Developer's choice; 2 roles are enough for 0.1 (the developer said so on 2026-12-16). Supersedes "If simplifying analytics is not enough, reduce the admin roles to 2; the bot is not cut": the roles are no longer a fallback cut, so the second cut is open again (question 26). The bot is still not cut.
+Rejected: All TZ roles. The analyst role is dropped, which is one more deviation from the TZ (section 5); tenants work only through the Telegram bot.
+Revisit when: The stakeholder needs someone who can see reports but must not edit content.
+
+## 2026-12-17 — Fast loading is a design requirement: a visitor coming from a QR code must not wait
+Why: The primary user opens the site inside the mall on mobile internet that may be slow (question 9). The TZ asks for light pages, mobile Lighthouse Performance of at least 80 and 99.5% monthly availability. The target of 2.5 seconds for the main content is an ASSUMPTION (question 27).
+Rejected: A large banner or video on the home page (slow to load and pushes search down).
+Revisit when: Phase 2 research gives a better sourced number, or a test on a real phone misses the target.
+
+## 2026-12-17 — QR codes are plain links, a shop can appear in several categories, and admins type the location text
+Why: The developer accepted the AI's proposals. "You are here" is stage 2 in the TZ and takes much more work; a children's shoe shop must be found under both "Children" and "Shoes"; the admin already assigns shops to places on the map, so text like "2nd floor, near the escalator" is entered in the same step. Closes questions 15, 24 and 25.
+Rejected: A QR code that shows the visitor's position; one category per shop; location text sent by tenants (it could contradict the map).
+Revisit when: Stage 2 starts, or admins forget to update the text when a shop moves.
+
+## 2026-12-17 — Ease of use is accepted by a test: 3 people each find a shop within 1 minute without help
+Why: "Simple but not too simple" cannot be checked, a time limit can. Visitors differ a lot and some have never used a computer (developer's reasoning), so one tester is an older person.
+Rejected: Judging simplicity by the developer's own opinion (the developer already knows where everything is).
+Revisit when: A tester fails (fix the screen and test again), or real visitors become available for testing.
+
+## 2026-12-17 — The home page leads with search and 6 categories; choosing a category is optional and all categories work the same way
+Why: A visitor who needs the opening hours or knows the shop name should not have to pick a category first. One flow (category, shop list, shop info with map) has to be learned only once and reaches a shop in 2 taps; the TZ asks for 2–3. Details: `docs/brainstorm/02dizayn.md`.
+Rejected: A mandatory category choice after the QR scan (an extra step for some visitors); different functions per category (harder to learn, more screens to build); promotions as a category (a promotion can belong to a shop from any category).
+Revisit when: The usability test shows that people get lost, or "Others" collects too many shops.
+
 ## 2026-12-16 — Admins cannot edit floor plans in release 0.1
 Why: Floor plans rarely change (developer's reasoning). Plans are prepared in advance and admins only assign shops to places. Confirms point 8 of "Where release 0.1 deviates from the TZ", which was an ASSUMPTION.
 Rejected: A floor plan editor in the admin panel (a large task for something that is rarely used).
