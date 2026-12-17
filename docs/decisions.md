@@ -11,6 +11,16 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-17 — Search also finds a shop name typed in another alphabet, for example "зара" finds ZARA (F7, Must)
+Why: People type names in different alphabets (developer's reasoning). In our test "зара" found nothing on Tashkent City Mall, while Dostyk Plaza found ZARA and Aviapark found LIMÉ for "лайм" (docs/RESEARCH.md, section 1). Until now F7 was checked only with category words.
+Rejected: Checking F7 only with category words (a shop name in the other alphabet could still fail).
+Revisit when: The list of real shops shows names that cannot be matched this way.
+
+## 2026-12-17 — Suggesting a similar shop for a misspelled name (F11) goes from Could to Should, but does not block 0.1
+Why: This is a weak spot of Tashkent City Mall (developer's reasoning). In our test 3 of the 5 sites with a working search failed on a misspelled name (docs/RESEARCH.md, section 1). If it is not ready in time, 0.1 is released without it and it moves to 0.4, like every other Should. Supersedes the Could rating in PRD v1.
+Rejected: Keeping it as a Could (it would probably never be built); making it a Must (it could delay 0.1).
+Revisit when: The usability test (M1) shows that people often misspell names.
+
 ## 2026-12-17 — Each build step is its own version: 0.1 site, 0.2 admin, bot and promotions, 0.3 analytics, 0.4 leftovers and "You are here"
 Why: By 2026-12-26 the goal is 0.3 and the minimum is 0.2, because the TZ calls the bot and the admin panel mandatory (developer's reasoning). A version that is not ready comes out later, so nothing looks half-finished. It also matches the rule in AGENTS.md that every stage is a release. Proposed by the AI, accepted by the developer. Supersedes the version numbers in "No Must requirement is cut; 0.1 is built in 3 steps", "Release 0.1 is due by 2026-12-26; if it is finished earlier, work on 0.2 starts" and "Release 0.2 first finishes what was left over from 0.1". Closes question 26.
 Rejected: One release 0.1 with all 37 Must requirements (nothing could be released until the last one is done).

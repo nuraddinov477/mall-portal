@@ -136,11 +136,11 @@ Qisqarsa, TZ dan chetga chiqish sifatida `decisions.md` ga yoziladi.
 | ID | Talab | Muhimlik | Qanday tekshiramiz |
 |---|---|---|---|
 | F6 | Nom, bo'lim va kalit so'z bo'yicha qidirish | Must | Har turdan bittadan so'rov yozamiz, to'g'ri demo do'kon chiqadi |
-| F7 | Qidiruv o'zbekcha lotin va kirillni hamda ruschani tushunadi | Must | "oyoq kiyim", "оёқ кийим" va "обувь" bir xil do'konlarni chiqaradi |
+| F7 | Qidiruv o'zbekcha lotin va kirillni hamda ruschani tushunadi | Must | "oyoq kiyim", "оёқ кийим" va "обувь" bir xil do'konlarni chiqaradi; do'kon nomi ham boshqa alifboda topiladi ("зара" → ZARA) |
 | F8 | Ro'yxatda do'kon nomi, rasmi va qavati bor, qavatni tanlasa bo'ladi | Must | 2-qavat tanlansa, faqat 2-qavat do'konlari qoladi |
 | F9 | Bitta do'kon bir nechta bo'limda chiqa oladi | Must | Bolalar oyoq kiyimi do'koni "Bolalar" da ham, "Oyoq kiyim" da ham bor |
 | F10 | Hech narsa topilmasa, tushunarli xabar va bo'limlar chiqadi | Should | |
-| F11 | Nom xato yozilsa, o'xshash do'kon taklif qilinadi | Could | |
+| F11 | Nom xato yozilsa, o'xshash do'kon taklif qilinadi | Should | "zarra" yozilsa, ZARA taklif qilinadi. Ulgurmasa, 0.1 ni to'xtatmaydi |
 
 ### Xarita
 | ID | Talab | Muhimlik | Qanday tekshiramiz |
