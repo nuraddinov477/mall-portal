@@ -1,6 +1,6 @@
 ## Now
-Phase 1 (brainstorm) is finished: docs/PRD.md v1 is reviewed by the developer and checked against the TZ.
-Next step: Phase 2 (research), docs/RESEARCH.md with sources.
+Phase 2 (research) is in progress: similar mall sites are done (docs/RESEARCH.md, section 1).
+Next step: the personal data storage law, because the hosting choice depends on it.
 By 2026-12-26 the goal is 0.3 (analytics), the minimum is 0.2 (admin, bot and promotions). 0.1 is the site with search and map.
 
 ## Open
@@ -26,3 +26,4 @@ By 2026-12-26 the goal is 0.3 (analytics), the minimum is 0.2 (admin, bot and pr
 - [x] Phase 1: PRD part 2, stories, requirements and screens (0.0.0)
 - [x] Phase 1: PRD part 3, non-functional requirements, out of scope and risks (0.0.0)
 - [x] Phase 1: Brainstorm, with docs/brainstorm/, docs/OPEN_QUESTIONS.md and docs/PRD.md v1 (0.0.0)
+- [x] Phase 2: compare similar mall sites (0.0.0)
