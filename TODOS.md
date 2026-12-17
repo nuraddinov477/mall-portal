@@ -1,6 +1,6 @@
 ## Now
 Phase 2 (research) is in progress: similar mall sites are done (docs/RESEARCH.md, section 1).
-Next step: the personal data storage law, because the hosting choice depends on it.
+Next step (2026-12-18): the personal data storage law, because the hosting choice depends on it.
 By 2026-12-26 the goal is 0.3 (analytics), the minimum is 0.2 (admin, bot and promotions). 0.1 is the site with search and map.
 
 ## Open
