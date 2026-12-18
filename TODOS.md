@@ -1,10 +1,9 @@
 ## Now
 Phase 4 (build), Stage 1 (0.1.0): site, search and map. Phases 2 and 3 are done (research, README, architecture, stage plan: 47.5 of 52 hours).
-Stage 1.2 in review: Supabase tables with read-only RLS (pushed to Frankfurt), /api/health; next: check /api/health on the live site, then Stage 1.3 demo data.
+Stage 1.2 done: tables with read-only RLS in Frankfurt; live /api/health says fra1 and database ok; next: Stage 1.3, demo data, 2 SVG floors, 12 shops.
 By 2026-12-26 the goal is 0.3 (analytics), the minimum is 0.2; 2026-12-27 is only a reserve day.
 
 ## Open
-- [ ] Stage 1.2: Supabase project in Frankfurt, first tables, read-only RLS for visitors (2.5 h)
 - [ ] Stage 1.3: demo data, 2 SVG floors and 12 shops (2.5 h)
 - [ ] Stage 1.4: home page, F1–F5 (2.5 h)
 - [ ] Stage 1.5: shop list and search, F6–F10 (3 h)
@@ -40,3 +39,4 @@ By 2026-12-26 the goal is 0.3 (analytics), the minimum is 0.2; 2026-12-27 is onl
 - [x] Phase 3: project README (0.0.0)
 - [x] Phase 3: Planning, with docs/ARCHITECTURE.md, docs/STAGES.md, docs/decisions.md and README (0.0.0)
 - [x] Stage 1.1: Next.js project, first deploy to Vercel, speed check: LCP 1.09 s, checked on a phone (0.0.0)
+- [x] Stage 1.2: Supabase in Frankfurt, 6 tables with read-only RLS, /api/health live in fra1 (0.0.0)
