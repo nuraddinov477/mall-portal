@@ -5,8 +5,9 @@
 > **QAROR** — dasturchi hal qilgan. **ASSUMPTION** — hali tasdiqlanmagan taxmin.
 > "Savol 12" kabi raqamlar `OPEN_QUESTIONS.md` dagi savollarga ishora qiladi.
 
-- **Versiya:** 0.1 · **Sana:** 2026-12-18 · **Holat:** draft
+- **Versiya:** 0.2 (Faza 3, batafsil) · **Sana:** 2026-12-18 · **Holat:** draft
 - **1-qism** (1–3-bo'limlar): dasturchi o'qidi, tuzatildi. **2-qism** (4, 5 va 8-bo'limlar): dasturchi o'qidi, tuzatildi. **3-qism** (6, 7 va 10-bo'limlar): dasturchi o'qidi, tuzatildi.
+- **0.2 da nima qo'shildi:** versiyalar kunlari, N5, N6 va N17 ni tekshirish usuli, 9-bo'lim (texnik yo'nalish), yangi xavflar X10 va X11, CSV import 0.4 ga. Dasturchi hali o'qimagan.
 
 ## 1. Muammo
 Savdo markaziga kelgan xaridor kerakli do'kon qaysi qavatda va qayerda ekanini bilmaydi.
@@ -57,10 +58,12 @@ Saytga kirish markazga kelish degani emas, ularni alohida hisoblaymiz (TZ, 10-bo
 
 | Versiya | Nima kiradi | Talablar | Mezon |
 |---|---|---|---|
-| 0.1 | Sayt: bosh sahifa, qidiruv, xarita, do'kon sahifasi (aksiyalarsiz) | F1–F17, F37 | M1–M4 |
-| 0.2 | Admin panel, bot, aksiyalar | F18–F30, F35, F36 | M5 |
-| 0.3 | Analitika | F31–F34, F38 | — |
-| 0.4 | Avval qolib ketgan ishlar, keyin xaritada "Siz shu yerdasiz" belgisi | — | — |
+| 0.1 | Sayt: bosh sahifa, qidiruv, xarita, do'kon sahifasi (aksiyalarsiz). 18–21-dekabr | F1–F17, F37 | M1–M4 |
+| 0.2 | Admin panel, bot, aksiyalar, 2FA (N18). 22–24-dekabr | F18–F30, F35, F36 | M5 |
+| 0.3 | Analitika. 25-dekabr | F31–F34, F38 | — |
+| 0.4 | Avval qolib ketgan ishlar, CSV import, keyin xaritada "Siz shu yerdasiz" belgisi | — | — |
+
+Vazifalar va soatlar: `STAGES.md` (47.5 / 52 soat, 27-dekabr faqat zaxira).
 
 QR kodlar 0.1 da ham ishlaydi, har birining o'z havolasi bo'ladi. Sanash 0.3 da qo'shiladi (F32).
 
@@ -205,8 +208,8 @@ Must, Should, Could va yulduzcha (*) ma'nosi 5-bo'limdagidek. Darajalarni AI tak
 | N2 | Mobil Lighthouse Performance kamida 80 | Must | Bosh sahifa, do'kon sahifasi va xaritani o'lchaymiz |
 | N3 | Sayt oyiga kamida 99.5% vaqt ishlaydi, ya'ni ko'pi bilan 3.6 soat to'xtaydi | Should* | |
 | N4 | Xatolar, to'xtashlar va tezlik kuzatiladi | Should* | |
-| N5 | Har kuni zaxira nusxa olinadi va undan tiklab ko'rilgan | Should* | |
-| N6 | Bir vaqtda 50 kishi kirsa ham sekinlashmaydi (**ASSUMPTION**, savol 33) | Should | |
+| N5 | Har kuni zaxira nusxa olinadi va undan tiklab ko'rilgan | Should* | Supabase bepul tarifida zaxira yo'q, o'zimiz olamiz. Bitta nusxadan bo'sh bazaga tiklab ko'ramiz |
+| N6 | Bir vaqtda 50 kishi kirsa ham sekinlashmaydi (**ASSUMPTION**, savol 33) | Should | Bu soniyasiga ~10 so'rov (`RESEARCH.md` 2.3). Sahifa keshdan kelishini va bazaga tegmasligini tekshiramiz |
 
 N3 ni 26-dekabrgacha isbotlab bo'lmaydi: buning uchun bir oy kuzatish kerak.
 
@@ -227,7 +230,7 @@ N3 ni 26-dekabrgacha isbotlab bo'lmaydi: buning uchun bir oy kuzatish kerak.
 | N14 | Juda ko'p urinish vaqtincha to'xtatiladi: panelga kirish, qidiruv, bot | Must | Parolni ketma-ket xato kiritamiz, kirish vaqtincha yopiladi |
 | N15 | Odam yozgan matn va yuborgan fayl tekshiriladi | Must | Qidiruvga va aksiyaga kod yozamiz, u oddiy matn bo'lib ko'rinadi; rasm o'rniga boshqa fayl qabul qilinmaydi |
 | N16 | Xaridordan ism, telefon yoki ro'yxatdan o'tish so'ralmaydi, hisobotda faqat sonlar bor | Must | S1–S7 yo'lida hech narsa so'ralmaydi; saqlangan hisobotda shaxsiy ma'lumot yo'q |
-| N17 | Maxfiylik sahifasi, do'konchi roziligi va ma'lumot saqlash muddati bor (savol 32) | Should* | |
+| N17 | Maxfiylik sahifasi, do'konchi roziligi va ma'lumot saqlash muddati bor (savol 32) | Should* | Bot telefon so'rashdan oldin "Roziman" tugmasini ko'rsatadi va bosilgan vaqtni saqlaydi. Huquq olinsa, ma'lumot o'chiriladi. Maxfiylik sahifasida ma'lumot Germaniyada saqlanishi yozilgan (`RESEARCH.md` 2.1) |
 | N18 | Adminlar parol va telefondagi ilova kodi bilan kiradi (2FA), 0.2 da (savol 21) | Should* | |
 
 N17 demo uchun Should, lekin **haqiqiy do'konchilar ulanishidan oldin shart**.
@@ -247,7 +250,7 @@ N17 demo uchun Should, lekin **haqiqiy do'konchilar ulanishidan oldin shart**.
 | Lighthouse ≥80 · Core Web Vitals kuzatuvi · 99.5% | N2 · N1, N4 · N3 |
 | Sinovlar: qidiruv, filtr, qavat almashish, to'g'ri do'kon | F6, F7 · F8 · F12 · F13 |
 | Sinovlar: ikki til, aksiya muddati, do'konchi huquqi, botdan saytga o'tish | F4, F23 · F19 · F24 · F21 |
-| CSV/Excel import | Hali hal qilinmagan (savol 21) |
+| CSV/Excel import | 0.4 da (savol 21) |
 | Qo'llanma | N11 |
 | 2 soatlik trening, 30 kunlik kafolat | Qilmaymiz, 7-bo'lim |
 
@@ -266,6 +269,8 @@ N17 demo uchun Should, lekin **haqiqiy do'konchilar ulanishidan oldin shart**.
 | Do'konchi chiqib turgan aksiyani tasdiqsiz o'zgartirishi | Bekor qilib, tuzatilganini qayta yuboradi (F35) | Rejada yo'q |
 | Bot ichida xarita, bo'limlar va aksiyalar | Bular saytni ochadi | Rejada yo'q |
 | Qavat rejasini panelda chizish | Reja kam o'zgaradi | Rejada yo'q |
+| Do'konlarni CSV/Excel dan import qilish | 10–15 demo do'kon qo'lda kiritiladi (savol 21) | 0.4 (QAROR) |
+| Pullik hosting va haqiqiy domen | Demo bepul tarifda ishlaydi, Vercel'ning bepul tarifi tijorat uchun emas (savol 14) | Haqiqiy ishga tushirishda |
 | Yangiliklar, tadbirlar, fikr-mulohaza | MVP da yo'q (savol 5) | Buyurtmachi javobidan keyin |
 | Dron videosi, haqiqiy do'konlar va rasmlar | Markaz bermagan. 2 qavat va 10–15 ta demo do'kon ishlatamiz (savol 2, 10) | Markaz berganda |
 | Yurist tekshiruvi, admin treningi, 30 kunlik kafolat | Haqiqiy markaz bilan kelishuv kerak | Haqiqiy ishga tushirishda |
@@ -302,13 +307,19 @@ N17 demo uchun Should, lekin **haqiqiy do'konchilar ulanishidan oldin shart**.
 | E13 | O'zgarishlar jurnali | Kim, qachon, nimani | Ikkala rol (**ASSUMPTION**) | F30 |
 | E14 | Markaz ma'lumoti | Ish vaqti, manzil, aloqa, banner | Ikkala rol (**ASSUMPTION**) | F36 |
 
-## 9. Texnik yo'nalish (Faza 3 da to'ldiriladi)
+## 9. Texnik yo'nalish
 Batafsil: `ARCHITECTURE.md`, `decisions.md`.
+
+- **Stack (QAROR):** bitta Next.js ilova saytni, admin panelni va botni (grammY, webhook) beradi. Baza, login va rasmlar Supabase'da. Hosting Vercel, demo uchun bepul tarif.
+- **Ma'lumot qayerda:** Supabase Frankfurt, funksiyalar fra1 da. EI adekvat davlatlar ro'yxatida, shuning uchun server O'zbekistonda bo'lishi shart emas (`RESEARCH.md` 2.1).
+- **Bepul limitlar yetishi uchun 3 ta qoida:** sahifalar keshdan beriladi, qidiruv telefonda ishlaydi, analitika kunlik sonlarni saqlaydi (`RESEARCH.md` 2.3).
+- **Xarita:** SVG, har do'kon alohida shakl (`RESEARCH.md` 2.4).
+- **Xavfsizlik:** har jadvalda RLS, maxfiy kalitlar faqat serverda (`ARCHITECTURE.md` 5).
 
 ## 10. Xavf va taxminlar
 | # | Xavf | Ehtimol | Zarar | Nima qilamiz |
 |---|---|---|---|---|
-| X1 | 37 ta Must muddatga sig'maydi | Yuqori | Yuqori | Must qisqarmaydi, lekin 3 ta versiyaga bo'lingan. 2026-12-26 gacha maqsad 0.3, eng kami 0.2. Kunlarga Phase 3 da bo'lamiz |
+| X1 | 37 ta Must muddatga sig'maydi | Yuqori | Yuqori | Must qisqarmaydi, lekin 3 ta versiyaga bo'lingan. 2026-12-26 gacha maqsad 0.3, eng kami 0.2. `STAGES.md`: 47.5 / 52 soat, kechikish har kuni tekshiriladi, 27-dekabr zaxira |
 | X2 | Tajribasiz odam xaritani tushunmaydi | O'rta | Yuqori | Joy so'z bilan ham yoziladi. M1 testini oxirgi kunga qoldirmaymiz |
 | X3 | Markaz ichida internet yomon | O'rta | Yuqori | Sahifalar yengil (N1, N2). Internetning o'zini biz tuzata olmaymiz (savol 9) |
 | X4 | Ma'lumot eskiradi, xaridor ishonmay qo'yadi | O'rta | Yuqori | Aksiya o'zi yo'qoladi (F19), superadmin zaxirada tasdiqlaydi (F29) |
@@ -317,6 +328,8 @@ Batafsil: `ARCHITECTURE.md`, `decisions.md`.
 | X7 | Qonun shaxsiy ma'lumotni O'zbekistondagi serverda saqlashni talab qilishi mumkin | Past | Yuqori | 2026-03-27 dan faqat biometrik, genetik va telekom abonentlari ma'lumoti O'zbekistonda saqlanadi. Baza Frankfurt'da (EI adekvat ro'yxatda) bo'ladi, ma'lumotni kam yig'amiz (N16, `RESEARCH.md` 2.1) |
 | X8 | Sifatsiz demo rasmlar saytni arzon ko'rsatadi | O'rta | O'rta | Foydalanishga ruxsat berilgan, bir xil uslubdagi rasmlarni tanlaymiz |
 | X9 | Muammo aslida katta emas: xaridorlar do'konni shundoq ham topadi | Noma'lum | Yuqori | QR kirishlari va qidiruvlar soniga qaraymiz (F31, F32, savol 12) |
+| X10 | Vercel bepul limiti oshib, sayt 30 kunga to'xtaydi | Past (demo), Yuqori (haqiqiy markaz) | Yuqori | Demo uchun limit kuniga ~900 tashrifgacha yetadi. Haqiqiy ishga tushirishda pullik tarif kerak (savol 14, `RESEARCH.md` 3.2) |
+| X11 | Supabase bepul loyihani 7 kun faolsiz qolsa to'xtatadi | O'rta | O'rta | Kunlik cron har kuni jadvalni o'qiydi (`ARCHITECTURE.md` 4.B). Bu kafolat emas, to'xtasa dashboard'dan qayta yoqiladi |
 
 **Loyihani eng ko'p o'zgartirishi mumkin bo'lgan taxminlar:**
 - Rahbariyat TZ dagi MVP ni tasdiqlagan (savol 1).
