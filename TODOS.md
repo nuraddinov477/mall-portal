@@ -1,6 +1,6 @@
 ## Now
 Phase 4 (build), Stage 1 (0.1.0): site, search and map. Phases 2 and 3 are done (research, README, architecture, stage plan: 47.5 of 52 hours).
-Stage 1.1 done: demo at mall-portal-sigma.vercel.app, mobile LCP 1.09 s (median of 3); next: Stage 1.2, Supabase and /api/health.
+Stage 1.2 in review: Supabase tables with read-only RLS (pushed to Frankfurt), /api/health; next: check /api/health on the live site, then Stage 1.3 demo data.
 By 2026-12-26 the goal is 0.3 (analytics), the minimum is 0.2; 2026-12-27 is only a reserve day.
 
 ## Open

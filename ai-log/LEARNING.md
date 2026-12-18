@@ -157,4 +157,12 @@
 - **Nega:** Tayyor sahifa fayl kabi tarqatiladi: tashrifchiga eng yaqin serverdan keladi va tez ochiladi. Kod esa bazaga yaqin joyda (Frankfurt) ishlashi kerak, aks holda har bir baza so'rovi okean orqali boradi.
 - **Muqobil:** Har bir sahifani har safar serverda yasash (yangi ma'lumot darrov chiqadi, lekin sekinroq va limitni tezroq yeydi).
 - **Tekshiruv savoli:** Do'kon ro'yxati sahifasi tayyor fayl bo'lsa, admin yangi do'kon qo'shganda u saytda qanday paydo bo'ladi?
+- **Holat:** understood (2026-12-18: "admin saqlaganda sahifa qayta tayyorlanadi" — to'g'ri; qo'shimcha: faqat o'zgargan ma'lumotli sahifalar, yangi deploy'siz)
+
+## 2026-12-18 — Baza jadvallari SQL faylda (migration) va ikki qulf: RLS hamda faqat SELECT huquqi
+- **Faza / stage:** 4 (Stage 1.2)
+- **Qaror / vaziyat:** 6 ta jadval `supabase/migrations/20261218151000_public_catalog.sql` faylida yozildi va Supabase CLI bilan bazaga yuboriladi. Har jadvalda RLS yoqilgan. Mehmon (`anon`) faqat ko'rinadigan do'konlarni, qavatlarni, bo'limlarni va markaz ma'lumotini o'qiydi. `qr_codes` ni umuman ko'rmaydi. Bundan tashqari, API rollaridan hamma huquq olinib, faqat `SELECT` qaytarildi. Fayl PGlite (kompyuterdagi kichik Postgres) da 19 ta tekshiruv bilan sinaldi.
+- **Nega:** Migration fayli repo'da turadi: bazani istalgan payt noldan bir xil qurish mumkin, o'zgarishlar tarixi git'da ko'rinadi. RLS bazaning o'zida ishlaydi, shuning uchun kodda xato bo'lsa ham begona ma'lumot chiqmaydi. Ikkinchi qulf (faqat `SELECT`) RLS qoidasida xato qilsak ham yozishga yo'l qo'ymaydi.
+- **Muqobil:** Jadvallarni Supabase sahifasida qo'lda yaratish (tez, lekin tarix yo'q va qayta qurib bo'lmaydi). Himoyani faqat Next.js kodida qilish (publishable kalit brauzerda bo'lgani uchun, uni bilgan har kim bazaga to'g'ridan-to'g'ri yoza olardi).
+- **Tekshiruv savoli:** Publishable kalit hamma ko'radigan joyda turadi. Nega shunga qaramay begona odam do'kon qo'sha olmaydi?
 - **Holat:** needs review

@@ -50,6 +50,8 @@ flowchart LR
 | `daily_stats` | Kun, nima sanaldi (tashrif, qidiruv, do'kon, aloqa, aksiya, QR), kalit, son | `qr_codes`, `shops` |
 | `audit_log` | Kim, qachon, qaysi jadvalda nimani o'zgartirdi (F30) | `staff` |
 
+Matnli maydonlar ikki tilda: `_uz` va `_ru` (masalan, `description_uz`). Ruschasi bo'sh bo'lsa, sayt o'zbekchasini ko'rsatadi. Ish vaqti bitta `opens_at` va `closes_at` juftligi (savol 34). Jadvallar `supabase/migrations/` dagi SQL fayllarda.
+
 `daily_stats` da har bir bosish alohida qator emas, kunlik son saqlanadi. Shunda baza 500 MB ga to'lmaydi (`RESEARCH.md` 2.3).
 
 ## 4. Asosiy oqimlar
@@ -75,7 +77,8 @@ flowchart LR
   - Mehmon faqat ko'rinadigan do'konlarni va tasdiqlangan, muddati o'tmagan aksiyalarni o'qiydi.
   - Kontent-menejer do'kon va aksiyalarni o'zgartiradi. Kirish huquqini faqat superadmin beradi (N13).
   - Do'konchi bazaga to'g'ridan-to'g'ri kirmaydi, faqat bot kodi orqali ishlaydi.
-- **Maxfiy kalitlar** `.env` da turadi va faqat serverda ishlatiladi: `SUPABASE_SERVICE_ROLE_KEY`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_WEBHOOK_SECRET`. `NEXT_PUBLIC_SUPABASE_URL` va anon kalit brauzerga chiqadi. Bu xavfsiz, chunki ularni RLS himoya qiladi.
+- **Maxfiy kalitlar** `.env.local` da turadi va faqat serverda ishlatiladi: `SUPABASE_SECRET_KEY` (`sb_secret_...`), `TELEGRAM_BOT_TOKEN`, `TELEGRAM_WEBHOOK_SECRET`. `NEXT_PUBLIC_SUPABASE_URL` va `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (`sb_publishable_...`) brauzerga chiqadi. Bu xavfsiz, chunki ularni RLS himoya qiladi. Eski `anon` va `service_role` kalitlari ishlatilmaydi: Supabase ularni 2027 boshida o'chiradi ([Supabase](https://supabase.com/docs/guides/getting-started/api-keys), 2026-12-18 tekshirildi).
+- **Ikkinchi qulf:** API rollari (`anon`, `authenticated`) jadvallarga faqat `SELECT` huquqini oladi. RLS qoidasida xato bo'lsa ham, yozib bo'lmaydi. Yozish huquqi Stage 2 da xodimlar uchun qo'shiladi.
 - **Bot manzilini begona chaqira olmaydi:** Telegram har so'rovga maxfiy belgi qo'shadi, server uni tekshiradi.
 - **So'rovlarni cheklash (N14):** login'da Supabase'ning o'z cheklovi bor. `/api/bot` va `/api/track` uchun usulni 0.2 da tanlaymiz.
 - **Shaxsiy ma'lumot** faqat `tenants` va `staff` jadvallarida saqlanadi. Huquq olinganda o'chiriladi, IP manzil saqlanmaydi (`RESEARCH.md` 2.1).
@@ -94,6 +97,7 @@ app/
     bot/route.ts         # Telegram webhook (0.2)
     track/route.ts       # analitika
     cron/route.ts        # kunlik tozalash (0.2)
+    health/route.ts      # versiya, region va baza holati (har deploy'dan keyin)
 lib/                     # Supabase client, qidiruv, tarjima
 bot/                     # bot buyruqlari
 public/maps/             # floor-1.svg, floor-2.svg
