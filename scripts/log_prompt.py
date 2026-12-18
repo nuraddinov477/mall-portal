@@ -35,6 +35,10 @@ def main() -> None:
     prompt = redact((data.get("prompt") or "").strip())
     if not prompt:
         return
+    # Reports from subagents and background tasks arrive as prompts too,
+    # but the developer did not write them, so they are not logged.
+    if prompt.startswith(("<agent-message", "<task-notification")):
+        return
 
     now = datetime.datetime.now()
     folder = os.path.join(repo_root(), "ai-log", "raw")
