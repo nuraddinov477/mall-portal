@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-18 — Plan capacity is 52 hours; Stage 1 starts today; 2026-12-27 is an unplanned reserve day
+Why: The developer has 4 more hours today after the README, plus 6 hours a day from 2026-12-19 to 26 (52 hours). The plan needs 47.5 hours, so the reserve is 4.5 hours (developer's decision). 2026-12-27 is kept only for unexpected bugs.
+Rejected: Starting Stage 1 tomorrow (4 hours lost); putting planned work on 2026-12-27 (no reserve left).
+Revisit when: 2026-12-27 is used: the ready date in question 18 then moves from 26 to 27.
+
 ## 2026-12-18 — Libraries: Tailwind CSS, next-intl, zod, Fuse.js
 Why: Tailwind for fast styling that is common with Next.js; next-intl for the two languages (F4); zod to check data that comes from the bot and the panel (N15); Fuse.js to find misspelled names (F11), to be checked in Phase 4. Proposed by the AI, accepted by the developer.
 Rejected: Plain CSS modules (slower to write); hand-written translation and validation code (more code to test).
