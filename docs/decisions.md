@@ -11,6 +11,21 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-18 — Use Supabase publishable and secret keys, not anon and service_role
+Why: Supabase deprecates the legacy anon and service_role keys in early 2027 (docs checked 2026-12-18); the new keys can be rotated one by one, and a secret key is refused when sent from a browser.
+Rejected: legacy JWT keys, as ARCHITECTURE.md first said (they would have to be replaced within weeks of the demo).
+Revisit when: Supabase changes its key system again.
+
+## 2026-12-18 — The health check lives at /api/health and returns 503 when the database is unreachable
+Why: AGENTS.md asks for GET /health, but every page path goes through the locale proxy (/health would redirect to /uz/health); /api is excluded from it. A 503 makes a deploy with wrong Supabase variables fail the check instead of looking healthy.
+Rejected: /health with an extra rewrite (one more rule for the same result); always 200 (hides a broken database).
+Revisit when: An uptime monitor needs a different path or format.
+
+## 2026-12-18 — Text fields are stored in both languages as _uz and _ru columns; opening hours as one opens_at/closes_at pair
+Why: The site is in Uzbek and Russian (F4), there are only two languages, and plain columns are the simplest to validate and query. An empty Russian text falls back to the Uzbek one. One pair of hours is enough until the mall says otherwise (question 34).
+Rejected: a translations table or JSON per language (more joins and code for two fixed languages); per-weekday hours (no requirement yet).
+Revisit when: A third language is added, or the mall has different hours on some days.
+
 ## 2026-12-18 — The repository is renamed from savdo-markazi-portal to mall-portal
 Why: The developer chose a short English name; it also names the package, the README title and the Vercel project. GitHub redirects the old URL. The local folder keeps its old name.
 Rejected: savdo-markazi, mall-navigator (offered by the AI).
