@@ -150,3 +150,11 @@
 - **Muqobil:** Tilni cookie'da saqlash (manzil bir xil qoladi, lekin ulashilgan havola boshqa tilda ochilishi mumkin). Google shrifti (chiroyli, lekin har tashrifda qo'shimcha fayl yuklanadi).
 - **Tekshiruv savoli:** Rus tilidagi do'kon sahifasining havolasini do'stingizga yuborsangiz, u qaysi tilda ochiladi va nega?
 - **Holat:** understood (2026-12-18: "rus tilida, chunki til manzilning o'zida yozilgan, cookie'da emas" — to'g'ri)
+
+## 2026-12-18 — Tayyor sahifa eng yaqin CDN serveridan, kod esa Frankfurt'da ishlaydi
+- **Faza / stage:** 4 (Stage 1.1)
+- **Qaror / vaziyat:** Deploy'dan keyin javob sarlavhasi `x-vercel-id: hkg1::...` ko'rsatdi. Demak, `/uz` sahifasi Gonkongdagi CDN serveridan (`x-vercel-cache: HIT`) keldi va hech qanday kod ishlamadi. `vercel.json` dagi `fra1` faqat kod ishlaganda (API, bot, baza so'rovi) ishlatiladi. Hozir bunday kod yo'q, shuning uchun regionni hali tekshirib bo'lmaydi.
+- **Nega:** Tayyor sahifa fayl kabi tarqatiladi: tashrifchiga eng yaqin serverdan keladi va tez ochiladi. Kod esa bazaga yaqin joyda (Frankfurt) ishlashi kerak, aks holda har bir baza so'rovi okean orqali boradi.
+- **Muqobil:** Har bir sahifani har safar serverda yasash (yangi ma'lumot darrov chiqadi, lekin sekinroq va limitni tezroq yeydi).
+- **Tekshiruv savoli:** Do'kon ro'yxati sahifasi tayyor fayl bo'lsa, admin yangi do'kon qo'shganda u saytda qanday paydo bo'ladi?
+- **Holat:** needs review

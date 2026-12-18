@@ -9,3 +9,4 @@ that prevents it next time. Newest first.
 -->
 
 - 2026-12-18 — The prompt hook logged three subagent reports as the developer's prompts → Rule: `scripts/log_prompt.py` skips text that starts with `<agent-message` or `<task-notification`.
+- 2026-12-18 — The PageSpeed Insights API without a key returned 429 (daily quota used up) → Rule: measure with local Lighthouse (same mobile throttling: 150 ms RTT, 1.6 Mbps, CPU x4) and say which tool gave the number.
