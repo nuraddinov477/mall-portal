@@ -21,3 +21,14 @@ Thumbs.db
 
 # local AI tool state (keep shared config)
 .claude/settings.local.json
+
+# next.js (from create-next-app)
+/.pnp
+.pnp.*
+/coverage
+/out/
+*.pem
+npm-debug.log*
+.vercel
+*.tsbuildinfo
+next-env.d.ts

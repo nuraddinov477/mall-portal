@@ -142,3 +142,11 @@
 - **Muqobil:** Leaflet (~42 KB): barmoq bilan kattalashtirish tayyor. Telefonda bizning usul noqulay chiqsa, shunga o'tamiz. MapLibre (~200 KB dan ko'p) 3D xaritalar uchun kerak.
 - **Tekshiruv savoli:** Admin do'konni xaritadagi boshqa joyga ko'chirsa, SVG faylni o'zgartirish kerakmi yoki faqat bazadagi bitta qiymatni?
 - **Holat:** needs review
+
+## 2026-12-18 — /uz va /ru manzillari: proxy va oldindan tayyorlangan sahifalar
+- **Faza / stage:** 4 (Stage 1.1)
+- **Qaror / vaziyat:** Har til o'z manzilida turadi: `/uz` va `/ru`. `/` ochilsa, `proxy.ts` uni `/uz` ga yuboradi. Ikkala til sahifasi build paytida oldindan tayyorlanadi (`generateStaticParams`). Hozircha tizim shrifti ishlatiladi, chiroyli shrift dizayn bosqichida tanlanadi.
+- **Nega:** Manzilda til bo'lsa, havolani ulashganda ham o'sha til ochiladi. Oldindan tayyor sahifa CDN'dan darrov keladi va 2.5 soniyaga yordam beradi. Tizim shrifti yuklab olinmaydi va kirill harflarini ham ko'rsatadi.
+- **Muqobil:** Tilni cookie'da saqlash (manzil bir xil qoladi, lekin ulashilgan havola boshqa tilda ochilishi mumkin). Google shrifti (chiroyli, lekin har tashrifda qo'shimcha fayl yuklanadi).
+- **Tekshiruv savoli:** Rus tilidagi do'kon sahifasining havolasini do'stingizga yuborsangiz, u qaysi tilda ochiladi va nega?
+- **Holat:** understood (2026-12-18: "rus tilida, chunki til manzilning o'zida yozilgan, cookie'da emas" — to'g'ri)

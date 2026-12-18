@@ -1,6 +1,6 @@
 ## Now
 Phase 4 (build), Stage 1 (0.1.0): site, search and map. Phases 2 and 3 are done (research, README, architecture, stage plan: 47.5 of 52 hours).
-Next: Stage 1.1 today: create the Next.js project, first deploy to Vercel, measure speed on a phone.
+In progress: Stage 1.1: Next.js app with /uz and /ru works locally; next: first deploy to Vercel and a speed check.
 By 2026-12-26 the goal is 0.3 (analytics), the minimum is 0.2; 2026-12-27 is only a reserve day.
 
 ## Open
