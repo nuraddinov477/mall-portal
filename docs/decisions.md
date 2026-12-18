@@ -11,6 +11,16 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-18 — Raw log entries created from subagent reports are marked, not deleted (developer override)
+Why: The developer asked for it. The prompt hook (`scripts/log_prompt.py`) also logged three subagent reports (10:50:17 and two at 10:53:41) as if they were prompts. Unmarked, they would be counted as the developer's prompts. AGENTS.md says the raw log is never edited; this is a recorded exception: one note line was added under each of the three headings, nothing was removed.
+Rejected: Deleting the entries (the raw log must keep its history); leaving them unmarked (they look like prompts).
+Revisit when: The hook skips subagent reports, so no marking is needed.
+
+## 2026-12-18 — The 2.5 second target (M2, N1) is LCP of at most 2.5 s on a phone for 75% of page loads, not for every load
+Why: 2.5 s is Google's "good" LCP threshold, and Google measures it at the 75th percentile, phones and computers separately (web.dev, docs/RESEARCH.md 2.2). Before launch we check it with Lighthouse in mobile mode, 3 runs, median; after deploy, on a real phone. Closes question 27.
+Rejected: Every load within 2.5 s (one slow network or phone would fail it, so it cannot be guaranteed); only the Lighthouse score (it does not say how many seconds a person waits).
+Revisit when: Real measurements after deploy show that the mall's indoor internet makes 2.5 s unreachable (question 9).
+
 ## 2026-12-17 — Search also finds a shop name typed in another alphabet, for example "зара" finds ZARA (F7, Must)
 Why: People type names in different alphabets (developer's reasoning). In our test "зара" found nothing on Tashkent City Mall, while Dostyk Plaza found ZARA and Aviapark found LIMÉ for "лайм" (docs/RESEARCH.md, section 1). Until now F7 was checked only with category words.
 Rejected: Checking F7 only with category words (a shop name in the other alphabet could still fail).
