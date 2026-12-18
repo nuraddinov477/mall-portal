@@ -11,6 +11,36 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-18 — Plan capacity is 52 hours; Stage 1 starts today; 2026-12-27 is an unplanned reserve day
+Why: The developer has 4 more hours today after the README, plus 6 hours a day from 2026-12-19 to 26 (52 hours). The plan needs 47.5 hours, so the reserve is 4.5 hours (developer's decision). 2026-12-27 is kept only for unexpected bugs.
+Rejected: Starting Stage 1 tomorrow (4 hours lost); putting planned work on 2026-12-27 (no reserve left).
+Revisit when: 2026-12-27 is used: the ready date in question 18 then moves from 26 to 27.
+
+## 2026-12-18 — Libraries: Tailwind CSS, next-intl, zod, Fuse.js
+Why: Tailwind for fast styling that is common with Next.js; next-intl for the two languages (F4); zod to check data that comes from the bot and the panel (N15); Fuse.js to find misspelled names (F11), to be checked in Phase 4. Proposed by the AI, accepted by the developer.
+Rejected: Plain CSS modules (slower to write); hand-written translation and validation code (more code to test).
+Revisit when: Fuse.js does not find "zarra" → ZARA in the Phase 4 test, or a library adds noticeably to page weight (N1, N2).
+
+## 2026-12-18 — Shop import from CSV/Excel moves to 0.4
+Why: The 10–15 demo shops are entered by hand in minutes, while an import needs file checks and error messages (proposed by the AI, accepted by the developer). The TZ lists it in sections 7–8, not in the MVP table. Closes question 21 together with the 2FA entry.
+Rejected: Import in 0.1 (time taken from search and map, which are Must).
+Revisit when: The mall sends a real list with dozens of shops (question 2).
+
+## 2026-12-18 — Admin 2FA (N18) is built in 0.2 as a Should, with Supabase Auth TOTP
+Why: Supabase Auth has TOTP (a code from a phone app) built in and free on all plans, so it costs little work; the admin panel itself is built in 0.2 (proposed by the AI, accepted by the developer).
+Rejected: 2FA in 0.4 (the TZ asks for it); SMS codes (a paid Supabase add-on, $75 a month).
+Revisit when: 0.2 runs late: then 2FA moves to 0.4 like every other Should.
+
+## 2026-12-18 — The Telegram bot is written in TypeScript (grammY) inside the Next.js app
+Why: One code base, which is why variant A was chosen (developer's reason). The bot reuses the same database client, types and checks as the site.
+Rejected: Python (aiogram), which the developer knows better, but it would be a second app with its own deploy.
+Revisit when: The bot needs a long-running process that a webhook cannot do.
+
+## 2026-12-18 — Stack: Next.js + Supabase on Vercel (variant A); the bot also lives in the Next.js app as a webhook
+Why: One code base and one deploy; Supabase has no compute-hour cap like Neon (180 CU-hours needed vs 100 free if the database never sleeps); admin login is ready in Supabase Auth (developer's reasons, docs/RESEARCH.md 3.3, 5). Database in Supabase Frankfurt (eu-central-1), functions in fra1, because the EU is on the adequacy list (RESEARCH 2.1). The developer will learn Supabase Row Level Security (RLS) on purpose.
+Rejected: B, Next.js + FastAPI + Neon (two apps, twice the work, Neon's compute-hour trap); C, Next.js on Cloudflare + Supabase (new platform, adapter needed).
+Revisit when: The mall goes live (Vercel Hobby is non-commercial, question 14) or traffic passes ~900 visits a day (RESEARCH 2.3).
+
 ## 2026-12-18 — Raw log entries created from subagent reports are marked, not deleted (developer override)
 Why: The developer asked for it. The prompt hook (`scripts/log_prompt.py`) also logged three subagent reports (10:50:17 and two at 10:53:41) as if they were prompts. Unmarked, they would be counted as the developer's prompts. AGENTS.md says the raw log is never edited; this is a recorded exception: one note line was added under each of the three headings, nothing was removed.
 Rejected: Deleting the entries (the raw log must keep its history); leaving them unmarked (they look like prompts).

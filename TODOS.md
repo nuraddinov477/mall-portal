@@ -1,14 +1,19 @@
 ## Now
-Phase 2 (research) is done: docs/RESEARCH.md sections 1–5, with a recommended stack (Next.js + Supabase on Vercel) and map approach (SVG).
-Next step: Phase 3 (planning): decide the stack and the bot language, then docs/ARCHITECTURE.md and docs/STAGES.md.
-By 2026-12-26 the goal is 0.3 (analytics), the minimum is 0.2 (admin, bot and promotions). 0.1 is the site with search and map.
+Phase 4 (build), Stage 1 (0.1.0): site, search and map. Phases 2 and 3 are done (research, README, architecture, stage plan: 47.5 of 52 hours).
+Next: Stage 1.1 today: create the Next.js project, first deploy to Vercel, measure speed on a phone.
+By 2026-12-26 the goal is 0.3 (analytics), the minimum is 0.2; 2026-12-27 is only a reserve day.
 
 ## Open
-- [ ] Phase 3: decide the stack (docs/RESEARCH.md, section 5) and the bot language (TypeScript or Python)
-- [ ] Phase 3: decide admin 2FA and CSV/Excel import (question 21)
+- [ ] Stage 1.1: create the Next.js project, first deploy to Vercel (fra1), measure speed on a phone (2 h)
+- [ ] Stage 1.2: Supabase project in Frankfurt, first tables, read-only RLS for visitors (2.5 h)
+- [ ] Stage 1.3: demo data, 2 SVG floors and 12 shops (2.5 h)
+- [ ] Stage 1.4: home page, F1–F5 (2.5 h)
+- [ ] Stage 1.5: shop list and search, F6–F10 (3 h)
+- [ ] Stage 1.6: map, F12–F15 (3 h)
+- [ ] Stage 1.7: shop page, F16–F17 (1 h)
+- [ ] Stage 1.8: tests, Lighthouse, 360 px check, release 0.1.0 (2 h)
 
 ## Phases
-- [ ] 3. Planning: detailed PRD, docs/ARCHITECTURE.md, docs/STAGES.md, docs/decisions.md, project README
 - [ ] 4. Build: stage by stage, VERSION + CHANGELOG + git tag per stage
 - [ ] 5. Ship: live URL, docs/DEPLOY.md with rollback steps
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
@@ -29,3 +34,9 @@ By 2026-12-26 the goal is 0.3 (analytics), the minimum is 0.2 (admin, bot and pr
 - [x] Phase 2: check personal data law, free hosting limits, load and the 2.5 second target with sources (0.0.0)
 - [x] Phase 2: compare map approaches (0.0.0)
 - [x] Phase 2: Research, docs/RESEARCH.md sections 1–5 (0.0.0)
+- [x] Phase 3: choose the stack: Next.js + Supabase on Vercel (0.0.0)
+- [x] Phase 3: bot in TypeScript, 2FA in 0.2, CSV import in 0.4 (0.0.0)
+- [x] Phase 3: docs/ARCHITECTURE.md (0.0.0)
+- [x] Phase 3: docs/STAGES.md with hour estimates (0.0.0)
+- [x] Phase 3: project README (0.0.0)
+- [x] Phase 3: Planning, with docs/ARCHITECTURE.md, docs/STAGES.md, docs/decisions.md and README (0.0.0)
