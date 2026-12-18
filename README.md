@@ -1,58 +1,73 @@
 <h1 align="center">Mall Portal</h1>
 
 <p align="center">
-  A website and Telegram bot that help shoppers find any shop inside a shopping mall, and help the mall publish promotions.<br>
-  <sub>Version 0.0.0 · web + Telegram bot · Next.js · Supabase · Vercel</sub>
+  Xaridorga savdo markazi ichida kerakli do'konni tez topishga, markazga esa aksiyalarni bitta joyda e'lon qilishga yordam beradigan sayt va Telegram bot.<br>
+  <sub>Versiya 0.0.0 · sayt + Telegram bot · Next.js · Supabase · Vercel</sub>
 </p>
 
-<p align="center"><a href="#part-2-for-engineers">For engineers</a></p>
+<p align="center"><a href="#2-qism-dasturchilar-uchun">Dasturchilar uchun</a></p>
 
-> **Status (2026-12-18):** research and planning are done; building starts now. There is no working app or live demo yet.
-> The plan is in [docs/STAGES.md](docs/STAGES.md).
+> **Holat (2026-12-18):** research va rejalashtirish tugadi, qurish boshlandi (Stage 1).
+> Hozircha faqat ikki tilli (`/uz`, `/ru`) bo'sh sahifa bor.
+> Demo: https://mall-portal-sigma.vercel.app (Lighthouse mobile, 3 marta: LCP medianasi 1.09 s, maqsad 2.5 s dan kam).
+> Reja: [docs/STAGES.md](docs/STAGES.md).
 
 ---
 
-# Part 1: the product
+# 1-qism: mahsulot
 
-## Shoppers cannot find the shop they need
+## Xaridor kerakli do'konni topa olmaydi
 
-A visitor in a shopping mall does not know which floor a shop is on or where it is on that floor, and cannot see the mall's promotions in one place. They walk around or ask a guard.
-In our test, Tashkent City Mall's search found shops only by their exact name: not in the other alphabet ("зара") and not when misspelled ([docs/RESEARCH.md](docs/RESEARCH.md), section 1).
+Savdo markaziga kelgan odam do'kon qaysi qavatda va qayerda ekanini bilmaydi, aksiyalarni ham bitta joydan ko'ra olmaydi. U aylanib yuradi yoki qorovuldan so'raydi.
+Sinovimizda Tashkent City Mall saytining qidiruvi do'konni faqat aniq yozilgan nomi bilan topdi: boshqa alifboda ("зара") ham, xato yozilganda ham topmadi ([docs/RESEARCH.md](docs/RESEARCH.md), 1-bo'lim).
 
-A QR code at an entrance or in a lift opens a light website where the shopper searches by name or category in Uzbek or Russian and sees the shop on the floor map. Tenants send promotions through a Telegram bot, and a mall content manager approves them.
+Kirishdagi yoki liftdagi QR kod yengil saytni ochadi. Xaridor do'konni nomi yoki bo'limi bo'yicha o'zbek yoki rus tilida qidiradi va uni qavat xaritasida ko'radi. Do'konchilar aksiyani Telegram bot orqali yuboradi, markazning kontent-menejeri uni tasdiqlaydi.
 
-## What will be built, and when
+## Nima quriladi va qachon
 
-| Version | What the user can do |
+| Versiya | Foydalanuvchi nima qila oladi |
 |---|---|
-| 0.1 | Find a shop by name or category and see it on a 2-floor map |
-| 0.2 | Tenants send promotions through the bot; staff manage shops and approve promotions in a panel |
-| 0.3 | The mall sees visits, searches and which QR code works |
+| 0.1 | Do'konni nomi yoki bo'limi bo'yicha topadi va uni 2 qavatli xaritada ko'radi |
+| 0.2 | Do'konchi aksiyani botdan yuboradi; xodimlar panelda do'konlarni boshqaradi va aksiyalarni tasdiqlaydi |
+| 0.3 | Markaz tashriflar, qidiruvlar va qaysi QR kod ishlayotganini ko'radi |
 
-Deadline: 2026-12-26. Requirements: [docs/PRD.md](docs/PRD.md).
+Muddat: 2026-12-26. Talablar: [docs/PRD.md](docs/PRD.md).
 
 ---
 
-# Part 2: for engineers
+# 2-qism: dasturchilar uchun
 
-## How it fits together
+## Qanday tuzilgan
 
-- **Next.js app** (Vercel, region fra1): the website, the admin panel and the Telegram bot webhook in one code base.
-- **Supabase** (Frankfurt): Postgres database with Row Level Security, Auth for staff, Storage for images.
-- **Floor map**: SVG files with one shape per shop, zoomed with react-zoom-pan-pinch.
+- **Next.js ilova** (Vercel, fra1 regioni): sayt, admin panel va Telegram bot webhook'i bitta kod bazasida.
+  - `app/[locale]/`: sahifalar, har bir til o'z manzilida (`/uz`, `/ru`)
+  - `i18n/`, `messages/`: ikki tilni sozlash va tarjimalar (next-intl)
+  - `proxy.ts`: `/` ni `/uz` ga yo'naltiradi
+- **Supabase** (Frankfurt): Postgres baza (RLS bilan), xodimlar uchun login, rasmlar uchun Storage. Hali ulanmagan.
+- **Qavat xaritasi**: har do'kon alohida shakl bo'lgan SVG fayllar, kattalashtirish react-zoom-pan-pinch bilan. Hali qilinmagan.
 
-Details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+Batafsil: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-## Run it locally
+## Kompyuterda ishga tushirish
 
-There is no code yet. Setup steps arrive with Stage 1 (0.1.0).
+Node.js 20.9 yoki undan yangi versiya kerak.
+
+```bash
+git clone https://github.com/nuraddinov477/mall-portal.git
+cd mall-portal
+npm install
+npm run dev
+```
+
+Keyin brauzerda http://localhost:3000 ni oching, sayt o'zi `/uz` ga o'tadi.
+Hozircha `.env` kerak emas, Supabase ulanganda `.env.example` to'ldiriladi.
 
 ## Deploy
 
-[docs/DEPLOY.md](docs/DEPLOY.md) will be written with the first deploy and will include rollback steps.
+[docs/DEPLOY.md](docs/DEPLOY.md) birinchi deploy bilan birga yoziladi va unda qaytarish (rollback) qadamlari bo'ladi.
 
-## Docs
+## Hujjatlar
 
-[PRD](docs/PRD.md) · [Research](docs/RESEARCH.md) · [Architecture](docs/ARCHITECTURE.md) · [Stages](docs/STAGES.md) · [Decisions](docs/decisions.md) · [Open questions](docs/OPEN_QUESTIONS.md) · [Changelog](CHANGELOG.md) · [What I learned](PORTFOLIO.md)
+[PRD](docs/PRD.md) · [Research](docs/RESEARCH.md) · [Arxitektura](docs/ARCHITECTURE.md) · [Bosqichlar](docs/STAGES.md) · [Qarorlar](docs/decisions.md) · [Ochiq savollar](docs/OPEN_QUESTIONS.md) · [Changelog](CHANGELOG.md) · [Nimani o'rgandim](PORTFOLIO.md)
 
-<sub>Built with the Mohirdev end-to-end template, see guide/README.md.</sub>
+<sub>Mohirdev end-to-end shabloni asosida qurilgan, qarang: guide/README.md.</sub>

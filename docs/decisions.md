@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-18 — The repository is renamed from savdo-markazi-portal to mall-portal
+Why: The developer chose a short English name; it also names the package, the README title and the Vercel project. GitHub redirects the old URL. The local folder keeps its old name.
+Rejected: savdo-markazi, mall-navigator (offered by the AI).
+Revisit when: The mall gives its real name (question 10).
+
 ## 2026-12-18 — Plan capacity is 52 hours; Stage 1 starts today; 2026-12-27 is an unplanned reserve day
 Why: The developer has 4 more hours today after the README, plus 6 hours a day from 2026-12-19 to 26 (52 hours). The plan needs 47.5 hours, so the reserve is 4.5 hours (developer's decision). 2026-12-27 is kept only for unexpected bugs.
 Rejected: Starting Stage 1 tomorrow (4 hours lost); putting planned work on 2026-12-27 (no reserve left).
