@@ -5,7 +5,7 @@
 > **QAROR** — dasturchi hal qilgan. **ASSUMPTION** — hali tasdiqlanmagan taxmin.
 > "Savol 12" kabi raqamlar `OPEN_QUESTIONS.md` dagi savollarga ishora qiladi.
 
-- **Versiya:** 0.1 · **Sana:** 2026-12-17 · **Holat:** draft
+- **Versiya:** 0.1 · **Sana:** 2026-12-18 · **Holat:** draft
 - **1-qism** (1–3-bo'limlar): dasturchi o'qidi, tuzatildi. **2-qism** (4, 5 va 8-bo'limlar): dasturchi o'qidi, tuzatildi. **3-qism** (6, 7 va 10-bo'limlar): dasturchi o'qidi, tuzatildi.
 
 ## 1. Muammo
@@ -35,7 +35,7 @@ yordamsiz va tez topadi.
 | ID | Mezon | Qanday tekshiramiz | Asos |
 |---|---|---|---|
 | M1 (asosiy) | 3 kishining **har biri** do'konni yordamsiz 1 daqiqada topadi | Quyidagi test | QAROR |
-| M2 | Sahifaning asosiy qismi 2.5 soniyagacha ochiladi | Telefonda, oddiy mobil internetda o'lchaymiz | **ASSUMPTION** (savol 27) |
+| M2 | Sahifaning asosiy qismi 2.5 soniyagacha ochiladi (ochilishlarning 75 foizida) | Lighthouse mobil rejimida 3 marta, mediana; deploy'dan keyin telefonda | QAROR (savol 27, `RESEARCH.md` 2.2) |
 | M3 | Do'kon ko'pi bilan 3 bosishda topiladi | Bosh sahifa → bo'lim → do'kon yo'lida bosishlarni sanaymiz | TZ, 3-bo'lim |
 | M4 | Xarita har doim to'g'ri do'konni ko'rsatadi | Hamma demo do'konni bittalab ochib, ro'yxat bilan solishtiramiz | TZ, 3-bo'lim |
 | M5 | Muddati o'tgan aksiya o'zi yo'qoladi | Bugun tugaydigan sinov aksiyasi ertaga saytda ham, botda ham ko'rinmaydi, hech kim qo'lda o'chirmaydi | QAROR; TZ, 3-bo'lim |
@@ -136,11 +136,11 @@ Qisqarsa, TZ dan chetga chiqish sifatida `decisions.md` ga yoziladi.
 | ID | Talab | Muhimlik | Qanday tekshiramiz |
 |---|---|---|---|
 | F6 | Nom, bo'lim va kalit so'z bo'yicha qidirish | Must | Har turdan bittadan so'rov yozamiz, to'g'ri demo do'kon chiqadi |
-| F7 | Qidiruv o'zbekcha lotin va kirillni hamda ruschani tushunadi | Must | "oyoq kiyim", "оёқ кийим" va "обувь" bir xil do'konlarni chiqaradi |
+| F7 | Qidiruv o'zbekcha lotin va kirillni hamda ruschani tushunadi | Must | "oyoq kiyim", "оёқ кийим" va "обувь" bir xil do'konlarni chiqaradi; do'kon nomi ham boshqa alifboda topiladi ("зара" → ZARA) |
 | F8 | Ro'yxatda do'kon nomi, rasmi va qavati bor, qavatni tanlasa bo'ladi | Must | 2-qavat tanlansa, faqat 2-qavat do'konlari qoladi |
 | F9 | Bitta do'kon bir nechta bo'limda chiqa oladi | Must | Bolalar oyoq kiyimi do'koni "Bolalar" da ham, "Oyoq kiyim" da ham bor |
 | F10 | Hech narsa topilmasa, tushunarli xabar va bo'limlar chiqadi | Should | |
-| F11 | Nom xato yozilsa, o'xshash do'kon taklif qilinadi | Could | |
+| F11 | Nom xato yozilsa, o'xshash do'kon taklif qilinadi | Should | "zarra" yozilsa, ZARA taklif qilinadi. Ulgurmasa, 0.1 ni to'xtatmaydi |
 
 ### Xarita
 | ID | Talab | Muhimlik | Qanday tekshiramiz |
@@ -201,7 +201,7 @@ Must, Should, Could va yulduzcha (*) ma'nosi 5-bo'limdagidek. Darajalarni AI tak
 ### Tezlik va ishonchlilik
 | ID | Talab | Muhimlik | Qanday tekshiramiz |
 |---|---|---|---|
-| N1 | Sahifaning asosiy qismi 2.5 soniyagacha ochiladi (**ASSUMPTION**, savol 27) | Must | M2: telefonda, oddiy mobil internetda |
+| N1 | Sahifaning asosiy qismi 2.5 soniyagacha ochiladi, ochilishlarning 75 foizida (savol 27) | Must | M2: Lighthouse mobil rejimida 3 marta, mediana; deploy'dan keyin telefonda |
 | N2 | Mobil Lighthouse Performance kamida 80 | Must | Bosh sahifa, do'kon sahifasi va xaritani o'lchaymiz |
 | N3 | Sayt oyiga kamida 99.5% vaqt ishlaydi, ya'ni ko'pi bilan 3.6 soat to'xtaydi | Should* | |
 | N4 | Xatolar, to'xtashlar va tezlik kuzatiladi | Should* | |
@@ -313,8 +313,8 @@ Batafsil: `ARCHITECTURE.md`, `decisions.md`.
 | X3 | Markaz ichida internet yomon | O'rta | Yuqori | Sahifalar yengil (N1, N2). Internetning o'zini biz tuzata olmaymiz (savol 9) |
 | X4 | Ma'lumot eskiradi, xaridor ishonmay qo'yadi | O'rta | Yuqori | Aksiya o'zi yo'qoladi (F19), superadmin zaxirada tasdiqlaydi (F29) |
 | X5 | Begona odam do'kon nomidan aksiya yuboradi | Past | Yuqori | Huquqni superadmin beradi (F24, F27), har aksiya tasdiqlanadi (F29) |
-| X6 | Bepul xizmat "uxlab qoladi", birinchi odam kutadi | O'rta | O'rta | Phase 2 da har xizmatning shartini tekshiramiz |
-| X7 | Qonun shaxsiy ma'lumotni O'zbekistondagi serverda saqlashni talab qilishi mumkin | Noma'lum | Yuqori | Phase 2 da manba bilan tekshiramiz. Hozircha ma'lumotni kam yig'amiz (N16) |
+| X6 | Bepul xizmat "uxlab qoladi", birinchi odam kutadi | Past | O'rta | Render 15 daqiqada, Neon 5 daqiqada uxlaydi. Uxlamaydigan xizmat tanlanadi (`RESEARCH.md` 3.1) |
+| X7 | Qonun shaxsiy ma'lumotni O'zbekistondagi serverda saqlashni talab qilishi mumkin | Past | Yuqori | 2026-03-27 dan faqat biometrik, genetik va telekom abonentlari ma'lumoti O'zbekistonda saqlanadi. Baza Frankfurt'da (EI adekvat ro'yxatda) bo'ladi, ma'lumotni kam yig'amiz (N16, `RESEARCH.md` 2.1) |
 | X8 | Sifatsiz demo rasmlar saytni arzon ko'rsatadi | O'rta | O'rta | Foydalanishga ruxsat berilgan, bir xil uslubdagi rasmlarni tanlaymiz |
 | X9 | Muammo aslida katta emas: xaridorlar do'konni shundoq ham topadi | Noma'lum | Yuqori | QR kirishlari va qidiruvlar soniga qaraymiz (F31, F32, savol 12) |
 

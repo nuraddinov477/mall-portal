@@ -102,3 +102,43 @@
 - **Muqobil:** Hammasini bitta 0.1 da chiqarish. Qismlari bir-birisiz foydasiz bo'lgan mahsulot uchun to'g'ri.
 - **Tekshiruv savoli:** Nega analitika emas, sayt va qidiruv birinchi versiyada?
 - **Holat:** needs review
+
+## 2026-12-17 — Kuzatuv va o'lchov farqi
+- **Faza / stage:** 2 (Research)
+- **Qaror / vaziyat:** Dasturchi Tashkent City Mall telefonda qotganini ko'rdi, lekin sababi o'z telefonida bo'lishi mumkin dedi. AI sekin telefon va internetni taqlid qilib, har sahifani 3 marta o'lchadi. Sekinlik u yerda ham chiqdi.
+- **Nega:** Bitta qurilmadagi kuzatuv muammo borligini ko'rsatadi, lekin sababini aytmaydi. Bir xil sharoitda bir necha marta o'lchasak, saytlarni solishtirsa bo'ladi.
+- **Muqobil:** Faqat kuzatuvga ishonish. Tez va foydali boshlanish, lekin "bu saytnikimi yoki telefonnikimi" degan savol ochiq qoladi.
+- **Tekshiruv savoli:** Nega bitta sahifani bir marta emas, 3 marta o'lchadik?
+- **Holat:** understood (2026-12-17: dasturchi "birinchisi 8, ikkinchisi 15 soniya bo'lishi mumkin, faqat birinchisini olsak muammoni payqamay qolamiz" deb to'g'ri javob berdi)
+
+## 2026-12-18 — p75: "2.5 soniya" har ochilish uchun emas
+- **Faza / stage:** 2 (Research)
+- **Qaror / vaziyat:** 2.5 soniya Google'ning LCP chegarasi ekani tekshirildi. Google uni ochilishlarning 75 foizi (p75) bo'yicha o'lchaydi.
+- **Nega:** Internet va telefon har xil, kimdir doim sekin bo'ladi. Shuning uchun "100 ta ochilishdan 75 tasi 2.5 soniyaga sig'sin" deyiladi. O'rtacha qiymat yaxshi bo'lsa ham, sekin ochiladigan qismini yashirib qo'yishi mumkin.
+- **Muqobil:** "Har bir ochilish 2.5 soniyada" degan talab. Uni kafolatlab bo'lmaydi, chunki bitta yomon tarmoq sinovni buzadi.
+- **Tekshiruv savoli:** 100 ta ochilishdan 80 tasi 2 soniya, 20 tasi 6 soniya bo'lsa, N1 bajarilganmi? Nega?
+- **Holat:** understood (2026-12-18: "ha, 75-chi ochilish 2 soniya, bu 2.5 dan kam" — to'g'ri)
+
+## 2026-12-18 — Baza limiti so'rovlar sonidan emas, uyg'oq vaqtidan tugashi mumkin
+- **Faza / stage:** 2 (Research)
+- **Qaror / vaziyat:** Neon bepul tarifida oyiga 100 CU-soat beriladi. Baza 5 daqiqa so'rovsiz qolsagina uxlaydi. Shuning uchun sayt sahifalarini keshdan berishni taklif qildik, shunda baza har tashrifda ishlamaydi.
+- **Nega:** Odamlar kun bo'yi kirsa, baza hech qachon uxlamaydi. 24 soat uyg'oq tursa, oyiga 180 CU-soat ketadi va baza 17-kuni oy oxirigacha to'xtaydi. Kesh bilan sahifa bir marta tayyorlanadi va hammaga shu beriladi. Baza faqat admin biror narsani o'zgartirganda ishlaydi.
+- **Muqobil:** Har sahifani har safar bazadan yasash. Bu sodda, lekin limitni tez tugatadi. Pullik tarifda, kam foydalanuvchi bo'lsa, bu yo'l ham ishlaydi.
+- **Tekshiruv savoli:** Dars jadvali loyihangizda talabalar jadvalni kuniga 1 000 marta ochgan bo'lsa, kesh bo'lganida baza necha marta ishlardi?
+- **Holat:** needs review
+
+## 2026-12-18 — Ma'lumot qayerda saqlanishi: lokalizatsiya va "adekvat" davlatlar
+- **Faza / stage:** 2 (Research)
+- **Qaror / vaziyat:** 2026-yil martdan boshlab qonun faqat biometrik, genetik va telekom abonentlari ma'lumotini O'zbekistonda saqlashni talab qiladi. Qolgan ma'lumotni ro'yxatdagi 49 davlatda saqlash mumkin. Bazani Frankfurt'da (Germaniya) saqlash taklif qilindi.
+- **Nega:** Bizning ma'lumotlarimiz (ism, telefon, Telegram ID, email) shaxsiy, lekin bu 3 turga kirmaydi. Germaniya ro'yxatda bor. Vercel funksiyalari esa standart holatda AQShda ishlaydi, AQSh esa ro'yxatda faqat shart bilan bor.
+- **Muqobil:** O'zbekistondagi server (oyiga ~293 000 so'mdan). Agar biometrik ma'lumot (masalan, yuzni tanish) qo'shilsa, shu kerak bo'ladi.
+- **Tekshiruv savoli:** Nega bot do'konchidan telefonini so'rashdan oldin "Roziman" tugmasini ko'rsatishi kerak?
+- **Holat:** needs review
+
+## 2026-12-18 — Xarita uchun SVG: rasm emas, matn ko'rinishidagi chizma
+- **Faza / stage:** 2 (Research)
+- **Qaror / vaziyat:** Xaritani SVG va kichik react-zoom-pan-pinch kutubxonasi (~12 KB) bilan qilishni taklif qildik. Leaflet ham, MapLibre ham tanlanmadi.
+- **Nega:** SVG oddiy matn ko'rinishidagi chizma. Ichidagi har do'kon `id` si bor alohida shakl, shuning uchun uni React kodi bilan bo'yash va bosish oson. SVG sahifa bilan birga serverdan keladi va JS ni kutmaydi, bu 2.5 soniyaga yordam beradi. Leaflet serverda ishlamaydi, shuning uchun xarita JS yuklangandan keyin chiqadi.
+- **Muqobil:** Leaflet (~42 KB): barmoq bilan kattalashtirish tayyor. Telefonda bizning usul noqulay chiqsa, shunga o'tamiz. MapLibre (~200 KB dan ko'p) 3D xaritalar uchun kerak.
+- **Tekshiruv savoli:** Admin do'konni xaritadagi boshqa joyga ko'chirsa, SVG faylni o'zgartirish kerakmi yoki faqat bazadagi bitta qiymatni?
+- **Holat:** needs review
