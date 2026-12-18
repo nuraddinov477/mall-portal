@@ -1,31 +1,102 @@
 # Arxitektura
 
-> Faza 3 da to'ldiriladi (`RESEARCH.md` asosida). Har bir muhim tanlov `decisions.md` ga yoziladi.
+> Faza 3. Asos: `RESEARCH.md` (2–5-bo'limlar). Har bir muhim tanlov `decisions.md` da.
+> **Holat:** dasturchi tasdiqladi, 2026-12-18.
 
 ## 1. Umumiy ko'rinish
+Bitta Next.js ilova saytni, admin panelni va botni beradi. Ma'lumotlar Supabase'da saqlanadi.
+
 ```mermaid
 flowchart LR
-  User[Foydalanuvchi] --> FE[Frontend]
-  FE --> BE[Backend / API]
-  BE --> DB[(Database)]
+  Buyer[Xaridor telefoni] -->|QR yoki havola| CDN[Vercel CDN: tayyor sahifalar]
+  CDN --> App[Next.js ilova, fra1]
+  Tenant[Do'konchi] --> TG[Telegram] -->|webhook| App
+  Staff[Admin, brauzer] --> App
+  App --> DB[(Supabase Postgres, Frankfurt)]
+  App --> ST[Supabase Storage: rasmlar]
+  App --> AUTH[Supabase Auth: login + 2FA]
 ```
 
+- **CDN** sahifani tayyor holda, odamga yaqin serverdan beradi. Baza har tashrifda ishlamaydi (`RESEARCH.md` 2.3).
+- **Webhook:** Telegram har bir yangi xabarni ilovamizdagi bitta manzilga yuboradi. Doimiy ishlaydigan server kerak emas.
+
 ## 2. Stack
-| Qatlam | Texnologiya | Qaror (decisions.md) |
+| Qatlam | Texnologiya | Qaror |
 |---|---|---|
-| Frontend | | |
-| Backend | | |
-| Database | | |
-| Hosting | | |
-| Auth | | |
+| Sayt va panel | Next.js (App Router), TypeScript | `decisions.md` 2026-12-18, stack |
+| Bot | grammY (TypeScript), Next.js ichida webhook | `decisions.md` 2026-12-18, bot |
+| Baza | Supabase Postgres, Frankfurt (eu-central-1) | `decisions.md` 2026-12-18, stack |
+| Rasmlar | Supabase Storage | stack |
+| Login | Supabase Auth: email + parol, 0.2 da TOTP 2FA | `decisions.md` 2026-12-18, 2FA |
+| Hosting | Vercel Hobby (demo), funksiyalar fra1 da | stack |
+| Xarita | SVG + react-zoom-pan-pinch | `RESEARCH.md` 2.4 |
+| Dizayn (CSS) | Tailwind CSS | `decisions.md` 2026-12-18, kutubxonalar |
+| Ikki til | next-intl | kutubxonalar |
+| Kiritilgan ma'lumotni tekshirish | zod | kutubxonalar |
+| Xato yozilgan nomni topish (F11) | Fuse.js | kutubxonalar, Phase 4 da tekshiriladi |
 
 ## 3. Ma'lumotlar modeli
-<Asosiy jadvallar/entitylar va ular orasidagi bog'lanish.>
+| Jadval | Nima saqlaydi | Bog'lanish |
+|---|---|---|
+| `floors` | Qavat raqami, nomi, SVG fayl | |
+| `categories` | 6 ta bo'lim, o'zbek va rus nomi | |
+| `shops` | Nomi, boshqa alifbodagi nomi, kalit so'zlar, tavsif, joyi so'z bilan, ish vaqti, telefon, Telegram, rasm, yashirilganmi | `floor_id` → `floors`; `map_shape_id` = SVG dagi shakl `id` si |
+| `shop_categories` | Do'kon qaysi bo'limlarda chiqadi (F9) | `shop_id`, `category_id` |
+| `promotions` | Rasm, shart, boshlanish va tugash kuni, tili, tarjimasi, holati (kutmoqda / tasdiqlandi / rad etildi / bekor qilindi), rad etish sababi | `shop_id` → `shops`; bo'sh bo'lsa, butun markaz aksiyasi (F20) |
+| `tenants` | Do'konchi: ismi, telefoni, Telegram ID, rozilik vaqti, faolmi | `shop_id` → `shops` |
+| `staff` | Xodim roli: superadmin yoki kontent-menejer, faolmi | `user_id` → Supabase Auth foydalanuvchisi |
+| `mall_info` | Bitta qator: ish vaqti, manzil, aloqa, banner (F36) | |
+| `qr_codes` | QR nomi ("Kirish", "Lift") | |
+| `daily_stats` | Kun, nima sanaldi (tashrif, qidiruv, do'kon, aloqa, aksiya, QR), kalit, son | `qr_codes`, `shops` |
+| `audit_log` | Kim, qachon, qaysi jadvalda nimani o'zgartirdi (F30) | `staff` |
 
-## 4. Asosiy oqimlar (flows)
-<Masalan: ro'yxatdan o'tish, mahsulot qidirish, admin kontent qo'shishi.>
+`daily_stats` da har bir bosish alohida qator emas, kunlik son saqlanadi. Shunda baza 500 MB ga to'lmaydi (`RESEARCH.md` 2.3).
+
+## 4. Asosiy oqimlar
+**A. Xaridor do'kon topadi (0.1)**
+1. QR bosh sahifani `?qr=kirish` bilan ochadi. Sahifa CDN'dan tayyor holda keladi.
+2. Qidiruv telefonning o'zida, do'konlarning kichik ro'yxati ustida ishlaydi. Lotin va kirill bir xil topiladi (F7), serverga so'rov ketmaydi.
+3. Do'kon sahifasida SVG xarita bor. `map_shape_id` dagi shakl bo'yaladi (F13).
+4. Tashrif tugaganda bitta analitika so'rovi `/api/track` ga yuboriladi (F31, F32).
+
+**B. Do'konchi aksiya yuboradi (0.2)**
+1. Do'konchi botga yozadi. Telegram xabarni `/api/bot` ga yuboradi.
+2. Server Telegram ID ni `tenants` jadvalida tekshiradi: faol bo'lmasa, rad etadi (F24).
+3. Bot rasm, shart va muddatni so'raydi. Aksiya `kutmoqda` holatida saqlanadi, rasm Storage'ga tushadi.
+4. Kontent-menejer panelda tasdiqlaydi yoki rad etadi (F29). Tasdiqlansa, sahifalar yangilanadi, do'konchiga xabar boradi (F25).
+5. Har kuni 00:05 da (Toshkent vaqti) cron muddati o'tgan aksiyalarni saytdan olib tashlaydi (F19). Vercel Hobby'da cron kuniga bir marta ishlaydi, bizga shuning o'zi yetadi. Bu cron har kuni jadvalni haqiqatan o'qiydi, shuning uchun Supabase bepul loyihani "7 kun faolsiz" deb to'xtatmaydi. Saytga kirishning o'zi yetmaydi, chunki sahifalar keshdan keladi va bazaga tegmaydi ([Supabase](https://supabase.com/docs/guides/platform/free-project-pausing)).
+
+**C. Admin kiradi (0.2)**
+1. Email va parol, keyin telefondagi ilovadan 6 xonali kod (2FA).
+2. Har amalda baza rolni o'zi tekshiradi (RLS, 5-bo'lim). Har o'zgarish `audit_log` ga yoziladi.
 
 ## 5. Xavfsizlik
-<Auth, rollar, maxfiy ma'lumotlar, .env.>
+- **RLS (Row Level Security):** bazaning o'zi kim qaysi qatorni o'qishi va o'zgartirishini tekshiradi. Hamma jadvalda yoqiladi.
+  - Mehmon faqat ko'rinadigan do'konlarni va tasdiqlangan, muddati o'tmagan aksiyalarni o'qiydi.
+  - Kontent-menejer do'kon va aksiyalarni o'zgartiradi. Kirish huquqini faqat superadmin beradi (N13).
+  - Do'konchi bazaga to'g'ridan-to'g'ri kirmaydi, faqat bot kodi orqali ishlaydi.
+- **Maxfiy kalitlar** `.env` da turadi va faqat serverda ishlatiladi: `SUPABASE_SERVICE_ROLE_KEY`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_WEBHOOK_SECRET`. `NEXT_PUBLIC_SUPABASE_URL` va anon kalit brauzerga chiqadi. Bu xavfsiz, chunki ularni RLS himoya qiladi.
+- **Bot manzilini begona chaqira olmaydi:** Telegram har so'rovga maxfiy belgi qo'shadi, server uni tekshiradi.
+- **So'rovlarni cheklash (N14):** login'da Supabase'ning o'z cheklovi bor. `/api/bot` va `/api/track` uchun usulni 0.2 da tanlaymiz.
+- **Shaxsiy ma'lumot** faqat `tenants` va `staff` jadvallarida saqlanadi. Huquq olinganda o'chiriladi, IP manzil saqlanmaydi (`RESEARCH.md` 2.1).
 
 ## 6. Papkalar tuzilmasi
+```
+app/
+  [locale]/              # uz va ru sahifalar
+    page.tsx             # bosh sahifa
+    shops/               # ro'yxat va qidiruv
+    shops/[slug]/        # do'kon sahifasi
+    map/                 # xarita
+    promotions/          # aksiyalar
+  admin/                 # panel (0.2)
+  api/
+    bot/route.ts         # Telegram webhook (0.2)
+    track/route.ts       # analitika
+    cron/route.ts        # kunlik tozalash (0.2)
+lib/                     # Supabase client, qidiruv, tarjima
+bot/                     # bot buyruqlari
+public/maps/             # floor-1.svg, floor-2.svg
+supabase/migrations/     # jadvallar va RLS qoidalari (SQL)
+tests/
+```

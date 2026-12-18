@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-18 — Libraries: Tailwind CSS, next-intl, zod, Fuse.js
+Why: Tailwind for fast styling that is common with Next.js; next-intl for the two languages (F4); zod to check data that comes from the bot and the panel (N15); Fuse.js to find misspelled names (F11), to be checked in Phase 4. Proposed by the AI, accepted by the developer.
+Rejected: Plain CSS modules (slower to write); hand-written translation and validation code (more code to test).
+Revisit when: Fuse.js does not find "zarra" → ZARA in the Phase 4 test, or a library adds noticeably to page weight (N1, N2).
+
 ## 2026-12-18 — Shop import from CSV/Excel moves to 0.4
 Why: The 10–15 demo shops are entered by hand in minutes, while an import needs file checks and error messages (proposed by the AI, accepted by the developer). The TZ lists it in sections 7–8, not in the MVP table. Closes question 21 together with the 2FA entry.
 Rejected: Import in 0.1 (time taken from search and map, which are Must).
