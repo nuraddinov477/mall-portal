@@ -193,7 +193,7 @@ Qisqarsa, TZ dan chetga chiqish sifatida `decisions.md` ga yoziladi.
 | F34 | Hech narsa topilmagan qidiruvlar ro'yxati | Could | |
 | F38 | Ma'lumoti to'liq do'konlar ulushi | Could | |
 
-**Hali hal qilinmagan:** do'konlarni CSV/Excel dan import qilish (savol 21, Phase 3 da).
+**CSV/Excel import:** 0.4 da (savol 21). Ungacha demo do'konlar qo'lda kiritiladi.
 
 ## 6. Nofunksional talablar
 Must, Should, Could va yulduzcha (*) ma'nosi 5-bo'limdagidek. Darajalarni AI taklif qildi, dasturchi ko'rib chiqdi (2026-12-17).
@@ -228,7 +228,7 @@ N3 ni 26-dekabrgacha isbotlab bo'lmaydi: buning uchun bir oy kuzatish kerak.
 | N15 | Odam yozgan matn va yuborgan fayl tekshiriladi | Must | Qidiruvga va aksiyaga kod yozamiz, u oddiy matn bo'lib ko'rinadi; rasm o'rniga boshqa fayl qabul qilinmaydi |
 | N16 | Xaridordan ism, telefon yoki ro'yxatdan o'tish so'ralmaydi, hisobotda faqat sonlar bor | Must | S1–S7 yo'lida hech narsa so'ralmaydi; saqlangan hisobotda shaxsiy ma'lumot yo'q |
 | N17 | Maxfiylik sahifasi, do'konchi roziligi va ma'lumot saqlash muddati bor (savol 32) | Should* | |
-| N18 | Adminlar parol va qo'shimcha kod bilan kiradi (2FA, savol 21) | Should* | |
+| N18 | Adminlar parol va telefondagi ilova kodi bilan kiradi (2FA), 0.2 da (savol 21) | Should* | |
 
 N17 demo uchun Should, lekin **haqiqiy do'konchilar ulanishidan oldin shart**.
 
@@ -236,7 +236,7 @@ N17 demo uchun Should, lekin **haqiqiy do'konchilar ulanishidan oldin shart**.
 | TZ talabi | PRD da |
 |---|---|
 | HTTPS · rollar · o'zgarishlar jurnali | N12 · F27, N13 · F30 |
-| 2FA | N18, hali hal qilinmagan (savol 21) |
+| 2FA | N18, 0.2 da (savol 21) |
 | So'rovlarni cheklash · kiritilgan ma'lumotni tekshirish | N14 · N15 |
 | Telefon va Telegram ID faqat zarurda | N16; do'konchidan faqat bot huquqi uchun olinadi |
 | Rozilik, maxfiylik siyosati, saqlash muddati | N17 (savol 32) |

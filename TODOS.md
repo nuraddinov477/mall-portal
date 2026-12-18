@@ -1,11 +1,12 @@
 ## Now
 Phase 2 (research) is done: docs/RESEARCH.md sections 1–5, with a recommended stack (Next.js + Supabase on Vercel) and map approach (SVG).
-Next step: Phase 3 (planning): decide the stack and the bot language, then docs/ARCHITECTURE.md and docs/STAGES.md.
+Phase 3 (planning): stack, bot language, 2FA and CSV import decided. In progress: docs/ARCHITECTURE.md, then docs/STAGES.md with hour estimates (at least 6 hours a day).
 By 2026-12-26 the goal is 0.3 (analytics), the minimum is 0.2 (admin, bot and promotions). 0.1 is the site with search and map.
 
 ## Open
-- [ ] Phase 3: decide the stack (docs/RESEARCH.md, section 5) and the bot language (TypeScript or Python)
-- [ ] Phase 3: decide admin 2FA and CSV/Excel import (question 21)
+- [ ] Phase 3: docs/ARCHITECTURE.md
+- [ ] Phase 3: docs/STAGES.md with hour estimates
+- [ ] Phase 3: project README
 
 ## Phases
 - [ ] 3. Planning: detailed PRD, docs/ARCHITECTURE.md, docs/STAGES.md, docs/decisions.md, project README
@@ -29,3 +30,5 @@ By 2026-12-26 the goal is 0.3 (analytics), the minimum is 0.2 (admin, bot and pr
 - [x] Phase 2: check personal data law, free hosting limits, load and the 2.5 second target with sources (0.0.0)
 - [x] Phase 2: compare map approaches (0.0.0)
 - [x] Phase 2: Research, docs/RESEARCH.md sections 1–5 (0.0.0)
+- [x] Phase 3: choose the stack: Next.js + Supabase on Vercel (0.0.0)
+- [x] Phase 3: bot in TypeScript, 2FA in 0.2, CSV import in 0.4 (0.0.0)
