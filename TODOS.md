@@ -1,10 +1,11 @@
 ## Now
-Phase 4 (build). 0.1.0 is live and tagged (v0.1.0); Stage 1 is closed.
-Next: Stage 2.1–2.4 on Dec 21 on branch feat/stage-2 (needs a superadmin email and the Supabase secret key in .env.local; the bot token only on Dec 22).
+Phase 4 (build). 0.1.0 is live and tagged (v0.1.0); Stage 1 is closed. The docs commits on feat/stage-2 wait for the Stage 2 PR (developer's choice).
+Next: Stage 2.1–2.4 on Dec 21 in a fresh session (/clear; weekly limit 55% used, resets Dec 24). Needs a superadmin email and the Supabase secret key in .env.local; the bot token only on Dec 22.
 
 ## Open
 - [ ] Stage 2.1–2.4 on Dec 21: tables and RLS, admin login, panel, promotions on the site
 - [ ] Stage 2.5–2.8 on Dec 22 with an independent security review (0.2.0)
+- [ ] Turn on branch protection for main with the CI check required (developer, GitHub settings)
 
 ## Phases
 - [ ] 4. Build: stage by stage, VERSION + CHANGELOG + git tag per stage
