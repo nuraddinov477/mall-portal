@@ -173,7 +173,7 @@
 - **Nega:** Qo'lda tekshiruv bir marta ishlaydi va yo'qoladi; test repo'da qoladi va har o'zgarishda qayta ishlaydi. Testni buzib ko'rish testning o'zini tekshiradi: hech qachon yiqilmaydigan test hech narsani himoya qilmaydi.
 - **Muqobil:** Haqiqiy Supabase bazasida test qilish (eng aniq, lekin qoida buzilgan bo'lsa test haqiqiy bazaga yozib qo'yadi va kalit kerak bo'ladi).
 - **Tekshiruv savoli:** Testlar hammasi yashil bo'lsa ham, nega biz migration'ni ataylab buzib, testlar qizarishini tekshirdik?
-- **Holat:** needs review
+- **Holat:** understood (2026-12-20: "test haqiqatdan xatoni ushlay olishini isbotlash uchun" — to'g'ri)
 
 ## 2026-12-20 — CI: har o'zgarishni GitHub'ning o'zi tekshiradi
 - **Faza / stage:** 4 (Stage 1.2a)

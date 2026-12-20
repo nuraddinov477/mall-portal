@@ -1,9 +1,8 @@
 ## Now
-Phase 4 (build), Stage 1 (0.1.0). Plan of 2026-12-20: 3 h today, 7 h a day on Dec 21–26; v0.1.0 on Dec 22, v0.2.0 on Dec 25, v0.3.0 on Dec 26 (reserve 0.5 h + Dec 27).
-Stage 1.2a done (31 tests, CI). Stage 1.3 files and tests done; waiting for the developer's OK to load the seed into the live database. Next: Stage 1.4, home page.
+Phase 4 (build), Stage 1 (0.1.0). Faster plan of 2026-12-20: v0.1.0 on Dec 21, v0.2.0 on Dec 22, v0.3.0 on Dec 23, Dec 24–26 "if time" features and quality, Dec 27 reserve.
+Stage 1.3 done: demo data is in the live database (12 shops visible, writes refused). Next: Stage 1.4–1.8 without stopping (developer's instruction).
 
 ## Open
-- [ ] Stage 1.3: load the demo seed into the live database and check /api/health (0.1 h)
 - [ ] Stage 1.4: home page, F1–F5 (2.5 h)
 - [ ] Stage 1.5: shop list and search, F6–F10 (3 h)
 - [ ] Stage 1.6: map, F12–F15 (3 h)
@@ -40,3 +39,4 @@ Stage 1.2a done (31 tests, CI). Stage 1.3 files and tests done; waiting for the 
 - [x] Stage 1.1: Next.js project, first deploy to Vercel, speed check: LCP 1.09 s, checked on a phone (0.0.0)
 - [x] Stage 1.2: Supabase in Frankfurt, 6 tables with read-only RLS, /api/health live in fra1 (0.0.0)
 - [x] Stage 1.2a: 22 RLS tests on PGlite (npm test), GitHub Actions CI: lint, test, build (0.0.0)
+- [x] Stage 1.3: 2 SVG floors, 6 sections, 12 shops; seed loaded into the live database (0.0.0)

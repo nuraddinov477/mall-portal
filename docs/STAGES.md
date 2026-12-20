@@ -1,32 +1,31 @@
 # Rivojlanish bosqichlari (Stages)
 
 > Faza 3. Har bosqich oxirida: VERSION + CHANGELOG + `docs_check.py` + git tag.
-> **Vaqt (2026-12-20 da yangilandi, `decisions.md`):** 19-dekabrda ish bo'lmadi, eski 52 soatlik reja bajarilmadi. Yangi reja: 18-dekabrda 4.5 soat qilindi + 20-dekabr 3 soat + 21–26-dekabr 6 kun × 7 soat = jami **49.5 soat**. Soatlar AI bilan birga ishlashga mo'ljallangan taxmin.
+> **Vaqt (2026-12-20 kechqurun yana yangilandi, `decisions.md`):** 1.2a va 1.3 (rejada 4.5 soat) AI bilan ~25 daqiqada tugadi, shuning uchun dasturchi rejani tezlashtirdi. Soat ustuni endi faqat ish hajmini solishtirish uchun. Haqiqiy chegara: dasturchi har bosqichni tekshirib, tushunib chiqishi.
 > **27-dekabr rejaga kirmaydi:** u faqat kutilmagan xatolar uchun toza zaxira. Ishlatilsa, tayyor sana 26 dan 27 ga suriladi (savol 18).
-> **Qoida:** Should va Could vazifalar faqat bosqich vaqtidan oldin tugasa qilinadi. Stage 1 shu rejadan 3 soatdan ko'proq kechiksa, 0.3 tushib qoladi va maqsad 0.2 bo'ladi.
+> **Qoida:** Should va Could vazifalar faqat 24–26-dekabrda qilinadi. Release kechiksa, avval shu "vaqt qolsa" ishlar qisqaradi. v0.3.0 26-dekabrgacha chiqmasa, maqsad 0.2 bo'ladi (**ASSUMPTION**, AI taklifi).
 
 | Bosqich | Kunlar | Soat |
 |---|---|---|
-| Stage 1 — Sayt, qidiruv, xarita · 0.1.0 | 18–22 | 20 |
-| Stage 2 — Admin, bot, aksiyalar · 0.2.0 | 22–25 | 18 |
-| Stage 3 — Analitika · 0.3.0 | 25–26 | 5 |
-| Yakun: sinov, deploy hujjati, tuzatishlar | 26 | 6 |
-| **Jami** | | **49 / 49.5** |
-| **Zaxira** | | **0.5** + 27-dekabr |
+| Stage 1 — Sayt, qidiruv, xarita · 0.1.0 | 18–21 | 20 |
+| Stage 2 — Admin, bot, aksiyalar · 0.2.0 | 22 | 18 |
+| Stage 3 — Analitika · 0.3.0 | 23 | 5 |
+| Vaqt qolsa (Should, Could) va yakun: sinov, deploy hujjati, tuzatishlar | 24–26 | 11 |
+| **Jami** | | **54** |
 
 **Kunlar bo'yicha:**
-| Kun | Soat | Ish | Release |
-|---|---|---|---|
-| 20-dekabr | 3 | 1.2a, 1.3 boshi | |
-| 21-dekabr | 7 | 1.3 oxiri, 1.4, 1.5 | |
-| 22-dekabr | 7 | 1.6, 1.7, 1.8, 2.1 boshi | **v0.1.0** |
-| 23-dekabr | 7 | 2.1 oxiri, 2.2, 2.3, 2.4 boshi | |
-| 24-dekabr | 7 | 2.4 oxiri, 2.5, 2.6, 2.7 boshi | |
-| 25-dekabr | 7 | 2.7 oxiri, 2.8, 3.1, 3.2 | **v0.2.0** |
-| 26-dekabr | 7 | 3.3, yakun | **v0.3.0** |
-| 27-dekabr | zaxira | faqat kutilmagan xatolar | |
+| Kun | Ish | Release |
+|---|---|---|
+| 20-dekabr | 1.2a, 1.3 (tayyor, demo ma'lumot jonli bazada), 1.4 dan boshlab | |
+| 21-dekabr | 1.4–1.8 | **v0.1.0** |
+| 22-dekabr | 2.1–2.8 | **v0.2.0** |
+| 23-dekabr | 3.1–3.3 | **v0.3.0** |
+| 24-dekabr | Vaqt qolsa: F11, F37 (Stage 1); 2FA N18, F25, F35, F20 (Stage 2) | |
+| 25-dekabr | 3 kishi bilan sinov (M1), topilgan xatolarni tuzatish | |
+| 26-dekabr | `docs/DEPLOY.md` (rollback bilan), README skrinshotlari, yakuniy tekshiruv | |
+| 27-dekabr | zaxira: faqat kutilmagan xatolar | |
 
-Zaxira deyarli yo'q, shuning uchun kechikishni har kuni oxirida shu jadval bilan solishtiramiz.
+Har kun oxirida shu jadval bilan solishtiramiz.
 
 ## Stage 1 — Sayt, qidiruv, xarita · 0.1.0
 **Maqsad:** QR orqali kirgan xaridor do'konni nomi yoki bo'limi bo'yicha topadi va uni xaritada ko'radi (S1–S4, M1–M4).

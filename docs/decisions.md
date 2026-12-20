@@ -11,6 +11,16 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-20 — Faster schedule: v0.1.0 on Dec 21, v0.2.0 on Dec 22, v0.3.0 on Dec 23; Dec 24–26 for "if time" features and quality; Dec 27 reserve
+Why: Tasks 1.2a and 1.3 (4.5 planned hours) took about 25 minutes of AI time, so the developer moved every release forward (developer's decision). Supersedes "New schedule: 3 h on Dec 20 ..." from earlier today. AI's warning: the hour estimates also covered the developer's review, and Stage 2 needs tokens and logins only the developer can create (Telegram BotFather, Vercel variables) plus an independent review of auth and the bot webhook before release (AGENTS.md section 7), so one day for 18 planned hours is tight.
+Rejected: keeping the releases on Dec 22, 25 and 26 (the developer wants three days for Should and Could features and for quality).
+Revisit when: a release slips by more than half a day (then the "if time" work on Dec 24–26 is cut first), or the developer cannot answer a stage's check questions (then slow down).
+
+## 2026-12-20 — The AI works through tasks 1.4–1.8 without asking before each one, and stops only for a password, a login or money
+Why: The developer's explicit instruction. It overrides the AGENTS.md rule "before starting a stage, restate its goal and tasks and confirm". Each task is still its own commit with tests, so any step can be reverted alone.
+Rejected: confirming every task (slower; the developer reviews the finished result instead).
+Revisit when: the developer cannot explain a finished task, or a task needs a product decision the PRD does not cover (that goes to OPEN_QUESTIONS as an ASSUMPTION and work continues).
+
 ## 2026-12-20 — Demo data lives in supabase/seed.sql as re-runnable upserts; demo phones use the non-existent code +998 00, Telegram stays empty
 Why: Demo rows are content, not schema: a migration runs once and would mix them into the database history, while a seed can be fixed and loaded again (`db push --include-seed`). Upserts by unique keys make a second run change nothing (tested). Invented phones or Telegram names could belong to real people; +998 00 is not an operator code, and the Telegram question is OPEN_QUESTIONS 35.
 Rejected: a migration with demo rows (hard to remove when the mall sends real data); typing rows in the Supabase dashboard (no history, cannot be rebuilt); a TRUNCATE before inserting (would also wipe real rows added later).
