@@ -166,3 +166,27 @@
 - **Muqobil:** Jadvallarni Supabase sahifasida qo'lda yaratish (tez, lekin tarix yo'q va qayta qurib bo'lmaydi). Himoyani faqat Next.js kodida qilish (publishable kalit brauzerda bo'lgani uchun, uni bilgan har kim bazaga to'g'ridan-to'g'ri yoza olardi).
 - **Tekshiruv savoli:** Publishable kalit hamma ko'radigan joyda turadi. Nega shunga qaramay begona odam do'kon qo'sha olmaydi?
 - **Holat:** needs review
+
+## 2026-12-20 — Qo'lda tekshiruv o'rniga avtomatik test, va testni ataylab buzib ko'rish
+- **Faza / stage:** 4 (Stage 1.2a)
+- **Qaror / vaziyat:** RLS qoidalari `tests/db/rls.test.ts` da 22 ta test bo'ldi, `npm test` bilan ishlaydi. Test har safar yangi, xotiradagi Postgres (PGlite) yaratadi, unga haqiqiy migration faylini yuklaydi va mehmon (`anon`) nomidan o'qish va yozishga urinadi. 18-dekabrdagi 19 ta tekshiruv vaqtinchalik papkada qolib, yo'qolgan edi, shuning uchun qayta yozildi. Keyin migration 3 xil usulda ataylab buzildi (yashirin do'kon ko'rinadi, REVOKE yo'q, RLS o'chiq) va har safar testlar qizarib, xatoni ushladi.
+- **Nega:** Qo'lda tekshiruv bir marta ishlaydi va yo'qoladi; test repo'da qoladi va har o'zgarishda qayta ishlaydi. Testni buzib ko'rish testning o'zini tekshiradi: hech qachon yiqilmaydigan test hech narsani himoya qilmaydi.
+- **Muqobil:** Haqiqiy Supabase bazasida test qilish (eng aniq, lekin qoida buzilgan bo'lsa test haqiqiy bazaga yozib qo'yadi va kalit kerak bo'ladi).
+- **Tekshiruv savoli:** Testlar hammasi yashil bo'lsa ham, nega biz migration'ni ataylab buzib, testlar qizarishini tekshirdik?
+- **Holat:** understood (2026-12-20: "test haqiqatdan xatoni ushlay olishini isbotlash uchun" — to'g'ri)
+
+## 2026-12-20 — CI: har o'zgarishni GitHub'ning o'zi tekshiradi
+- **Faza / stage:** 4 (Stage 1.2a)
+- **Qaror / vaziyat:** `.github/workflows/ci.yml` qo'shildi. Har pull request va `main` ga har push'da GitHub bo'sh kompyuterda loyihani noldan o'rnatadi (`npm ci`) va 3 ta tekshiruvni ishga tushiradi: lint (kod qoidalari), test (RLS) va build (sayt yig'iladimi). Node 24 ishlatiladi.
+- **Nega:** Vercel `main` ga nima tushsa, shuni saytga chiqaradi. CI xatoni merge'dan oldin ko'rsatadi: PR yonida yashil yoki qizil belgi chiqadi. "Mening kompyuterimda ishlaydi" muammosini ham ushlaydi, chunki GitHub'dagi kompyuterda bizning sozlamalar yo'q.
+- **Muqobil:** Testlarni Vercel build ichida ishga tushirish (yomon deploy to'xtaydi, lekin natija faqat Vercel loglarida ko'rinadi).
+- **Tekshiruv savoli:** CI qizil bo'lsa ham PR'ni merge qilish tugmasi hozir bosiladi. Nega, va buni nima to'xtatadi?
+- **Holat:** needs review
+
+## 2026-12-20 — Demo ma'lumot: migration emas, seed; xaritada faqat shakl, nom bazada
+- **Faza / stage:** 4 (Stage 1.3)
+- **Qaror / vaziyat:** 2 qavat, 6 bo'lim va 12 do'kon `supabase/seed.sql` da yozildi. Fayl qayta ishlatilsa ham dublikat bo'lmaydi ("upsert": bor bo'lsa yangilanadi, yo'q bo'lsa qo'shiladi). SVG qavat rejalarida faqat do'kon shakli (`id="shop-101"`) va bo'lma raqami bor, do'kon nomi bazadan olinadi. Test har do'konning `map_shape_id` si o'z qavatining SVG faylida borligini tekshiradi.
+- **Nega:** Migration bazaning tuzilishi (jadvallar), bir marta ishlaydi. Demo do'konlar esa kontent: ular o'zgaradi va keyin haqiqiy ma'lumot bilan almashadi. Nom SVG ichida bo'lsa, do'kon nomini o'zgartirish uchun chizmani ham tahrirlash kerak bo'lardi va ikkalasi bir-biriga zid bo'lib qolishi mumkin edi.
+- **Muqobil:** Demo do'konlarni migration'ga yozish yoki Supabase sahifasida qo'lda kiritish (tarix yo'q, qayta qurib bo'lmaydi).
+- **Tekshiruv savoli:** `seed.sql` ni ikki marta ishlatsak, nega bazada 24 ta emas, yana 12 ta do'kon bo'ladi?
+- **Holat:** needs review

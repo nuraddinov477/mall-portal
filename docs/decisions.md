@@ -11,6 +11,41 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-20 — Faster schedule: v0.1.0 on Dec 21, v0.2.0 on Dec 22, v0.3.0 on Dec 23; Dec 24–26 for "if time" features and quality; Dec 27 reserve
+Why: Tasks 1.2a and 1.3 (4.5 planned hours) took about 25 minutes of AI time, so the developer moved every release forward (developer's decision). Supersedes "New schedule: 3 h on Dec 20 ..." from earlier today. AI's warning: the hour estimates also covered the developer's review, and Stage 2 needs tokens and logins only the developer can create (Telegram BotFather, Vercel variables) plus an independent review of auth and the bot webhook before release (AGENTS.md section 7), so one day for 18 planned hours is tight.
+Rejected: keeping the releases on Dec 22, 25 and 26 (the developer wants three days for Should and Could features and for quality).
+Revisit when: a release slips by more than half a day (then the "if time" work on Dec 24–26 is cut first), or the developer cannot answer a stage's check questions (then slow down).
+
+## 2026-12-20 — The AI works through tasks 1.4–1.8 without asking before each one, and stops only for a password, a login or money
+Why: The developer's explicit instruction. It overrides the AGENTS.md rule "before starting a stage, restate its goal and tasks and confirm". Each task is still its own commit with tests, so any step can be reverted alone.
+Rejected: confirming every task (slower; the developer reviews the finished result instead).
+Revisit when: the developer cannot explain a finished task, or a task needs a product decision the PRD does not cover (that goes to OPEN_QUESTIONS as an ASSUMPTION and work continues).
+
+## 2026-12-20 — Demo data lives in supabase/seed.sql as re-runnable upserts; demo phones use the non-existent code +998 00, Telegram stays empty
+Why: Demo rows are content, not schema: a migration runs once and would mix them into the database history, while a seed can be fixed and loaded again (`db push --include-seed`). Upserts by unique keys make a second run change nothing (tested). Invented phones or Telegram names could belong to real people; +998 00 is not an operator code, and the Telegram question is OPEN_QUESTIONS 35.
+Rejected: a migration with demo rows (hard to remove when the mall sends real data); typing rows in the Supabase dashboard (no history, cannot be rebuilt); a TRUNCATE before inserting (would also wipe real rows added later).
+Revisit when: the mall sends its real shop list (OPEN_QUESTIONS 2); then real data is entered in the admin panel and the seed stays for local and test databases only.
+
+## 2026-12-20 — Floor SVGs hold shop shapes and unit numbers only; shop names come from the database
+Why: A shop that changes its name or moves needs only a database edit, never an SVG edit (F28: the admin picks a shape id). A test checks that every shop's map_shape_id exists in its floor's SVG and that no shape is left empty (M4). Shapes use ids like shop-101 that are unique across both floors, so both plans can sit on one page.
+Rejected: names drawn into the SVG (every rename would need a designer and could disagree with the database).
+Revisit when: the mall sends real floor plans (DWG or PDF), which will have to be traced into the same id scheme.
+
+## 2026-12-20 — CI on GitHub Actions: lint, test and build on every pull request and every push to main, on Node 24
+Why: Vercel deploys whatever reaches main, so the check has to run before the merge. Actions is free for this public repo, and these steps need no secrets (the build reads no Supabase data yet). Node 24 is the active LTS; Node 20 reached end of life on 2026-04-30. The same steps passed in a clean clone on Node 20, and the tests passed on Node 24.24.
+Rejected: running the tests inside the Vercel build (it blocks a bad deploy, but the result hides in Vercel logs and pull requests get no check); no CI (the rule "no deploy when tests fail" would depend on memory).
+Revisit when: pages read Supabase at build time (CI then needs the URL and publishable key as repository variables), or the Vercel project runs a Node version other than 24.
+
+## 2026-12-20 — RLS tests run with Vitest 4 on PGlite (Postgres in memory), not against Supabase
+Why: PGlite runs the real migration files in ~3 s with no Docker, no network and no keys, so the same tests run on a laptop and in CI. The setup copies Supabase's default grants (every new table open to anon and authenticated), so the tests prove the migration closes them. Three deliberate breaks of the migration (hidden shops visible, no REVOKE, RLS off) each made tests fail. Vitest 5 needs Node 22.12+, the local machine has Node 20.20, so Vitest 4.1 is used.
+Rejected: tests against the live Supabase project (a broken policy would let the test write into the real database, and CI would need its keys); local Supabase in Docker (closest to production, but minutes per run and Docker is not set up here); Node's built-in test runner (no TypeScript on Node 20 without extra tools).
+Revisit when: Stage 2 policies use auth.uid() or JWT claims that PGlite cannot imitate simply (then run local Supabase in CI), or the local Node is upgraded (then Vitest 5).
+
+## 2026-12-20 — New schedule: 3 h on Dec 20, then 7 h a day on Dec 21–26; v0.1.0 on Dec 22, v0.2.0 on Dec 25, v0.3.0 on Dec 26
+Why: There was no work on Dec 19, so Stage 1 fell about 6 h behind the 2026-12-18 plan and its 4.5 h reserve was gone (the developer counted 5 h). The developer set the new hours and release days. 4.5 h done on Dec 18 + 3 h + 6 × 7 h = 49.5 h for 49 h of planned work, which includes 2 h added today for RLS tests and CI (task 1.2a; task 1.8 shrinks by 0.5 h because the test setup moves earlier). Supersedes "Plan capacity is 52 hours" of 2026-12-18.
+Rejected: staying at 6 h a day and dropping 0.3 now (the developer keeps 0.3 as the goal); planning work on Dec 27 (it stays a reserve for unexpected bugs only).
+Revisit when: Stage 1 is more than 3 h behind this plan (then 0.3 drops and the goal becomes 0.2), or a day ends more than 0.5 h behind the day table in STAGES.md.
+
 ## 2026-12-18 — Use Supabase publishable and secret keys, not anon and service_role
 Why: Supabase deprecates the legacy anon and service_role keys in early 2027 (docs checked 2026-12-18); the new keys can be rotated one by one, and a secret key is refused when sent from a browser.
 Rejected: legacy JWT keys, as ARCHITECTURE.md first said (they would have to be replaced within weeks of the demo).

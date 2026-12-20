@@ -43,8 +43,10 @@ Muddat: 2026-12-26. Talablar: [docs/PRD.md](docs/PRD.md).
   - `app/[locale]/`: sahifalar, har bir til o'z manzilida (`/uz`, `/ru`)
   - `i18n/`, `messages/`: ikki tilni sozlash va tarjimalar (next-intl)
   - `proxy.ts`: `/` ni `/uz` ga yo'naltiradi
-- **Supabase** (Frankfurt): Postgres baza (RLS bilan), xodimlar uchun login, rasmlar uchun Storage. Hali ulanmagan.
-- **Qavat xaritasi**: har do'kon alohida shakl bo'lgan SVG fayllar, kattalashtirish react-zoom-pan-pinch bilan. Hali qilinmagan.
+- **Supabase** (Frankfurt): Postgres baza (RLS bilan), keyin xodimlar uchun login va rasmlar uchun Storage.
+  - `supabase/migrations/`: jadvallar va RLS qoidalari; `supabase/seed.sql`: demo ma'lumot (2 qavat, 6 bo'lim, 12 do'kon)
+  - `app/api/health/`: versiya, region va baza holati
+- **Qavat xaritasi**: har do'kon alohida shakl bo'lgan SVG fayllar (`public/maps/`), kattalashtirish react-zoom-pan-pinch bilan. 2 ta demo qavat bor, xarita sahifasi hali qilinmagan.
 
 Batafsil: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
@@ -60,7 +62,17 @@ npm run dev
 ```
 
 Keyin brauzerda http://localhost:3000 ni oching, sayt o'zi `/uz` ga o'tadi.
-Hozircha `.env` kerak emas, Supabase ulanganda `.env.example` to'ldiriladi.
+
+Testlar: `npm test`. Ular baza himoyasini (RLS) tekshiradi: migration fayllari kompyuter xotirasidagi Postgres'da (PGlite) ishga tushadi, internet va kalit kerak emas.
+Har pull request va `main` ga har push'da GitHub Actions (`.github/workflows/ci.yml`) lint, test va build'ni ishga tushiradi.
+Sahifalar uchun `.env` hali kerak emas. `/api/health` bazani ko'rishi uchun `.env.example` ni `.env.local` ga ko'chirib, Supabase URL va publishable key'ni yozing.
+
+Demo ma'lumotni Supabase'ga yuklash (avval `--dry-run` bilan tekshiring):
+
+```bash
+npx supabase db push --remote --include-seed --dry-run
+npx supabase db push --remote --include-seed
+```
 
 ## Deploy
 
