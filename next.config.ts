@@ -8,6 +8,8 @@ const appVersion = readFileSync(new URL("./VERSION", import.meta.url), "utf8").t
 const nextConfig: NextConfig = {
   env: { APP_VERSION: appVersion },
   cacheComponents: true,
+  // Floor plans are read from disk when a page is rebuilt on the server (lib/floorplan.ts).
+  outputFileTracingIncludes: { "/**": ["./public/maps/*.svg"] },
   partialPrefetching: true,
   turbopack: {
     rules: {

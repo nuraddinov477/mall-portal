@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fafafa; /* zinc-50: light page, white cards on top */
+  --foreground: #18181b; /* zinc-900 */
 }
 
 @theme inline {

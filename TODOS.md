@@ -1,13 +1,12 @@
 ## Now
-Phase 4 (build), Stage 1 (0.1.0). Faster plan of 2026-12-20: v0.1.0 on Dec 21, v0.2.0 on Dec 22, v0.3.0 on Dec 23, Dec 24–26 "if time" features and quality, Dec 27 reserve.
-Stage 1.3 done: demo data is in the live database (12 shops visible, writes refused). Next: Stage 1.4–1.8 without stopping (developer's instruction).
+Phase 4 (build). Stage 1 = 0.1.0 is built and checked on a phone (PR #8 preview); it goes live when PR #8 is merged.
+Next: merge, tag v0.1.0, live checks; then Stage 2 (needs a Telegram bot token, the Supabase secret key and a superadmin email from the developer).
 
 ## Open
-- [ ] Stage 1.4: home page, F1–F5 (2.5 h)
-- [ ] Stage 1.5: shop list and search, F6–F10 (3 h)
-- [ ] Stage 1.6: map, F12–F15 (3 h)
-- [ ] Stage 1.7: shop page, F16–F17 (1 h)
-- [ ] Stage 1.8: tests, Lighthouse, 360 px check, release 0.1.0 (1.5 h)
+- [ ] Merge PR #8 (Stage 1.4–1.8) so 0.1.0 goes live
+- [ ] Tag v0.1.0 on main after the merge, check /api/health and measure Lighthouse on the live site
+- [ ] Stage 2.1–2.4 on Dec 21: tables and RLS, admin login, panel, promotions on the site
+- [ ] Stage 2.5–2.8 on Dec 22 with an independent security review (0.2.0)
 
 ## Phases
 - [ ] 4. Build: stage by stage, VERSION + CHANGELOG + git tag per stage
@@ -40,3 +39,9 @@ Stage 1.3 done: demo data is in the live database (12 shops visible, writes refu
 - [x] Stage 1.2: Supabase in Frankfurt, 6 tables with read-only RLS, /api/health live in fra1 (0.0.0)
 - [x] Stage 1.2a: 22 RLS tests on PGlite (npm test), GitHub Actions CI: lint, test, build (0.0.0)
 - [x] Stage 1.3: 2 SVG floors, 6 sections, 12 shops; seed loaded into the live database (0.0.0)
+- [x] Stage 1.4: home page: search, banner, 6 sections, map button, contacts (0.0.0)
+- [x] Stage 1.5: section pages with floor filter, search in Latin, Cyrillic and Russian (0.0.0)
+- [x] Stage 1.6: map page: floor tabs, clickable shops, zoom (0.0.0)
+- [x] Stage 1.7: shop page with its place marked on the map, call button, localized not-found page (0.0.0)
+- [x] Stage 1.8: 46 tests, Lighthouse medians 96–100, 36/36 size checks, VERSION 0.1.0, CHANGELOG (0.1.0)
+- [x] Phone check of 0.1.0 by the developer: search, sections, floor filter, shop page, zoom, call button, map, language switch (0.1.0)

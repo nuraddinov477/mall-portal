@@ -1,7 +1,59 @@
 {
+  "Site": {
+    "switchLanguage": "Русский",
+    "switchLanguageLabel": "Saytni rus tilida ochish",
+    "today": "Bugun {hours}",
+    "home": "Bosh sahifa"
+  },
   "HomePage": {
-    "title": "Savdo markazi",
-    "subtitle": "Sayt tayyorlanmoqda. Tez orada shu yerda do'konni qidirish mumkin bo'ladi.",
-    "switchLanguage": "Русский"
+    "searchLabel": "Do'konni qidirish",
+    "searchPlaceholder": "Do'kon yoki mahsulot",
+    "searchButton": "Qidirish",
+    "bannerTitle": "Kerakli do'konni tez toping",
+    "bannerText": "{shops} ta do'kon, {floors} ta qavat",
+    "sectionsTitle": "Bo'limlar",
+    "shopsCount": "{count} ta do'kon",
+    "mapButton": "Qavatlar xaritasi",
+    "contactsTitle": "Manzil va aloqa",
+    "call": "Qo'ng'iroq qilish",
+    "telegram": "Telegram"
+  },
+  "Shops": {
+    "allFloors": "Hamma qavatlar",
+    "floorFilterLabel": "Qavatni tanlash",
+    "searchTitle": "Do'kon qidirish",
+    "searchLabel": "Do'kon, bo'lim yoki mahsulot nomi",
+    "loading": "Qidirilmoqda…",
+    "found": "{count} ta do'kon",
+    "notFound": "\"{query}\" bo'yicha do'kon topilmadi. Yozilishini tekshiring yoki bo'limni tanlang.",
+    "emptyFloor": "Bu qavatda bu bo'limdan do'kon yo'q.",
+    "sectionsTitle": "Bo'limlar"
+  },
+  "Map": {
+    "title": "Qavatlar xaritasi",
+    "floorsLabel": "Qavatni tanlash",
+    "zoomIn": "Kattalashtirish",
+    "zoomOut": "Kichraytirish",
+    "zoomReset": "Asl o'lcham",
+    "hint": "Do'konni bosing, uning sahifasi ochiladi. Kattalashtirish uchun ikki barmoq, ikki marta bosish yoki + tugmasi.",
+    "legendTitle": "Belgilar",
+    "legendWc": "Hojatxona",
+    "legendEscalator": "Eskalator",
+    "legendLift": "Lift",
+    "legendEntrance": "Asosiy kirish (1-qavat)"
+  },
+  "Shop": {
+    "onMap": "Xaritadagi joyi",
+    "about": "Nima sotiladi",
+    "hours": "Ish vaqti",
+    "call": "Qo'ng'iroq qilish",
+    "telegram": "Telegramda yozish",
+    "sections": "Bo'limlar",
+    "fullMap": "Hamma qavatlar xaritasi"
+  },
+  "NotFound": {
+    "title": "Sahifa topilmadi",
+    "text": "Bunday sahifa yo'q yoki o'chirilgan.",
+    "home": "Bosh sahifaga qaytish"
   }
 }

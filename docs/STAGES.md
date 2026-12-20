@@ -1,14 +1,14 @@
 # Rivojlanish bosqichlari (Stages)
 
 > Faza 3. Har bosqich oxirida: VERSION + CHANGELOG + `docs_check.py` + git tag.
-> **Vaqt (2026-12-20 kechqurun yana yangilandi, `decisions.md`):** 1.2a va 1.3 (rejada 4.5 soat) AI bilan ~25 daqiqada tugadi, shuning uchun dasturchi rejani tezlashtirdi. Soat ustuni endi faqat ish hajmini solishtirish uchun. Haqiqiy chegara: dasturchi har bosqichni tekshirib, tushunib chiqishi.
+> **Vaqt (2026-12-20 kechqurun yana yangilandi, `decisions.md`; Stage 1 20-dekabrda tugadi, Stage 2 21-dekabrda boshlanadi):** 1.2a va 1.3 (rejada 4.5 soat) AI bilan ~25 daqiqada tugadi, shuning uchun dasturchi rejani tezlashtirdi. Soat ustuni endi faqat ish hajmini solishtirish uchun. Haqiqiy chegara: dasturchi har bosqichni tekshirib, tushunib chiqishi.
 > **27-dekabr rejaga kirmaydi:** u faqat kutilmagan xatolar uchun toza zaxira. Ishlatilsa, tayyor sana 26 dan 27 ga suriladi (savol 18).
 > **Qoida:** Should va Could vazifalar faqat 24–26-dekabrda qilinadi. Release kechiksa, avval shu "vaqt qolsa" ishlar qisqaradi. v0.3.0 26-dekabrgacha chiqmasa, maqsad 0.2 bo'ladi (**ASSUMPTION**, AI taklifi).
 
 | Bosqich | Kunlar | Soat |
 |---|---|---|
-| Stage 1 — Sayt, qidiruv, xarita · 0.1.0 | 18–21 | 20 |
-| Stage 2 — Admin, bot, aksiyalar · 0.2.0 | 22 | 18 |
+| Stage 1 — Sayt, qidiruv, xarita · 0.1.0 | 18–20 | 20 |
+| Stage 2 — Admin, bot, aksiyalar · 0.2.0 | 21–22 | 18 |
 | Stage 3 — Analitika · 0.3.0 | 23 | 5 |
 | Vaqt qolsa (Should, Could) va yakun: sinov, deploy hujjati, tuzatishlar | 24–26 | 11 |
 | **Jami** | | **54** |
@@ -16,9 +16,9 @@
 **Kunlar bo'yicha:**
 | Kun | Ish | Release |
 |---|---|---|
-| 20-dekabr | 1.2a, 1.3 (tayyor, demo ma'lumot jonli bazada), 1.4 dan boshlab | |
-| 21-dekabr | 1.4–1.8 | **v0.1.0** |
-| 22-dekabr | 2.1–2.8 | **v0.2.0** |
+| 20-dekabr | 1.2a–1.8 (tayyor, telefonda tekshirildi) | **v0.1.0** |
+| 21-dekabr | 2.1–2.4: jadvallar va RLS, admin login, panel, saytda aksiyalar | |
+| 22-dekabr | 2.5–2.8: bot, aksiya yuborish va tasdiqlash, cheklash, testlar; mustaqil xavfsizlik ko'rigi | **v0.2.0** |
 | 23-dekabr | 3.1–3.3 | **v0.3.0** |
 | 24-dekabr | Vaqt qolsa: F11, F37 (Stage 1); 2FA N18, F25, F35, F20 (Stage 2) | |
 | 25-dekabr | 3 kishi bilan sinov (M1), topilgan xatolarni tuzatish | |
@@ -45,10 +45,10 @@ Har kun oxirida shu jadval bilan solishtiramiz.
 | | Vaqt qolsa: xato yozilgan nom (F11) 1 soat, bo'limni xaritada ko'rsatish (F37) 1 soat | | |
 
 **Tayyor deb hisoblanadi (Definition of Done):**
-- [ ] F1–F17 ishlaydi va telefonda tekshirildi
-- [ ] Lighthouse 3 ta o'lchov medianasi: LCP ≤ 2.5 s, Performance ≥ 80
-- [ ] Qidiruv va filtr testlari o'tadi
-- [ ] VERSION = 0.1.0, CHANGELOG yozildi, `git tag -a v0.1.0`
+- [x] F1–F17 ishlaydi va telefonda tekshirildi (2026-12-20: dasturchi telefonda PR #8 preview'ida 8 bandli ro'yxatni tekshirdi, hammasi ishladi; emulyatsiyada M4 24/24. F11 va F37 Should, 24-dekabrga)
+- [x] Lighthouse 3 ta o'lchov medianasi: LCP ≤ 2.5 s, Performance ≥ 80 (lokal build: bosh sahifa 96 / 0.78 s, do'kon 97 / 1.42 s, xarita 100 / 0.77 s; jonli saytda deploy'dan keyin)
+- [x] Qidiruv va filtr testlari o'tadi (46 test)
+- [ ] VERSION = 0.1.0, CHANGELOG yozildi, `git tag -a v0.1.0` (VERSION va CHANGELOG tayyor; tag merge'dan keyin)
 
 ## Stage 2 — Admin, bot, aksiyalar · 0.2.0
 **Maqsad:** Do'konchi aksiyani botdan yuboradi, kontent-menejer uni panelda tasdiqlaydi, xaridor saytda ko'radi (S5, S7–S11).

@@ -11,6 +11,26 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-20 — Stage 2 starts on Dec 21 instead of Dec 22; the v0.2.0 date stays Dec 22
+Why: Stage 1 (0.1.0) was finished and phone-checked on Dec 20, a day early, which frees Dec 21. Stage 2 is the largest (18 h planned) and riskiest stage (admin login, bot webhook, independent review), so it gets two days: 2.1–2.4 on Dec 21 (no bot token needed), 2.5–2.8 and the review on Dec 22. The developer agreed ("stage 2 ni ertaga boshlaymiz roziman").
+Rejected: keeping Dec 21 free and doing all of Stage 2 on Dec 22 (one day for 18 h of work plus a security review); moving v0.2.0 to Dec 21 (no time left for the review).
+Revisit when: 2.1–2.4 are not done by the end of Dec 21; then v0.2.0 moves to Dec 23 and Stage 3 to the "if time" days.
+
+## 2026-12-20 — The map inlines the floor SVG on the server and draws shop shapes as links on top; zoom with react-zoom-pan-pinch 4.4
+Why: RESEARCH.md 2.4 chose SVG + react-zoom-pan-pinch. The drawing arrives with the HTML (no JS needed to see it), names come from the database, and each shop is a real link, so a tap opens its page even before JS loads (F14). The library's releaseAtBounds hands a swipe back to the page at normal size, so the map does not trap scrolling on a phone; the + / − buttons sit outside the map so they never cover a shop. Tested in a mobile browser: floor switch, zoom to 1.5x, tap opens the shop page. public/maps is added to the server bundle (outputFileTracingIncludes) because pages rebuilt on Vercel read the SVG from disk.
+Rejected: Leaflet (~42 KB, no server render); an <img> of the SVG (shapes could not be coloured or clicked); CSS-only zoom buttons (no pinch inside the map).
+Revisit when: the 3-person test (M1) shows zooming is awkward on a real phone (then Leaflet, as RESEARCH.md says), or real floor plans have non-rectangular shops (then parse paths, not only rects).
+
+## 2026-12-20 — Search runs in the browser over all shops, with Uzbek Cyrillic and Russian folded to one Latin spelling; each section has its own static page
+Why: ARCHITECTURE.md flow A: the 12 shops are already in the page, so results change while typing with no request. fold() maps Cyrillic to Latin, drops o'/g' marks in every form and folds q→k, x→h, so "oyoq kiyim", "оёқ кийим" and "обувь" return the same 3 shops (tests/search.test.ts, run on the real seed). Section lists are separate prerendered pages (/uz/sections/oyoq-kiyim) instead of ?section=, because a query string would make the server render each request or flash the full list first.
+Rejected: Postgres full-text search per request (a server round trip for 12 rows, and Postgres has no Uzbek Cyrillic-Latin rules); a search library such as Fuse.js (extra KB in the page for what 40 lines do).
+Revisit when: there are hundreds of shops (send a smaller index, or search on the server), or typo tolerance is built (F11, a Should for Dec 24).
+
+## 2026-12-20 — Pages are prerendered from one cached read of the whole catalog (cacheLife "hours", tag "catalog"); CI builds with the public Supabase values as repository variables
+Why: 12 shops are a few KB, so one read serves every page and filtering happens in memory; the pages stay static on the CDN (N1) and refresh in the background at most hourly, which also keeps the free Supabase project active. Stage 2 can refresh at once with revalidateTag("catalog") on save. The build now needs NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY; both reach the browser anyway, so GitHub variables (not secrets) hold them.
+Rejected: a database request per page view (slower and uses the free limits); static data only at deploy time (every admin change would need a redeploy).
+Revisit when: the catalog grows past a few hundred shops (then read per section and per shop), or admin edits must show within seconds (Stage 2, revalidateTag).
+
 ## 2026-12-20 — Faster schedule: v0.1.0 on Dec 21, v0.2.0 on Dec 22, v0.3.0 on Dec 23; Dec 24–26 for "if time" features and quality; Dec 27 reserve
 Why: Tasks 1.2a and 1.3 (4.5 planned hours) took about 25 minutes of AI time, so the developer moved every release forward (developer's decision). Supersedes "New schedule: 3 h on Dec 20 ..." from earlier today. AI's warning: the hour estimates also covered the developer's review, and Stage 2 needs tokens and logins only the developer can create (Telegram BotFather, Vercel variables) plus an independent review of auth and the bot webhook before release (AGENTS.md section 7), so one day for 18 planned hours is tight.
 Rejected: keeping the releases on Dec 22, 25 and 26 (the developer wants three days for Should and Could features and for quality).

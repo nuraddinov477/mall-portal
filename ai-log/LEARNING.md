@@ -190,3 +190,43 @@
 - **Muqobil:** Demo do'konlarni migration'ga yozish yoki Supabase sahifasida qo'lda kiritish (tarix yo'q, qayta qurib bo'lmaydi).
 - **Tekshiruv savoli:** `seed.sql` ni ikki marta ishlatsak, nega bazada 24 ta emas, yana 12 ta do'kon bo'ladi?
 - **Holat:** needs review
+
+## 2026-12-20 — Bosh sahifa: ma'lumot build paytida o'qiladi va soatiga bir yangilanadi
+- **Faza / stage:** 4 (Stage 1.4)
+- **Qaror / vaziyat:** Butun katalog (qavatlar, bo'limlar, 12 do'kon, markaz) bitta funksiyada (`lib/catalog.ts`) o'qiladi va `"use cache"` bilan saqlanadi. Sahifa build paytida tayyor HTML bo'ladi va CDN'dan keladi; ma'lumot ko'pi bilan soatiga bir marta fonda yangilanadi. Qidiruv maydoni oddiy HTML forma: JS yuklanmasdan ham ishlaydi.
+- **Nega:** Har ochilishda bazaga borish sekinroq va bepul limitni yeydi. Tayyor sahifa sekin internetda ham tez ochiladi (2.5 s talab).
+- **Muqobil:** Har so'rovda bazadan o'qish (ma'lumot darrov yangi, lekin sekin).
+- **Tekshiruv savoli:** Admin Supabase'da do'kon nomini o'zgartirsa, u saytda darrov chiqadimi? Qachon chiqadi?
+- **Holat:** needs review
+
+## 2026-12-20 — Qidiruv telefonning o'zida va "fold": hamma yozuvni bitta lotin shakliga keltirish
+- **Faza / stage:** 4 (Stage 1.5)
+- **Qaror / vaziyat:** Qidiruv `lib/search.ts` da, brauzerda ishlaydi. Avval matn bitta shaklga keltiriladi ("fold"): kirill harflar lotinga o'tadi (о→o, қ→k, ў→o), o' va g' belgisi tashlanadi, q→k va x→h. So'rov ham, do'kon nomi va bo'limlar ham shu yo'ldan o'tadi, keyin solishtiriladi. Bo'limlar alohida, oldindan tayyor sahifalar: `/uz/sections/oyoq-kiyim`.
+- **Nega:** 12 ta do'kon allaqachon sahifada bor, shuning uchun serverga so'rov kerak emas va natija yozish paytida chiqadi. Rus tilida yozadigan odam "кадам" yozadi, o'zbek "qadam": fold'dan keyin ikkalasi ham "kadam".
+- **Muqobil:** Bazada qidirish (har harfda serverga so'rov) yoki Fuse.js kabi kutubxona (sahifa og'irlashadi).
+- **Tekshiruv savoli:** Xaridor "ko‘ylak" ni boshqa apostrof bilan ("ko'ylak") yozsa, nega baribir topiladi?
+- **Holat:** needs review
+
+## 2026-12-20 — Xarita: SVG sahifaning ichida, do'kon esa havola
+- **Faza / stage:** 4 (Stage 1.6)
+- **Qaror / vaziyat:** Server qavat rejasini (`public/maps/floor-1.svg`) o'qib, HTML ichiga qo'yadi. Har do'kon joyi ustiga bazadagi nomi yozilgan, bosiladigan havola chiziladi. Kattalashtirish react-zoom-pan-pinch bilan: ikki barmoq, ikki marta bosish yoki +/− tugmalari. Oddiy o'lchamda barmoq bilan surish sahifani suradi, xarita "ushlab qolmaydi".
+- **Nega:** Xarita JS yuklanishini kutmasdan ko'rinadi va do'konni bosish oddiy havola bo'lgani uchun JS'siz ham ishlaydi. Nom bazadan kelgani uchun do'kon nomi o'zgarsa SVG tahrirlanmaydi.
+- **Muqobil:** Leaflet (og'irroq, xarita JS'dan keyin chiqadi) yoki SVG'ni oddiy rasm qilib qo'yish (do'konni bo'yab ham, bosib ham bo'lmaydi).
+- **Tekshiruv savoli:** Nega kattalashtirish tugmalarini xarita ustiga emas, uning tepasiga qo'ydik?
+- **Holat:** needs review
+
+## 2026-12-20 — Do'kon sahifasi va M4 ni brauzer bilan tekshirish
+- **Faza / stage:** 4 (Stage 1.7)
+- **Qaror / vaziyat:** Do'kon sahifasida tartib PRD dagidek: nomi, joyi so'z bilan, xarita (do'kon qizil rang va nuqta bilan), rasmi, nima sotiladi, ish vaqti, qo'ng'iroq tugmasi (`tel:` havola telefonning qo'ng'iroq ilovasini ochadi). M4 ("xarita har doim to'g'ri do'konni ko'rsatadi") skript bilan tekshirildi: brauzer 12 ta do'konni ikkala tilda ochdi va har safar xaritada faqat o'sha do'kon belgilanganini solishtirdi: 24/24.
+- **Nega:** 24 ta sahifani qo'lda ochish 10 daqiqa va xato qilish oson; skript 30 soniyada qiladi va keyin yana ishlatsa bo'ladi.
+- **Muqobil:** Faqat qo'lda tekshirish (PRD da shunday yozilgan; release oldidan telefonda baribir bir marta ko'riladi).
+- **Tekshiruv savoli:** Do'kon sahifasida Telegram tugmasi nega hozir ko'rinmaydi?
+- **Holat:** needs review
+
+## 2026-12-20 — Release 0.1.0: Lighthouse "lab" o'lchovi va jonli sayt farqi
+- **Faza / stage:** 4 (Stage 1.8)
+- **Qaror / vaziyat:** Lighthouse har sahifada 3 marta ishlatildi va mediana olindi (bosh sahifa 96, do'kon 97, xarita 100; LCP 0.77–1.42 s). Bu lokal production build'da, Lighthouse telefon va sekin internetni taqlid qilgan holda o'lchandi ("lab" o'lchovi). 9 ta sahifa 4 ta kenglikda (360, 768, 1280, 1920 px) yon tomonga surilmasligi tekshirildi: 36/36.
+- **Nega:** Bitta o'lchov tasodifan yaxshi yoki yomon chiqishi mumkin, mediana barqarorroq. Lab o'lchovi CDN va haqiqiy tarmoqni ko'rmaydi, shuning uchun deploy'dan keyin jonli saytni ham o'lchaymiz.
+- **Muqobil:** Faqat jonli saytni o'lchash (release'dan oldin muammoni ko'rib bo'lmaydi).
+- **Tekshiruv savoli:** Nega Lighthouse'ni bir marta emas, 3 marta ishlatib, o'rtadagi (median) natijani olamiz?
+- **Holat:** needs review

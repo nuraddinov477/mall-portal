@@ -1,7 +1,59 @@
 {
+  "Site": {
+    "switchLanguage": "O'zbekcha",
+    "switchLanguageLabel": "Открыть сайт на узбекском",
+    "today": "Сегодня {hours}",
+    "home": "Главная"
+  },
   "HomePage": {
-    "title": "Торговый центр",
-    "subtitle": "Сайт готовится. Скоро здесь можно будет найти магазин.",
-    "switchLanguage": "O'zbekcha"
+    "searchLabel": "Поиск магазина",
+    "searchPlaceholder": "Магазин или товар",
+    "searchButton": "Найти",
+    "bannerTitle": "Быстро найдите нужный магазин",
+    "bannerText": "{shops, plural, one {# магазин} few {# магазина} other {# магазинов}}, {floors, plural, one {# этаж} few {# этажа} other {# этажей}}",
+    "sectionsTitle": "Разделы",
+    "shopsCount": "{count, plural, one {# магазин} few {# магазина} other {# магазинов}}",
+    "mapButton": "Карта этажей",
+    "contactsTitle": "Адрес и контакты",
+    "call": "Позвонить",
+    "telegram": "Telegram"
+  },
+  "Shops": {
+    "allFloors": "Все этажи",
+    "floorFilterLabel": "Выбор этажа",
+    "searchTitle": "Поиск магазина",
+    "searchLabel": "Название магазина, раздела или товара",
+    "loading": "Идёт поиск…",
+    "found": "{count, plural, one {# магазин} few {# магазина} other {# магазинов}}",
+    "notFound": "По запросу «{query}» ничего не найдено. Проверьте написание или выберите раздел.",
+    "emptyFloor": "На этом этаже нет магазинов этого раздела.",
+    "sectionsTitle": "Разделы"
+  },
+  "Map": {
+    "title": "Карта этажей",
+    "floorsLabel": "Выбор этажа",
+    "zoomIn": "Увеличить",
+    "zoomOut": "Уменьшить",
+    "zoomReset": "Исходный размер",
+    "hint": "Нажмите на магазин, чтобы открыть его страницу. Увеличить: двумя пальцами, двойным нажатием или кнопкой +.",
+    "legendTitle": "Обозначения",
+    "legendWc": "Туалет",
+    "legendEscalator": "Эскалатор",
+    "legendLift": "Лифт",
+    "legendEntrance": "Главный вход (1 этаж)"
+  },
+  "Shop": {
+    "onMap": "Место на карте",
+    "about": "Что продаётся",
+    "hours": "Часы работы",
+    "call": "Позвонить",
+    "telegram": "Написать в Telegram",
+    "sections": "Разделы",
+    "fullMap": "Карта всех этажей"
+  },
+  "NotFound": {
+    "title": "Страница не найдена",
+    "text": "Такой страницы нет или она удалена.",
+    "home": "Вернуться на главную"
   }
 }

@@ -1,0 +1,90 @@
+// Search tests (F6-F9). They run on the real demo data from supabase/seed.sql,
+// loaded into PGlite, so a change to the seed or to the search shows up here.
+import { readFileSync } from "node:fs";
+import { beforeAll, describe, expect, it } from "vitest";
+import type { Category, Shop } from "@/lib/catalog";
+import { buildIndex, fold, onFloor, type SearchIndex, searchShops } from "@/lib/search";
+import { createTestDb } from "./db/test-db";
+
+let shops: Shop[];
+let index: SearchIndex;
+
+beforeAll(async () => {
+  const db = await createTestDb();
+  await db.exec(readFileSync(new URL("../supabase/seed.sql", import.meta.url), "utf8"));
+  const categories = (await db.query<Category>("select * from public.categories")).rows;
+  shops = (
+    await db.query<Shop>(`
+      select s.*, coalesce(array_agg(sc.category_id) filter (where sc.category_id is not null), '{}') as category_ids
+      from public.shops s left join public.shop_categories sc on sc.shop_id = s.id
+      group by s.id
+    `)
+  ).rows.map((s) => ({ ...s, id: Number(s.id), floor_id: Number(s.floor_id), category_ids: s.category_ids.map(Number) }));
+  index = buildIndex(shops, categories.map((c) => ({ ...c, id: Number(c.id) })));
+  await db.close();
+});
+
+const slugs = (query: string) => searchShops(index, query).map((s) => s.slug).sort();
+
+describe("fold", () => {
+  it("spells Uzbek Cyrillic, Latin and capital letters the same way", () => {
+    expect(fold("Оёқ кийим")).toBe(fold("oyoq kiyim"));
+    expect(fold("ҚАДАМ")).toBe(fold("qadam"));
+  });
+
+  it("ignores the o' and g' marks in every common form", () => {
+    expect(fold("ko‘ylak")).toBe("koylak");
+    expect(fold("ko'ylak")).toBe("koylak");
+    expect(fold("koʻylak")).toBe("koylak");
+    expect(fold("кўйлак")).toBe("koylak");
+  });
+});
+
+describe("searchShops", () => {
+  it("finds a shop by its name (F6)", () => {
+    expect(slugs("gentleman")).toEqual(["gentleman"]);
+  });
+
+  it("finds a shop by its name typed in the other alphabet (F7)", () => {
+    expect(slugs("кадам")).toEqual(["qadam"]);
+    expect(slugs("Мода")).toEqual(["moda-line"]);
+  });
+
+  it('finds the same shops for "oyoq kiyim", "оёқ кийим" and "обувь" (F7)', () => {
+    const expected = ["kids-step", "qadam", "sport-pro"];
+    expect(slugs("oyoq kiyim")).toEqual(expected);
+    expect(slugs("оёқ кийим")).toEqual(expected);
+    expect(slugs("обувь")).toEqual(expected);
+  });
+
+  it("finds shops by a keyword in Uzbek or Russian (F6)", () => {
+    expect(slugs("atir")).toEqual(["atir-olami"]);
+    expect(slugs("духи")).toEqual(["atir-olami"]);
+    expect(slugs("krossovka")).toEqual(["kids-step", "qadam", "sport-pro"]);
+  });
+
+  it("finds a shop in each of its sections (F9)", () => {
+    expect(slugs("bolalar")).toContain("kids-step");
+    expect(slugs("oyoq kiyim")).toContain("kids-step");
+  });
+
+  it("puts name matches before keyword matches", () => {
+    // "Kofe Burchak" is named "kofe"; no other shop is.
+    expect(searchShops(index, "kofe")[0].slug).toBe("kofe-burchak");
+  });
+
+  it("returns every shop for an empty query and none for nonsense", () => {
+    expect(slugs("   ")).toHaveLength(12);
+    expect(slugs("qwerty12345")).toEqual([]);
+  });
+});
+
+describe("onFloor (F8)", () => {
+  it("keeps only the shops of the chosen floor, or all of them", () => {
+    const floor2 = shops.find((s) => s.slug === "sport-pro")!.floor_id;
+    const result = onFloor(shops, floor2);
+    expect(result).toHaveLength(6);
+    expect(result.every((s) => s.floor_id === floor2)).toBe(true);
+    expect(onFloor(shops, null)).toHaveLength(12);
+  });
+});

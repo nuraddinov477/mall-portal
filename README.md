@@ -2,14 +2,13 @@
 
 <p align="center">
   Xaridorga savdo markazi ichida kerakli do'konni tez topishga, markazga esa aksiyalarni bitta joyda e'lon qilishga yordam beradigan sayt va Telegram bot.<br>
-  <sub>Versiya 0.0.0 · sayt + Telegram bot · Next.js · Supabase · Vercel</sub>
+  <sub>Versiya 0.1.0 · sayt (Telegram bot 0.2 da) · Next.js · Supabase · Vercel</sub>
 </p>
 
 <p align="center"><a href="#2-qism-dasturchilar-uchun">Dasturchilar uchun</a></p>
 
-> **Holat (2026-12-18):** research va rejalashtirish tugadi, qurish boshlandi (Stage 1).
-> Hozircha faqat ikki tilli (`/uz`, `/ru`) bo'sh sahifa bor.
-> Demo: https://mall-portal-sigma.vercel.app (Lighthouse mobile, 3 marta: LCP medianasi 1.09 s, maqsad 2.5 s dan kam).
+> **Holat (2026-12-20):** 0.1.0 tayyor: xaridor do'konni nomi yoki bo'limi bo'yicha o'zbek yoki rus tilida topadi va uni qavat xaritasida ko'radi. Ma'lumot demo: o'ylab topilgan markaz, 2 qavat, 12 do'kon.
+> Demo: https://mall-portal-sigma.vercel.app (0.1.0 `main` ga merge qilingach chiqadi).
 > Reja: [docs/STAGES.md](docs/STAGES.md).
 
 ---
@@ -22,6 +21,26 @@ Savdo markaziga kelgan odam do'kon qaysi qavatda va qayerda ekanini bilmaydi, ak
 Sinovimizda Tashkent City Mall saytining qidiruvi do'konni faqat aniq yozilgan nomi bilan topdi: boshqa alifboda ("зара") ham, xato yozilganda ham topmadi ([docs/RESEARCH.md](docs/RESEARCH.md), 1-bo'lim).
 
 Kirishdagi yoki liftdagi QR kod yengil saytni ochadi. Xaridor do'konni nomi yoki bo'limi bo'yicha o'zbek yoki rus tilida qidiradi va uni qavat xaritasida ko'radi. Do'konchilar aksiyani Telegram bot orqali yuboradi, markazning kontent-menejeri uni tasdiqlaydi.
+
+## Do'konni nomi yoki bo'limi bo'yicha toping
+
+<table><tr>
+<td><img src="docs/readme/home.png" alt="Bosh sahifa: qidiruv, banner, 6 ta bo'lim, xarita tugmasi" width="260"></td>
+<td><img src="docs/readme/search.png" alt="Ruscha &quot;обувь&quot; qidiruvi 3 ta oyoq kiyim do'konini topgan" width="260"></td>
+</tr></table>
+
+Bosh sahifada qidiruv, 6 ta bo'lim va bugungi ish vaqti telefonni surmasdan ko'rinadi. Qidiruv lotin, kirill va rus yozuvini bir xil tushunadi: "oyoq kiyim", "оёқ кийим" va "обувь" bir xil 3 ta do'konni topadi. Ro'yxatni qavat bo'yicha qisqartirsa bo'ladi.
+
+## Do'konni xaritada ko'ring
+
+<table><tr>
+<td><img src="docs/readme/shop.png" alt="Do'kon sahifasi: joyi so'z bilan va xaritada qizil belgi bilan" width="260"></td>
+<td><img src="docs/readme/map.png" alt="Qavatlar xaritasi: qavat tugmalari, bosiladigan do'konlar, kattalashtirish" width="260"></td>
+</tr></table>
+
+Do'kon sahifasida joyi so'z bilan ("2-qavat, eskalatordan chiqishda") va xaritada qizil rang hamda nuqta bilan ko'rsatiladi. Xaritada qavat almashadi, do'kon bosilsa uning sahifasi ochiladi, xarita ikki barmoq yoki tugmalar bilan kattalashadi.
+
+Tezlik (lokal production build, Lighthouse 13.9 mobil rejimi, 3 marta o'lchab mediana): bosh sahifa 96 ball va LCP 0.78 s, do'kon sahifasi 97 va 1.42 s, xarita 100 va 0.77 s. Maqsad: kamida 80 ball, LCP 2.5 s dan kam.
 
 ## Nima quriladi va qachon
 
@@ -39,14 +58,16 @@ Muddat: 2026-12-26. Talablar: [docs/PRD.md](docs/PRD.md).
 
 ## Qanday tuzilgan
 
-- **Next.js ilova** (Vercel, fra1 regioni): sayt, admin panel va Telegram bot webhook'i bitta kod bazasida.
-  - `app/[locale]/`: sahifalar, har bir til o'z manzilida (`/uz`, `/ru`)
+- **Next.js ilova** (Vercel, fra1 regioni): sayt, keyin admin panel va Telegram bot webhook'i ham shu kod bazasida.
+  - `app/[locale]/`: sahifalar, har bir til o'z manzilida (`/uz`, `/ru`): bosh sahifa, `sections/[slug]`, `shops` (qidiruv), `shops/[slug]`, `map`
+  - `components/`: sahifa qismlari (do'kon kartochkasi, qavat filtri, xarita, kattalashtirish)
+  - `lib/`: `catalog.ts` (bazadan bitta keshlangan o'qish), `search.ts` (qidiruv), `floorplan.ts` (SVG rejani o'qish)
   - `i18n/`, `messages/`: ikki tilni sozlash va tarjimalar (next-intl)
   - `proxy.ts`: `/` ni `/uz` ga yo'naltiradi
 - **Supabase** (Frankfurt): Postgres baza (RLS bilan), keyin xodimlar uchun login va rasmlar uchun Storage.
   - `supabase/migrations/`: jadvallar va RLS qoidalari; `supabase/seed.sql`: demo ma'lumot (2 qavat, 6 bo'lim, 12 do'kon)
   - `app/api/health/`: versiya, region va baza holati
-- **Qavat xaritasi**: har do'kon alohida shakl bo'lgan SVG fayllar (`public/maps/`), kattalashtirish react-zoom-pan-pinch bilan. 2 ta demo qavat bor, xarita sahifasi hali qilinmagan.
+- **Qavat xaritasi**: har do'kon alohida shakl bo'lgan SVG fayllar (`public/maps/`), kattalashtirish react-zoom-pan-pinch bilan.
 
 Batafsil: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
@@ -63,9 +84,9 @@ npm run dev
 
 Keyin brauzerda http://localhost:3000 ni oching, sayt o'zi `/uz` ga o'tadi.
 
-Testlar: `npm test`. Ular baza himoyasini (RLS) tekshiradi: migration fayllari kompyuter xotirasidagi Postgres'da (PGlite) ishga tushadi, internet va kalit kerak emas.
+Testlar: `npm test` (46 ta). Ular baza himoyasini (RLS), demo ma'lumotni, qidiruvni va qavat rejalarini tekshiradi: migration va seed kompyuter xotirasidagi Postgres'da (PGlite) ishga tushadi, internet va kalit kerak emas.
 Har pull request va `main` ga har push'da GitHub Actions (`.github/workflows/ci.yml`) lint, test va build'ni ishga tushiradi.
-Sahifalar uchun `.env` hali kerak emas. `/api/health` bazani ko'rishi uchun `.env.example` ni `.env.local` ga ko'chirib, Supabase URL va publishable key'ni yozing.
+`.env.example` ni `.env.local` ga ko'chirib, Supabase URL va publishable key'ni yozing: sahifalar build paytida ma'lumotni bazadan oladi.
 
 Demo ma'lumotni Supabase'ga yuklash (avval `--dry-run` bilan tekshiring):
 
