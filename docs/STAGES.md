@@ -45,10 +45,10 @@ Har kun oxirida shu jadval bilan solishtiramiz.
 | | Vaqt qolsa: xato yozilgan nom (F11) 1 soat, bo'limni xaritada ko'rsatish (F37) 1 soat | | |
 
 **Tayyor deb hisoblanadi (Definition of Done):**
-- [ ] F1–F17 ishlaydi va telefonda tekshirildi
-- [ ] Lighthouse 3 ta o'lchov medianasi: LCP ≤ 2.5 s, Performance ≥ 80
-- [ ] Qidiruv va filtr testlari o'tadi
-- [ ] VERSION = 0.1.0, CHANGELOG yozildi, `git tag -a v0.1.0`
+- [ ] F1–F17 ishlaydi va telefonda tekshirildi (2026-12-20: 360 px brauzer emulyatsiyasida tekshirildi, M4 24/24; haqiqiy telefonda dasturchi tekshiradi. F11 va F37 Should, 24-dekabrga)
+- [x] Lighthouse 3 ta o'lchov medianasi: LCP ≤ 2.5 s, Performance ≥ 80 (lokal build: bosh sahifa 96 / 0.78 s, do'kon 97 / 1.42 s, xarita 100 / 0.77 s; jonli saytda deploy'dan keyin)
+- [x] Qidiruv va filtr testlari o'tadi (46 test)
+- [ ] VERSION = 0.1.0, CHANGELOG yozildi, `git tag -a v0.1.0` (VERSION va CHANGELOG tayyor; tag merge'dan keyin)
 
 ## Stage 2 — Admin, bot, aksiyalar · 0.2.0
 **Maqsad:** Do'konchi aksiyani botdan yuboradi, kontent-menejer uni panelda tasdiqlaydi, xaridor saytda ko'radi (S5, S7–S11).

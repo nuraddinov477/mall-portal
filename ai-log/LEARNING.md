@@ -222,3 +222,11 @@
 - **Muqobil:** Faqat qo'lda tekshirish (PRD da shunday yozilgan; release oldidan telefonda baribir bir marta ko'riladi).
 - **Tekshiruv savoli:** Do'kon sahifasida Telegram tugmasi nega hozir ko'rinmaydi?
 - **Holat:** needs review
+
+## 2026-12-20 — Release 0.1.0: Lighthouse "lab" o'lchovi va jonli sayt farqi
+- **Faza / stage:** 4 (Stage 1.8)
+- **Qaror / vaziyat:** Lighthouse har sahifada 3 marta ishlatildi va mediana olindi (bosh sahifa 96, do'kon 97, xarita 100; LCP 0.77–1.42 s). Bu lokal production build'da, Lighthouse telefon va sekin internetni taqlid qilgan holda o'lchandi ("lab" o'lchovi). 9 ta sahifa 4 ta kenglikda (360, 768, 1280, 1920 px) yon tomonga surilmasligi tekshirildi: 36/36.
+- **Nega:** Bitta o'lchov tasodifan yaxshi yoki yomon chiqishi mumkin, mediana barqarorroq. Lab o'lchovi CDN va haqiqiy tarmoqni ko'rmaydi, shuning uchun deploy'dan keyin jonli saytni ham o'lchaymiz.
+- **Muqobil:** Faqat jonli saytni o'lchash (release'dan oldin muammoni ko'rib bo'lmaydi).
+- **Tekshiruv savoli:** Nega Lighthouse'ni bir marta emas, 3 marta ishlatib, o'rtadagi (median) natijani olamiz?
+- **Holat:** needs review

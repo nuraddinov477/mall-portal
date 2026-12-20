@@ -1,9 +1,11 @@
 ## Now
-Phase 4 (build), Stage 1 (0.1.0). Faster plan of 2026-12-20: v0.1.0 on Dec 21, v0.2.0 on Dec 22, v0.3.0 on Dec 23, Dec 24–26 "if time" features and quality, Dec 27 reserve.
-Stages 1.4–1.7 done (local commits, not pushed). Next: 1.8 tests, Lighthouse, 360 px check and release 0.1.0.
+Phase 4 (build). Stage 1 is done as 0.1.0 (local commits on feat/stage-1, not pushed yet); it goes live after push, PR and merge.
+Next: tag v0.1.0, check on a real phone, then Stage 2 on Dec 22 (needs a Telegram bot token from the developer).
 
 ## Open
-- [ ] Stage 1.8: tests, Lighthouse, 360 px check, release 0.1.0 (1.5 h)
+- [ ] Check 0.1.0 on a real phone after the merge: S1–S3 path, map zoom, call button (developer)
+- [ ] Tag v0.1.0 on main after the merge and measure Lighthouse on the live site
+- [ ] Stage 2.1–2.8 on Dec 22 (0.2.0)
 
 ## Phases
 - [ ] 4. Build: stage by stage, VERSION + CHANGELOG + git tag per stage
@@ -40,3 +42,4 @@ Stages 1.4–1.7 done (local commits, not pushed). Next: 1.8 tests, Lighthouse, 
 - [x] Stage 1.5: section pages with floor filter, search in Latin, Cyrillic and Russian (0.0.0)
 - [x] Stage 1.6: map page: floor tabs, clickable shops, zoom (0.0.0)
 - [x] Stage 1.7: shop page with its place marked on the map, call button, localized not-found page (0.0.0)
+- [x] Stage 1.8: 46 tests, Lighthouse medians 96–100, 36/36 size checks, VERSION 0.1.0, CHANGELOG (0.1.0)
