@@ -41,5 +41,19 @@
     "legendEscalator": "Eskalator",
     "legendLift": "Lift",
     "legendEntrance": "Asosiy kirish (1-qavat)"
+  },
+  "Shop": {
+    "onMap": "Xaritadagi joyi",
+    "about": "Nima sotiladi",
+    "hours": "Ish vaqti",
+    "call": "Qo'ng'iroq qilish",
+    "telegram": "Telegramda yozish",
+    "sections": "Bo'limlar",
+    "fullMap": "Hamma qavatlar xaritasi"
+  },
+  "NotFound": {
+    "title": "Sahifa topilmadi",
+    "text": "Bunday sahifa yo'q yoki o'chirilgan.",
+    "home": "Bosh sahifaga qaytish"
   }
 }

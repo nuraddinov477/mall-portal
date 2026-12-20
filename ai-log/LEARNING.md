@@ -214,3 +214,11 @@
 - **Muqobil:** Leaflet (og'irroq, xarita JS'dan keyin chiqadi) yoki SVG'ni oddiy rasm qilib qo'yish (do'konni bo'yab ham, bosib ham bo'lmaydi).
 - **Tekshiruv savoli:** Nega kattalashtirish tugmalarini xarita ustiga emas, uning tepasiga qo'ydik?
 - **Holat:** needs review
+
+## 2026-12-20 — Do'kon sahifasi va M4 ni brauzer bilan tekshirish
+- **Faza / stage:** 4 (Stage 1.7)
+- **Qaror / vaziyat:** Do'kon sahifasida tartib PRD dagidek: nomi, joyi so'z bilan, xarita (do'kon qizil rang va nuqta bilan), rasmi, nima sotiladi, ish vaqti, qo'ng'iroq tugmasi (`tel:` havola telefonning qo'ng'iroq ilovasini ochadi). M4 ("xarita har doim to'g'ri do'konni ko'rsatadi") skript bilan tekshirildi: brauzer 12 ta do'konni ikkala tilda ochdi va har safar xaritada faqat o'sha do'kon belgilanganini solishtirdi: 24/24.
+- **Nega:** 24 ta sahifani qo'lda ochish 10 daqiqa va xato qilish oson; skript 30 soniyada qiladi va keyin yana ishlatsa bo'ladi.
+- **Muqobil:** Faqat qo'lda tekshirish (PRD da shunday yozilgan; release oldidan telefonda baribir bir marta ko'riladi).
+- **Tekshiruv savoli:** Do'kon sahifasida Telegram tugmasi nega hozir ko'rinmaydi?
+- **Holat:** needs review
