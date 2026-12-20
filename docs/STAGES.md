@@ -46,9 +46,9 @@ Har kun oxirida shu jadval bilan solishtiramiz.
 
 **Tayyor deb hisoblanadi (Definition of Done):**
 - [x] F1–F17 ishlaydi va telefonda tekshirildi (2026-12-20: dasturchi telefonda PR #8 preview'ida 8 bandli ro'yxatni tekshirdi, hammasi ishladi; emulyatsiyada M4 24/24. F11 va F37 Should, 24-dekabrga)
-- [x] Lighthouse 3 ta o'lchov medianasi: LCP ≤ 2.5 s, Performance ≥ 80 (lokal build: bosh sahifa 96 / 0.78 s, do'kon 97 / 1.42 s, xarita 100 / 0.77 s; jonli saytda deploy'dan keyin)
+- [x] Lighthouse 3 ta o'lchov medianasi: LCP ≤ 2.5 s, Performance ≥ 80 (jonli sayt: bosh sahifa 97 / 1.04 s, do'kon 90 / 1.99 s, xarita 97 / 1.29 s; lokal build: 96 / 0.78 s, 97 / 1.42 s, 100 / 0.77 s)
 - [x] Qidiruv va filtr testlari o'tadi (46 test)
-- [ ] VERSION = 0.1.0, CHANGELOG yozildi, `git tag -a v0.1.0` (VERSION va CHANGELOG tayyor; tag merge'dan keyin)
+- [x] VERSION = 0.1.0, CHANGELOG yozildi, `git tag -a v0.1.0` (tag 2026-12-20, PR #8 merge commiti f3cb1ad)
 
 ## Stage 2 — Admin, bot, aksiyalar · 0.2.0
 **Maqsad:** Do'konchi aksiyani botdan yuboradi, kontent-menejer uni panelda tasdiqlaydi, xaridor saytda ko'radi (S5, S7–S11).

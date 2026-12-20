@@ -1,10 +1,8 @@
 ## Now
-Phase 4 (build). Stage 1 = 0.1.0 is built and checked on a phone (PR #8 preview); it goes live when PR #8 is merged.
-Next: merge, tag v0.1.0, live checks; then Stage 2 (needs a Telegram bot token, the Supabase secret key and a superadmin email from the developer).
+Phase 4 (build). 0.1.0 is live and tagged (v0.1.0); Stage 1 is closed.
+Next: Stage 2.1–2.4 on Dec 21 on branch feat/stage-2 (needs a superadmin email and the Supabase secret key in .env.local; the bot token only on Dec 22).
 
 ## Open
-- [ ] Merge PR #8 (Stage 1.4–1.8) so 0.1.0 goes live
-- [ ] Tag v0.1.0 on main after the merge, check /api/health and measure Lighthouse on the live site
 - [ ] Stage 2.1–2.4 on Dec 21: tables and RLS, admin login, panel, promotions on the site
 - [ ] Stage 2.5–2.8 on Dec 22 with an independent security review (0.2.0)
 
@@ -45,3 +43,4 @@ Next: merge, tag v0.1.0, live checks; then Stage 2 (needs a Telegram bot token, 
 - [x] Stage 1.7: shop page with its place marked on the map, call button, localized not-found page (0.0.0)
 - [x] Stage 1.8: 46 tests, Lighthouse medians 96–100, 36/36 size checks, VERSION 0.1.0, CHANGELOG (0.1.0)
 - [x] Phone check of 0.1.0 by the developer: search, sections, floor filter, shop page, zoom, call button, map, language switch (0.1.0)
+- [x] 0.1.0 live: PR #8 merged, tag v0.1.0, /api/health 0.1.0, live Lighthouse medians 90–97, LCP ≤ 1.99 s (0.1.0)

@@ -8,7 +8,7 @@
 <p align="center"><a href="#2-qism-dasturchilar-uchun">Dasturchilar uchun</a></p>
 
 > **Holat (2026-12-20):** 0.1.0 tayyor: xaridor do'konni nomi yoki bo'limi bo'yicha o'zbek yoki rus tilida topadi va uni qavat xaritasida ko'radi. Ma'lumot demo: o'ylab topilgan markaz, 2 qavat, 12 do'kon.
-> Demo: https://mall-portal-sigma.vercel.app (0.1.0 `main` ga merge qilingach chiqadi).
+> Demo: https://mall-portal-sigma.vercel.app (0.1.0, `v0.1.0` tag).
 > Reja: [docs/STAGES.md](docs/STAGES.md).
 
 ---
@@ -40,7 +40,7 @@ Bosh sahifada qidiruv, 6 ta bo'lim va bugungi ish vaqti telefonni surmasdan ko'r
 
 Do'kon sahifasida joyi so'z bilan ("2-qavat, eskalatordan chiqishda") va xaritada qizil rang hamda nuqta bilan ko'rsatiladi. Xaritada qavat almashadi, do'kon bosilsa uning sahifasi ochiladi, xarita ikki barmoq yoki tugmalar bilan kattalashadi.
 
-Tezlik (lokal production build, Lighthouse 13.9 mobil rejimi, 3 marta o'lchab mediana): bosh sahifa 96 ball va LCP 0.78 s, do'kon sahifasi 97 va 1.42 s, xarita 100 va 0.77 s. Maqsad: kamida 80 ball, LCP 2.5 s dan kam.
+Tezlik (jonli sayt, Lighthouse 13.9 mobil rejimi, 2026-12-20, 3 marta o'lchab mediana): bosh sahifa 97 ball va LCP 1.04 s, do'kon sahifasi 90 va 1.99 s, xarita 97 va 1.29 s. Maqsad: kamida 80 ball, LCP 2.5 s dan kam.
 
 ## Nima quriladi va qachon
 
