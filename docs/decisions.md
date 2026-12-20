@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-20 — CI on GitHub Actions: lint, test and build on every pull request and every push to main, on Node 24
+Why: Vercel deploys whatever reaches main, so the check has to run before the merge. Actions is free for this public repo, and these steps need no secrets (the build reads no Supabase data yet). Node 24 is the active LTS; Node 20 reached end of life on 2026-04-30. The same steps passed in a clean clone on Node 20, and the tests passed on Node 24.24.
+Rejected: running the tests inside the Vercel build (it blocks a bad deploy, but the result hides in Vercel logs and pull requests get no check); no CI (the rule "no deploy when tests fail" would depend on memory).
+Revisit when: pages read Supabase at build time (CI then needs the URL and publishable key as repository variables), or the Vercel project runs a Node version other than 24.
+
 ## 2026-12-20 — RLS tests run with Vitest 4 on PGlite (Postgres in memory), not against Supabase
 Why: PGlite runs the real migration files in ~3 s with no Docker, no network and no keys, so the same tests run on a laptop and in CI. The setup copies Supabase's default grants (every new table open to anon and authenticated), so the tests prove the migration closes them. Three deliberate breaks of the migration (hidden shops visible, no REVOKE, RLS off) each made tests fail. Vitest 5 needs Node 22.12+, the local machine has Node 20.20, so Vitest 4.1 is used.
 Rejected: tests against the live Supabase project (a broken policy would let the test write into the real database, and CI would need its keys); local Supabase in Docker (closest to production, but minutes per run and Docker is not set up here); Node's built-in test runner (no TypeScript on Node 20 without extra tools).

@@ -174,3 +174,11 @@
 - **Muqobil:** Haqiqiy Supabase bazasida test qilish (eng aniq, lekin qoida buzilgan bo'lsa test haqiqiy bazaga yozib qo'yadi va kalit kerak bo'ladi).
 - **Tekshiruv savoli:** Testlar hammasi yashil bo'lsa ham, nega biz migration'ni ataylab buzib, testlar qizarishini tekshirdik?
 - **Holat:** needs review
+
+## 2026-12-20 — CI: har o'zgarishni GitHub'ning o'zi tekshiradi
+- **Faza / stage:** 4 (Stage 1.2a)
+- **Qaror / vaziyat:** `.github/workflows/ci.yml` qo'shildi. Har pull request va `main` ga har push'da GitHub bo'sh kompyuterda loyihani noldan o'rnatadi (`npm ci`) va 3 ta tekshiruvni ishga tushiradi: lint (kod qoidalari), test (RLS) va build (sayt yig'iladimi). Node 24 ishlatiladi.
+- **Nega:** Vercel `main` ga nima tushsa, shuni saytga chiqaradi. CI xatoni merge'dan oldin ko'rsatadi: PR yonida yashil yoki qizil belgi chiqadi. "Mening kompyuterimda ishlaydi" muammosini ham ushlaydi, chunki GitHub'dagi kompyuterda bizning sozlamalar yo'q.
+- **Muqobil:** Testlarni Vercel build ichida ishga tushirish (yomon deploy to'xtaydi, lekin natija faqat Vercel loglarida ko'rinadi).
+- **Tekshiruv savoli:** CI qizil bo'lsa ham PR'ni merge qilish tugmasi hozir bosiladi. Nega, va buni nima to'xtatadi?
+- **Holat:** needs review

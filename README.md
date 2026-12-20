@@ -62,6 +62,7 @@ npm run dev
 Keyin brauzerda http://localhost:3000 ni oching, sayt o'zi `/uz` ga o'tadi.
 
 Testlar: `npm test`. Ular baza himoyasini (RLS) tekshiradi: migration fayllari kompyuter xotirasidagi Postgres'da (PGlite) ishga tushadi, internet va kalit kerak emas.
+Har pull request va `main` ga har push'da GitHub Actions (`.github/workflows/ci.yml`) lint, test va build'ni ishga tushiradi.
 Hozircha `.env` kerak emas, Supabase ulanganda `.env.example` to'ldiriladi.
 
 ## Deploy
