@@ -1,7 +1,21 @@
 {
+  "Site": {
+    "switchLanguage": "O'zbekcha",
+    "switchLanguageLabel": "Открыть сайт на узбекском",
+    "today": "Сегодня {hours}",
+    "home": "Главная"
+  },
   "HomePage": {
-    "title": "Торговый центр",
-    "subtitle": "Сайт готовится. Скоро здесь можно будет найти магазин.",
-    "switchLanguage": "O'zbekcha"
+    "searchLabel": "Поиск магазина",
+    "searchPlaceholder": "Магазин или товар",
+    "searchButton": "Найти",
+    "bannerTitle": "Быстро найдите нужный магазин",
+    "bannerText": "{shops, plural, one {# магазин} few {# магазина} other {# магазинов}}, {floors, plural, one {# этаж} few {# этажа} other {# этажей}}",
+    "sectionsTitle": "Разделы",
+    "shopsCount": "{count, plural, one {# магазин} few {# магазина} other {# магазинов}}",
+    "mapButton": "Карта этажей",
+    "contactsTitle": "Адрес и контакты",
+    "call": "Позвонить",
+    "telegram": "Telegram"
   }
 }

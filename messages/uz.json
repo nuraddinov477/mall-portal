@@ -1,7 +1,21 @@
 {
+  "Site": {
+    "switchLanguage": "Русский",
+    "switchLanguageLabel": "Saytni rus tilida ochish",
+    "today": "Bugun {hours}",
+    "home": "Bosh sahifa"
+  },
   "HomePage": {
-    "title": "Savdo markazi",
-    "subtitle": "Sayt tayyorlanmoqda. Tez orada shu yerda do'konni qidirish mumkin bo'ladi.",
-    "switchLanguage": "Русский"
+    "searchLabel": "Do'konni qidirish",
+    "searchPlaceholder": "Do'kon yoki mahsulot",
+    "searchButton": "Qidirish",
+    "bannerTitle": "Kerakli do'konni tez toping",
+    "bannerText": "{shops} ta do'kon, {floors} ta qavat",
+    "sectionsTitle": "Bo'limlar",
+    "shopsCount": "{count} ta do'kon",
+    "mapButton": "Qavatlar xaritasi",
+    "contactsTitle": "Manzil va aloqa",
+    "call": "Qo'ng'iroq qilish",
+    "telegram": "Telegram"
   }
 }

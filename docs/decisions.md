@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-20 — Pages are prerendered from one cached read of the whole catalog (cacheLife "hours", tag "catalog"); CI builds with the public Supabase values as repository variables
+Why: 12 shops are a few KB, so one read serves every page and filtering happens in memory; the pages stay static on the CDN (N1) and refresh in the background at most hourly, which also keeps the free Supabase project active. Stage 2 can refresh at once with revalidateTag("catalog") on save. The build now needs NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY; both reach the browser anyway, so GitHub variables (not secrets) hold them.
+Rejected: a database request per page view (slower and uses the free limits); static data only at deploy time (every admin change would need a redeploy).
+Revisit when: the catalog grows past a few hundred shops (then read per section and per shop), or admin edits must show within seconds (Stage 2, revalidateTag).
+
 ## 2026-12-20 — Faster schedule: v0.1.0 on Dec 21, v0.2.0 on Dec 22, v0.3.0 on Dec 23; Dec 24–26 for "if time" features and quality; Dec 27 reserve
 Why: Tasks 1.2a and 1.3 (4.5 planned hours) took about 25 minutes of AI time, so the developer moved every release forward (developer's decision). Supersedes "New schedule: 3 h on Dec 20 ..." from earlier today. AI's warning: the hour estimates also covered the developer's review, and Stage 2 needs tokens and logins only the developer can create (Telegram BotFather, Vercel variables) plus an independent review of auth and the bot webhook before release (AGENTS.md section 7), so one day for 18 planned hours is tight.
 Rejected: keeping the releases on Dec 22, 25 and 26 (the developer wants three days for Should and Could features and for quality).

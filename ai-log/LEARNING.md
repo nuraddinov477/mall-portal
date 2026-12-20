@@ -190,3 +190,11 @@
 - **Muqobil:** Demo do'konlarni migration'ga yozish yoki Supabase sahifasida qo'lda kiritish (tarix yo'q, qayta qurib bo'lmaydi).
 - **Tekshiruv savoli:** `seed.sql` ni ikki marta ishlatsak, nega bazada 24 ta emas, yana 12 ta do'kon bo'ladi?
 - **Holat:** needs review
+
+## 2026-12-20 — Bosh sahifa: ma'lumot build paytida o'qiladi va soatiga bir yangilanadi
+- **Faza / stage:** 4 (Stage 1.4)
+- **Qaror / vaziyat:** Butun katalog (qavatlar, bo'limlar, 12 do'kon, markaz) bitta funksiyada (`lib/catalog.ts`) o'qiladi va `"use cache"` bilan saqlanadi. Sahifa build paytida tayyor HTML bo'ladi va CDN'dan keladi; ma'lumot ko'pi bilan soatiga bir marta fonda yangilanadi. Qidiruv maydoni oddiy HTML forma: JS yuklanmasdan ham ishlaydi.
+- **Nega:** Har ochilishda bazaga borish sekinroq va bepul limitni yeydi. Tayyor sahifa sekin internetda ham tez ochiladi (2.5 s talab).
+- **Muqobil:** Har so'rovda bazadan o'qish (ma'lumot darrov yangi, lekin sekin).
+- **Tekshiruv savoli:** Admin Supabase'da do'kon nomini o'zgartirsa, u saytda darrov chiqadimi? Qachon chiqadi?
+- **Holat:** needs review
