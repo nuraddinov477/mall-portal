@@ -17,5 +17,16 @@
     "contactsTitle": "Manzil va aloqa",
     "call": "Qo'ng'iroq qilish",
     "telegram": "Telegram"
+  },
+  "Shops": {
+    "allFloors": "Hamma qavatlar",
+    "floorFilterLabel": "Qavatni tanlash",
+    "searchTitle": "Do'kon qidirish",
+    "searchLabel": "Do'kon, bo'lim yoki mahsulot nomi",
+    "loading": "Qidirilmoqda…",
+    "found": "{count} ta do'kon",
+    "notFound": "\"{query}\" bo'yicha do'kon topilmadi. Yozilishini tekshiring yoki bo'limni tanlang.",
+    "emptyFloor": "Bu qavatda bu bo'limdan do'kon yo'q.",
+    "sectionsTitle": "Bo'limlar"
   }
 }

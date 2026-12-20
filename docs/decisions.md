@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-20 — Search runs in the browser over all shops, with Uzbek Cyrillic and Russian folded to one Latin spelling; each section has its own static page
+Why: ARCHITECTURE.md flow A: the 12 shops are already in the page, so results change while typing with no request. fold() maps Cyrillic to Latin, drops o'/g' marks in every form and folds q→k, x→h, so "oyoq kiyim", "оёқ кийим" and "обувь" return the same 3 shops (tests/search.test.ts, run on the real seed). Section lists are separate prerendered pages (/uz/sections/oyoq-kiyim) instead of ?section=, because a query string would make the server render each request or flash the full list first.
+Rejected: Postgres full-text search per request (a server round trip for 12 rows, and Postgres has no Uzbek Cyrillic-Latin rules); a search library such as Fuse.js (extra KB in the page for what 40 lines do).
+Revisit when: there are hundreds of shops (send a smaller index, or search on the server), or typo tolerance is built (F11, a Should for Dec 24).
+
 ## 2026-12-20 — Pages are prerendered from one cached read of the whole catalog (cacheLife "hours", tag "catalog"); CI builds with the public Supabase values as repository variables
 Why: 12 shops are a few KB, so one read serves every page and filtering happens in memory; the pages stay static on the CDN (N1) and refresh in the background at most hourly, which also keeps the free Supabase project active. Stage 2 can refresh at once with revalidateTag("catalog") on save. The build now needs NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY; both reach the browser anyway, so GitHub variables (not secrets) hold them.
 Rejected: a database request per page view (slower and uses the free limits); static data only at deploy time (every admin change would need a redeploy).

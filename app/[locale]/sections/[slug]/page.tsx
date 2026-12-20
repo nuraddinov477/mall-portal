@@ -1,0 +1,40 @@
+import { getTranslations } from "next-intl/server";
+import { notFound } from "next/navigation";
+import { ShopList } from "@/components/ShopList";
+import { getCatalog } from "@/lib/catalog";
+import { type Locale, pick } from "@/lib/format";
+
+// One page per section, built ahead of time (F2, F8, F9).
+export async function generateStaticParams() {
+  const { categories } = await getCatalog();
+  return categories.map((c) => ({ slug: c.slug }));
+}
+
+async function load(params: PageProps<"/[locale]/sections/[slug]">["params"]) {
+  const { locale, slug } = await params;
+  const catalog = await getCatalog();
+  const category = catalog.categories.find((c) => c.slug === slug);
+  if (!category) notFound();
+  return { locale: locale as Locale, category, catalog };
+}
+
+export async function generateMetadata({ params }: PageProps<"/[locale]/sections/[slug]">) {
+  const { locale, category } = await load(params);
+  return { title: pick(locale, category.name_uz, category.name_ru) };
+}
+
+export default async function SectionPage({ params }: PageProps<"/[locale]/sections/[slug]">) {
+  const { locale, category, catalog } = await load(params);
+  const t = await getTranslations("Shops");
+  const shops = catalog.shops.filter((s) => s.category_ids.includes(category.id));
+
+  return (
+    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-4 px-4 py-4">
+      <div>
+        <h1 className="text-xl font-semibold">{pick(locale, category.name_uz, category.name_ru)}</h1>
+        <p className="text-sm text-zinc-500">{t("found", { count: shops.length })}</p>
+      </div>
+      <ShopList shops={shops} floors={catalog.floors} />
+    </main>
+  );
+}

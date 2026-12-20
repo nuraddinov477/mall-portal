@@ -1,0 +1,37 @@
+import Image from "next/image";
+import { Link } from "@/i18n/navigation";
+import type { Floor, Shop } from "@/lib/catalog";
+import { type Locale, pick } from "@/lib/format";
+
+// One row of a shop list (F8): image, name, floor and where it is.
+export function ShopCard({ shop, floor, locale }: { shop: Shop; floor?: Floor; locale: Locale }) {
+  const location = pick(locale, shop.location_uz, shop.location_ru);
+  return (
+    <Link
+      href={`/shops/${shop.slug}`}
+      className="flex items-center gap-3 rounded-2xl border border-zinc-200 bg-white p-3 shadow-sm hover:border-teal-700"
+    >
+      {shop.image_path ? (
+        <Image
+          src={shop.image_path}
+          alt=""
+          width={56}
+          height={56}
+          unoptimized
+          className="size-14 shrink-0 rounded-xl"
+        />
+      ) : (
+        <span className="size-14 shrink-0 rounded-xl bg-zinc-100" aria-hidden />
+      )}
+      <span className="min-w-0">
+        <span className="block truncate text-base font-semibold">{shop.name}</span>
+        {floor && (
+          <span className="block text-sm font-medium text-teal-800">
+            {pick(locale, floor.name_uz, floor.name_ru)}
+          </span>
+        )}
+        {location && <span className="block truncate text-sm text-zinc-500">{location}</span>}
+      </span>
+    </Link>
+  );
+}

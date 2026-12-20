@@ -17,5 +17,16 @@
     "contactsTitle": "Адрес и контакты",
     "call": "Позвонить",
     "telegram": "Telegram"
+  },
+  "Shops": {
+    "allFloors": "Все этажи",
+    "floorFilterLabel": "Выбор этажа",
+    "searchTitle": "Поиск магазина",
+    "searchLabel": "Название магазина, раздела или товара",
+    "loading": "Идёт поиск…",
+    "found": "{count, plural, one {# магазин} few {# магазина} other {# магазинов}}",
+    "notFound": "По запросу «{query}» ничего не найдено. Проверьте написание или выберите раздел.",
+    "emptyFloor": "На этом этаже нет магазинов этого раздела.",
+    "sectionsTitle": "Разделы"
   }
 }

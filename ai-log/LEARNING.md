@@ -198,3 +198,11 @@
 - **Muqobil:** Har so'rovda bazadan o'qish (ma'lumot darrov yangi, lekin sekin).
 - **Tekshiruv savoli:** Admin Supabase'da do'kon nomini o'zgartirsa, u saytda darrov chiqadimi? Qachon chiqadi?
 - **Holat:** needs review
+
+## 2026-12-20 — Qidiruv telefonning o'zida va "fold": hamma yozuvni bitta lotin shakliga keltirish
+- **Faza / stage:** 4 (Stage 1.5)
+- **Qaror / vaziyat:** Qidiruv `lib/search.ts` da, brauzerda ishlaydi. Avval matn bitta shaklga keltiriladi ("fold"): kirill harflar lotinga o'tadi (о→o, қ→k, ў→o), o' va g' belgisi tashlanadi, q→k va x→h. So'rov ham, do'kon nomi va bo'limlar ham shu yo'ldan o'tadi, keyin solishtiriladi. Bo'limlar alohida, oldindan tayyor sahifalar: `/uz/sections/oyoq-kiyim`.
+- **Nega:** 12 ta do'kon allaqachon sahifada bor, shuning uchun serverga so'rov kerak emas va natija yozish paytida chiqadi. Rus tilida yozadigan odam "кадам" yozadi, o'zbek "qadam": fold'dan keyin ikkalasi ham "kadam".
+- **Muqobil:** Bazada qidirish (har harfda serverga so'rov) yoki Fuse.js kabi kutubxona (sahifa og'irlashadi).
+- **Tekshiruv savoli:** Xaridor "ko‘ylak" ni boshqa apostrof bilan ("ko'ylak") yozsa, nega baribir topiladi?
+- **Holat:** needs review

@@ -88,7 +88,8 @@ Matnli maydonlar ikki tilda: `_uz` va `_ru` (masalan, `description_uz`). Ruschas
 app/
   [locale]/              # uz va ru sahifalar
     page.tsx             # bosh sahifa
-    shops/               # ro'yxat va qidiruv
+    sections/[slug]/     # bo'lim ro'yxati, har bo'lim uchun oldindan tayyor sahifa
+    shops/               # qidiruv (?q= brauzerda o'qiladi, sahifa statik qoladi)
     shops/[slug]/        # do'kon sahifasi
     map/                 # xarita
     promotions/          # aksiyalar
