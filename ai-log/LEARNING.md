@@ -166,3 +166,11 @@
 - **Muqobil:** Jadvallarni Supabase sahifasida qo'lda yaratish (tez, lekin tarix yo'q va qayta qurib bo'lmaydi). Himoyani faqat Next.js kodida qilish (publishable kalit brauzerda bo'lgani uchun, uni bilgan har kim bazaga to'g'ridan-to'g'ri yoza olardi).
 - **Tekshiruv savoli:** Publishable kalit hamma ko'radigan joyda turadi. Nega shunga qaramay begona odam do'kon qo'sha olmaydi?
 - **Holat:** needs review
+
+## 2026-12-20 — Qo'lda tekshiruv o'rniga avtomatik test, va testni ataylab buzib ko'rish
+- **Faza / stage:** 4 (Stage 1.2a)
+- **Qaror / vaziyat:** RLS qoidalari `tests/db/rls.test.ts` da 22 ta test bo'ldi, `npm test` bilan ishlaydi. Test har safar yangi, xotiradagi Postgres (PGlite) yaratadi, unga haqiqiy migration faylini yuklaydi va mehmon (`anon`) nomidan o'qish va yozishga urinadi. 18-dekabrdagi 19 ta tekshiruv vaqtinchalik papkada qolib, yo'qolgan edi, shuning uchun qayta yozildi. Keyin migration 3 xil usulda ataylab buzildi (yashirin do'kon ko'rinadi, REVOKE yo'q, RLS o'chiq) va har safar testlar qizarib, xatoni ushladi.
+- **Nega:** Qo'lda tekshiruv bir marta ishlaydi va yo'qoladi; test repo'da qoladi va har o'zgarishda qayta ishlaydi. Testni buzib ko'rish testning o'zini tekshiradi: hech qachon yiqilmaydigan test hech narsani himoya qilmaydi.
+- **Muqobil:** Haqiqiy Supabase bazasida test qilish (eng aniq, lekin qoida buzilgan bo'lsa test haqiqiy bazaga yozib qo'yadi va kalit kerak bo'ladi).
+- **Tekshiruv savoli:** Testlar hammasi yashil bo'lsa ham, nega biz migration'ni ataylab buzib, testlar qizarishini tekshirdik?
+- **Holat:** needs review

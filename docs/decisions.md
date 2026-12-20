@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-20 — RLS tests run with Vitest 4 on PGlite (Postgres in memory), not against Supabase
+Why: PGlite runs the real migration files in ~3 s with no Docker, no network and no keys, so the same tests run on a laptop and in CI. The setup copies Supabase's default grants (every new table open to anon and authenticated), so the tests prove the migration closes them. Three deliberate breaks of the migration (hidden shops visible, no REVOKE, RLS off) each made tests fail. Vitest 5 needs Node 22.12+, the local machine has Node 20.20, so Vitest 4.1 is used.
+Rejected: tests against the live Supabase project (a broken policy would let the test write into the real database, and CI would need its keys); local Supabase in Docker (closest to production, but minutes per run and Docker is not set up here); Node's built-in test runner (no TypeScript on Node 20 without extra tools).
+Revisit when: Stage 2 policies use auth.uid() or JWT claims that PGlite cannot imitate simply (then run local Supabase in CI), or the local Node is upgraded (then Vitest 5).
+
 ## 2026-12-20 — New schedule: 3 h on Dec 20, then 7 h a day on Dec 21–26; v0.1.0 on Dec 22, v0.2.0 on Dec 25, v0.3.0 on Dec 26
 Why: There was no work on Dec 19, so Stage 1 fell about 6 h behind the 2026-12-18 plan and its 4.5 h reserve was gone (the developer counted 5 h). The developer set the new hours and release days. 4.5 h done on Dec 18 + 3 h + 6 × 7 h = 49.5 h for 49 h of planned work, which includes 2 h added today for RLS tests and CI (task 1.2a; task 1.8 shrinks by 0.5 h because the test setup moves earlier). Supersedes "Plan capacity is 52 hours" of 2026-12-18.
 Rejected: staying at 6 h a day and dropping 0.3 now (the developer keeps 0.3 as the goal); planning work on Dec 27 (it stays a reserve for unexpected bugs only).

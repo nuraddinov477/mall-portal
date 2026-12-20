@@ -8,6 +8,7 @@ that prevents it next time. Newest first.
   e.g. 2026-12-20 — Deploy failed because .env was missing on the server → Rule: every new env var goes into .env.example in the same commit.
 -->
 
+- 2026-12-20 — The 19 PGlite RLS checks of 2026-12-18 ran from a temporary folder and were lost after a reboot, so they had to be rewritten → Rule: a check that proves something goes into the repo as a test (`npm test`) in the same step.
 - 2026-12-18 — `! npx supabase login` failed (LoginMissingTokenError): Claude Code's `!` shell is not a TTY, so interactive prompts cannot run → Rule: run interactive CLI commands (login, prompts for passwords) in the developer's own terminal, and never paste tokens or passwords into the chat (the prompt hook saves them in git-tracked `ai-log/raw/`).
 - 2026-12-18 — The prompt hook logged three subagent reports as the developer's prompts → Rule: `scripts/log_prompt.py` skips text that starts with `<agent-message` or `<task-notification`.
 - 2026-12-18 — The PageSpeed Insights API without a key returned 429 (daily quota used up) → Rule: measure with local Lighthouse (same mobile throttling: 150 ms RTT, 1.6 Mbps, CPU x4) and say which tool gave the number.

@@ -60,6 +60,8 @@ npm run dev
 ```
 
 Keyin brauzerda http://localhost:3000 ni oching, sayt o'zi `/uz` ga o'tadi.
+
+Testlar: `npm test`. Ular baza himoyasini (RLS) tekshiradi: migration fayllari kompyuter xotirasidagi Postgres'da (PGlite) ishga tushadi, internet va kalit kerak emas.
 Hozircha `.env` kerak emas, Supabase ulanganda `.env.example` to'ldiriladi.
 
 ## Deploy
