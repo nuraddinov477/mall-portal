@@ -1,10 +1,10 @@
 ## Now
-Phase 4 (build). Stage 1 is done as 0.1.0 (local commits on feat/stage-1, not pushed yet); it goes live after push, PR and merge.
-Next: tag v0.1.0, check on a real phone, then Stage 2 on Dec 22 (needs a Telegram bot token from the developer).
+Phase 4 (build). Stage 1 = 0.1.0 is built and checked on a phone (PR #8 preview); it goes live when PR #8 is merged.
+Next: merge, tag v0.1.0, live checks; then Stage 2 (needs a Telegram bot token, the Supabase secret key and a superadmin email from the developer).
 
 ## Open
-- [ ] Check 0.1.0 on a real phone after the merge: S1–S3 path, map zoom, call button (developer)
-- [ ] Tag v0.1.0 on main after the merge and measure Lighthouse on the live site
+- [ ] Merge PR #8 (Stage 1.4–1.8) so 0.1.0 goes live
+- [ ] Tag v0.1.0 on main after the merge, check /api/health and measure Lighthouse on the live site
 - [ ] Stage 2.1–2.8 on Dec 22 (0.2.0)
 
 ## Phases
@@ -43,3 +43,4 @@ Next: tag v0.1.0, check on a real phone, then Stage 2 on Dec 22 (needs a Telegra
 - [x] Stage 1.6: map page: floor tabs, clickable shops, zoom (0.0.0)
 - [x] Stage 1.7: shop page with its place marked on the map, call button, localized not-found page (0.0.0)
 - [x] Stage 1.8: 46 tests, Lighthouse medians 96–100, 36/36 size checks, VERSION 0.1.0, CHANGELOG (0.1.0)
+- [x] Phone check of 0.1.0 by the developer: search, sections, floor filter, shop page, zoom, call button, map, language switch (0.1.0)
