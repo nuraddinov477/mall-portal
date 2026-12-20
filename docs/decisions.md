@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-20 — Stage 2 starts on Dec 21 instead of Dec 22; the v0.2.0 date stays Dec 22
+Why: Stage 1 (0.1.0) was finished and phone-checked on Dec 20, a day early, which frees Dec 21. Stage 2 is the largest (18 h planned) and riskiest stage (admin login, bot webhook, independent review), so it gets two days: 2.1–2.4 on Dec 21 (no bot token needed), 2.5–2.8 and the review on Dec 22. The developer agreed ("stage 2 ni ertaga boshlaymiz roziman").
+Rejected: keeping Dec 21 free and doing all of Stage 2 on Dec 22 (one day for 18 h of work plus a security review); moving v0.2.0 to Dec 21 (no time left for the review).
+Revisit when: 2.1–2.4 are not done by the end of Dec 21; then v0.2.0 moves to Dec 23 and Stage 3 to the "if time" days.
+
 ## 2026-12-20 — The map inlines the floor SVG on the server and draws shop shapes as links on top; zoom with react-zoom-pan-pinch 4.4
 Why: RESEARCH.md 2.4 chose SVG + react-zoom-pan-pinch. The drawing arrives with the HTML (no JS needed to see it), names come from the database, and each shop is a real link, so a tap opens its page even before JS loads (F14). The library's releaseAtBounds hands a swipe back to the page at normal size, so the map does not trap scrolling on a phone; the + / − buttons sit outside the map so they never cover a shop. Tested in a mobile browser: floor switch, zoom to 1.5x, tap opens the shop page. public/maps is added to the server bundle (outputFileTracingIncludes) because pages rebuilt on Vercel read the SVG from disk.
 Rejected: Leaflet (~42 KB, no server render); an <img> of the SVG (shapes could not be coloured or clicked); CSS-only zoom buttons (no pinch inside the map).

@@ -5,7 +5,8 @@ Next: merge, tag v0.1.0, live checks; then Stage 2 (needs a Telegram bot token, 
 ## Open
 - [ ] Merge PR #8 (Stage 1.4–1.8) so 0.1.0 goes live
 - [ ] Tag v0.1.0 on main after the merge, check /api/health and measure Lighthouse on the live site
-- [ ] Stage 2.1–2.8 on Dec 22 (0.2.0)
+- [ ] Stage 2.1–2.4 on Dec 21: tables and RLS, admin login, panel, promotions on the site
+- [ ] Stage 2.5–2.8 on Dec 22 with an independent security review (0.2.0)
 
 ## Phases
 - [ ] 4. Build: stage by stage, VERSION + CHANGELOG + git tag per stage
