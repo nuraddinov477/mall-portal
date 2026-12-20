@@ -100,7 +100,9 @@ app/
     health/route.ts      # versiya, region va baza holati (har deploy'dan keyin)
 lib/                     # Supabase client, qidiruv, tarjima
 bot/                     # bot buyruqlari
-public/maps/             # floor-1.svg, floor-2.svg
+public/maps/             # floor-1.svg, floor-2.svg: har do'kon `id="shop-101"` kabi shakl, nomi bazadan keladi
+public/shops/            # demo do'kon rasmlari (bosh harflar)
 supabase/migrations/     # jadvallar va RLS qoidalari (SQL)
-tests/
+supabase/seed.sql        # demo ma'lumot: 2 qavat, 6 bo'lim, 12 do'kon (qayta ishlatsa bo'ladi)
+tests/db/                # RLS va demo ma'lumot testlari (PGlite, `npm test`)
 ```

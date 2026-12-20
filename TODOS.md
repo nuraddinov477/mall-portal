@@ -1,10 +1,9 @@
 ## Now
-Phase 4 (build), Stage 1 (0.1.0). New plan of 2026-12-20: 3 h today, 7 h a day on Dec 21–26; v0.1.0 on Dec 22, v0.2.0 on Dec 25, v0.3.0 on Dec 26 (49 of 49.5 h, reserve 0.5 h + Dec 27).
-Today: Stage 1.2a (RLS tests and CI), then Stage 1.3 (demo data, 2 SVG floors, 12 shops).
+Phase 4 (build), Stage 1 (0.1.0). Plan of 2026-12-20: 3 h today, 7 h a day on Dec 21–26; v0.1.0 on Dec 22, v0.2.0 on Dec 25, v0.3.0 on Dec 26 (reserve 0.5 h + Dec 27).
+Stage 1.2a done (31 tests, CI). Stage 1.3 files and tests done; waiting for the developer's OK to load the seed into the live database. Next: Stage 1.4, home page.
 
 ## Open
-- [ ] Stage 1.2a: RLS tests (npm test) and GitHub Actions CI: lint, test, build (2 h)
-- [ ] Stage 1.3: demo data, 2 SVG floors and 12 shops (2.5 h)
+- [ ] Stage 1.3: load the demo seed into the live database and check /api/health (0.1 h)
 - [ ] Stage 1.4: home page, F1–F5 (2.5 h)
 - [ ] Stage 1.5: shop list and search, F6–F10 (3 h)
 - [ ] Stage 1.6: map, F12–F15 (3 h)
@@ -40,3 +39,4 @@ Today: Stage 1.2a (RLS tests and CI), then Stage 1.3 (demo data, 2 SVG floors, 1
 - [x] Phase 3: Planning, with docs/ARCHITECTURE.md, docs/STAGES.md, docs/decisions.md and README (0.0.0)
 - [x] Stage 1.1: Next.js project, first deploy to Vercel, speed check: LCP 1.09 s, checked on a phone (0.0.0)
 - [x] Stage 1.2: Supabase in Frankfurt, 6 tables with read-only RLS, /api/health live in fra1 (0.0.0)
+- [x] Stage 1.2a: 22 RLS tests on PGlite (npm test), GitHub Actions CI: lint, test, build (0.0.0)

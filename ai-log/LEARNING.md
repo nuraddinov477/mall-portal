@@ -182,3 +182,11 @@
 - **Muqobil:** Testlarni Vercel build ichida ishga tushirish (yomon deploy to'xtaydi, lekin natija faqat Vercel loglarida ko'rinadi).
 - **Tekshiruv savoli:** CI qizil bo'lsa ham PR'ni merge qilish tugmasi hozir bosiladi. Nega, va buni nima to'xtatadi?
 - **Holat:** needs review
+
+## 2026-12-20 — Demo ma'lumot: migration emas, seed; xaritada faqat shakl, nom bazada
+- **Faza / stage:** 4 (Stage 1.3)
+- **Qaror / vaziyat:** 2 qavat, 6 bo'lim va 12 do'kon `supabase/seed.sql` da yozildi. Fayl qayta ishlatilsa ham dublikat bo'lmaydi ("upsert": bor bo'lsa yangilanadi, yo'q bo'lsa qo'shiladi). SVG qavat rejalarida faqat do'kon shakli (`id="shop-101"`) va bo'lma raqami bor, do'kon nomi bazadan olinadi. Test har do'konning `map_shape_id` si o'z qavatining SVG faylida borligini tekshiradi.
+- **Nega:** Migration bazaning tuzilishi (jadvallar), bir marta ishlaydi. Demo do'konlar esa kontent: ular o'zgaradi va keyin haqiqiy ma'lumot bilan almashadi. Nom SVG ichida bo'lsa, do'kon nomini o'zgartirish uchun chizmani ham tahrirlash kerak bo'lardi va ikkalasi bir-biriga zid bo'lib qolishi mumkin edi.
+- **Muqobil:** Demo do'konlarni migration'ga yozish yoki Supabase sahifasida qo'lda kiritish (tarix yo'q, qayta qurib bo'lmaydi).
+- **Tekshiruv savoli:** `seed.sql` ni ikki marta ishlatsak, nega bazada 24 ta emas, yana 12 ta do'kon bo'ladi?
+- **Holat:** needs review

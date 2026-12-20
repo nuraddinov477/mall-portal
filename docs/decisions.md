@@ -11,6 +11,16 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-20 — Demo data lives in supabase/seed.sql as re-runnable upserts; demo phones use the non-existent code +998 00, Telegram stays empty
+Why: Demo rows are content, not schema: a migration runs once and would mix them into the database history, while a seed can be fixed and loaded again (`db push --include-seed`). Upserts by unique keys make a second run change nothing (tested). Invented phones or Telegram names could belong to real people; +998 00 is not an operator code, and the Telegram question is OPEN_QUESTIONS 35.
+Rejected: a migration with demo rows (hard to remove when the mall sends real data); typing rows in the Supabase dashboard (no history, cannot be rebuilt); a TRUNCATE before inserting (would also wipe real rows added later).
+Revisit when: the mall sends its real shop list (OPEN_QUESTIONS 2); then real data is entered in the admin panel and the seed stays for local and test databases only.
+
+## 2026-12-20 — Floor SVGs hold shop shapes and unit numbers only; shop names come from the database
+Why: A shop that changes its name or moves needs only a database edit, never an SVG edit (F28: the admin picks a shape id). A test checks that every shop's map_shape_id exists in its floor's SVG and that no shape is left empty (M4). Shapes use ids like shop-101 that are unique across both floors, so both plans can sit on one page.
+Rejected: names drawn into the SVG (every rename would need a designer and could disagree with the database).
+Revisit when: the mall sends real floor plans (DWG or PDF), which will have to be traced into the same id scheme.
+
 ## 2026-12-20 — CI on GitHub Actions: lint, test and build on every pull request and every push to main, on Node 24
 Why: Vercel deploys whatever reaches main, so the check has to run before the merge. Actions is free for this public repo, and these steps need no secrets (the build reads no Supabase data yet). Node 24 is the active LTS; Node 20 reached end of life on 2026-04-30. The same steps passed in a clean clone on Node 20, and the tests passed on Node 24.24.
 Rejected: running the tests inside the Vercel build (it blocks a bad deploy, but the result hides in Vercel logs and pull requests get no check); no CI (the rule "no deploy when tests fail" would depend on memory).
