@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-20 — The map inlines the floor SVG on the server and draws shop shapes as links on top; zoom with react-zoom-pan-pinch 4.4
+Why: RESEARCH.md 2.4 chose SVG + react-zoom-pan-pinch. The drawing arrives with the HTML (no JS needed to see it), names come from the database, and each shop is a real link, so a tap opens its page even before JS loads (F14). The library's releaseAtBounds hands a swipe back to the page at normal size, so the map does not trap scrolling on a phone; the + / − buttons sit outside the map so they never cover a shop. Tested in a mobile browser: floor switch, zoom to 1.5x, tap opens the shop page. public/maps is added to the server bundle (outputFileTracingIncludes) because pages rebuilt on Vercel read the SVG from disk.
+Rejected: Leaflet (~42 KB, no server render); an <img> of the SVG (shapes could not be coloured or clicked); CSS-only zoom buttons (no pinch inside the map).
+Revisit when: the 3-person test (M1) shows zooming is awkward on a real phone (then Leaflet, as RESEARCH.md says), or real floor plans have non-rectangular shops (then parse paths, not only rects).
+
 ## 2026-12-20 — Search runs in the browser over all shops, with Uzbek Cyrillic and Russian folded to one Latin spelling; each section has its own static page
 Why: ARCHITECTURE.md flow A: the 12 shops are already in the page, so results change while typing with no request. fold() maps Cyrillic to Latin, drops o'/g' marks in every form and folds q→k, x→h, so "oyoq kiyim", "оёқ кийим" and "обувь" return the same 3 shops (tests/search.test.ts, run on the real seed). Section lists are separate prerendered pages (/uz/sections/oyoq-kiyim) instead of ?section=, because a query string would make the server render each request or flash the full list first.
 Rejected: Postgres full-text search per request (a server round trip for 12 rows, and Postgres has no Uzbek Cyrillic-Latin rules); a search library such as Fuse.js (extra KB in the page for what 40 lines do).

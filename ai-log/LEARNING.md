@@ -206,3 +206,11 @@
 - **Muqobil:** Bazada qidirish (har harfda serverga so'rov) yoki Fuse.js kabi kutubxona (sahifa og'irlashadi).
 - **Tekshiruv savoli:** Xaridor "ko‘ylak" ni boshqa apostrof bilan ("ko'ylak") yozsa, nega baribir topiladi?
 - **Holat:** needs review
+
+## 2026-12-20 — Xarita: SVG sahifaning ichida, do'kon esa havola
+- **Faza / stage:** 4 (Stage 1.6)
+- **Qaror / vaziyat:** Server qavat rejasini (`public/maps/floor-1.svg`) o'qib, HTML ichiga qo'yadi. Har do'kon joyi ustiga bazadagi nomi yozilgan, bosiladigan havola chiziladi. Kattalashtirish react-zoom-pan-pinch bilan: ikki barmoq, ikki marta bosish yoki +/− tugmalari. Oddiy o'lchamda barmoq bilan surish sahifani suradi, xarita "ushlab qolmaydi".
+- **Nega:** Xarita JS yuklanishini kutmasdan ko'rinadi va do'konni bosish oddiy havola bo'lgani uchun JS'siz ham ishlaydi. Nom bazadan kelgani uchun do'kon nomi o'zgarsa SVG tahrirlanmaydi.
+- **Muqobil:** Leaflet (og'irroq, xarita JS'dan keyin chiqadi) yoki SVG'ni oddiy rasm qilib qo'yish (do'konni bo'yab ham, bosib ham bo'lmaydi).
+- **Tekshiruv savoli:** Nega kattalashtirish tugmalarini xarita ustiga emas, uning tepasiga qo'ydik?
+- **Holat:** needs review

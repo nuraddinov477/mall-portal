@@ -1,0 +1,90 @@
+import { Link } from "@/i18n/navigation";
+import type { Floor, Shop } from "@/lib/catalog";
+import { LABEL_FONT as FONT, loadFloorPlan, type Shape, wrapLabel } from "@/lib/floorplan";
+import { type Locale, pick } from "@/lib/format";
+
+function ShopShape({ shape, shop, selected }: { shape: Shape; shop?: Shop; selected: boolean }) {
+  const cx = shape.x + shape.width / 2;
+  const cy = shape.y + shape.height / 2;
+  const box = (
+    <rect
+      x={shape.x}
+      y={shape.y}
+      width={shape.width}
+      height={shape.height}
+      rx={4}
+      fill={selected ? "#ffe4e6" : shop ? "#ffffff" : "#f4f4f5"}
+      stroke={selected ? "#e11d48" : "#a1a1aa"}
+      strokeWidth={selected ? 2.5 : 1}
+    />
+  );
+  if (!shop) return box;
+  const lines = wrapLabel(shop.name, shape.width);
+  return (
+    <Link href={`/shops/${shop.slug}`} aria-label={shop.name} className="group">
+      {box}
+      <rect
+        x={shape.x}
+        y={shape.y}
+        width={shape.width}
+        height={shape.height}
+        rx={4}
+        className="fill-teal-700/0 group-hover:fill-teal-700/10"
+      />
+      {lines.map((line, i) => (
+        <text
+          key={i}
+          x={cx}
+          y={cy + 4 + (i - (lines.length - 1) / 2) * (FONT + 2) + (selected ? 6 : 0)}
+          textAnchor="middle"
+          fontSize={FONT}
+          fontWeight={600}
+          fill={selected ? "#9f1239" : "#27272a"}
+        >
+          {line}
+        </text>
+      ))}
+      {/* The "red dot" from the mall's voice message (F13). */}
+      {selected && (
+        <g aria-hidden>
+          <circle cx={cx} cy={shape.y + 16} r={8} fill="#e11d48" stroke="#ffffff" strokeWidth={2} />
+          <circle cx={cx} cy={shape.y + 16} r={2.5} fill="#ffffff" />
+        </g>
+      )}
+    </Link>
+  );
+}
+
+// One floor: the drawing from public/maps plus a clickable shape per shop (F12-F14).
+export async function FloorPlanSvg({
+  floor,
+  shops,
+  locale,
+  selectedShopId,
+}: {
+  floor: Floor;
+  shops: Shop[];
+  locale: Locale;
+  selectedShopId?: number;
+}) {
+  const plan = await loadFloorPlan(floor.svg_path);
+  const byShape = new Map(
+    shops.filter((s) => s.floor_id === floor.id && s.map_shape_id).map((s) => [s.map_shape_id, s]),
+  );
+
+  return (
+    <svg
+      viewBox={plan.viewBox}
+      role="group"
+      aria-label={pick(locale, floor.name_uz, floor.name_ru)}
+      className="block h-auto w-full select-none"
+      fontFamily="system-ui, sans-serif"
+    >
+      <g dangerouslySetInnerHTML={{ __html: plan.markup }} />
+      {plan.shapes.map((shape) => {
+        const shop = byShape.get(shape.id);
+        return <ShopShape key={shape.id} shape={shape} shop={shop} selected={!!shop && shop.id === selectedShopId} />;
+      })}
+    </svg>
+  );
+}

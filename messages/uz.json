@@ -28,5 +28,18 @@
     "notFound": "\"{query}\" bo'yicha do'kon topilmadi. Yozilishini tekshiring yoki bo'limni tanlang.",
     "emptyFloor": "Bu qavatda bu bo'limdan do'kon yo'q.",
     "sectionsTitle": "Bo'limlar"
+  },
+  "Map": {
+    "title": "Qavatlar xaritasi",
+    "floorsLabel": "Qavatni tanlash",
+    "zoomIn": "Kattalashtirish",
+    "zoomOut": "Kichraytirish",
+    "zoomReset": "Asl o'lcham",
+    "hint": "Do'konni bosing, uning sahifasi ochiladi. Kattalashtirish uchun ikki barmoq, ikki marta bosish yoki + tugmasi.",
+    "legendTitle": "Belgilar",
+    "legendWc": "Hojatxona",
+    "legendEscalator": "Eskalator",
+    "legendLift": "Lift",
+    "legendEntrance": "Asosiy kirish (1-qavat)"
   }
 }
