@@ -8,6 +8,7 @@ that prevents it next time. Newest first.
   e.g. 2026-12-20 — Deploy failed because .env was missing on the server → Rule: every new env var goes into .env.example in the same commit.
 -->
 
+- 2026-12-20 — The PR #8 preview build failed: the Supabase variables in Vercel were set for Production only, and since 0.1.0 the build reads the catalog (the developer enabled Preview and redeployed) → Rule: every variable the build needs is set for Production and Preview in Vercel; docs/DEPLOY.md will list them.
 - 2026-12-20 — I pushed to feat/stage-1 and rewrote PR #7's title and description after the developer had already merged it, so the merged PR described work it did not contain (restored at once) → Rule: before pushing to a PR branch or editing a PR, check `gh pr view --json state`; after a merge, open a new PR.
 - 2026-12-20 — Lighthouse under WSL wrote its Chrome profiles into folders named `C:\Users\...\lighthouse.*` inside the repo (chrome-launcher picks the Windows temp path), and the next `next build` crashed reading their socket file → Rule: run Lighthouse with the working directory outside the repo, and run `git status` after any measurement.
 - 2026-12-20 — With Cache Components (Next 16) an unknown shop or section slug shows the not-found page but answers HTTP 200 (the static shell is sent before notFound() runs); the page carries `noindex` → Rule: check unknown URLs by page content, not by status code, and add a localized `not-found.tsx` to every route group.
