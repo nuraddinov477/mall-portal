@@ -13,3 +13,10 @@
 | 2026-12-20 | Claude Code / Opus 5.5 (+ Haiku 5.5 $0.0001) | 4 | 3.0 | 8.8k (+ 46.2m cache read, 447.5k cache write) / 239.3k | 17.64 | 19:40–22:39 (`/cost` wall 2h 59m, API 44m). Reja tezlashtirildi; Stage 1.2a–1.8; 0.1.0 jonli, `v0.1.0` tag |
 
 **Jami:** 28.2 soat · token: faqat 2026-12-20 ma'lum (239.3k out) · narx: $17.64 (faqat 2026-12-20; 16–18-dekabr unknown)
+
+**Limit holati (2026-12-20 22:38, Claude Code `/cost`):**
+- Sessiya oynasi: 78% ishlatilgan, 00:30 da (Toshkent) yangilanadi.
+- Haftalik limit: 55% ishlatilgan (haftaning 4-kuni), 24-dekabr 00:00 da yangilanadi. Usage credits o'chiq: limit tugasa, ish 24-dekabrgacha to'xtaydi.
+- Sarf manbai (oxirgi 24 soat): uzun sessiya, eski suhbat har so'rovda qayta yuboriladi, 77%; `AGENTS.md` har so'rovga ~5k token, 18%.
+- Xavf: qolgan 45% ga Stage 2 (21–22-dekabr) va Stage 3 (23-dekabr) sig'ishi kerak.
+- Choralar: har vazifa yangi sessiyada (`/clear`), holat `TODOS.md` da turadi; limit yetmasa birinchi `AGENTS.md` qisqartiriladi.
