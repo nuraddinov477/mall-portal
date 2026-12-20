@@ -1,15 +1,15 @@
 ## Now
-Phase 4 (build), Stage 1 (0.1.0): site, search and map. Phases 2 and 3 are done (research, README, architecture, stage plan: 47.5 of 52 hours).
-Stage 1.2 done: tables with read-only RLS in Frankfurt; live /api/health says fra1 and database ok; next: Stage 1.3, demo data, 2 SVG floors, 12 shops.
-By 2026-12-26 the goal is 0.3 (analytics), the minimum is 0.2; 2026-12-27 is only a reserve day.
+Phase 4 (build), Stage 1 (0.1.0). New plan of 2026-12-20: 3 h today, 7 h a day on Dec 21–26; v0.1.0 on Dec 22, v0.2.0 on Dec 25, v0.3.0 on Dec 26 (49 of 49.5 h, reserve 0.5 h + Dec 27).
+Today: Stage 1.2a (RLS tests and CI), then Stage 1.3 (demo data, 2 SVG floors, 12 shops).
 
 ## Open
+- [ ] Stage 1.2a: RLS tests (npm test) and GitHub Actions CI: lint, test, build (2 h)
 - [ ] Stage 1.3: demo data, 2 SVG floors and 12 shops (2.5 h)
 - [ ] Stage 1.4: home page, F1–F5 (2.5 h)
 - [ ] Stage 1.5: shop list and search, F6–F10 (3 h)
 - [ ] Stage 1.6: map, F12–F15 (3 h)
 - [ ] Stage 1.7: shop page, F16–F17 (1 h)
-- [ ] Stage 1.8: tests, Lighthouse, 360 px check, release 0.1.0 (2 h)
+- [ ] Stage 1.8: tests, Lighthouse, 360 px check, release 0.1.0 (1.5 h)
 
 ## Phases
 - [ ] 4. Build: stage by stage, VERSION + CHANGELOG + git tag per stage

@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-20 — New schedule: 3 h on Dec 20, then 7 h a day on Dec 21–26; v0.1.0 on Dec 22, v0.2.0 on Dec 25, v0.3.0 on Dec 26
+Why: There was no work on Dec 19, so Stage 1 fell about 6 h behind the 2026-12-18 plan and its 4.5 h reserve was gone (the developer counted 5 h). The developer set the new hours and release days. 4.5 h done on Dec 18 + 3 h + 6 × 7 h = 49.5 h for 49 h of planned work, which includes 2 h added today for RLS tests and CI (task 1.2a; task 1.8 shrinks by 0.5 h because the test setup moves earlier). Supersedes "Plan capacity is 52 hours" of 2026-12-18.
+Rejected: staying at 6 h a day and dropping 0.3 now (the developer keeps 0.3 as the goal); planning work on Dec 27 (it stays a reserve for unexpected bugs only).
+Revisit when: Stage 1 is more than 3 h behind this plan (then 0.3 drops and the goal becomes 0.2), or a day ends more than 0.5 h behind the day table in STAGES.md.
+
 ## 2026-12-18 — Use Supabase publishable and secret keys, not anon and service_role
 Why: Supabase deprecates the legacy anon and service_role keys in early 2027 (docs checked 2026-12-18); the new keys can be rotated one by one, and a secret key is refused when sent from a browser.
 Rejected: legacy JWT keys, as ARCHITECTURE.md first said (they would have to be replaced within weeks of the demo).
