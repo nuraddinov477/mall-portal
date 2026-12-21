@@ -5,6 +5,7 @@ Next: 2.2 admin login. Needs a superadmin email and SUPABASE_SECRET_KEY in .env.
 ## Open
 - [ ] Stage 2.2–2.4 on Dec 21: admin login, panel, promotions on the site
 - [ ] Stage 2.5–2.8 on Dec 22 with an independent security review (0.2.0)
+- [ ] 0.2.0 CHANGELOG: include the Stage 2.1 tables and RLS, live in the database since Dec 21 (no 0.1.1: nothing a user would notice)
 - [ ] Turn on branch protection for main with the CI check required (developer, GitHub settings)
 
 ## Phases
