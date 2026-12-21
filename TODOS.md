@@ -1,6 +1,6 @@
 ## Now
 Phase 4, Stage 2. 0.2.0 released and live (tag v0.2.0, webhook connected Dec 21). Next: 2.6 (shopkeeper sends a promotion) as 0.3.0 with 2.7–2.8.
-Bot checked by the developer on the live site (Dec 21, 20:48): /start, shop search, buttons, Russian and /privacy all work.
+Bot checked by the developer on the live site (Dec 21): /start, search, buttons, Russian, /privacy, /delete work. Branch `feat/stage-2-6` has 3 docs commits, not pushed.
 
 ## Open
 - [ ] 2.6: try `/delete` again as a shopkeeper (it must ask first, then remove the `tenants` row; check the row is gone and `audit_log` keeps no Telegram ID)

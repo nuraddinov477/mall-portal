@@ -13,6 +13,7 @@
 | 2026-12-20 | Claude Code / Opus 5.5 (+ Haiku 5.5 $0.0001) | 4 | 3.0 | 8.8k (+ 46.2m cache read, 447.5k cache write) / 239.3k | 17.64 | 19:40–22:39 (`/cost` wall 2h 59m, API 44m). Reja tezlashtirildi; Stage 1.2a–1.8; 0.1.0 jonli, `v0.1.0` tag |
 | 2026-12-21 | Claude Code / Opus 5.5 (+ Haiku 5.5 $0.0149) | 4 | 6.5 | 7.7k (+ 46.0m cache read, 589.0k cache write) / 306.9k | 20.10 | 12:32–19:01 (`/cost` wall 6h 30m, API 53m). GitHub Release v0.1.0; Stage 2.1 (jadvallar, RLS, jonli bazada), 2.2 (admin login), 2.3 (do'kon va markaz formalari), 2.4 (aksiyalar, cron); +1418 qator |
 | 2026-12-21 (2-sessiya) | Claude Code / Sonnet 5.5 | 4 | unknown | unknown | unknown | 19:05–19:20. Stage 2.5: bot (grammY), webhook, uz/ru, /privacy, /delete, 14 test |
+| 2026-12-21 (3-sessiya) | Claude Code / Sonnet 5.5 | 4 | 1.0 | unknown | unknown | 19:57–20:54 (raw log). 0.2.0 release: xavfsizlik tekshiruvi, PR #9, e2e foydalanuvchilarni tozalash, tag v0.2.0 va Release, webhook ulandi, bot va /delete tekshirildi |
 
 **Jami:** 34.7 soat · token: faqat 20–21-dekabr ma'lum (546.2k out) · narx: $37.74 (faqat 20–21-dekabr; 16–18-dekabr unknown)
 
