@@ -1,6 +1,6 @@
 ## Now
 Phase 4, Stage 2. 0.2.0 released and live (tag v0.2.0, webhook connected Dec 21). Next: 2.6 (shopkeeper sends a promotion) as 0.3.0 with 2.7–2.8.
-Developer: write /start to @mall_savdo_markazi_bot and check that shop names and buttons answer.
+Bot checked by the developer on the live site (Dec 21, 20:48): /start, shop search, buttons, Russian and /privacy all work.
 
 ## Open
 - [ ] 2.6: `/start <code>` invite and consent (the payload is ignored in 2.5); a legal check of the /privacy text is still open (question 32)
@@ -20,6 +20,7 @@ Developer: write /start to @mall_savdo_markazi_bot and check that shop names and
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] Bot tried on the live site: /start, search, buttons, Russian, /privacy work; `/delete` not reported (0.2.0)
 - [x] Release 0.2.0: tag v0.2.0, GitHub Release, live site checked, Telegram webhook connected (0.2.0)
 - [x] Stage 2.5: Telegram bot, webhook with secret, uz/ru, shop search, /privacy, /delete (0.2.0)
 - [x] Fork the template (0.0.0)
