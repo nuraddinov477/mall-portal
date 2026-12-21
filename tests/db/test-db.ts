@@ -9,10 +9,22 @@ const supabaseDir = fileURLToPath(new URL("../../supabase/", import.meta.url));
 // the API roles, and default grants that expose every new table to them.
 // We copy that risky default on purpose, so the tests prove that our
 // migrations close it again.
+// The auth schema is a small stand-in for Supabase Auth: a users table and
+// auth.uid(), which reads the user id from the request's JWT claims the way
+// Supabase's own function does.
 const SUPABASE_DEFAULTS = `
   create role anon nologin noinherit;
   create role authenticated nologin noinherit;
   create role service_role nologin noinherit bypassrls;
+  create schema auth;
+  create table auth.users (id uuid primary key, email text);
+  create function auth.uid() returns uuid language sql stable as $$
+    select coalesce(
+      nullif(current_setting('request.jwt.claim.sub', true), ''),
+      (nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'sub')
+    )::uuid
+  $$;
+  grant usage on schema auth to anon, authenticated, service_role;
   grant usage on schema public to anon, authenticated, service_role;
   alter default privileges in schema public
     grant all on tables to anon, authenticated, service_role;
@@ -47,6 +59,22 @@ export async function asRole<T>(
 ): Promise<T> {
   return asOwner(db, async (tx) => {
     await tx.exec(`set local role ${role}`);
+    return fn(tx);
+  });
+}
+
+// Runs fn as a signed-in user (role authenticated, JWT subject = userId),
+// inside a transaction that is always rolled back.
+export async function asUser<T>(
+  db: PGlite,
+  userId: string,
+  fn: (tx: Transaction) => Promise<T>,
+): Promise<T> {
+  return asOwner(db, async (tx) => {
+    await tx.query("select set_config('request.jwt.claims', $1, true)", [
+      JSON.stringify({ sub: userId, role: "authenticated" }),
+    ]);
+    await tx.exec("set local role authenticated");
     return fn(tx);
   });
 }
