@@ -1,10 +1,8 @@
 ## Now
-Phase 4, Stage 2. 2.1–2.5 = release 0.2.0 (PR #9, waiting for merge); 2.6–2.8 = 0.3.0 tomorrow: bot menu, shop search, 2 languages, /privacy, /delete; tests pass, but the bot is not tried with a real token yet.
-Next: developer puts TELEGRAM_BOT_TOKEN, TELEGRAM_WEBHOOK_SECRET, SITE_URL in `.env.local`; then Stage 2.6 (shopkeeper sends a promotion).
+Phase 4, Stage 2. 0.2.0 released and live (tag v0.2.0, webhook connected Dec 21). Next: 2.6 (shopkeeper sends a promotion) as 0.3.0 with 2.7–2.8.
+Developer: write /start to @mall_savdo_markazi_bot and check that shop names and buttons answer.
 
 ## Open
-- [ ] Developer: get the bot token from @BotFather; put TELEGRAM_BOT_TOKEN, TELEGRAM_WEBHOOK_SECRET (`openssl rand -hex 32`) and SITE_URL in `.env.local` and in Vercel (Production); after deploy run `node scripts/set-telegram-webhook.mjs`
-- [ ] After the first deploy: write to the bot, check that a shop name and the buttons answer (the route and `getCatalog` inside it are untested with a real token)
 - [ ] 2.6: `/start <code>` invite and consent (the payload is ignored in 2.5); a legal check of the /privacy text is still open (question 32)
 - [ ] Developer: add SUPABASE_SECRET_KEY in Vercel for Production and Preview
 - [ ] Developer: upgrade local Node to 22 or 24 (CI uses 24; supabase-js needs 22+, on Node 20 scripts need --experimental-websocket)
@@ -22,6 +20,7 @@ Next: developer puts TELEGRAM_BOT_TOKEN, TELEGRAM_WEBHOOK_SECRET, SITE_URL in `.
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] Release 0.2.0: tag v0.2.0, GitHub Release, live site checked, Telegram webhook connected (0.2.0)
 - [x] Stage 2.5: Telegram bot, webhook with secret, uz/ru, shop search, /privacy, /delete (0.2.0)
 - [x] Fork the template (0.0.0)
 - [x] Choose a project: mall-portal (0.0.0)
