@@ -11,6 +11,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createClient } from "@supabase/supabase-js";
 import { chromium } from "playwright-core";
+import { removeTestUsers } from "./cleanup.mjs";
 
 const envFile = new URL("../../.env.local", import.meta.url);
 const BASE = process.env.BASE_URL ?? "http://localhost:3100";
@@ -142,10 +143,9 @@ try {
     if (await p.screenshot({ path: file, fullPage: true }).then(() => true, () => false)) console.log(`screenshot: ${file}`);
   }
 } finally {
-  await browser.close();
-  await admin.from("shops").delete().eq("slug", SHOP.slug);
-  if (userId) await admin.auth.admin.deleteUser(userId);
-  console.log("cleanup: deleted the test shop and the test user");
+  await browser.close().catch(() => {});
+  await admin.from("shops").delete().eq("slug", SHOP.slug).then(() => {}, () => {});
+  if (!(await removeTestUsers(admin))) results.push({ name: "cleanup", ok: false });
   const passed = results.filter((r) => r.ok).length;
   console.log(`${passed}/${results.length} passed`);
   process.exitCode = passed === results.length ? 0 : 1;

@@ -11,6 +11,7 @@
 import { readFileSync } from "node:fs";
 import { createClient } from "@supabase/supabase-js";
 import { chromium } from "playwright-core";
+import { removeTestUsers } from "./cleanup.mjs";
 
 const envFile = new URL("../../.env.local", import.meta.url);
 const BASE = process.env.BASE_URL ?? "http://localhost:3100";
@@ -138,9 +139,8 @@ try {
 } catch (e) {
   check("script ran without errors", false, String(e?.message ?? e));
 } finally {
-  await browser.close();
-  for (const id of created) await admin.auth.admin.deleteUser(id);
-  console.log(`cleanup: deleted ${created.length} test users`);
+  await browser.close().catch(() => {});
+  if (!(await removeTestUsers(admin))) results.push({ name: "cleanup", ok: false });
   const failed = results.filter((r) => !r.ok).length;
   console.log(`${results.length - failed}/${results.length} passed`);
   process.exit(failed ? 1 : 0);
