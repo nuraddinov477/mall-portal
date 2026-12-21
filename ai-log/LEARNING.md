@@ -230,3 +230,19 @@
 - **Muqobil:** Faqat jonli saytni o'lchash (release'dan oldin muammoni ko'rib bo'lmaydi).
 - **Tekshiruv savoli:** Nega Lighthouse'ni bir marta emas, 3 marta ishlatib, o'rtadagi (median) natijani olamiz?
 - **Holat:** needs review
+
+## 2026-12-21 — Telefon o'rniga bir martalik taklif havolasi, kod esa xesh qilib saqlanadi
+- **Faza / stage:** 4 (Stage 2.1)
+- **Qaror / vaziyat:** Dasturchi do'konchidan telefon olmaslikni tanladi (B variant). Superadmin do'konchi uchun `t.me/<bot>?start=<kod>` havolasini yaratadi. Bazada kodning o'zi emas, SHA-256 xeshi turadi, havola 24 soatda eskiradi va bir marta ishlaydi.
+- **Nega:** Bot do'konchini baribir Telegram ID orqali taniydi, telefon faqat bir martalik ulanish uchun kerak edi. Yig'ilmagan ma'lumotni himoya qilish ham, o'chirish ham shart emas, qonundagi "telefon telekom ma'lumotimi?" degan savol ham yo'qoladi. Kod xesh qilib saqlanadi: baza sizib chiqsa ham, xeshdan havolani tiklab bo'lmaydi. Kod uzun va tasodifiy bo'lgani uchun oddiy SHA-256 yetadi; parollar uchun esa sekin xesh (bcrypt) kerak, chunki ularni taxmin qilish oson.
+- **Muqobil:** Telegram'ning "Raqamni ulashish" tugmasi (telefon saqlanadi va kontakt yuboruvchining o'ziniki ekanini tekshirish kerak).
+- **Tekshiruv savoli:** Nega parolni SHA-256 bilan saqlash yomon, taklif kodini esa yaxshi?
+- **Holat:** needs review
+
+## 2026-12-21 — Rollar bazaning o'zida: xodimlar jadvali, SECURITY DEFINER funksiya va trigger yozadigan jurnal
+- **Faza / stage:** 4 (Stage 2.1)
+- **Qaror / vaziyat:** Yangi migration'da `staff`, `tenants`, `promotions`, `audit_log` jadvallari bor. RLS qoidalari `private.is_staff()` va `private.is_superadmin()` funksiyalarini chaqiradi. O'zgarishlar jurnalini (`audit_log`) trigger yozadi: do'kon yoki aksiya o'zgarsa, kim, qachon va nima o'zgargani o'zi tushadi. Jurnalni API orqali hech kim, hatto superadmin ham o'zgartira olmaydi. 27 ta yangi test yozildi, keyin migration 6 xil usulda buzib ko'rildi va har safar testlar xatoni ushladi.
+- **Nega:** Funksiya `SECURITY DEFINER`: u jadval egasi nomidan ishlaydi. Aks holda `staff` jadvalining qoidasi rolni bilish uchun yana `staff` ni o'qirdi va bu cheksiz aylanib qolardi. Jurnalni ilova kodi emas, trigger yozadi, shuning uchun kodda uni yozish esdan chiqsa ham yoki kimdir bazaga to'g'ridan-to'g'ri kirsa ham, yozuv tushadi. Do'konchi o'chirilganda uning shaxsiy ma'lumoti jurnalda qolmasligi uchun ismi, Telegram ID si va kod xeshi jurnalga yozilmaydi.
+- **Muqobil:** Rolni faqat Next.js kodida tekshirish (bitta joyda xato qilinsa, publishable kalit bilan bazaga to'g'ridan-to'g'ri yozish mumkin bo'lardi). Jurnalni har saqlashda ilova kodidan yozish (bitta joyda unutilsa, yozuv tushmaydi).
+- **Tekshiruv savoli:** Kontent-menejer brauzer konsolidan `update staff set role = 'superadmin'` so'rovini yuborsa, nima bo'ladi va buni qaysi qator to'xtatadi?
+- **Holat:** needs review
