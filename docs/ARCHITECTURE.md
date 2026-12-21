@@ -43,7 +43,7 @@ flowchart LR
 | `shops` | Nomi, boshqa alifbodagi nomi, kalit so'zlar, tavsif, joyi so'z bilan, ish vaqti, telefon, Telegram, rasm, yashirilganmi | `floor_id` → `floors`; `map_shape_id` = SVG dagi shakl `id` si |
 | `shop_categories` | Do'kon qaysi bo'limlarda chiqadi (F9) | `shop_id`, `category_id` |
 | `promotions` | Rasm, shart, boshlanish va tugash kuni, tili, tarjimasi, holati (kutmoqda / tasdiqlandi / rad etildi / bekor qilindi), rad etish sababi | `shop_id` → `shops`; bo'sh bo'lsa, butun markaz aksiyasi (F20) |
-| `tenants` | Do'konchi: ismi, telefoni, Telegram ID, rozilik vaqti, faolmi | `shop_id` → `shops` |
+| `tenants` | Do'konchi: ismi, Telegram ID, rozilik vaqti, bir martalik taklif kodining xeshi va muddati, faolmi. Telefon saqlanmaydi | `shop_id` → `shops` |
 | `staff` | Xodim roli: superadmin yoki kontent-menejer, faolmi | `user_id` → Supabase Auth foydalanuvchisi |
 | `mall_info` | Bitta qator: ish vaqti, manzil, aloqa, banner (F36) | |
 | `qr_codes` | QR nomi ("Kirish", "Lift") | |
@@ -62,6 +62,7 @@ Matnli maydonlar ikki tilda: `_uz` va `_ru` (masalan, `description_uz`). Ruschas
 4. Tashrif tugaganda bitta analitika so'rovi `/api/track` ga yuboriladi (F31, F32).
 
 **B. Do'konchi aksiya yuboradi (0.2)**
+0. Bir marta: superadmin panelda do'konchi uchun taklif havolasi (`t.me/<bot>?start=<kod>`) yaratadi va unga o'zi yuboradi. Do'konchi havolani ochadi, "Roziman" ni bosadi va uning Telegram ID si do'konga bog'lanadi. Kod bir marta ishlaydi, 24 soatda eskiradi, bazada faqat xeshi turadi. Telefon so'ralmaydi.
 1. Do'konchi botga yozadi. Telegram xabarni `/api/bot` ga yuboradi.
 2. Server Telegram ID ni `tenants` jadvalida tekshiradi: faol bo'lmasa, rad etadi (F24).
 3. Bot rasm, shart va muddatni so'raydi. Aksiya `kutmoqda` holatida saqlanadi, rasm Storage'ga tushadi.

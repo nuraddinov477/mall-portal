@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-21 — Tenants give no phone number: the bot knows them by Telegram ID, linked once through a one-time invite link
+Why: The bot already identifies a tenant by Telegram ID (ARCHITECTURE flow B); a phone would only serve to link the account once. The TZ says phone and Telegram ID are collected "only when necessary", and RESEARCH 2.1 leaves open whether a phone number counts as telecom subscriber data that must stay in Uzbekistan; not collecting it removes that question and leaves less personal data to protect and delete. The superadmin creates a one-time link (`t.me/<bot>?start=<code>`) for a tenant and sends it to them; the database keeps only a hash of the code, and it expires after 24 hours. A Telegram ID is still personal data, so the "Roziman" consent stays (N17). Developer's choice (option B), 2026-12-21.
+Rejected: A, a phone shared with Telegram's "share contact" button and matched against a phone the admin enters (stores a phone, and the bot must check that the contact belongs to the sender); the admin typing the tenant's Telegram ID (tenants do not know it).
+Revisit when: the mall needs tenants' personal phones for another purpose, or the admin cannot send each tenant a link.
+
 ## 2026-12-20 — Stage 2 starts on Dec 21 instead of Dec 22; the v0.2.0 date stays Dec 22
 Why: Stage 1 (0.1.0) was finished and phone-checked on Dec 20, a day early, which frees Dec 21. Stage 2 is the largest (18 h planned) and riskiest stage (admin login, bot webhook, independent review), so it gets two days: 2.1–2.4 on Dec 21 (no bot token needed), 2.5–2.8 and the review on Dec 22. The developer agreed ("stage 2 ni ertaga boshlaymiz roziman").
 Rejected: keeping Dec 21 free and doing all of Stage 2 on Dec 22 (one day for 18 h of work plus a security review); moving v0.2.0 to Dec 21 (no time left for the review).
