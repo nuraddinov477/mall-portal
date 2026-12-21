@@ -104,7 +104,21 @@ export function deleteAskReply(lang: Locale): Reply {
   return { text: t.deleteAsk, rows: [[{ text: t.deleteYes, cb: `del:yes:${lang}` }, { text: t.deleteNo, cb: `del:no:${lang}` }]] };
 }
 
-export const simple = (key: "deleteNothing" | "deleted" | "deleteCancelled" | "error", lang: Locale): Reply => ({
+// Consent screen for an invite link. The code rides in the button (callback data max 64 bytes).
+export function consentReply(code: string, lang: Locale): Reply {
+  const t = texts[lang];
+  return {
+    text: esc(t.consentAsk),
+    rows: [[{ text: t.consentYes, cb: `cons:y:${code}:${lang}` }, { text: t.consentNo, cb: `cons:n:${code}:${lang}` }]],
+  };
+}
+
+export type SimpleKey =
+  | "deleteNothing" | "deleted" | "deleteCancelled" | "error" | "consentOk" | "consentRefused" | "inviteBad"
+  | "notTenant" | "promoHelp" | "promoDate" | "promoPast" | "promoFar" | "promoLong" | "promoPhotoBad"
+  | "promoLimit" | "promoSent";
+
+export const simple = (key: SimpleKey, lang: Locale): Reply => ({
   text: texts[lang][key],
   rows: [],
 });

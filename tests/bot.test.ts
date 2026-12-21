@@ -7,6 +7,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import type { Catalog } from "@/lib/catalog";
 import { createBot, type BotDeps } from "@/bot";
 import { esc, localeFromTelegram } from "@/bot/replies";
+import { parsePromo } from "@/bot/promo";
 import { isTelegramRequest } from "@/bot/secret";
 
 const catalog: Catalog = {
@@ -27,6 +28,8 @@ const catalog: Catalog = {
 type Call = { method: string; payload: Record<string, any> };
 let calls: Call[];
 let tenants: Set<number>;
+let accepted: [string, number][];
+let saved: Parameters<BotDeps["createPromotion"]>[0][];
 let deps: BotDeps;
 
 function makeBot() {
@@ -48,7 +51,7 @@ const from = (language_code: string) => ({ id: 42, is_bot: false, first_name: "x
 const message = (text: string, lang = "uz") => ({
   update_id: ++n,
   message: { message_id: n, date: 0, chat: { id: 42, type: "private" as const, first_name: "x" }, from: from(lang), text,
-    entities: text.startsWith("/") ? [{ type: "bot_command" as const, offset: 0, length: text.length }] : undefined },
+    entities: text.startsWith("/") ? [{ type: "bot_command" as const, offset: 0, length: text.split(/\s/)[0].length }] : undefined },
 });
 const click = (data: string, lang = "uz") => ({
   update_id: ++n,
@@ -61,11 +64,18 @@ const buttons = (c: Call): { url?: string; callback_data?: string }[] => c.paylo
 beforeEach(() => {
   calls = [];
   tenants = new Set();
+  accepted = [];
+  saved = [];
   deps = {
     site: "https://mall.example",
     getCatalog: async () => catalog,
     hasTenantData: async (id) => tenants.has(id),
     deleteTenantData: async (id) => (tenants.delete(id) ? 1 : 0),
+    today: () => "2026-12-21",
+    acceptInvite: async (code, id) => { accepted.push([code, id]); return code === "goodcode12"; },
+    findTenant: async (id) => (tenants.has(id) ? { id: 7, shopId: 1 } : null),
+    savePhoto: async (_f, size) => ((size ?? 0) > 5_000_000 ? null : "x.jpg"),
+    createPromotion: async (p) => { saved.push(p); return saved.length > 5 ? "limit" : "ok"; },
   };
 });
 
@@ -156,6 +166,75 @@ describe("/privacy and /delete (N17, ZRU-547)", () => {
     expect(tenants.has(42)).toBe(true);
     await bot.handleUpdate(click("del:yes:uz"));
     expect(tenants.has(42)).toBe(false);
+  });
+});
+
+describe("shopkeeper invite and consent (N17)", () => {
+  it("/start <code> asks for consent and saves nothing yet", async () => {
+    await makeBot().handleUpdate(message("/start goodcode12"));
+    expect(buttons(sent()[0]).map((b) => b.callback_data)).toEqual(["cons:y:goodcode12:uz", "cons:n:goodcode12:uz"]);
+    expect(accepted).toEqual([]);
+  });
+  it("refusing saves nothing: the database is never called", async () => {
+    await makeBot().handleUpdate(click("cons:n:goodcode12:uz"));
+    expect(accepted).toEqual([]);
+    expect(sent()[0].payload.text).toContain("saqlanmadi");
+  });
+  it("agreeing stores the consent for this Telegram user only", async () => {
+    await makeBot().handleUpdate(click("cons:y:goodcode12:uz"));
+    expect(accepted).toEqual([["goodcode12", 42]]);
+    expect(sent()[0].payload.text).toContain("/promo");
+  });
+  it("a wrong or used code is refused", async () => {
+    await makeBot().handleUpdate(click("cons:y:wrongcode99:ru"));
+    expect(sent()[0].payload.text).toContain("Код приглашения");
+  });
+  it("a plain /start still shows the menu", async () => {
+    await makeBot().handleUpdate(message("/start"));
+    expect(sent()[0].payload.text).toContain("xush kelibsiz");
+  });
+});
+
+describe("sending a promotion (F24)", () => {
+  const promoText = "/promo\nBarcha poyabzalga 20% chegirma\n31.12.2026";
+  it("only a consenting tenant may send", async () => {
+    await makeBot().handleUpdate(message(promoText));
+    expect(saved).toEqual([]);
+    expect(sent()[0].payload.text).toContain("do'kon vakillari");
+  });
+  it("saves terms, end date, language and shop as pending input", async () => {
+    tenants.add(42);
+    await makeBot().handleUpdate(message(promoText, "ru"));
+    expect(saved).toEqual([{ tenantId: 7, shopId: 1, lang: "ru", terms: "Barcha poyabzalga 20% chegirma", endsOn: "2026-12-31", imagePath: null }]);
+  });
+  it("rejects a bad or past date and saves nothing", async () => {
+    tenants.add(42);
+    const bot = makeBot();
+    await bot.handleUpdate(message("/promo\nChegirma\n32.13.2026"));
+    await bot.handleUpdate(message("/promo\nChegirma\n01.01.2026"));
+    await bot.handleUpdate(message("/promo"));
+    expect(saved).toEqual([]);
+    expect(sent()).toHaveLength(3);
+  });
+  it("a photo with a /promo caption is stored with the promotion", async () => {
+    tenants.add(42);
+    const photo = (size: number) => ({ ...message("x"), message: { ...message("x").message, text: undefined, entities: undefined,
+      caption: promoText, photo: [{ file_id: "f1", file_unique_id: "u", width: 1, height: 1, file_size: size }] } });
+    const bot = makeBot();
+    await bot.handleUpdate(photo(1000) as never);
+    expect(saved[0].imagePath).toBe("x.jpg");
+    await bot.handleUpdate(photo(9_000_000) as never);
+    expect(saved).toHaveLength(1);
+  });
+});
+
+describe("parsePromo", () => {
+  it("accepts the last line as the end date", () => {
+    expect(parsePromo("a\nb\n1.2.2027", "2026-12-21")).toEqual({ terms: "a\nb", endsOn: "2027-02-01" });
+  });
+  it("rejects more than a year ahead and too long text", () => {
+    expect(parsePromo("a\n01.01.2028", "2026-12-21")).toBe("far");
+    expect(parsePromo(`${"a".repeat(1001)}\n31.12.2026`, "2026-12-21")).toBe("long");
   });
 });
 

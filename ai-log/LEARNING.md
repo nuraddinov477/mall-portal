@@ -278,3 +278,11 @@
 - **Muqobil:** Long polling (doimiy server kerak, Vercel'da yo'q). Tilni bazada saqlash (shaxsiy ma'lumot ko'payadi).
 - **Tekshiruv savoli:** Nega maxfiy belgini tekshirmasak, begona odam botimizga zarar yetkaza oladi? Va nega bot tokenini kodga emas, `.env.local` ga qo'yamiz?
 - **Holat:** needs review
+
+## 2026-12-21 — Stateless bot: why /promo is one message (Stage 2.6)
+- **Faza / stage:** 4 / 2.6
+- **Qaror / vaziyat:** aksiya bitta xabarda: `/promo`, shart, oxirgi qatorda sana; rasm bo'lsa shu matn izohda.
+- **Nega:** Vercel funksiyasi xabarlar orasida hech narsani eslamaydi. Bosqichma-bosqich suhbat uchun holat jadvali kerak bo'lardi.
+- **Muqobil:** holat jadvali bilan dialog (qulayroq, lekin ko'proq kod).
+- **Tekshiruv savoli:** Nega "Rad etaman" bosilganda bazaga umuman murojaat qilmaymiz?
+- **status:** needs review

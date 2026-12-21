@@ -1,10 +1,11 @@
 ## Now
-Phase 4, Stage 2. 0.2.0 released and live (tag v0.2.0, webhook connected Dec 21). Next: 2.6 (shopkeeper sends a promotion) as 0.3.0 with 2.7–2.8.
+Phase 4, Stage 2. 0.2.0 released and live (tag v0.2.0, webhook connected Dec 21). 2.6 code done (consent at invite, /promo with photo, fake-Telegram tests); needs the `promotions` bucket in Supabase and a live check. Next: 2.7–2.8, then 0.3.0.
 Bot checked by the developer on the live site (Dec 21): /start, search, buttons, Russian, /privacy, /delete work. Branch `feat/stage-2-6` has 3 docs commits, not pushed.
 
 ## Open
-- [ ] 2.6: try `/delete` again as a shopkeeper (it must ask first, then remove the `tenants` row; check the row is gone and `audit_log` keeps no Telegram ID)
-- [ ] 2.6: `/start <code>` invite and consent (the payload is ignored in 2.5); a legal check of the /privacy text is still open (question 32)
+- [ ] Developer: in Supabase > Storage create a PUBLIC bucket named `promotions` (needed for promotion photos)
+- [ ] 2.6 live check: invite a test tenant, `/start <code>`, consent, `/promo` with a photo, then `/delete` (row gone, `audit_log` has no Telegram ID)
+- [ ] 2.7: the panel must create tenants with an invite code (only its SHA-256 hash is stored); until then insert the row by SQL; legal check of the /privacy and consent text is still open (question 32)
 - [ ] Developer: add SUPABASE_SECRET_KEY in Vercel for Production and Preview
 - [ ] Developer: upgrade local Node to 22 or 24 (CI uses 24; supabase-js needs 22+, on Node 20 scripts need --experimental-websocket)
 - [ ] Developer: add CRON_SECRET in Vercel (Production), a random string of 32+ characters, e.g. `openssl rand -hex 32`
@@ -21,6 +22,7 @@ Bot checked by the developer on the live site (Dec 21): /start, search, buttons,
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] Stage 2.6 code: invite + consent, /promo (text or photo), pending promotions, limit of 5 waiting; 152 tests pass (0.3.0, not released yet)
 - [x] Bot tried on the live site: /start, search, buttons, Russian, /privacy work; `/delete` answers "nothing stored" for a customer, as designed (0.2.0)
 - [x] Release 0.2.0: tag v0.2.0, GitHub Release, live site checked, Telegram webhook connected (0.2.0)
 - [x] Stage 2.5: Telegram bot, webhook with secret, uz/ru, shop search, /privacy, /delete (0.2.0)

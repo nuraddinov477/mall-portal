@@ -41,6 +41,25 @@ export const texts = {
     deleteNo: "Yo'q, qoldirish",
     deleted: "Ma'lumotingiz o'chirildi.",
     deleteCancelled: "Bekor qilindi. Hech narsa o'chirilmadi.",
+    consentAsk:
+      "Do'kon vakili sifatida aksiya yuborish uchun Telegram ID raqamingiz va rozilik vaqtingiz saqlanadi (telefon saqlanmaydi). " +
+      "Ma'lumot Frankfurtdagi serverda turadi, /delete bilan o'chirasiz. Qonun: ZRU-547. Rozimisiz?",
+    consentYes: "Roziman",
+    consentNo: "Rad etaman",
+    consentOk: "Rahmat! Endi aksiya yuborishingiz mumkin: /promo",
+    consentRefused: "Tushunarli. Hech narsa saqlanmadi.",
+    inviteBad: "Taklif kodi noto'g'ri yoki muddati o'tgan. Markaz ma'muriyatidan yangisini so'rang.",
+    notTenant: "Aksiya yuborish faqat do'kon vakillari uchun. Taklif havolasi kerak.",
+    promoHelp:
+      "Aksiya yuborish: /promo yozing, keyingi qatordan shartini, OXIRGI qatorga tugash sanasini (KK.OO.YYYY). Rasm qo'shsangiz, shu matnni rasm izohiga yozing.\n\n" +
+      "Masalan:\n/promo\nBarcha poyabzalga 20% chegirma\n31.12.2026",
+    promoDate: "Oxirgi qatorda sana KK.OO.YYYY ko'rinishida bo'lishi kerak, masalan 31.12.2026.",
+    promoPast: "Tugash sanasi o'tib ketgan.",
+    promoFar: "Muddat bir yildan oshmasligi kerak.",
+    promoLong: "Shart juda uzun (ko'pi bilan 1000 belgi).",
+    promoPhotoBad: "Rasm yuklanmadi yoki 5 MB dan katta. Boshqa rasm yuboring.",
+    promoLimit: "Tekshiruvda 5 ta aksiyangiz bor. Biri ko'rib chiqilgach yangisini yuboring.",
+    promoSent: "Aksiya qabul qilindi. Kontent-menejer tasdiqlagach saytda chiqadi.",
   },
   ru: {
     welcome: "Добро пожаловать в бот торгового центра! Напишите название магазина или выберите кнопку.",
@@ -80,6 +99,25 @@ export const texts = {
     deleteNo: "Нет, оставить",
     deleted: "Ваши данные удалены.",
     deleteCancelled: "Отменено. Ничего не удалено.",
+    consentAsk:
+      "Чтобы отправлять акции от имени магазина, сохраняются ваш Telegram ID и время согласия (телефон не сохраняется). " +
+      "Данные хранятся во Франкфурте, удалить можно командой /delete. Закон: ЗРУ-547. Согласны?",
+    consentYes: "Согласен",
+    consentNo: "Отказываюсь",
+    consentOk: "Спасибо! Теперь можно отправлять акции: /promo",
+    consentRefused: "Понятно. Ничего не сохранено.",
+    inviteBad: "Код приглашения неверен или истёк. Попросите новый у администрации центра.",
+    notTenant: "Отправлять акции могут только представители магазинов. Нужна ссылка-приглашение.",
+    promoHelp:
+      "Чтобы отправить акцию, напишите /promo, со следующей строки условия, в ПОСЛЕДНЕЙ строке дату окончания (ДД.ММ.ГГГГ). Если есть фото, напишите этот текст в подписи к фото.\n\n" +
+      "Пример:\n/promo\nСкидка 20% на всю обувь\n31.12.2026",
+    promoDate: "В последней строке нужна дата в виде ДД.ММ.ГГГГ, например 31.12.2026.",
+    promoPast: "Дата окончания уже прошла.",
+    promoFar: "Срок не должен превышать одного года.",
+    promoLong: "Условия слишком длинные (не более 1000 символов).",
+    promoPhotoBad: "Фото не загрузилось или больше 5 МБ. Отправьте другое.",
+    promoLimit: "У вас уже 5 акций на проверке. Отправьте новую, когда одну рассмотрят.",
+    promoSent: "Акция принята. Появится на сайте после подтверждения контент-менеджером.",
   },
 } satisfies Record<Locale, Record<string, string>>;
 

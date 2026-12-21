@@ -1,8 +1,9 @@
 import { Bot, InlineKeyboard, type BotConfig, type Context } from "grammy";
 import type { Catalog } from "@/lib/catalog";
 import type { Locale } from "@/lib/format";
+import { INVITE_CODE, parsePromo, type PromoError } from "./promo";
 import {
-  deleteAskReply, findPrompt, localeFromTelegram, mallReply, menu, privacyReply,
+  consentReply, deleteAskReply, findPrompt, localeFromTelegram, mallReply, menu, privacyReply,
   searchReply, shopById, simple, type Reply,
 } from "./replies";
 
@@ -14,6 +15,22 @@ export type BotDeps = {
   deleteTenantData: (telegramId: number) => Promise<number>;
   // Whether this Telegram user has a tenant row (so /delete knows if there is anything to delete).
   hasTenantData: (telegramId: number) => Promise<boolean>;
+  // Consent given: stores the Telegram ID and the consent time on the invited tenant row and
+  // burns the code. False when the code is unknown, expired or used. Never called on "Rad etaman".
+  acceptInvite: (code: string, telegramId: number) => Promise<boolean>;
+  // The tenant (with consent) behind this Telegram user, or null.
+  findTenant: (telegramId: number) => Promise<{ id: number; shopId: number } | null>;
+  // Downloads a Telegram photo into storage; returns its path, or null if too big or failed.
+  savePhoto: (fileId: string, fileSize: number | undefined) => Promise<string | null>;
+  // Saves a pending promotion; "limit" when the tenant already has too many waiting.
+  createPromotion: (p: {
+    tenantId: number; shopId: number; lang: Locale; terms: string; endsOn: string; imagePath: string | null;
+  }) => Promise<"ok" | "limit">;
+  today: () => string; // Tashkent date, "2026-12-21"
+};
+
+const PROMO_ERRORS: Record<PromoError, "promoHelp" | "promoDate" | "promoPast" | "promoFar" | "promoLong"> = {
+  empty: "promoHelp", date: "promoDate", past: "promoPast", far: "promoFar", long: "promoLong",
 };
 
 function keyboard(reply: Reply): InlineKeyboard {
@@ -36,8 +53,37 @@ export function createBot(token: string, deps: BotDeps, botInfo?: BotConfig<Cont
     ctx.reply(r.text, { parse_mode: "HTML", reply_markup: keyboard(r), link_preview_options: { is_disabled: true } });
   const langOf = (ctx: { from?: { language_code?: string } }) => localeFromTelegram(ctx.from?.language_code);
 
-  // The invite payload of /start (/start <code>) belongs to the tenant flow (Stage 2.6).
-  bot.command("start", (ctx) => send(ctx, menu(langOf(ctx), deps.site)));
+  // /start <code> is a shopkeeper invite: ask for consent first, save nothing yet.
+  bot.command("start", (ctx) =>
+    send(ctx, INVITE_CODE.test(ctx.match) ? consentReply(ctx.match, langOf(ctx)) : menu(langOf(ctx), deps.site)));
+
+  // A promotion: text from "/promo ..." or a photo whose caption starts with "/promo" (F24).
+  async function promo(
+    ctx: Parameters<typeof send>[0] & { from?: { id: number; language_code?: string } },
+    body: string,
+    photo?: { fileId: string; size?: number },
+  ) {
+    const lang = langOf(ctx);
+    if (!ctx.from) return;
+    const tenant = await deps.findTenant(ctx.from.id);
+    if (!tenant) return send(ctx, simple("notTenant", lang));
+    const parsed = parsePromo(body, deps.today());
+    if (typeof parsed === "string") return send(ctx, simple(PROMO_ERRORS[parsed], lang));
+    let imagePath: string | null = null;
+    if (photo) {
+      imagePath = await deps.savePhoto(photo.fileId, photo.size);
+      if (!imagePath) return send(ctx, simple("promoPhotoBad", lang));
+    }
+    const result = await deps.createPromotion({ tenantId: tenant.id, shopId: tenant.shopId, lang, ...parsed, imagePath });
+    return send(ctx, simple(result === "ok" ? "promoSent" : "promoLimit", lang));
+  }
+  bot.command("promo", (ctx) => promo(ctx, ctx.match));
+  bot.on("message:photo", (ctx) => {
+    const caption = ctx.message.caption ?? "";
+    if (!/^\/promo(@\w+)?(\s|$)/.test(caption)) return;
+    const best = ctx.message.photo[ctx.message.photo.length - 1];
+    return promo(ctx, caption.replace(/^\/promo(@\w+)?/, ""), { fileId: best.file_id, size: best.file_size });
+  });
   bot.command("privacy", (ctx) => send(ctx, privacyReply(langOf(ctx))));
   bot.command("delete", async (ctx) => {
     const lang = langOf(ctx);
@@ -46,7 +92,7 @@ export function createBot(token: string, deps: BotDeps, botInfo?: BotConfig<Cont
   });
 
   bot.on("callback_query:data", async (ctx) => {
-    const [action, a, b] = ctx.callbackQuery.data.split(":");
+    const [action, a, b, c] = ctx.callbackQuery.data.split(":");
     await ctx.answerCallbackQuery();
     if (action === "lang") return send(ctx, menu(asLang(a), deps.site));
     if (action === "find") return send(ctx, findPrompt(asLang(a)));
@@ -57,6 +103,14 @@ export function createBot(token: string, deps: BotDeps, botInfo?: BotConfig<Cont
       const lang = asLang(b);
       const reply = shopById(Number(a), await deps.getCatalog(), lang, deps.site);
       return send(ctx, reply ?? simple("error", lang));
+    }
+    if (action === "cons") {
+      // cons:<y|n>:<code>:<lang>. "n" saves nothing at all: no database call.
+      const lang = asLang(c);
+      if (a !== "y") return send(ctx, simple("consentRefused", lang));
+      if (!INVITE_CODE.test(b ?? "")) return send(ctx, simple("inviteBad", lang));
+      const ok = await deps.acceptInvite(b, ctx.from.id);
+      return send(ctx, simple(ok ? "consentOk" : "inviteBad", lang));
     }
     if (action === "del") {
       const lang = asLang(b);

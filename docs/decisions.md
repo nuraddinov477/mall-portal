@@ -11,6 +11,16 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-21 — Consent is asked once, at the invite link; a refusal saves nothing
+Why: the Telegram ID is personal data (ZRU-547). `tenants` already forbids a Telegram ID without `consent_at`, so "Rad etaman" makes no database call at all; "Roziman" fills both fields in one update. Asking again before each promotion would add no legal value and needs state between messages.
+Rejected: consent before every promotion (stateless bot cannot carry the text in a 64-byte button); consent inside the admin panel (the tenant is not there).
+Revisit when: the customer's lawyer wants separate consent per purpose (question 32).
+
+## 2026-12-21 — A promotion is one Telegram message: `/promo`, terms, last line = end date
+Why: Vercel functions keep no memory between messages, so a step-by-step dialog would need a new state table. One message (text, or a photo with the same caption) needs none. Start date = today (Tashkent); max 1 year; 1000 characters; photo at most 5 MB; at most 5 waiting promotions per shopkeeper until the real rate limit in 2.8.
+Rejected: multi-step dialog (extra table and cleanup); Telegram web app (more work than 2.6's 2.5 hours).
+Revisit when: shopkeepers find the format hard in the 3-person test (M1).
+
 ## 2026-12-21 — Release 0.2.0 = Stages 2.1–2.5 today; 2.6–2.8 become 0.3.0; Stage 3 becomes 0.4.0
 Why: 2.1–2.5 are finished and tested; holding them back until 2.6–2.8 are done gives no benefit and puts more changes into one risky release. The admin login was reviewed before release: sign-up is off (`enable_signup=false` in `supabase/config.jsonc`, hosted setting still to be confirmed in the dashboard), `SUPABASE_SECRET_KEY` is read only in files that import `server-only`, and there is no own rate limit yet (planned in 2.8; until then only Supabase's per-IP limit applies, and Vercel shows Supabase one shared IP).
 Rejected: one release for 2.1–2.8 on Dec 22 (a late release for finished work); releasing without the login check (the admin panel becomes public with this release).
