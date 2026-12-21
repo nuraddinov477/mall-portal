@@ -85,7 +85,7 @@
 - **Nega:** Yashirilgan tugma faqat ko'rinishni o'zgartiradi. Manzilni bilgan odam sahifani baribir ochishi yoki so'rovni o'zi yuborishi mumkin. Shuning uchun tizim har so'rovda "bu odamga mumkinmi?" deb tekshiradi.
 - **Muqobil:** Faqat tugmani yashirish. Qulaylik uchun foydali, lekin himoya o'rnini bosmaydi.
 - **Tekshiruv savoli:** Do'konchi boshqa do'kon nomidan aksiya yubormasligi uchun tekshiruv qayerda turishi kerak: bot menyusidami yoki so'rovni qabul qiladigan joydami?
-- **Holat:** needs review
+- **Holat:** understood (2026-12-21, `savol`: "so'rovni qabul qiladigan joyda, chunki menyuni chetlab o'tib, so'rovga boshqa do'kon id sini yozish mumkin" — to'g'ri; avval menyu deb o'ylaganini o'zi aytdi. AI qo'shimchasi: menyuni Telegram chizadi, lekin tugmadan qaytgan ma'lumotni va webhook so'rovining o'zini soxtalashtirish mumkin, shuning uchun webhook maxfiy sarlavhasi (secret token) ham tekshiriladi)
 
 ## 2026-12-17 — Shaxsiy ma'lumotni kam yig'ish
 - **Faza / stage:** 1 (PRD, 3-qism)
@@ -133,7 +133,7 @@
 - **Nega:** Bizning ma'lumotlarimiz (ism, telefon, Telegram ID, email) shaxsiy, lekin bu 3 turga kirmaydi. Germaniya ro'yxatda bor. Vercel funksiyalari esa standart holatda AQShda ishlaydi, AQSh esa ro'yxatda faqat shart bilan bor.
 - **Muqobil:** O'zbekistondagi server (oyiga ~293 000 so'mdan). Agar biometrik ma'lumot (masalan, yuzni tanish) qo'shilsa, shu kerak bo'ladi.
 - **Tekshiruv savoli:** Nega bot do'konchidan telefonini so'rashdan oldin "Roziman" tugmasini ko'rsatishi kerak?
-- **Holat:** needs review
+- **Holat:** understood (2026-12-21, `savol`: "telefon shaxsiy ma'lumot, yig'ish va saqlash uchun egasining roziligi kerak; bot oldin nima uchun kerakligini, qancha saqlanishini va /delete bilan o'chirish mumkinligini aytadi" — to'g'ri. AI qo'shimchasi: rozilik isbotlanadigan bo'lishi kerak (21-modda), shuning uchun tugma bosilgan vaqt `tenants` da saqlanadi; ma'lumot qayerda saqlanishidan qat'i nazar rozilik kerak. /delete buyrug'i PRD da yo'q, bu dasturchining yangi g'oyasi)
 
 ## 2026-12-18 — Xarita uchun SVG: rasm emas, matn ko'rinishidagi chizma
 - **Faza / stage:** 2 (Research)
@@ -165,7 +165,7 @@
 - **Nega:** Migration fayli repo'da turadi: bazani istalgan payt noldan bir xil qurish mumkin, o'zgarishlar tarixi git'da ko'rinadi. RLS bazaning o'zida ishlaydi, shuning uchun kodda xato bo'lsa ham begona ma'lumot chiqmaydi. Ikkinchi qulf (faqat `SELECT`) RLS qoidasida xato qilsak ham yozishga yo'l qo'ymaydi.
 - **Muqobil:** Jadvallarni Supabase sahifasida qo'lda yaratish (tez, lekin tarix yo'q va qayta qurib bo'lmaydi). Himoyani faqat Next.js kodida qilish (publishable kalit brauzerda bo'lgani uchun, uni bilgan har kim bazaga to'g'ridan-to'g'ri yoza olardi).
 - **Tekshiruv savoli:** Publishable kalit hamma ko'radigan joyda turadi. Nega shunga qaramay begona odam do'kon qo'sha olmaydi?
-- **Holat:** needs review
+- **Holat:** understood (2026-12-21, `savol`: "har jadvalda RLS bor, begona odam o'qiydi, lekin o'zgartira olmaydi; qoidalar migration faylida; yozish uchun secret key kerak, u faqat serverda" — asosan to'g'ri. Aytilmagan: ikkinchi qulf (API rollariga faqat SELECT). AI qo'shimchasi: secret key RLS'ni butunlay chetlab o'tadi, shuning uchun u bilan ishlaydigan server kodi huquqni o'zi tekshiradi; Stage 2 da admin secret key bilan emas, o'z login'i bilan yozadi va RLS uning rolini tekshiradi)
 
 ## 2026-12-20 — Qo'lda tekshiruv o'rniga avtomatik test, va testni ataylab buzib ko'rish
 - **Faza / stage:** 4 (Stage 1.2a)
@@ -181,7 +181,7 @@
 - **Nega:** Vercel `main` ga nima tushsa, shuni saytga chiqaradi. CI xatoni merge'dan oldin ko'rsatadi: PR yonida yashil yoki qizil belgi chiqadi. "Mening kompyuterimda ishlaydi" muammosini ham ushlaydi, chunki GitHub'dagi kompyuterda bizning sozlamalar yo'q.
 - **Muqobil:** Testlarni Vercel build ichida ishga tushirish (yomon deploy to'xtaydi, lekin natija faqat Vercel loglarida ko'rinadi).
 - **Tekshiruv savoli:** CI qizil bo'lsa ham PR'ni merge qilish tugmasi hozir bosiladi. Nega, va buni nima to'xtatadi?
-- **Holat:** needs review
+- **Holat:** understood (2026-12-21, `savol`: "CI faqat tekshiradi va natijani ko'rsatadi, merge'ni bloklamaydi; Settings → Branches'da main uchun qoida qo'yib, CI ni majburiy qilish kerak" — to'g'ri. AI qo'shimchasi: tanlanadigan tekshiruv nomi `check`; egasi (admin) qoidani chetlab o'tmasligi uchun "Do not allow bypassing" ham belgilanadi. 2026-12-21 holatida main himoyalanmagan)
 
 ## 2026-12-20 — Demo ma'lumot: migration emas, seed; xaritada faqat shakl, nom bazada
 - **Faza / stage:** 4 (Stage 1.3)
@@ -197,7 +197,7 @@
 - **Nega:** Har ochilishda bazaga borish sekinroq va bepul limitni yeydi. Tayyor sahifa sekin internetda ham tez ochiladi (2.5 s talab).
 - **Muqobil:** Har so'rovda bazadan o'qish (ma'lumot darrov yangi, lekin sekin).
 - **Tekshiruv savoli:** Admin Supabase'da do'kon nomini o'zgartirsa, u saytda darrov chiqadimi? Qachon chiqadi?
-- **Holat:** needs review
+- **Holat:** understood (2026-12-21, `savol`: "darrov chiqmaydi, kesh ~1 soatda yangilanadi, eskirgandan keyin birinchi odam eski nusxani ko'radi, server orqada yangisini tayyorlaydi; Stage 2 da saqlaganda revalidateTag" — to'liq to'g'ri. AI qo'shimchasi (Next 16.5 docs): `revalidateTag('catalog', 'max')` ham eskisini bir marta ko'rsatadi; Server Action ichida `updateTag('catalog')` keshni darrov o'chiradi va admin o'zgarishini shu zahoti ko'radi)
 
 ## 2026-12-20 — Qidiruv telefonning o'zida va "fold": hamma yozuvni bitta lotin shakliga keltirish
 - **Faza / stage:** 4 (Stage 1.5)
