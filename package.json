@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
-    "e2e:admin": "node --experimental-websocket tests/e2e/admin.mjs"
+    "e2e:admin": "node --experimental-websocket tests/e2e/admin.mjs",
+    "e2e:catalog": "node --experimental-websocket tests/e2e/admin-catalog.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
