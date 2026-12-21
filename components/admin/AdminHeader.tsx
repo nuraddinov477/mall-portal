@@ -1,0 +1,49 @@
+import { getLocale, getTranslations } from "next-intl/server";
+import { signOut } from "@/app/[locale]/admin/actions";
+import { LanguageSwitch } from "@/components/LanguageSwitch";
+import { Link } from "@/i18n/navigation";
+import { getStaff } from "@/lib/auth";
+
+// Top bar of the panel: who is signed in, the pages their role may open, and
+// sign out. Hiding a link is only convenience; each page checks access (N13).
+export async function AdminHeader() {
+  const staff = await getStaff();
+  if (!staff) return null;
+  const locale = await getLocale();
+  const t = await getTranslations("Admin");
+  const link = "rounded-lg px-2 py-1 text-sm font-medium text-zinc-700 hover:bg-zinc-100";
+
+  return (
+    <header className="border-b border-zinc-200 bg-white">
+      <div className="mx-auto flex w-full max-w-3xl flex-wrap items-center justify-between gap-2 px-4 py-3">
+        <div className="flex min-w-0 items-center gap-2">
+          <span className="font-semibold">{t("brand")}</span>
+          <span className="truncate text-sm text-zinc-500">{t(`roles.${staff.role}`)}</span>
+        </div>
+        <LanguageSwitch />
+      </div>
+      <nav className="mx-auto flex w-full max-w-3xl flex-wrap items-center gap-1 px-3 pb-2">
+        <Link href="/admin" className={link}>
+          {t("nav.home")}
+        </Link>
+        {staff.role === "superadmin" && (
+          <Link href="/admin/access" className={link}>
+            {t("nav.access")}
+          </Link>
+        )}
+        <Link href="/admin/password" className={link}>
+          {t("nav.password")}
+        </Link>
+        <Link href="/" className={link}>
+          {t("nav.site")}
+        </Link>
+        <form action={signOut} className="ml-auto">
+          <input type="hidden" name="locale" value={locale} />
+          <button type="submit" className={link}>
+            {t("nav.signOut")}
+          </button>
+        </form>
+      </nav>
+    </header>
+  );
+}

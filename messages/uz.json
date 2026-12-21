@@ -55,5 +55,71 @@
     "title": "Sahifa topilmadi",
     "text": "Bunday sahifa yo'q yoki o'chirilgan.",
     "home": "Bosh sahifaga qaytish"
+  },
+  "Admin": {
+    "title": "Admin panel",
+    "brand": "Admin panel",
+    "roles": {
+      "superadmin": "Superadmin",
+      "content_manager": "Kontent-menejer"
+    },
+    "nav": {
+      "home": "Bosh sahifa",
+      "access": "Kirish huquqlari",
+      "password": "Parolni o'zgartirish",
+      "signOut": "Chiqish",
+      "site": "Saytga o'tish"
+    },
+    "login": {
+      "title": "Panelga kirish",
+      "email": "Email",
+      "password": "Parol",
+      "submit": "Kirish",
+      "pending": "Tekshirilmoqda…",
+      "invalid": "Email yoki parol noto'g'ri, yoki sizda panelga kirish huquqi yo'q."
+    },
+    "home": {
+      "welcome": "Xush kelibsiz",
+      "signedInAs": "Siz {email} sifatida kirdingiz. Rolingiz: {role}.",
+      "next": "Do'konlar, markaz ma'lumoti va aksiyalar bo'limlari keyingi bosqichlarda qo'shiladi."
+    },
+    "password": {
+      "title": "Parolni o'zgartirish",
+      "mustChange": "Siz vaqtinchalik parol bilan kirdingiz. Davom etish uchun o'zingizning yangi parolingizni o'rnating.",
+      "new": "Yangi parol (kamida 12 belgi)",
+      "repeat": "Yangi parolni takrorlang",
+      "submit": "Saqlash",
+      "pending": "Saqlanmoqda…",
+      "errors": {
+        "tooShort": "Parol kamida 12 belgidan iborat bo'lishi kerak.",
+        "tooLong": "Parol juda uzun.",
+        "mismatch": "Ikkala parol bir xil emas.",
+        "samePassword": "Yangi parol eskisidan farq qilishi kerak.",
+        "failed": "Parolni saqlab bo'lmadi. Qaytadan urinib ko'ring."
+      }
+    },
+    "access": {
+      "title": "Kirish huquqlari",
+      "staffTitle": "Xodimlar",
+      "you": "siz",
+      "active": "faol",
+      "revoked": "huquqi olingan",
+      "revoke": "Huquqni olish",
+      "restore": "Qaytarish",
+      "addTitle": "Xodim qo'shish",
+      "email": "Email",
+      "role": "Rol",
+      "submit": "Qo'shish",
+      "pending": "Qo'shilmoqda…",
+      "created": "{email} qo'shildi. Vaqtinchalik parol:",
+      "createdHint": "Parolni xodimga o'zingiz ayting. U birinchi kirishda parolini o'zgartiradi. Bu parol boshqa ko'rsatilmaydi.",
+      "tenantsLater": "Do'konchilar uchun taklif havolalari bot bilan birga qo'shiladi (2.6).",
+      "errors": {
+        "invalidEmail": "Email noto'g'ri yozilgan.",
+        "invalidRole": "Rolni tanlang.",
+        "emailTaken": "Bu email bilan foydalanuvchi allaqachon bor.",
+        "failed": "Xodimni qo'shib bo'lmadi. Qaytadan urinib ko'ring."
+      }
+    }
   }
 }

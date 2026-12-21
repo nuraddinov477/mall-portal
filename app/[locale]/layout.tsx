@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
-import { getLocale } from "next-intl/server";
+import { getLocale, getMessages } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
 
@@ -16,11 +16,16 @@ export function generateStaticParams() {
 
 export default async function RootLayout({ children }: LayoutProps<"/[locale]">) {
   const locale = await getLocale();
+  // The admin texts go only to admin pages (app/[locale]/admin/layout.tsx),
+  // so the visitor pages stay as light as in 0.1.0.
+  const siteMessages = Object.fromEntries(
+    Object.entries(await getMessages()).filter(([namespace]) => namespace !== "Admin"),
+  );
 
   return (
     <html lang={locale} className="h-full antialiased">
       <body className="min-h-full flex flex-col">
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        <NextIntlClientProvider messages={siteMessages}>{children}</NextIntlClientProvider>
       </body>
     </html>
   );
