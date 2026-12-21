@@ -11,6 +11,12 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-21 — Bot: language is not stored; webhook secret is checked before the bot starts; /delete asks first
+Why: N16 says nothing is asked or kept about a customer, so the language comes from Telegram's `language_code` and from the button the customer pressed (every button carries `:uz` or `:ru`); typing a shop name after switching the language falls back to the Telegram language. The webhook secret is compared (constant time) before grammY starts, so a stranger's request cannot make us call Telegram (a wrong secret used to cost a `getMe` call). `/delete` shows a confirmation, then removes the caller's `tenants` row, and says "nothing stored" to everyone else (ZRU-547: the data subject can ask for deletion).
+Rejected: a `bot_users` table with a language column (personal data we do not need); grammY's built-in `secretToken` check (runs after `getMe`).
+Revisit when: customers complain that the language resets, or we add analytics that need a customer id (then ask consent).
+
+
 ## 2026-12-21 — A promotion shows on the site only from its start day (developer confirmed); the whole-mall promotion form comes in Stage 2.7
 Why: The developer: a shopper must not see a promotion that has not started and go to the shop for nothing. This closes the ASSUMPTION made in Stage 2.4. F20's form belongs with the other promotion screens of 2.7 (approve, reject, translate).
 Rejected: showing upcoming promotions marked "starts on ..." (more text for the shopper, and the risk above).

@@ -8,6 +8,7 @@ that prevents it next time. Newest first.
   e.g. 2026-12-20 — Deploy failed because .env was missing on the server → Rule: every new env var goes into .env.example in the same commit.
 -->
 
+- 2026-12-21 — A webhook with the wrong secret still made grammY call Telegram (`getMe`) because it starts the bot before checking the secret → Rule: check the secret ourselves first, before any outgoing call or database read.
 - 2026-12-21 — After `updateTag` / `revalidateTag(tag, { expire: 0 })` the first request to a cached page still got the old page (`next start`, measured: new page from the second request, ~0.5 s later) → Rule: never test "the site changed" with one request; poll for a few seconds, and when a first visitor must see the change (the cron), open the page yourself in `after()`.
 - 2026-12-21 — `next start` answers a missing shop with the not-found page and status 200, while Vercel sends 404 (same in v0.1.0) → Rule: in local checks, tell pages apart by their title, not by the status code.
 - 2026-12-21 — Browser checks matched two "Saqlash" buttons: Next.js 16 keeps the previous page in the DOM, hidden, for a quick "back" → Rule: in browser tests use `:visible` selectors, and after a save wait for the button to come back before typing (React resets the form then).

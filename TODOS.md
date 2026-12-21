@@ -1,15 +1,18 @@
 ## Now
-Phase 4, Stage 2. 2.1–2.4 done and pushed on `feat/stage-2` (not deployed): admin login, shop and mall forms, promotions page, daily cron; all browser checks pass locally.
-Next (Dec 22, new session): the developer adds CRON_SECRET and SUPABASE_SECRET_KEY in Vercel; then Stage 2.5 (bot).
+Phase 4, Stage 2. 2.1–2.5 done on `feat/stage-2` (not deployed): bot menu, shop search, 2 languages, /privacy, /delete; tests pass, but the bot is not tried with a real token yet.
+Next: developer puts TELEGRAM_BOT_TOKEN, TELEGRAM_WEBHOOK_SECRET, SITE_URL in `.env.local`; then Stage 2.6 (shopkeeper sends a promotion).
 
 ## Open
+- [ ] Developer: get the bot token from @BotFather; put TELEGRAM_BOT_TOKEN, TELEGRAM_WEBHOOK_SECRET (`openssl rand -hex 32`) and SITE_URL in `.env.local` and in Vercel (Production); after deploy run `node scripts/set-telegram-webhook.mjs`
+- [ ] After the first deploy: write to the bot, check that a shop name and the buttons answer (the route and `getCatalog` inside it are untested with a real token)
+- [ ] 2.6: `/start <code>` invite and consent (the payload is ignored in 2.5); a legal check of the /privacy text is still open (question 32)
 - [ ] Developer: add SUPABASE_SECRET_KEY in Vercel for Production and Preview
 - [ ] Developer: upgrade local Node to 22 or 24 (CI uses 24; supabase-js needs 22+, on Node 20 scripts need --experimental-websocket)
 - [ ] Developer: add CRON_SECRET in Vercel (Production), a random string of 32+ characters, e.g. `openssl rand -hex 32`
 - [ ] After the first deploy of 0.2: check that a saved shop and an ended promotion change the live site (measured only on `next start` so far)
 - [ ] 2.7: form for whole-mall promotions (F20), agreed with the developer; until then promotions come only from the database
 - [ ] 2.8: our own rate limit for the admin login (Supabase sees every login as coming from one Vercel IP)
-- [ ] Stage 2.5–2.8 on Dec 22 with an independent security review (0.2.0)
+- [ ] Stage 2.6–2.8 with an independent security review (0.2.0)
 - [ ] 0.2.0 CHANGELOG: include the Stage 2.1 tables and RLS (live in the database since Dec 21; no 0.1.1), and 2.2–2.4: admin login, shop and mall forms, promotions page, daily cron
 - [ ] Turn on branch protection for main with the CI check required (developer, GitHub settings)
 
@@ -19,6 +22,7 @@ Next (Dec 22, new session): the developer adds CRON_SECRET and SUPABASE_SECRET_K
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] Stage 2.5: Telegram bot, webhook with secret, uz/ru, shop search, /privacy, /delete (0.2.0, not released yet)
 - [x] Fork the template (0.0.0)
 - [x] Choose a project: mall-portal (0.0.0)
 - [x] Phase 1: first brainstorm discussion (0.0.0)

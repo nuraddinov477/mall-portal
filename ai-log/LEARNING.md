@@ -270,3 +270,11 @@
 - **Muqobil:** Har soatlik cron (Hobby rejada mumkin emas). Keshni qisqartirish (har tashrifda bazaga ko'proq so'rov). Supabase'ning o'z cron'i (Vercel keshini tozalay olmaydi).
 - **Tekshiruv savoli:** Cron bir kun ishlamay qolsa (Vercel qayta urinmaydi), tugagan aksiya saytda qancha turadi va nega abadiy qolmaydi?
 - **Holat:** needs review
+
+## 2026-12-21 — Telegram bot: webhook, secret token, saqlanmaydigan til
+- **Faza / stage:** 4 (Stage 2.5)
+- **Qaror / vaziyat:** Bot grammY bilan, Telegram xabarlarni `/api/bot` ga yuboradi (webhook). Telegram har so'rovga maxfiy belgi qo'shadi, biz uni bot ishga tushishidan oldin tekshiramiz. Xaridorning tili saqlanmaydi: Telegram tili yoki bosilgan tugma. `/privacy` va `/delete` (ZRU-547) bor.
+- **Nega:** Webhook manzili ochiq, begona odam unga soxta xabar yuborishi mumkin; maxfiy belgisiz bot "kim yubordi" deb bilmaydi. Xaridor haqida hech narsa saqlamasak, o'chiradigan narsa ham, qonun bo'yicha javobgarlik ham kam bo'ladi.
+- **Muqobil:** Long polling (doimiy server kerak, Vercel'da yo'q). Tilni bazada saqlash (shaxsiy ma'lumot ko'payadi).
+- **Tekshiruv savoli:** Nega maxfiy belgini tekshirmasak, begona odam botimizga zarar yetkaza oladi? Va nega bot tokenini kodga emas, `.env.local` ga qo'yamiz?
+- **Holat:** needs review
