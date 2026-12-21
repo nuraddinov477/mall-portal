@@ -1,16 +1,42 @@
-import type { InputHTMLAttributes } from "react";
+import type { InputHTMLAttributes, ReactNode, TextareaHTMLAttributes } from "react";
 
-// A labelled input, so screen readers and the browser's password manager
-// know what each field is (N9).
-export function Field({ label, ...input }: { label: string } & InputHTMLAttributes<HTMLInputElement>) {
+const INPUT =
+  "rounded-xl border border-zinc-300 bg-white px-3 py-3 text-base text-zinc-900 focus:border-teal-700 focus:outline-none aria-invalid:border-red-500";
+
+// A label with its control and, if the server refused the value, the reason
+// under it, so screen readers and password managers know each field (N9).
+function Labelled({ label, error, children }: { label: string; error?: string; children: ReactNode }) {
   return (
     <label className="flex flex-col gap-1 text-sm font-medium text-zinc-700">
       {label}
-      <input
-        {...input}
-        className="rounded-xl border border-zinc-300 bg-white px-3 py-3 text-base text-zinc-900 focus:border-teal-700 focus:outline-none"
-      />
+      {children}
+      {error && <span className="text-sm font-normal text-red-700">{error}</span>}
     </label>
+  );
+}
+
+export function Field({ label, error, ...input }: { label: string; error?: string } & InputHTMLAttributes<HTMLInputElement>) {
+  return (
+    <Labelled label={label} error={error}>
+      <input {...input} aria-invalid={error ? true : undefined} className={INPUT} />
+    </Labelled>
+  );
+}
+
+export function TextArea({ label, error, ...input }: { label: string; error?: string } & TextareaHTMLAttributes<HTMLTextAreaElement>) {
+  return (
+    <Labelled label={label} error={error}>
+      <textarea rows={3} {...input} aria-invalid={error ? true : undefined} className={INPUT} />
+    </Labelled>
+  );
+}
+
+export function Saved({ show, message }: { show: boolean; message: string }) {
+  if (!show) return null;
+  return (
+    <p role="status" className="rounded-xl border border-teal-300 bg-teal-50 p-3 text-sm text-teal-900">
+      {message}
+    </p>
   );
 }
 
