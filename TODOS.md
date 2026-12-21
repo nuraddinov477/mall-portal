@@ -1,9 +1,9 @@
 ## Now
-Phase 4 (build). 0.1.0 is live and tagged (v0.1.0); Stage 1 is closed. The docs commits on feat/stage-2 wait for the Stage 2 PR (developer's choice).
-Next: Stage 2.1–2.4 on Dec 21 in a fresh session (/clear; weekly limit 55% used, resets Dec 24). Needs a superadmin email and the Supabase secret key in .env.local; the bot token only on Dec 22.
+Phase 4, Stage 2. 2.1 is done: staff, tenants, promotions and audit_log with role-based RLS are in the live database since Dec 21 (migration 20261221111224); the site still runs 0.1.0 and works.
+Next: 2.2 admin login. Needs a superadmin email and SUPABASE_SECRET_KEY in .env.local (the developer types the key in the file, not in the chat).
 
 ## Open
-- [ ] Stage 2.1–2.4 on Dec 21: tables and RLS, admin login, panel, promotions on the site
+- [ ] Stage 2.2–2.4 on Dec 21: admin login, panel, promotions on the site
 - [ ] Stage 2.5–2.8 on Dec 22 with an independent security review (0.2.0)
 - [ ] Turn on branch protection for main with the CI check required (developer, GitHub settings)
 
@@ -45,3 +45,5 @@ Next: Stage 2.1–2.4 on Dec 21 in a fresh session (/clear; weekly limit 55% use
 - [x] Stage 1.8: 46 tests, Lighthouse medians 96–100, 36/36 size checks, VERSION 0.1.0, CHANGELOG (0.1.0)
 - [x] Phone check of 0.1.0 by the developer: search, sections, floor filter, shop page, zoom, call button, map, language switch (0.1.0)
 - [x] 0.1.0 live: PR #8 merged, tag v0.1.0, /api/health 0.1.0, live Lighthouse medians 90–97, LCP ≤ 1.99 s (0.1.0)
+- [x] GitHub Release for v0.1.0 (0.1.0)
+- [x] Stage 2.1: staff, tenants (no phone), promotions, audit_log; role-based RLS; 27 role tests, 73 in all; live database migrated, site checked before and after (0.1.0)
