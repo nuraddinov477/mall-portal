@@ -7,7 +7,7 @@ Next: the developer adds CRON_SECRET and SUPABASE_SECRET_KEY in Vercel; then Sta
 - [ ] Developer: upgrade local Node to 22 or 24 (CI uses 24; supabase-js needs 22+, on Node 20 scripts need --experimental-websocket)
 - [ ] Developer: add CRON_SECRET in Vercel (Production), a random string of 32+ characters, e.g. `openssl rand -hex 32`
 - [ ] After the first deploy of 0.2: check that a saved shop and an ended promotion change the live site (measured only on `next start` so far)
-- [ ] 2.7: the panel needs a form for whole-mall promotions (F20); until then promotions come only from the database
+- [ ] 2.7: form for whole-mall promotions (F20), agreed with the developer; until then promotions come only from the database
 - [ ] 2.8: our own rate limit for the admin login (Supabase sees every login as coming from one Vercel IP)
 - [ ] Stage 2.5–2.8 on Dec 22 with an independent security review (0.2.0)
 - [ ] 0.2.0 CHANGELOG: include the Stage 2.1 tables and RLS, live in the database since Dec 21 (no 0.1.1: nothing a user would notice)

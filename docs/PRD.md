@@ -166,7 +166,7 @@ Qisqarsa, TZ dan chetga chiqish sifatida `decisions.md` ga yoziladi.
 ### Aksiyalar
 | ID | Talab | Muhimlik | Qanday tekshiramiz |
 |---|---|---|---|
-| F18 | Alohida bo'lim: har aksiyada rasm, muddat, shart va qaysi do'konniki ekani bor. **ASSUMPTION:** boshlanish kuni kelmagan aksiya hali ko'rinmaydi | Must | Har demo aksiyada to'rttasi ham ko'rinadi |
+| F18 | Alohida bo'lim: har aksiyada rasm, muddat, shart va qaysi do'konniki ekani bor. Boshlanish kuni kelmagan aksiya hali ko'rinmaydi (dasturchi qarori, 2026-12-21: xaridor boshlanmagan aksiya uchun do'konga borib qolmasin) | Must | Har demo aksiyada to'rttasi ham ko'rinadi |
 | F19 | Muddati o'tgan aksiya o'zi yo'qoladi. **ASSUMPTION:** oxirgi kun ham amal qiladi | Must | M5: ertasi kuni saytda ham, botda ham yo'q |
 | F20 | Butun markazning aksiyasi ham bo'ladi (savol 4), uni kontent-menejer qo'shadi | Should | |
 

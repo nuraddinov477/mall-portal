@@ -62,7 +62,7 @@ Har kun oxirida shu jadval bilan solishtiramiz.
 | 2.4 | Saytda aksiyalar bo'limi va muddati o'tganini olib tashlaydigan kunlik cron | F18, F19 | 1.5 |
 | 2.5 | Bot: webhook va maxfiy belgi, 2 til, xaridor menyusi | F21–F23 | 2.5 |
 | 2.6 | Bot: do'konchi aksiya yuboradi (rozilik, rasm, shart, muddat) | F24, N17 | 2.5 |
-| 2.7 | Panel: aksiyani tasdiqlash, rad etish, tarjima. O'zgarishlar jurnali | F29, F30 | 2 |
+| 2.7 | Panel: aksiyani tasdiqlash, rad etish, tarjima, butun markaz aksiyasini qo'shish. O'zgarishlar jurnali | F20, F29, F30 | 2 |
 | 2.8 | So'rovlarni cheklash, testlar (huquqlar, RLS), release | N14, N15 | 1.5 |
 | | Vaqt qolsa: 2FA (N18) 1 soat, tasdiq yoki rad haqida xabar (F25) 0.5 soat, aksiyani bekor qilish (F35) 1 soat, markaz aksiyasi (F20) 0.5 soat | | |
 

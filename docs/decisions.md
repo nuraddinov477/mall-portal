@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-21 — A promotion shows on the site only from its start day (developer confirmed); the whole-mall promotion form comes in Stage 2.7
+Why: The developer: a shopper must not see a promotion that has not started and go to the shop for nothing. This closes the ASSUMPTION made in Stage 2.4. F20's form belongs with the other promotion screens of 2.7 (approve, reject, translate).
+Rejected: showing upcoming promotions marked "starts on ..." (more text for the shopper, and the risk above).
+Revisit when: the stakeholder asks to announce promotions before they start.
+
 ## 2026-12-21 — Promotions leave the site through a daily Vercel cron at 19:00 UTC that expires the cache tag and then opens the pages itself
 Why: F19 needs an ended promotion gone "the next day". The database already hides ended ones (RLS), but pages come from a cache that lives an hour. Hobby allows one cron a day, run anywhere in the hour (19:00–19:59 UTC = 00:00–00:59 Tashkent). Measured locally: after an expiry the first request still gets the old page, so the cron opens the 4 promotion pages in `after()` and visitors get the new one (9/9 checks, twice).
 Rejected: an hourly cron (Hobby allows daily only); a short cache life for promotions (more database reads for every visit); a Supabase pg_cron job (it cannot clear Vercel's cache).
