@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-21 — Release 0.2.0 = Stages 2.1–2.5 today; 2.6–2.8 become 0.3.0; Stage 3 becomes 0.4.0
+Why: 2.1–2.5 are finished and tested; holding them back until 2.6–2.8 are done gives no benefit and puts more changes into one risky release. The admin login was reviewed before release: sign-up is off (`enable_signup=false` in `supabase/config.jsonc`, hosted setting still to be confirmed in the dashboard), `SUPABASE_SECRET_KEY` is read only in files that import `server-only`, and there is no own rate limit yet (planned in 2.8; until then only Supabase's per-IP limit applies, and Vercel shows Supabase one shared IP).
+Rejected: one release for 2.1–2.8 on Dec 22 (a late release for finished work); releasing without the login check (the admin panel becomes public with this release).
+Revisit when: 2.8 is done (own rate limit for the login) or the hosted Auth settings turn out to differ from the config file.
+
 ## 2026-12-21 — Bot: language is not stored; webhook secret is checked before the bot starts; /delete asks first
 Why: N16 says nothing is asked or kept about a customer, so the language comes from Telegram's `language_code` and from the button the customer pressed (every button carries `:uz` or `:ru`); typing a shop name after switching the language falls back to the Telegram language. The webhook secret is compared (constant time) before grammY starts, so a stranger's request cannot make us call Telegram (a wrong secret used to cost a `getMe` call). `/delete` shows a confirmation, then removes the caller's `tenants` row, and says "nothing stored" to everyone else (ZRU-547: the data subject can ask for deletion).
 Rejected: a `bot_users` table with a language column (personal data we do not need); grammY's built-in `secretToken` check (runs after `getMe`).

@@ -1,5 +1,5 @@
 ## Now
-Phase 4, Stage 2. 2.1–2.5 done on `feat/stage-2` (not deployed): bot menu, shop search, 2 languages, /privacy, /delete; tests pass, but the bot is not tried with a real token yet.
+Phase 4, Stage 2. 2.1–2.5 = release 0.2.0 (PR #9, waiting for merge); 2.6–2.8 = 0.3.0 tomorrow: bot menu, shop search, 2 languages, /privacy, /delete; tests pass, but the bot is not tried with a real token yet.
 Next: developer puts TELEGRAM_BOT_TOKEN, TELEGRAM_WEBHOOK_SECRET, SITE_URL in `.env.local`; then Stage 2.6 (shopkeeper sends a promotion).
 
 ## Open
@@ -12,8 +12,8 @@ Next: developer puts TELEGRAM_BOT_TOKEN, TELEGRAM_WEBHOOK_SECRET, SITE_URL in `.
 - [ ] After the first deploy of 0.2: check that a saved shop and an ended promotion change the live site (measured only on `next start` so far)
 - [ ] 2.7: form for whole-mall promotions (F20), agreed with the developer; until then promotions come only from the database
 - [ ] 2.8: our own rate limit for the admin login (Supabase sees every login as coming from one Vercel IP)
-- [ ] Stage 2.6–2.8 with an independent security review (0.2.0)
-- [ ] 0.2.0 CHANGELOG: include the Stage 2.1 tables and RLS (live in the database since Dec 21; no 0.1.1), and 2.2–2.4: admin login, shop and mall forms, promotions page, daily cron
+- [ ] Stage 2.6–2.8 with an independent security review (0.3.0)
+- [ ] Developer: confirm in the Supabase dashboard (Auth) that sign-ups are off and see the sign-in rate limit
 - [ ] Turn on branch protection for main with the CI check required (developer, GitHub settings)
 
 ## Phases
@@ -22,7 +22,7 @@ Next: developer puts TELEGRAM_BOT_TOKEN, TELEGRAM_WEBHOOK_SECRET, SITE_URL in `.
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
-- [x] Stage 2.5: Telegram bot, webhook with secret, uz/ru, shop search, /privacy, /delete (0.2.0, not released yet)
+- [x] Stage 2.5: Telegram bot, webhook with secret, uz/ru, shop search, /privacy, /delete (0.2.0)
 - [x] Fork the template (0.0.0)
 - [x] Choose a project: mall-portal (0.0.0)
 - [x] Phase 1: first brainstorm discussion (0.0.0)
