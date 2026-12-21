@@ -16,7 +16,8 @@
     "mapButton": "Qavatlar xaritasi",
     "contactsTitle": "Manzil va aloqa",
     "call": "Qo'ng'iroq qilish",
-    "telegram": "Telegram"
+    "telegram": "Telegram",
+    "promotionsLink": "Aksiyalar ({count} ta)"
   },
   "Shops": {
     "allFloors": "Hamma qavatlar",
@@ -130,7 +131,7 @@
       "taken": "Bu band, boshqasini tanlang.",
       "failed": "Saqlab bo'lmadi. Qaytadan urinib ko'ring."
     },
-    "saved": "Saqlandi. Saytda keyingi ochilishda ko'rinadi.",
+    "saved": "Saqlandi. Saytda bir necha soniyada ko'rinadi.",
     "save": "Saqlash",
     "saving": "Saqlanmoqda…",
     "shops": {
@@ -172,5 +173,11 @@
       "addressRu": "Manzil (ruscha)",
       "bannerLater": "Banner rasmini yuklash keyinroq qo'shiladi."
     }
+  },
+  "Promotions": {
+    "title": "Aksiyalar",
+    "empty": "Hozircha aksiya yo'q.",
+    "wholeMall": "{name} — butun markaz",
+    "dates": "Muddati: {dates}"
   }
 }
