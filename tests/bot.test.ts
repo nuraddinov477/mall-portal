@@ -28,6 +28,7 @@ const catalog: Catalog = {
 type Call = { method: string; payload: Record<string, any> };
 let calls: Call[];
 let tenants: Set<number>;
+let allowed: boolean;
 let accepted: [string, number][];
 let saved: Parameters<BotDeps["createPromotion"]>[0][];
 let deps: BotDeps;
@@ -65,12 +66,14 @@ beforeEach(() => {
   calls = [];
   tenants = new Set();
   accepted = [];
+  allowed = true;
   saved = [];
   deps = {
     site: "https://mall.example",
     getCatalog: async () => catalog,
     hasTenantData: async (id) => tenants.has(id),
     deleteTenantData: async (id) => (tenants.delete(id) ? 1 : 0),
+    allow: async () => allowed,
     today: () => "2026-12-21",
     acceptInvite: async (code, id) => { accepted.push([code, id]); return code === "goodcode12"; },
     findTenant: async (id) => (tenants.has(id) ? { id: 7, shopId: 1 } : null),
@@ -225,6 +228,19 @@ describe("sending a promotion (F24)", () => {
     expect(saved[0].imagePath).toBe("x.jpg");
     await bot.handleUpdate(photo(9_000_000) as never);
     expect(saved).toHaveLength(1);
+  });
+});
+
+describe("rate limit (N14)", () => {
+  it("drops updates of a user who is over the limit, without any reply or save", async () => {
+    allowed = false;
+    tenants.add(42);
+    const bot = makeBot();
+    await bot.handleUpdate(message("/promo\nChegirma\n31.12.2026"));
+    await bot.handleUpdate(click("cons:y:goodcode12:uz"));
+    expect(calls).toEqual([]);
+    expect(saved).toEqual([]);
+    expect(accepted).toEqual([]);
   });
 });
 

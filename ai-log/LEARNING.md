@@ -286,3 +286,19 @@
 - **Muqobil:** holat jadvali bilan dialog (qulayroq, lekin ko'proq kod).
 - **Tekshiruv savoli:** Nega "Rad etaman" bosilganda bazaga umuman murojaat qilmaymiz?
 - **status:** needs review
+
+## 2026-12-22 — Rate limit on serverless: why the counter lives in Postgres (Stage 2.8)
+- **Faza / stage:** 4 / 2.8
+- **Qaror / vaziyat:** kirish va bot uchun so'rovlar soni bazadagi jadvalda sanaladi (`rate_limit_hit`).
+- **Nega:** Vercel funksiyalari xotirani bo'lishmaydi: har nusxaning o'z hisobi bo'lardi va limit ishlamasdi.
+- **Muqobil:** Redis (Upstash): tezroq, lekin yangi servis va kalit kerak.
+- **Tekshiruv savoli:** Hisoblagich buzilsa nega so'rovni o'tkazib yuboramiz, to'sib qo'ymaymiz?
+- **status:** needs review
+
+## 2026-12-22 — "Hozir ochiq" belgisi nega brauzerda hisoblanadi
+- **Faza / stage:** 4 / 2.7
+- **Qaror / vaziyat:** `OpenBadge` brauzer soatidan Toshkent vaqtini hisoblaydi.
+- **Nega:** sahifa bir soatga keshlanadi; serverda yozilgan "ochiq" yarim kun xato bo'lardi.
+- **Muqobil:** har so'rovda serverda hisoblash (kesh o'chadi).
+- **Tekshiruv savoli:** Kesh nima va u bu yerda nimani buzardi?
+- **status:** needs review

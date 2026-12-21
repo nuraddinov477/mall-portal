@@ -17,6 +17,22 @@ Source: <who asked>, <date> (<their words or the reason>)
 Then: git tag -a vX.Y.Z -m "Short description" && git push --tags
 -->
 
+## 2026-12-22 — Shopkeepers send promotions, staff review them, rate limits (0.3.0)
+Source: developer, 2026-12-21/22 ("2.7 ni qil keyin 2.8"; open/closed badge and bot web app button added on request)
+
+### Added
+- Bot: shopkeeper invite (`/start <code>`) with consent first; a refusal saves nothing (N17, ZRU-547).
+- Bot: `/promo` sends a promotion as one message (terms, last line = end date), with an optional photo stored in the public `promotions` bucket (F24).
+- Bot: "open the site" web app button in the menu.
+- Panel: promotions page to approve or reject (reason), add the other language, and add whole-mall promotions (F20, F29).
+- Panel: change log page (F30) and shopkeeper invites with a one-time link, plus removing a shopkeeper with their data (F27, N17).
+- "Open now / Closed" badge for the mall and every shop, worked out in Tashkent time in the browser (F2).
+- 5 demo promotions with pictures (`scripts/seed-demo-promotions.mjs`).
+- Our own rate limit in Postgres (`rate_limit_hit`): 10 admin logins per email and 40 per IP per 15 minutes, 30 bot messages per user per minute (N14).
+
+### Changed
+- The panel home and access pages no longer say "invites come later".
+
 ## 2026-12-21 — Admin panel, promotions on the site and the Telegram bot menu (0.2.0)
 Source: developer, 2026-12-21 ("bugungi ishni mainga chiqaramiz, 2.6–2.8 ertaga alohida release")
 

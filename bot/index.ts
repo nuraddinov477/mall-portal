@@ -26,6 +26,7 @@ export type BotDeps = {
   createPromotion: (p: {
     tenantId: number; shopId: number; lang: Locale; terms: string; endsOn: string; imagePath: string | null;
   }) => Promise<"ok" | "limit">;
+  allow: (telegramId: number) => Promise<boolean>; // rate limit (N14)
   today: () => string; // Tashkent date, "2026-12-21"
 };
 
@@ -39,6 +40,7 @@ function keyboard(reply: Reply): InlineKeyboard {
     if (i > 0) kb.row();
     for (const b of row) {
       if ("url" in b) kb.url(b.text, b.url);
+      else if ("web" in b) kb.webApp(b.text, b.web);
       else kb.text(b.text, b.cb);
     }
   });
@@ -52,6 +54,12 @@ export function createBot(token: string, deps: BotDeps, botInfo?: BotConfig<Cont
   const send = (ctx: { reply: (t: string, o: object) => Promise<unknown> }, r: Reply) =>
     ctx.reply(r.text, { parse_mode: "HTML", reply_markup: keyboard(r), link_preview_options: { is_disabled: true } });
   const langOf = (ctx: { from?: { language_code?: string } }) => localeFromTelegram(ctx.from?.language_code);
+
+  // N14: more than 30 updates a minute from one Telegram user are dropped silently.
+  bot.use(async (ctx, next) => {
+    if (ctx.from && !(await deps.allow(ctx.from.id))) return;
+    await next();
+  });
 
   // /start <code> is a shopkeeper invite: ask for consent first, save nothing yet.
   bot.command("start", (ctx) =>

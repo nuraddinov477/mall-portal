@@ -11,6 +11,16 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-22 — Rate limit counted in Postgres (fixed windows), fail-open
+Why: Vercel functions share no memory, so an in-memory counter would reset per instance; Supabase's own login limit sees one Vercel IP. One table and one function (`rate_limit_hit`, service_role only) need no new service. If the counter fails the request goes through and is logged, so a broken counter cannot lock out the admin or shopkeepers.
+Rejected: Upstash Redis (new account and secret for 2 limits); in-memory Map (useless on serverless).
+Revisit when: real abuse is seen, or the extra database call per message becomes too slow.
+
+## 2026-12-22 — "Open now" is computed in the browser
+Why: site pages are cached for an hour, so a server-rendered label would be wrong half the time. A small client component reads the clock in Tashkent time and renders nothing on the server.
+Rejected: server rendering per request (kills the cache).
+Revisit when: hours differ by weekday (question 34).
+
 ## 2026-12-21 — Consent is asked once, at the invite link; a refusal saves nothing
 Why: the Telegram ID is personal data (ZRU-547). `tenants` already forbids a Telegram ID without `consent_at`, so "Rad etaman" makes no database call at all; "Roziman" fills both fields in one update. Asking again before each promotion would add no legal value and needs state between messages.
 Rejected: consent before every promotion (stateless bot cannot carry the text in a 64-byte button); consent inside the admin panel (the tenant is not there).

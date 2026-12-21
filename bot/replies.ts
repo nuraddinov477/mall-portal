@@ -6,7 +6,7 @@ import { texts } from "./texts";
 // What a reply is: HTML text plus optional inline buttons. Plain data, so tests
 // can check replies without Telegram. Buttons are either a link (url) or a
 // callback (cb, at most 64 bytes); every callback carries the language.
-export type Button = { text: string; url: string } | { text: string; cb: string };
+export type Button = { text: string; url: string } | { text: string; cb: string } | { text: string; web: string };
 export type Reply = { text: string; rows: Button[][] };
 
 const MAX_LISTED = 5;
@@ -31,7 +31,7 @@ export function menu(lang: Locale, site: string): Reply {
         { text: t.btnMap, url: `${site}/${lang}/map` },
         { text: t.btnPromotions, url: `${site}/${lang}/promotions` },
       ],
-      [{ text: t.btnSections, url: `${site}/${lang}` }],
+      [{ text: t.btnSections, url: `${site}/${lang}` }, { text: t.btnWebApp, web: `${site}/${lang}` }],
       [
         { text: t.btnHours, cb: `hours:${lang}` },
         { text: t.btnAddress, cb: `addr:${lang}` },

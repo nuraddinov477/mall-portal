@@ -32,6 +32,12 @@ export async function AdminHeader() {
         <Link href="/admin/mall" className={link}>
           {t("nav.mall")}
         </Link>
+        <Link href="/admin/promotions" className={link}>
+          {t("nav.promotions")}
+        </Link>
+        <Link href="/admin/log" className={link}>
+          {t("nav.log")}
+        </Link>
         {staff.role === "superadmin" && (
           <Link href="/admin/access" className={link}>
             {t("nav.access")}

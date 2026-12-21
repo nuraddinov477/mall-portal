@@ -5,6 +5,7 @@ import { FloorPlanSvg } from "@/components/FloorPlanSvg";
 import { ZoomableMap } from "@/components/ZoomableMap";
 import { Link } from "@/i18n/navigation";
 import { getCatalog } from "@/lib/catalog";
+import { OpenBadge } from "@/components/OpenBadge";
 import { formatHours, formatPhone, type Locale, pick } from "@/lib/format";
 
 // One page per shop, built ahead of time.
@@ -73,7 +74,10 @@ export default async function ShopPage({ params }: PageProps<"/[locale]/shops/[s
           {hours && (
             <div>
               <dt className="text-zinc-500">{t("hours")}</dt>
-              <dd className="text-base">{hours}</dd>
+              <dd className="text-base">
+                {hours}
+                <OpenBadge opensAt={shop.opens_at} closesAt={shop.closes_at} />
+              </dd>
             </div>
           )}
           {sections.length > 0 && (

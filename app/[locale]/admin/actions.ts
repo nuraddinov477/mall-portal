@@ -2,7 +2,9 @@
 
 import { hasLocale } from "next-intl";
 import { refresh, revalidatePath } from "next/cache";
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { allow } from "@/lib/rate-limit";
 import {
   generateTempPassword,
   parseCredentials,
@@ -34,6 +36,12 @@ export async function signIn(_prev: FormState, form: FormData): Promise<FormStat
   const locale = localeOf(form);
   const parsed = parseCredentials(form);
   if (!parsed.ok) return { error: "invalid" };
+
+  // Our own limit (N14): Supabase sees one Vercel IP for everybody.
+  const ip = (await headers()).get("x-forwarded-for")?.split(",")[0].trim() ?? "unknown";
+  if (!(await allow(`login-email:${parsed.value.email}`, 900, 10)) || !(await allow(`login-ip:${ip}`, 900, 40))) {
+    return { error: "tooMany" };
+  }
 
   const supabase = await createUserClient();
   const { data, error } = await supabase.auth.signInWithPassword(parsed.value);

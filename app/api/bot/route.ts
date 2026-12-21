@@ -4,6 +4,7 @@ import { isTelegramRequest } from "@/bot/secret";
 import { getCatalog } from "@/lib/catalog";
 import { createHash, randomUUID } from "node:crypto";
 import { tashkentToday } from "@/lib/promotions";
+import { allow } from "@/lib/rate-limit";
 import { createAdminClient } from "@/lib/supabase-server";
 
 // POST /api/bot: Telegram sends every message here (webhook). Telegram adds the
@@ -23,6 +24,7 @@ const deps: BotDeps = {
     if (error) throw new Error("tenants read failed");
     return (count ?? 0) > 0;
   },
+  allow: (telegramId) => allow(`bot:${telegramId}`, 60, 30),
   today: () => tashkentToday(new Date()),
   acceptInvite: async (code, telegramId) => {
     const hash = createHash("sha256").update(code).digest("hex");
