@@ -1,11 +1,13 @@
 ## Now
-Phase 4, Stage 2. 2.1 is live in the database; 2.2 (admin login) passes 16/16 browser checks with real logins (`npm run e2e:admin`); the developer is superadmin.
-Next: 2.3 panel for shops and mall info, then 2.4 promotions on the site, without stopping (developer's instruction).
+Phase 4, Stage 2. 2.1–2.4 done on `feat/stage-2` (not pushed): admin login, shop and mall forms, promotions page and the daily cron; all browser checks pass locally.
+Next: the developer adds CRON_SECRET and SUPABASE_SECRET_KEY in Vercel; then Stage 2.5 (bot) on Dec 22.
 
 ## Open
 - [ ] Developer: add SUPABASE_SECRET_KEY in Vercel for Production and Preview
 - [ ] Developer: upgrade local Node to 22 or 24 (CI uses 24; supabase-js needs 22+, on Node 20 scripts need --experimental-websocket)
-- [ ] Stage 2.3–2.4 on Dec 21: panel for shops and mall info, promotions on the site
+- [ ] Developer: add CRON_SECRET in Vercel (Production), a random string of 32+ characters, e.g. `openssl rand -hex 32`
+- [ ] After the first deploy of 0.2: check that a saved shop and an ended promotion change the live site (measured only on `next start` so far)
+- [ ] 2.7: the panel needs a form for whole-mall promotions (F20); until then promotions come only from the database
 - [ ] 2.8: our own rate limit for the admin login (Supabase sees every login as coming from one Vercel IP)
 - [ ] Stage 2.5–2.8 on Dec 22 with an independent security review (0.2.0)
 - [ ] 0.2.0 CHANGELOG: include the Stage 2.1 tables and RLS, live in the database since Dec 21 (no 0.1.1: nothing a user would notice)
@@ -51,4 +53,6 @@ Next: 2.3 panel for shops and mall info, then 2.4 promotions on the site, withou
 - [x] 0.1.0 live: PR #8 merged, tag v0.1.0, /api/health 0.1.0, live Lighthouse medians 90–97, LCP ≤ 1.99 s (0.1.0)
 - [x] GitHub Release for v0.1.0 (0.1.0)
 - [x] Stage 2.2: admin login in uz/ru, two roles, temporary passwords, grant and revoke; developer is superadmin; 16/16 browser checks (0.1.0)
+- [x] Stage 2.3: panel for shops (add, edit, hide, map place, place in words) and mall info; 14/14 browser checks (0.1.0)
+- [x] Stage 2.4: promotions page and home link, daily cron for ended promotions; 9/9 checks (0.1.0)
 - [x] Stage 2.1: staff, tenants (no phone), promotions, audit_log; role-based RLS; 27 role tests, 73 in all; live database migrated, site checked before and after (0.1.0)

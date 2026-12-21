@@ -11,6 +11,16 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-21 — Promotions leave the site through a daily Vercel cron at 19:00 UTC that expires the cache tag and then opens the pages itself
+Why: F19 needs an ended promotion gone "the next day". The database already hides ended ones (RLS), but pages come from a cache that lives an hour. Hobby allows one cron a day, run anywhere in the hour (19:00–19:59 UTC = 00:00–00:59 Tashkent). Measured locally: after an expiry the first request still gets the old page, so the cron opens the 4 promotion pages in `after()` and visitors get the new one (9/9 checks, twice).
+Rejected: an hourly cron (Hobby allows daily only); a short cache life for promotions (more database reads for every visit); a Supabase pg_cron job (it cannot clear Vercel's cache).
+Revisit when: the plan moves to Vercel Pro (exact-minute crons) or promotions must start or end at a set hour, not by day.
+
+## 2026-12-21 — Shop and mall forms send back what was typed; React resets a form after its action
+Why: React 19 resets an action form after the action runs. Without the values, one wrong phone number wiped every field, and the required name then blocked the next submit (found by the browser check).
+Rejected: preventDefault and calling the action by hand (the form would stop working before JavaScript loads); controlled inputs for 15 fields (more code for the same result).
+Revisit when: React offers a switch to keep the values.
+
 ## 2026-12-21 — The AI works through Stage 2.3 and 2.4 without stopping, asks only what the developer must decide, and answers briefly (developer override)
 Why: The developer's explicit instruction ("2.3 va 2.4 ni to'xtamasdan qil, faqat men hal qiladigan savol bo'lsa so'ra, qisqa javob"), to save time and tokens. It overrides the AGENTS.md rule "before starting a stage, restate its goal and tasks and confirm". Each task is still its own commit with tests.
 Rejected: confirming before each task (slower, more tokens).

@@ -254,3 +254,19 @@
 - **Muqobil:** Rolni faqat layout'da tekshirish (layout sahifalar orasida o'tganda qayta ishlamaydi). Taklifni email bilan yuborish (Supabase'ning o'z email xizmati faqat jamoaga, soatiga 2 ta xat yuboradi; tashqi xizmat kerak bo'lardi).
 - **Tekshiruv savoli:** Kontent-menejer brauzer manzil qatoriga `/uz/admin/access` ni yozsa, uni nima to'xtatadi? Sahifa ochilmasa ham, `addStaff` action'ini to'g'ridan-to'g'ri chaqirsa-chi?
 - **Holat:** needs review
+
+## 2026-12-21 — Forma action'dan keyin tozalanadi: yuborilgan qiymatlarni qaytarish
+- **Faza / stage:** 4 (Stage 2.3)
+- **Qaror / vaziyat:** Do'kon va markaz formalari Server Action'ga yuboriladi. Action xato bo'lsa ham, saqlansa ham, yuborilgan qiymatlarni (`values`) qaytaradi, forma ularni qayta ko'rsatadi.
+- **Nega:** React 19 action tugagach formani avtomatik tozalaydi (boshlang'ich qiymatlariga qaytaradi). Biz buni brauzer testida topdik: bitta noto'g'ri telefon raqami hamma kiritilgan narsani o'chirib yubordi. Xatoni maydon tagida ko'rsatish ham shu yerda: server har maydon uchun xato kodini qaytaradi.
+- **Muqobil:** `preventDefault` bilan action'ni qo'lda chaqirish (JavaScript yuklanmaguncha forma ishlamay qoladi). Har maydonni "controlled" qilish (15 ta maydonga ko'p kod).
+- **Tekshiruv savoli:** Nega server ham, brauzer ham (`required`, `maxLength`) maydonlarni tekshiradi? Faqat brauzer tekshirsa nima bo'ladi?
+- **Holat:** needs review
+
+## 2026-12-21 — Kesh, `updateTag` va kunlik cron
+- **Faza / stage:** 4 (Stage 2.3–2.4)
+- **Qaror / vaziyat:** Sayt sahifalari keshdan keladi (bir soat). Panelda saqlanganda `updateTag("catalog")` keshni eskirtiradi. Har kuni 19:00 UTC da (Toshkentda yarim tundan keyin) Vercel cron `/api/cron` ni chaqiradi: u "promotions" keshini eskirtiradi va aksiya sahifalarini o'zi bir marta ochadi.
+- **Nega:** Bazadagi qoida (RLS) tugagan aksiyani bermaydi, lekin keshdagi sahifa eski ma'lumotni bir soatgacha ko'rsatishi mumkin. O'lchadik: kesh eskirgandan keyingi birinchi so'rov hali eski sahifani oladi, yangisi orqada tayyorlanadi. Shuning uchun cron birinchi so'rovni o'zi qiladi. Cron manzili ochiq, shuning uchun u faqat `CRON_SECRET` bilan kelgan so'rovni qabul qiladi.
+- **Muqobil:** Har soatlik cron (Hobby rejada mumkin emas). Keshni qisqartirish (har tashrifda bazaga ko'proq so'rov). Supabase'ning o'z cron'i (Vercel keshini tozalay olmaydi).
+- **Tekshiruv savoli:** Cron bir kun ishlamay qolsa (Vercel qayta urinmaydi), tugagan aksiya saytda qancha turadi va nega abadiy qolmaydi?
+- **Holat:** needs review
