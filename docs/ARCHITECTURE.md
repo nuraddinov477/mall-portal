@@ -70,8 +70,10 @@ Matnli maydonlar ikki tilda: `_uz` va `_ru` (masalan, `description_uz`). Ruschas
 5. Har kuni 00:05 da (Toshkent vaqti) cron muddati o'tgan aksiyalarni saytdan olib tashlaydi (F19). Vercel Hobby'da cron kuniga bir marta ishlaydi, bizga shuning o'zi yetadi. Bu cron har kuni jadvalni haqiqatan o'qiydi, shuning uchun Supabase bepul loyihani "7 kun faolsiz" deb to'xtatmaydi. Saytga kirishning o'zi yetmaydi, chunki sahifalar keshdan keladi va bazaga tegmaydi ([Supabase](https://supabase.com/docs/guides/platform/free-project-pausing)).
 
 **C. Admin kiradi (0.2)**
-1. Email va parol, keyin telefondagi ilovadan 6 xonali kod (2FA).
-2. Har amalda baza rolni o'zi tekshiradi (RLS, 5-bo'lim). Har o'zgarish `audit_log` ga yoziladi.
+1. `/uz/admin` yoki `/ru/admin` (panel ikki tilda). Kirmagan odamni `proxy.ts` login sahifasiga yuboradi.
+2. Email va parol Server Action orqali Supabase Auth'ga boradi. Parol to'g'ri bo'lsa ham, faol `staff` qatori bo'lmasa, kirish rad etiladi. 2FA (telefondagi ilova kodi) "vaqt qolsa" ishi (N18).
+3. Har sahifa va har Server Action `lib/auth.ts` ni chaqiradi: sessiya `getClaims()` bilan tekshiriladi, keyin `staff` qatori o'qiladi. Har amalda baza rolni yana tekshiradi (RLS, 5-bo'lim). Har o'zgarish `audit_log` ga yoziladi.
+4. Yangi xodimni superadmin qo'shadi: server secret key bilan login yaratadi, vaqtinchalik parolni bir marta ko'rsatadi. Xodim birinchi kirishda parolini o'zgartirmaguncha boshqa sahifani ocholmaydi. Email yuborilmaydi: Supabase'ning o'z email xizmati faqat loyiha jamoasiga, soatiga 2 ta xat yuboradi.
 
 ## 5. Xavfsizlik
 - **RLS (Row Level Security):** bazaning o'zi kim qaysi qatorni o'qishi va o'zgartirishini tekshiradi. Hamma jadvalda yoqiladi.
@@ -82,26 +84,27 @@ Matnli maydonlar ikki tilda: `_uz` va `_ru` (masalan, `description_uz`). Ruschas
 - **Ikkinchi qulf:** API rollari (`anon`, `authenticated`) faqat ro'yxatdagi huquqlarni oladi (`tests/db/rls.test.ts` dagi `PRIVILEGES`). `anon` hamma joyda faqat `SELECT`. `authenticated` xodimlar uchun yozish huquqini oladi (Stage 2.1), lekin qaysi qatorga yetishini RLS hal qiladi: xodim qatori bo'lmagan foydalanuvchi hech narsani o'zgartira olmaydi. O'chirish faqat `tenants` (superadmin) va `shop_categories` da bor; do'kon yashiriladi, aksiya bekor qilinadi.
 - **Rolni tekshiruvchi funksiyalar** (`private.is_staff()`, `private.is_superadmin()`) API ko'rsatmaydigan `private` sxemasida turadi, shuning uchun ularni HTTP orqali chaqirib bo'lmaydi.
 - **Bot manzilini begona chaqira olmaydi:** Telegram har so'rovga maxfiy belgi qo'shadi, server uni tekshiradi.
-- **So'rovlarni cheklash (N14):** login'da Supabase'ning o'z cheklovi bor. `/api/bot` va `/api/track` uchun usulni 0.2 da tanlaymiz.
+- **So'rovlarni cheklash (N14):** Supabase'ning o'z cheklovi IP bo'yicha ishlaydi (token so'rovi: 5 daqiqada 150 ta). Login Server Action orqali serverdan ketgani uchun Supabase barcha xodimlarni bitta IP (Vercel) sifatida ko'radi, shuning uchun bu cheklov login'ni himoya qilmaydi. Login, `/api/bot` va `/api/track` uchun o'z cheklovimiz 2.8 da qo'shiladi.
 - **Shaxsiy ma'lumot** faqat `tenants` va `staff` jadvallarida saqlanadi. Huquq olinganda o'chiriladi, IP manzil saqlanmaydi (`RESEARCH.md` 2.1).
 
 ## 6. Papkalar tuzilmasi
 ```
 app/
   [locale]/              # uz va ru sahifalar
-    page.tsx             # bosh sahifa
-    sections/[slug]/     # bo'lim ro'yxati, har bo'lim uchun oldindan tayyor sahifa
-    shops/               # qidiruv (?q= brauzerda o'qiladi, sahifa statik qoladi)
-    shops/[slug]/        # do'kon sahifasi
-    map/                 # xarita
-    promotions/          # aksiyalar
-  admin/                 # panel (0.2)
+    (site)/              # sayt sahifalari, sayt sarlavhasi bilan (qavsdagi nom URL ga kirmaydi)
+      page.tsx           # bosh sahifa
+      sections/[slug]/   # bo'lim ro'yxati, har bo'lim uchun oldindan tayyor sahifa
+      shops/             # qidiruv (?q= brauzerda o'qiladi, sahifa statik qoladi)
+      shops/[slug]/      # do'kon sahifasi
+      map/               # xarita
+      promotions/        # aksiyalar
+    admin/               # panel (0.2), o'z sarlavhasi bilan: login, (panel)/access, (panel)/password
   api/
     bot/route.ts         # Telegram webhook (0.2)
     track/route.ts       # analitika
     cron/route.ts        # kunlik tozalash (0.2)
     health/route.ts      # versiya, region va baza holati (har deploy'dan keyin)
-lib/                     # Supabase client, qidiruv, tarjima
+lib/                     # Supabase client'lari (ochiq, foydalanuvchi, secret), auth.ts (kim va qaysi rol), qidiruv, tarjima
 bot/                     # bot buyruqlari
 public/maps/             # floor-1.svg, floor-2.svg: har do'kon `id="shop-101"` kabi shakl, nomi bazadan keladi
 public/shops/            # demo do'kon rasmlari (bosh harflar)

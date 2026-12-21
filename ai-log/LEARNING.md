@@ -246,3 +246,11 @@
 - **Muqobil:** Rolni faqat Next.js kodida tekshirish (bitta joyda xato qilinsa, publishable kalit bilan bazaga to'g'ridan-to'g'ri yozish mumkin bo'lardi). Jurnalni har saqlashda ilova kodidan yozish (bitta joyda unutilsa, yozuv tushmaydi).
 - **Tekshiruv savoli:** Kontent-menejer brauzer konsolidan `update staff set role = 'superadmin'` so'rovini yuborsa, nima bo'ladi va buni qaysi qator to'xtatadi?
 - **Holat:** needs review
+
+## 2026-12-21 — Admin login: Server Action ochiq manzil, getClaims va "faqat server biladigan" belgi
+- **Faza / stage:** 4 (Stage 2.2)
+- **Qaror / vaziyat:** Panel `/uz/admin` va `/ru/admin` da. Har sahifa va har Server Action `lib/auth.ts` ni chaqiradi: avval `getClaims()` sessiyani tekshiradi, keyin bazadan faol `staff` qatori o'qiladi. Yangi xodimga superadmin vaqtinchalik parol beradi. "Parolni o'zgartirishi shart" belgisi `app_metadata` da turadi.
+- **Nega:** Server Action — tugma bosilganda chaqiriladigan server funksiyasi, lekin aslida u ochiq manzil: uni brauzerdan istalgan ma'lumot bilan to'g'ridan-to'g'ri chaqirish mumkin. Shuning uchun har action rolni o'zi tekshiradi, sahifa yoki tugmaning yashirilganiga ishonmaydi. `getSession()` faqat cookie'ni o'qiydi, uni soxtalashtirish mumkin; `getClaims()` esa tokenning imzosini tekshiradi. `user_metadata` ni foydalanuvchining o'zi o'zgartira oladi, `app_metadata` ni esa faqat secret key bilan server o'zgartiradi, shuning uchun belgi o'sha yerda.
+- **Muqobil:** Rolni faqat layout'da tekshirish (layout sahifalar orasida o'tganda qayta ishlamaydi). Taklifni email bilan yuborish (Supabase'ning o'z email xizmati faqat jamoaga, soatiga 2 ta xat yuboradi; tashqi xizmat kerak bo'lardi).
+- **Tekshiruv savoli:** Kontent-menejer brauzer manzil qatoriga `/uz/admin/access` ni yozsa, uni nima to'xtatadi? Sahifa ochilmasa ham, `addStaff` action'ini to'g'ridan-to'g'ri chaqirsa-chi?
+- **Holat:** needs review

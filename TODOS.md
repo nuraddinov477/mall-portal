@@ -1,9 +1,14 @@
 ## Now
-Phase 4, Stage 2. 2.1 is done: staff, tenants, promotions and audit_log with role-based RLS are in the live database since Dec 21 (migration 20261221111224); the site still runs 0.1.0 and works.
-Next: 2.2 admin login. Needs a superadmin email and SUPABASE_SECRET_KEY in .env.local (the developer types the key in the file, not in the chat).
+Phase 4, Stage 2. 2.1 is live in the database; 2.2 (admin login, uz/ru, temporary passwords) is coded and tested without a real login (3ef89ba, local only).
+Next: the developer creates their login in Supabase and fills .env.local, the AI runs scripts/grant-superadmin.mjs and checks 2.2 with real logins, then 2.3.
 
 ## Open
-- [ ] Stage 2.2–2.4 on Dec 21: admin login, panel, promotions on the site
+- [ ] Developer: create your own login in Supabase (Authentication → Users → Add user, Auto Confirm), then put SUPABASE_SECRET_KEY and SUPERADMIN_EMAIL in .env.local yourself (not in the chat)
+- [ ] Developer: turn off "Allow new users to sign up" in Supabase (Authentication → Sign In / Providers)
+- [ ] Developer: add SUPABASE_SECRET_KEY in Vercel for Production and Preview
+- [ ] 2.2 check with real logins: grant-superadmin script, add a content manager, temporary password change, N13 (content manager cannot open the access page)
+- [ ] Stage 2.3–2.4 on Dec 21: panel for shops and mall info, promotions on the site
+- [ ] 2.8: our own rate limit for the admin login (Supabase sees every login as coming from one Vercel IP)
 - [ ] Stage 2.5–2.8 on Dec 22 with an independent security review (0.2.0)
 - [ ] 0.2.0 CHANGELOG: include the Stage 2.1 tables and RLS, live in the database since Dec 21 (no 0.1.1: nothing a user would notice)
 - [ ] Turn on branch protection for main with the CI check required (developer, GitHub settings)

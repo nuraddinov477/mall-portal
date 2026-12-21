@@ -101,6 +101,9 @@ Kirish huquqi xodimga (panel) va do'konchiga (bot) beriladi. Aksiyani kontent-me
 kundalik ishni u yuritadi. U yo'q bo'lsa, superadmin tasdiqlaydi, aks holda aksiya kutib qoladi.
 Buyurtmachi buni hali tasdiqlamagan (savol 6).
 
+Panel o'zbek va rus tilida, sayt kabi (dasturchi qarori, 2026-12-21). Yangi xodimni superadmin vaqtinchalik
+parol bilan qo'shadi, xodim birinchi kirishda parolini o'zgartiradi (email yuborilmaydi, `decisions.md`).
+
 ## 4. Asosiy foydalanish ssenariylari (user stories)
 **Xaridor**
 - **S1.** Men markaz ichidagi xaridor sifatida do'konni nomi bilan qidirmoqchiman, chunki qayerda ekanini bilmayman.
