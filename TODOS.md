@@ -1,6 +1,6 @@
 ## Now
-Phase 4, Stage 2. 2.1–2.4 done on `feat/stage-2` (not pushed): admin login, shop and mall forms, promotions page and the daily cron; all browser checks pass locally.
-Next: the developer adds CRON_SECRET and SUPABASE_SECRET_KEY in Vercel; then Stage 2.5 (bot) on Dec 22.
+Phase 4, Stage 2. 2.1–2.4 done and pushed on `feat/stage-2` (not deployed): admin login, shop and mall forms, promotions page, daily cron; all browser checks pass locally.
+Next (Dec 22, new session): the developer adds CRON_SECRET and SUPABASE_SECRET_KEY in Vercel; then Stage 2.5 (bot).
 
 ## Open
 - [ ] Developer: add SUPABASE_SECRET_KEY in Vercel for Production and Preview
@@ -10,7 +10,7 @@ Next: the developer adds CRON_SECRET and SUPABASE_SECRET_KEY in Vercel; then Sta
 - [ ] 2.7: form for whole-mall promotions (F20), agreed with the developer; until then promotions come only from the database
 - [ ] 2.8: our own rate limit for the admin login (Supabase sees every login as coming from one Vercel IP)
 - [ ] Stage 2.5–2.8 on Dec 22 with an independent security review (0.2.0)
-- [ ] 0.2.0 CHANGELOG: include the Stage 2.1 tables and RLS, live in the database since Dec 21 (no 0.1.1: nothing a user would notice)
+- [ ] 0.2.0 CHANGELOG: include the Stage 2.1 tables and RLS (live in the database since Dec 21; no 0.1.1), and 2.2–2.4: admin login, shop and mall forms, promotions page, daily cron
 - [ ] Turn on branch protection for main with the CI check required (developer, GitHub settings)
 
 ## Phases
