@@ -1,12 +1,10 @@
 ## Now
-Phase 4, Stage 2. 2.1 is live in the database; 2.2 (admin login, uz/ru, temporary passwords) is coded and tested without a real login (3ef89ba, local only).
-Next: the developer creates their login in Supabase and fills .env.local, the AI runs scripts/grant-superadmin.mjs and checks 2.2 with real logins, then 2.3.
+Phase 4, Stage 2. 2.1 is live in the database; 2.2 (admin login) passes 16/16 browser checks with real logins (`npm run e2e:admin`); the developer is superadmin.
+Next: 2.3 panel for shops and mall info, then 2.4 promotions on the site, without stopping (developer's instruction).
 
 ## Open
-- [ ] Developer: create your own login in Supabase (Authentication → Users → Add user, Auto Confirm), then put SUPABASE_SECRET_KEY and SUPERADMIN_EMAIL in .env.local yourself (not in the chat)
-- [ ] Developer: turn off "Allow new users to sign up" in Supabase (Authentication → Sign In / Providers)
 - [ ] Developer: add SUPABASE_SECRET_KEY in Vercel for Production and Preview
-- [ ] 2.2 check with real logins: grant-superadmin script, add a content manager, temporary password change, N13 (content manager cannot open the access page)
+- [ ] Developer: upgrade local Node to 22 or 24 (CI uses 24; supabase-js needs 22+, on Node 20 scripts need --experimental-websocket)
 - [ ] Stage 2.3–2.4 on Dec 21: panel for shops and mall info, promotions on the site
 - [ ] 2.8: our own rate limit for the admin login (Supabase sees every login as coming from one Vercel IP)
 - [ ] Stage 2.5–2.8 on Dec 22 with an independent security review (0.2.0)
@@ -52,4 +50,5 @@ Next: the developer creates their login in Supabase and fills .env.local, the AI
 - [x] Phone check of 0.1.0 by the developer: search, sections, floor filter, shop page, zoom, call button, map, language switch (0.1.0)
 - [x] 0.1.0 live: PR #8 merged, tag v0.1.0, /api/health 0.1.0, live Lighthouse medians 90–97, LCP ≤ 1.99 s (0.1.0)
 - [x] GitHub Release for v0.1.0 (0.1.0)
+- [x] Stage 2.2: admin login in uz/ru, two roles, temporary passwords, grant and revoke; developer is superadmin; 16/16 browser checks (0.1.0)
 - [x] Stage 2.1: staff, tenants (no phone), promotions, audit_log; role-based RLS; 27 role tests, 73 in all; live database migrated, site checked before and after (0.1.0)

@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-21 — The AI works through Stage 2.3 and 2.4 without stopping, asks only what the developer must decide, and answers briefly (developer override)
+Why: The developer's explicit instruction ("2.3 va 2.4 ni to'xtamasdan qil, faqat men hal qiladigan savol bo'lsa so'ra, qisqa javob"), to save time and tokens. It overrides the AGENTS.md rule "before starting a stage, restate its goal and tasks and confirm". Each task is still its own commit with tests.
+Rejected: confirming before each task (slower, more tokens).
+Revisit when: a task needs a password, a login, money or a live-database change the developer has not approved.
+
 ## 2026-12-21 — Admin login: Supabase Auth through @supabase/ssr cookies; new staff get a one-time temporary password instead of an invitation email; the panel is in Uzbek and Russian
 Why: Supabase's built-in email reaches only the project team and sends 2 messages per hour on every plan (supabase.com/docs/guides/auth/auth-smtp, checked 2026-12-21), so invitation emails would not reach a new content manager. The superadmin's form creates the login with the secret key (`auth.admin.createUser`, email confirmed) and shows a 16-character random password once; `app_metadata.must_change_password` (only the secret key can change it, unlike `user_metadata`) keeps the person on the password page until they set their own. Sessions use @supabase/ssr 0.12.7 cookies, refreshed by proxy.ts on admin paths only, and checked with `getClaims()` in lib/auth.ts on every page and Server Action (Supabase docs: never trust `getSession()` on the server; Next.js docs: layouts do not re-run on navigation). The panel is bilingual because the developer chose it (option 2, 2026-12-21; the AI recommended Uzbek only to save ~1 hour).
 Rejected: invitation emails through a custom SMTP service such as Resend (an account, a domain and ~1 hour of setup); the superadmin typing the temporary password (weak passwords); trusting the role check in a layout only.
