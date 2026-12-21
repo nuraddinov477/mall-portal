@@ -86,7 +86,7 @@ Sonlar bir-biridan ancha farq qiladi, shuning uchun ular taxminiy. Aniq telefond
 |---|---|---|
 | Admin: ism, email, parol xeshi | Ha | Bazada, Frankfurt'da |
 | Admin amallari jurnali (F30), IP manzil | Ha | Faqat kerakli muddat saqlanadi |
-| Do'konchi: ism, telefon, Telegram ID | Ha | Bot avval rozilik so'raydi, huquq olinganda o'chiriladi |
+| Do'konchi: ism, Telegram ID (telefon yig'ilmaydi, `decisions.md` 2026-12-21) | Ha | Bot avval rozilik so'raydi, huquq olinganda o'chiriladi |
 | Do'kon nomi, qavati, ish vaqti, aksiyalar | Yo'q | |
 | Do'konning saytdagi telefoni | Odamning shaxsiy raqami bo'lsa, ha | Do'konning ish raqami afzal |
 | Xaridor | Yig'ilmaydi (N16) | Analitikada IP saqlanmaydi |

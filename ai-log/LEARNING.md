@@ -85,7 +85,7 @@
 - **Nega:** Yashirilgan tugma faqat ko'rinishni o'zgartiradi. Manzilni bilgan odam sahifani baribir ochishi yoki so'rovni o'zi yuborishi mumkin. Shuning uchun tizim har so'rovda "bu odamga mumkinmi?" deb tekshiradi.
 - **Muqobil:** Faqat tugmani yashirish. Qulaylik uchun foydali, lekin himoya o'rnini bosmaydi.
 - **Tekshiruv savoli:** Do'konchi boshqa do'kon nomidan aksiya yubormasligi uchun tekshiruv qayerda turishi kerak: bot menyusidami yoki so'rovni qabul qiladigan joydami?
-- **Holat:** needs review
+- **Holat:** understood (2026-12-21, `savol`: "so'rovni qabul qiladigan joyda, chunki menyuni chetlab o'tib, so'rovga boshqa do'kon id sini yozish mumkin" — to'g'ri; avval menyu deb o'ylaganini o'zi aytdi. AI qo'shimchasi: menyuni Telegram chizadi, lekin tugmadan qaytgan ma'lumotni va webhook so'rovining o'zini soxtalashtirish mumkin, shuning uchun webhook maxfiy sarlavhasi (secret token) ham tekshiriladi)
 
 ## 2026-12-17 — Shaxsiy ma'lumotni kam yig'ish
 - **Faza / stage:** 1 (PRD, 3-qism)
@@ -133,7 +133,7 @@
 - **Nega:** Bizning ma'lumotlarimiz (ism, telefon, Telegram ID, email) shaxsiy, lekin bu 3 turga kirmaydi. Germaniya ro'yxatda bor. Vercel funksiyalari esa standart holatda AQShda ishlaydi, AQSh esa ro'yxatda faqat shart bilan bor.
 - **Muqobil:** O'zbekistondagi server (oyiga ~293 000 so'mdan). Agar biometrik ma'lumot (masalan, yuzni tanish) qo'shilsa, shu kerak bo'ladi.
 - **Tekshiruv savoli:** Nega bot do'konchidan telefonini so'rashdan oldin "Roziman" tugmasini ko'rsatishi kerak?
-- **Holat:** needs review
+- **Holat:** understood (2026-12-21, `savol`: "telefon shaxsiy ma'lumot, yig'ish va saqlash uchun egasining roziligi kerak; bot oldin nima uchun kerakligini, qancha saqlanishini va /delete bilan o'chirish mumkinligini aytadi" — to'g'ri. AI qo'shimchasi: rozilik isbotlanadigan bo'lishi kerak (21-modda), shuning uchun tugma bosilgan vaqt `tenants` da saqlanadi; ma'lumot qayerda saqlanishidan qat'i nazar rozilik kerak. /delete buyrug'i PRD da yo'q, bu dasturchining yangi g'oyasi)
 
 ## 2026-12-18 — Xarita uchun SVG: rasm emas, matn ko'rinishidagi chizma
 - **Faza / stage:** 2 (Research)
@@ -165,7 +165,7 @@
 - **Nega:** Migration fayli repo'da turadi: bazani istalgan payt noldan bir xil qurish mumkin, o'zgarishlar tarixi git'da ko'rinadi. RLS bazaning o'zida ishlaydi, shuning uchun kodda xato bo'lsa ham begona ma'lumot chiqmaydi. Ikkinchi qulf (faqat `SELECT`) RLS qoidasida xato qilsak ham yozishga yo'l qo'ymaydi.
 - **Muqobil:** Jadvallarni Supabase sahifasida qo'lda yaratish (tez, lekin tarix yo'q va qayta qurib bo'lmaydi). Himoyani faqat Next.js kodida qilish (publishable kalit brauzerda bo'lgani uchun, uni bilgan har kim bazaga to'g'ridan-to'g'ri yoza olardi).
 - **Tekshiruv savoli:** Publishable kalit hamma ko'radigan joyda turadi. Nega shunga qaramay begona odam do'kon qo'sha olmaydi?
-- **Holat:** needs review
+- **Holat:** understood (2026-12-21, `savol`: "har jadvalda RLS bor, begona odam o'qiydi, lekin o'zgartira olmaydi; qoidalar migration faylida; yozish uchun secret key kerak, u faqat serverda" — asosan to'g'ri. Aytilmagan: ikkinchi qulf (API rollariga faqat SELECT). AI qo'shimchasi: secret key RLS'ni butunlay chetlab o'tadi, shuning uchun u bilan ishlaydigan server kodi huquqni o'zi tekshiradi; Stage 2 da admin secret key bilan emas, o'z login'i bilan yozadi va RLS uning rolini tekshiradi)
 
 ## 2026-12-20 — Qo'lda tekshiruv o'rniga avtomatik test, va testni ataylab buzib ko'rish
 - **Faza / stage:** 4 (Stage 1.2a)
@@ -181,7 +181,7 @@
 - **Nega:** Vercel `main` ga nima tushsa, shuni saytga chiqaradi. CI xatoni merge'dan oldin ko'rsatadi: PR yonida yashil yoki qizil belgi chiqadi. "Mening kompyuterimda ishlaydi" muammosini ham ushlaydi, chunki GitHub'dagi kompyuterda bizning sozlamalar yo'q.
 - **Muqobil:** Testlarni Vercel build ichida ishga tushirish (yomon deploy to'xtaydi, lekin natija faqat Vercel loglarida ko'rinadi).
 - **Tekshiruv savoli:** CI qizil bo'lsa ham PR'ni merge qilish tugmasi hozir bosiladi. Nega, va buni nima to'xtatadi?
-- **Holat:** needs review
+- **Holat:** understood (2026-12-21, `savol`: "CI faqat tekshiradi va natijani ko'rsatadi, merge'ni bloklamaydi; Settings → Branches'da main uchun qoida qo'yib, CI ni majburiy qilish kerak" — to'g'ri. AI qo'shimchasi: tanlanadigan tekshiruv nomi `check`; egasi (admin) qoidani chetlab o'tmasligi uchun "Do not allow bypassing" ham belgilanadi. 2026-12-21 holatida main himoyalanmagan)
 
 ## 2026-12-20 — Demo ma'lumot: migration emas, seed; xaritada faqat shakl, nom bazada
 - **Faza / stage:** 4 (Stage 1.3)
@@ -197,7 +197,7 @@
 - **Nega:** Har ochilishda bazaga borish sekinroq va bepul limitni yeydi. Tayyor sahifa sekin internetda ham tez ochiladi (2.5 s talab).
 - **Muqobil:** Har so'rovda bazadan o'qish (ma'lumot darrov yangi, lekin sekin).
 - **Tekshiruv savoli:** Admin Supabase'da do'kon nomini o'zgartirsa, u saytda darrov chiqadimi? Qachon chiqadi?
-- **Holat:** needs review
+- **Holat:** understood (2026-12-21, `savol`: "darrov chiqmaydi, kesh ~1 soatda yangilanadi, eskirgandan keyin birinchi odam eski nusxani ko'radi, server orqada yangisini tayyorlaydi; Stage 2 da saqlaganda revalidateTag" — to'liq to'g'ri. AI qo'shimchasi (Next 16.5 docs): `revalidateTag('catalog', 'max')` ham eskisini bir marta ko'rsatadi; Server Action ichida `updateTag('catalog')` keshni darrov o'chiradi va admin o'zgarishini shu zahoti ko'radi)
 
 ## 2026-12-20 — Qidiruv telefonning o'zida va "fold": hamma yozuvni bitta lotin shakliga keltirish
 - **Faza / stage:** 4 (Stage 1.5)
@@ -229,4 +229,52 @@
 - **Nega:** Bitta o'lchov tasodifan yaxshi yoki yomon chiqishi mumkin, mediana barqarorroq. Lab o'lchovi CDN va haqiqiy tarmoqni ko'rmaydi, shuning uchun deploy'dan keyin jonli saytni ham o'lchaymiz.
 - **Muqobil:** Faqat jonli saytni o'lchash (release'dan oldin muammoni ko'rib bo'lmaydi).
 - **Tekshiruv savoli:** Nega Lighthouse'ni bir marta emas, 3 marta ishlatib, o'rtadagi (median) natijani olamiz?
+- **Holat:** needs review
+
+## 2026-12-21 — Telefon o'rniga bir martalik taklif havolasi, kod esa xesh qilib saqlanadi
+- **Faza / stage:** 4 (Stage 2.1)
+- **Qaror / vaziyat:** Dasturchi do'konchidan telefon olmaslikni tanladi (B variant). Superadmin do'konchi uchun `t.me/<bot>?start=<kod>` havolasini yaratadi. Bazada kodning o'zi emas, SHA-256 xeshi turadi, havola 24 soatda eskiradi va bir marta ishlaydi.
+- **Nega:** Bot do'konchini baribir Telegram ID orqali taniydi, telefon faqat bir martalik ulanish uchun kerak edi. Yig'ilmagan ma'lumotni himoya qilish ham, o'chirish ham shart emas, qonundagi "telefon telekom ma'lumotimi?" degan savol ham yo'qoladi. Kod xesh qilib saqlanadi: baza sizib chiqsa ham, xeshdan havolani tiklab bo'lmaydi. Kod uzun va tasodifiy bo'lgani uchun oddiy SHA-256 yetadi; parollar uchun esa sekin xesh (bcrypt) kerak, chunki ularni taxmin qilish oson.
+- **Muqobil:** Telegram'ning "Raqamni ulashish" tugmasi (telefon saqlanadi va kontakt yuboruvchining o'ziniki ekanini tekshirish kerak).
+- **Tekshiruv savoli:** Nega parolni SHA-256 bilan saqlash yomon, taklif kodini esa yaxshi?
+- **Holat:** needs review
+
+## 2026-12-21 — Rollar bazaning o'zida: xodimlar jadvali, SECURITY DEFINER funksiya va trigger yozadigan jurnal
+- **Faza / stage:** 4 (Stage 2.1)
+- **Qaror / vaziyat:** Yangi migration'da `staff`, `tenants`, `promotions`, `audit_log` jadvallari bor. RLS qoidalari `private.is_staff()` va `private.is_superadmin()` funksiyalarini chaqiradi. O'zgarishlar jurnalini (`audit_log`) trigger yozadi: do'kon yoki aksiya o'zgarsa, kim, qachon va nima o'zgargani o'zi tushadi. Jurnalni API orqali hech kim, hatto superadmin ham o'zgartira olmaydi. 27 ta yangi test yozildi, keyin migration 6 xil usulda buzib ko'rildi va har safar testlar xatoni ushladi.
+- **Nega:** Funksiya `SECURITY DEFINER`: u jadval egasi nomidan ishlaydi. Aks holda `staff` jadvalining qoidasi rolni bilish uchun yana `staff` ni o'qirdi va bu cheksiz aylanib qolardi. Jurnalni ilova kodi emas, trigger yozadi, shuning uchun kodda uni yozish esdan chiqsa ham yoki kimdir bazaga to'g'ridan-to'g'ri kirsa ham, yozuv tushadi. Do'konchi o'chirilganda uning shaxsiy ma'lumoti jurnalda qolmasligi uchun ismi, Telegram ID si va kod xeshi jurnalga yozilmaydi.
+- **Muqobil:** Rolni faqat Next.js kodida tekshirish (bitta joyda xato qilinsa, publishable kalit bilan bazaga to'g'ridan-to'g'ri yozish mumkin bo'lardi). Jurnalni har saqlashda ilova kodidan yozish (bitta joyda unutilsa, yozuv tushmaydi).
+- **Tekshiruv savoli:** Kontent-menejer brauzer konsolidan `update staff set role = 'superadmin'` so'rovini yuborsa, nima bo'ladi va buni qaysi qator to'xtatadi?
+- **Holat:** needs review
+
+## 2026-12-21 — Admin login: Server Action ochiq manzil, getClaims va "faqat server biladigan" belgi
+- **Faza / stage:** 4 (Stage 2.2)
+- **Qaror / vaziyat:** Panel `/uz/admin` va `/ru/admin` da. Har sahifa va har Server Action `lib/auth.ts` ni chaqiradi: avval `getClaims()` sessiyani tekshiradi, keyin bazadan faol `staff` qatori o'qiladi. Yangi xodimga superadmin vaqtinchalik parol beradi. "Parolni o'zgartirishi shart" belgisi `app_metadata` da turadi.
+- **Nega:** Server Action — tugma bosilganda chaqiriladigan server funksiyasi, lekin aslida u ochiq manzil: uni brauzerdan istalgan ma'lumot bilan to'g'ridan-to'g'ri chaqirish mumkin. Shuning uchun har action rolni o'zi tekshiradi, sahifa yoki tugmaning yashirilganiga ishonmaydi. `getSession()` faqat cookie'ni o'qiydi, uni soxtalashtirish mumkin; `getClaims()` esa tokenning imzosini tekshiradi. `user_metadata` ni foydalanuvchining o'zi o'zgartira oladi, `app_metadata` ni esa faqat secret key bilan server o'zgartiradi, shuning uchun belgi o'sha yerda.
+- **Muqobil:** Rolni faqat layout'da tekshirish (layout sahifalar orasida o'tganda qayta ishlamaydi). Taklifni email bilan yuborish (Supabase'ning o'z email xizmati faqat jamoaga, soatiga 2 ta xat yuboradi; tashqi xizmat kerak bo'lardi).
+- **Tekshiruv savoli:** Kontent-menejer brauzer manzil qatoriga `/uz/admin/access` ni yozsa, uni nima to'xtatadi? Sahifa ochilmasa ham, `addStaff` action'ini to'g'ridan-to'g'ri chaqirsa-chi?
+- **Holat:** needs review
+
+## 2026-12-21 — Forma action'dan keyin tozalanadi: yuborilgan qiymatlarni qaytarish
+- **Faza / stage:** 4 (Stage 2.3)
+- **Qaror / vaziyat:** Do'kon va markaz formalari Server Action'ga yuboriladi. Action xato bo'lsa ham, saqlansa ham, yuborilgan qiymatlarni (`values`) qaytaradi, forma ularni qayta ko'rsatadi.
+- **Nega:** React 19 action tugagach formani avtomatik tozalaydi (boshlang'ich qiymatlariga qaytaradi). Biz buni brauzer testida topdik: bitta noto'g'ri telefon raqami hamma kiritilgan narsani o'chirib yubordi. Xatoni maydon tagida ko'rsatish ham shu yerda: server har maydon uchun xato kodini qaytaradi.
+- **Muqobil:** `preventDefault` bilan action'ni qo'lda chaqirish (JavaScript yuklanmaguncha forma ishlamay qoladi). Har maydonni "controlled" qilish (15 ta maydonga ko'p kod).
+- **Tekshiruv savoli:** Nega server ham, brauzer ham (`required`, `maxLength`) maydonlarni tekshiradi? Faqat brauzer tekshirsa nima bo'ladi?
+- **Holat:** needs review
+
+## 2026-12-21 — Kesh, `updateTag` va kunlik cron
+- **Faza / stage:** 4 (Stage 2.3–2.4)
+- **Qaror / vaziyat:** Sayt sahifalari keshdan keladi (bir soat). Panelda saqlanganda `updateTag("catalog")` keshni eskirtiradi. Har kuni 19:00 UTC da (Toshkentda yarim tundan keyin) Vercel cron `/api/cron` ni chaqiradi: u "promotions" keshini eskirtiradi va aksiya sahifalarini o'zi bir marta ochadi.
+- **Nega:** Bazadagi qoida (RLS) tugagan aksiyani bermaydi, lekin keshdagi sahifa eski ma'lumotni bir soatgacha ko'rsatishi mumkin. O'lchadik: kesh eskirgandan keyingi birinchi so'rov hali eski sahifani oladi, yangisi orqada tayyorlanadi. Shuning uchun cron birinchi so'rovni o'zi qiladi. Cron manzili ochiq, shuning uchun u faqat `CRON_SECRET` bilan kelgan so'rovni qabul qiladi.
+- **Muqobil:** Har soatlik cron (Hobby rejada mumkin emas). Keshni qisqartirish (har tashrifda bazaga ko'proq so'rov). Supabase'ning o'z cron'i (Vercel keshini tozalay olmaydi).
+- **Tekshiruv savoli:** Cron bir kun ishlamay qolsa (Vercel qayta urinmaydi), tugagan aksiya saytda qancha turadi va nega abadiy qolmaydi?
+- **Holat:** needs review
+
+## 2026-12-21 — Telegram bot: webhook, secret token, saqlanmaydigan til
+- **Faza / stage:** 4 (Stage 2.5)
+- **Qaror / vaziyat:** Bot grammY bilan, Telegram xabarlarni `/api/bot` ga yuboradi (webhook). Telegram har so'rovga maxfiy belgi qo'shadi, biz uni bot ishga tushishidan oldin tekshiramiz. Xaridorning tili saqlanmaydi: Telegram tili yoki bosilgan tugma. `/privacy` va `/delete` (ZRU-547) bor.
+- **Nega:** Webhook manzili ochiq, begona odam unga soxta xabar yuborishi mumkin; maxfiy belgisiz bot "kim yubordi" deb bilmaydi. Xaridor haqida hech narsa saqlamasak, o'chiradigan narsa ham, qonun bo'yicha javobgarlik ham kam bo'ladi.
+- **Muqobil:** Long polling (doimiy server kerak, Vercel'da yo'q). Tilni bazada saqlash (shaxsiy ma'lumot ko'payadi).
+- **Tekshiruv savoli:** Nega maxfiy belgini tekshirmasak, begona odam botimizga zarar yetkaza oladi? Va nega bot tokenini kodga emas, `.env.local` ga qo'yamiz?
 - **Holat:** needs review

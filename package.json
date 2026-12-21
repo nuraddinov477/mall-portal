@@ -1,16 +1,21 @@
 {
   "name": "mall-portal",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "vitest run"
+    "test": "vitest run",
+    "e2e:admin": "node --experimental-websocket tests/e2e/admin.mjs",
+    "e2e:catalog": "node --experimental-websocket tests/e2e/admin-catalog.mjs",
+    "e2e:promotions": "node --experimental-websocket tests/e2e/promotions.mjs"
   },
   "dependencies": {
+    "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.109.0",
+    "grammy": "^1.48.0",
     "next": "16.5.3",
     "next-intl": "^4.17.4",
     "react": "19.3.1",
@@ -25,6 +30,7 @@
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
+    "playwright-core": "^1.66.1",
     "supabase": "^3.7.0",
     "tailwindcss": "4.3.3",
     "typescript": "^5",

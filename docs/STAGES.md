@@ -17,9 +17,9 @@
 | Kun | Ish | Release |
 |---|---|---|
 | 20-dekabr | 1.2a–1.8 (tayyor, telefonda tekshirildi) | **v0.1.0** |
-| 21-dekabr | 2.1–2.4: jadvallar va RLS, admin login, panel, saytda aksiyalar | |
-| 22-dekabr | 2.5–2.8: bot, aksiya yuborish va tasdiqlash, cheklash, testlar; mustaqil xavfsizlik ko'rigi | **v0.2.0** |
-| 23-dekabr | 3.1–3.3 | **v0.3.0** |
+| 21-dekabr | 2.1–2.5: jadvallar va RLS, admin login, panel, saytda aksiyalar, bot (xaridor menyusi) | **v0.2.0** |
+| 22-dekabr | 2.6–2.8: aksiya yuborish va tasdiqlash, cheklash, testlar; mustaqil xavfsizlik ko'rigi | **v0.3.0** (qaror: docs/decisions.md, 2026-12-21) |
+| 23-dekabr | Stage 3: 3.1–3.3 | **v0.4.0** (oldingi reja: v0.3.0; ta'sir: Stage 3 versiyasi bitta ko'tariladi) |
 | 24-dekabr | Vaqt qolsa: F11, F37 (Stage 1); 2FA N18, F25, F35, F20 (Stage 2) | |
 | 25-dekabr | 3 kishi bilan sinov (M1), topilgan xatolarni tuzatish | |
 | 26-dekabr | `docs/DEPLOY.md` (rollback bilan), README skrinshotlari, yakuniy tekshiruv | |
@@ -46,11 +46,11 @@ Har kun oxirida shu jadval bilan solishtiramiz.
 
 **Tayyor deb hisoblanadi (Definition of Done):**
 - [x] F1–F17 ishlaydi va telefonda tekshirildi (2026-12-20: dasturchi telefonda PR #8 preview'ida 8 bandli ro'yxatni tekshirdi, hammasi ishladi; emulyatsiyada M4 24/24. F11 va F37 Should, 24-dekabrga)
-- [x] Lighthouse 3 ta o'lchov medianasi: LCP ≤ 2.5 s, Performance ≥ 80 (lokal build: bosh sahifa 96 / 0.78 s, do'kon 97 / 1.42 s, xarita 100 / 0.77 s; jonli saytda deploy'dan keyin)
+- [x] Lighthouse 3 ta o'lchov medianasi: LCP ≤ 2.5 s, Performance ≥ 80 (jonli sayt: bosh sahifa 97 / 1.04 s, do'kon 90 / 1.99 s, xarita 97 / 1.29 s; lokal build: 96 / 0.78 s, 97 / 1.42 s, 100 / 0.77 s)
 - [x] Qidiruv va filtr testlari o'tadi (46 test)
-- [ ] VERSION = 0.1.0, CHANGELOG yozildi, `git tag -a v0.1.0` (VERSION va CHANGELOG tayyor; tag merge'dan keyin)
+- [x] VERSION = 0.1.0, CHANGELOG yozildi, `git tag -a v0.1.0` (tag 2026-12-20, PR #8 merge commiti f3cb1ad)
 
-## Stage 2 — Admin, bot, aksiyalar · 0.2.0
+## Stage 2 — Admin, bot, aksiyalar · 0.2.0 (2.1–2.5) va 0.3.0 (2.6–2.8)
 **Maqsad:** Do'konchi aksiyani botdan yuboradi, kontent-menejer uni panelda tasdiqlaydi, xaridor saytda ko'radi (S5, S7–S11).
 
 **Vazifalar:**
@@ -62,14 +62,15 @@ Har kun oxirida shu jadval bilan solishtiramiz.
 | 2.4 | Saytda aksiyalar bo'limi va muddati o'tganini olib tashlaydigan kunlik cron | F18, F19 | 1.5 |
 | 2.5 | Bot: webhook va maxfiy belgi, 2 til, xaridor menyusi | F21–F23 | 2.5 |
 | 2.6 | Bot: do'konchi aksiya yuboradi (rozilik, rasm, shart, muddat) | F24, N17 | 2.5 |
-| 2.7 | Panel: aksiyani tasdiqlash, rad etish, tarjima. O'zgarishlar jurnali | F29, F30 | 2 |
+| 2.7 | Panel: aksiyani tasdiqlash, rad etish, tarjima, butun markaz aksiyasini qo'shish. O'zgarishlar jurnali | F20, F29, F30 | 2 |
 | 2.8 | So'rovlarni cheklash, testlar (huquqlar, RLS), release | N14, N15 | 1.5 |
 | | Vaqt qolsa: 2FA (N18) 1 soat, tasdiq yoki rad haqida xabar (F25) 0.5 soat, aksiyani bekor qilish (F35) 1 soat, markaz aksiyasi (F20) 0.5 soat | | |
 
 **Tayyor deb hisoblanadi (Definition of Done):**
 - [ ] Do'konchi botdan yuborgan aksiya tasdiqlangach saytda chiqadi, muddati o'tgach yo'qoladi
 - [ ] Kontent-menejer huquq bera olmaydi, huquqi olingan odam kira olmaydi (RLS testi)
-- [ ] VERSION = 0.2.0, CHANGELOG yozildi, `git tag -a v0.2.0`
+- [ ] 2.1–2.5: VERSION = 0.2.0, CHANGELOG yozildi, `git tag -a v0.2.0`
+- [ ] 2.6–2.8: VERSION = 0.3.0, CHANGELOG yozildi, `git tag -a v0.3.0`
 
 ## Stage 3 — Analitika · 0.3.0
 **Maqsad:** Markaz qaysi QR ishlashini va odamlar nimani qidirishini ko'radi (S12).

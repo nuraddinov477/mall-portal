@@ -11,6 +11,52 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-21 — Release 0.2.0 = Stages 2.1–2.5 today; 2.6–2.8 become 0.3.0; Stage 3 becomes 0.4.0
+Why: 2.1–2.5 are finished and tested; holding them back until 2.6–2.8 are done gives no benefit and puts more changes into one risky release. The admin login was reviewed before release: sign-up is off (`enable_signup=false` in `supabase/config.jsonc`, hosted setting still to be confirmed in the dashboard), `SUPABASE_SECRET_KEY` is read only in files that import `server-only`, and there is no own rate limit yet (planned in 2.8; until then only Supabase's per-IP limit applies, and Vercel shows Supabase one shared IP).
+Rejected: one release for 2.1–2.8 on Dec 22 (a late release for finished work); releasing without the login check (the admin panel becomes public with this release).
+Revisit when: 2.8 is done (own rate limit for the login) or the hosted Auth settings turn out to differ from the config file.
+
+## 2026-12-21 — Bot: language is not stored; webhook secret is checked before the bot starts; /delete asks first
+Why: N16 says nothing is asked or kept about a customer, so the language comes from Telegram's `language_code` and from the button the customer pressed (every button carries `:uz` or `:ru`); typing a shop name after switching the language falls back to the Telegram language. The webhook secret is compared (constant time) before grammY starts, so a stranger's request cannot make us call Telegram (a wrong secret used to cost a `getMe` call). `/delete` shows a confirmation, then removes the caller's `tenants` row, and says "nothing stored" to everyone else (ZRU-547: the data subject can ask for deletion).
+Rejected: a `bot_users` table with a language column (personal data we do not need); grammY's built-in `secretToken` check (runs after `getMe`).
+Revisit when: customers complain that the language resets, or we add analytics that need a customer id (then ask consent).
+
+
+## 2026-12-21 — A promotion shows on the site only from its start day (developer confirmed); the whole-mall promotion form comes in Stage 2.7
+Why: The developer: a shopper must not see a promotion that has not started and go to the shop for nothing. This closes the ASSUMPTION made in Stage 2.4. F20's form belongs with the other promotion screens of 2.7 (approve, reject, translate).
+Rejected: showing upcoming promotions marked "starts on ..." (more text for the shopper, and the risk above).
+Revisit when: the stakeholder asks to announce promotions before they start.
+
+## 2026-12-21 — Promotions leave the site through a daily Vercel cron at 19:00 UTC that expires the cache tag and then opens the pages itself
+Why: F19 needs an ended promotion gone "the next day". The database already hides ended ones (RLS), but pages come from a cache that lives an hour. Hobby allows one cron a day, run anywhere in the hour (19:00–19:59 UTC = 00:00–00:59 Tashkent). Measured locally: after an expiry the first request still gets the old page, so the cron opens the 4 promotion pages in `after()` and visitors get the new one (9/9 checks, twice).
+Rejected: an hourly cron (Hobby allows daily only); a short cache life for promotions (more database reads for every visit); a Supabase pg_cron job (it cannot clear Vercel's cache).
+Revisit when: the plan moves to Vercel Pro (exact-minute crons) or promotions must start or end at a set hour, not by day.
+
+## 2026-12-21 — Shop and mall forms send back what was typed; React resets a form after its action
+Why: React 19 resets an action form after the action runs. Without the values, one wrong phone number wiped every field, and the required name then blocked the next submit (found by the browser check).
+Rejected: preventDefault and calling the action by hand (the form would stop working before JavaScript loads); controlled inputs for 15 fields (more code for the same result).
+Revisit when: React offers a switch to keep the values.
+
+## 2026-12-21 — The AI works through Stage 2.3 and 2.4 without stopping, asks only what the developer must decide, and answers briefly (developer override)
+Why: The developer's explicit instruction ("2.3 va 2.4 ni to'xtamasdan qil, faqat men hal qiladigan savol bo'lsa so'ra, qisqa javob"), to save time and tokens. It overrides the AGENTS.md rule "before starting a stage, restate its goal and tasks and confirm". Each task is still its own commit with tests.
+Rejected: confirming before each task (slower, more tokens).
+Revisit when: a task needs a password, a login, money or a live-database change the developer has not approved.
+
+## 2026-12-21 — Admin login: Supabase Auth through @supabase/ssr cookies; new staff get a one-time temporary password instead of an invitation email; the panel is in Uzbek and Russian
+Why: Supabase's built-in email reaches only the project team and sends 2 messages per hour on every plan (supabase.com/docs/guides/auth/auth-smtp, checked 2026-12-21), so invitation emails would not reach a new content manager. The superadmin's form creates the login with the secret key (`auth.admin.createUser`, email confirmed) and shows a 16-character random password once; `app_metadata.must_change_password` (only the secret key can change it, unlike `user_metadata`) keeps the person on the password page until they set their own. Sessions use @supabase/ssr 0.12.7 cookies, refreshed by proxy.ts on admin paths only, and checked with `getClaims()` in lib/auth.ts on every page and Server Action (Supabase docs: never trust `getSession()` on the server; Next.js docs: layouts do not re-run on navigation). The panel is bilingual because the developer chose it (option 2, 2026-12-21; the AI recommended Uzbek only to save ~1 hour).
+Rejected: invitation emails through a custom SMTP service such as Resend (an account, a domain and ~1 hour of setup); the superadmin typing the temporary password (weak passwords); trusting the role check in a layout only.
+Revisit when: the mall wants staff to reset forgotten passwords by email (then a custom SMTP service), or 2FA (N18) is built.
+
+## 2026-12-21 — Roles are checked in the database: RLS policies call private.is_staff() / is_superadmin(); triggers write the audit log; tenants are deleted on revoke, staff are deactivated
+Why: N13 says rights are checked on every action, and the publishable key is public, so the check must sit in the database, not only in Next.js. The helper functions are SECURITY DEFINER (a staff policy reading the staff table would otherwise loop) and live in a `private` schema the Data API does not expose. Triggers write `audit_log` (F30), so a forgotten call in app code or a direct database edit is still logged; no API role may write or change the log. Revoking a tenant deletes the row, as N17 requires, and the audit log never stores a tenant's name, Telegram ID or invite hash; a staff row is only set inactive, so the log still says who made each change. No API deletes for shops or promotions: a shop is hidden, a promotion cancelled. 27 tests in tests/db/roles.test.ts; six deliberate breaks of the migration were each caught.
+Rejected: role checks only in the app (one missed check and anyone with the public key could write); audit rows written by app code (easy to forget); `is_active` on tenants (keeps personal data after access is revoked).
+Revisit when: tenants get their own login (then they need policies of their own), or the audit log grows past what the free 500 MB allows (then a retention period).
+
+## 2026-12-21 — Tenants give no phone number: the bot knows them by Telegram ID, linked once through a one-time invite link
+Why: The bot already identifies a tenant by Telegram ID (ARCHITECTURE flow B); a phone would only serve to link the account once. The TZ says phone and Telegram ID are collected "only when necessary", and RESEARCH 2.1 leaves open whether a phone number counts as telecom subscriber data that must stay in Uzbekistan; not collecting it removes that question and leaves less personal data to protect and delete. The superadmin creates a one-time link (`t.me/<bot>?start=<code>`) for a tenant and sends it to them; the database keeps only a hash of the code, and it expires after 24 hours. A Telegram ID is still personal data, so the "Roziman" consent stays (N17). Developer's choice (option B), 2026-12-21.
+Rejected: A, a phone shared with Telegram's "share contact" button and matched against a phone the admin enters (stores a phone, and the bot must check that the contact belongs to the sender); the admin typing the tenant's Telegram ID (tenants do not know it).
+Revisit when: the mall needs tenants' personal phones for another purpose, or the admin cannot send each tenant a link.
+
 ## 2026-12-20 — Stage 2 starts on Dec 21 instead of Dec 22; the v0.2.0 date stays Dec 22
 Why: Stage 1 (0.1.0) was finished and phone-checked on Dec 20, a day early, which frees Dec 21. Stage 2 is the largest (18 h planned) and riskiest stage (admin login, bot webhook, independent review), so it gets two days: 2.1–2.4 on Dec 21 (no bot token needed), 2.5–2.8 and the review on Dec 22. The developer agreed ("stage 2 ni ertaga boshlaymiz roziman").
 Rejected: keeping Dec 21 free and doing all of Stage 2 on Dec 22 (one day for 18 h of work plus a security review); moving v0.2.0 to Dec 21 (no time left for the review).

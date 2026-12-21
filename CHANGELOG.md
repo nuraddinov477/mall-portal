@@ -17,6 +17,20 @@ Source: <who asked>, <date> (<their words or the reason>)
 Then: git tag -a vX.Y.Z -m "Short description" && git push --tags
 -->
 
+## 2026-12-21 — Admin panel, promotions on the site and the Telegram bot menu (0.2.0)
+Source: developer, 2026-12-21 ("bugungi ishni mainga chiqaramiz, 2.6–2.8 ertaga alohida release")
+
+### Added
+- Database: `staff`, `tenants`, `promotions` and `audit_log` tables with role-based RLS (Stage 2.1; already live in the database since Dec 21).
+- Admin login with Supabase Auth, two roles, granting and revoking staff access, temporary passwords and a password change page (F27).
+- Admin forms to add, edit and hide shops, place them on the map and edit the mall info (F28, F36).
+- Promotions page on the site with picture, dates, terms and shop, and a link on the home page (F18).
+- Daily cron that removes ended promotions from the site after midnight in Tashkent (F19).
+- Telegram bot: webhook with a secret, Uzbek and Russian, shop search, menu, `/privacy` and `/delete` (F21–F23, N17).
+
+### Changed
+- Visitor pages moved into a `(site)` route group.
+
 ## 2026-12-20 — Shop finder: home page, search, sections, floor map and shop pages (0.1.0)
 Source: developer, 2026-12-20 ("v0.1.0 ertaga (21-dek)"; Stage 1 of docs/STAGES.md)
 

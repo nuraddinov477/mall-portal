@@ -2,14 +2,15 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { getCatalog } from "@/lib/catalog";
 import { formatPhone, type Locale, pick } from "@/lib/format";
+import { getPromotions } from "@/lib/promotions";
 
 // E1, the home page. Top to bottom (brainstorm/02dizayn.md): search (F1),
-// small banner (F5), the 6 sections (F2), the map button, address and contacts (F3).
-// Promotions join in 0.2.
+// small banner (F5), the 6 sections (F2), the map button, promotions (F18),
+// address and contacts (F3).
 export default async function HomePage() {
   const locale = (await getLocale()) as Locale;
   const t = await getTranslations("HomePage");
-  const { categories, shops, floors, mall } = await getCatalog();
+  const [{ categories, shops, floors, mall }, promotions] = await Promise.all([getCatalog(), getPromotions()]);
   const mallName = mall ? pick(locale, mall.name_uz, mall.name_ru) : "";
   const address = mall ? pick(locale, mall.address_uz, mall.address_ru) : null;
 
@@ -78,6 +79,15 @@ export default async function HomePage() {
       >
         {t("mapButton")}
       </Link>
+
+      {promotions.length > 0 && (
+        <Link
+          href="/promotions"
+          className="rounded-2xl border border-amber-500 bg-amber-50 px-4 py-3 text-center text-base font-medium text-amber-900 hover:bg-amber-100"
+        >
+          {t("promotionsLink", { count: promotions.length })}
+        </Link>
+      )}
 
       {mall && (
         <section aria-labelledby="contacts-title" className="rounded-2xl bg-white px-4 py-4 text-sm shadow-sm">

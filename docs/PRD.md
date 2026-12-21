@@ -101,6 +101,9 @@ Kirish huquqi xodimga (panel) va do'konchiga (bot) beriladi. Aksiyani kontent-me
 kundalik ishni u yuritadi. U yo'q bo'lsa, superadmin tasdiqlaydi, aks holda aksiya kutib qoladi.
 Buyurtmachi buni hali tasdiqlamagan (savol 6).
 
+Panel o'zbek va rus tilida, sayt kabi (dasturchi qarori, 2026-12-21). Yangi xodimni superadmin vaqtinchalik
+parol bilan qo'shadi, xodim birinchi kirishda parolini o'zgartiradi (email yuborilmaydi, `decisions.md`).
+
 ## 4. Asosiy foydalanish ssenariylari (user stories)
 **Xaridor**
 - **S1.** Men markaz ichidagi xaridor sifatida do'konni nomi bilan qidirmoqchiman, chunki qayerda ekanini bilmayman.
@@ -163,7 +166,7 @@ Qisqarsa, TZ dan chetga chiqish sifatida `decisions.md` ga yoziladi.
 ### Aksiyalar
 | ID | Talab | Muhimlik | Qanday tekshiramiz |
 |---|---|---|---|
-| F18 | Alohida bo'lim: har aksiyada rasm, muddat, shart va qaysi do'konniki ekani bor | Must | Har demo aksiyada to'rttasi ham ko'rinadi |
+| F18 | Alohida bo'lim: har aksiyada rasm, muddat, shart va qaysi do'konniki ekani bor. Boshlanish kuni kelmagan aksiya hali ko'rinmaydi (dasturchi qarori, 2026-12-21: xaridor boshlanmagan aksiya uchun do'konga borib qolmasin) | Must | Har demo aksiyada to'rttasi ham ko'rinadi |
 | F19 | Muddati o'tgan aksiya o'zi yo'qoladi. **ASSUMPTION:** oxirgi kun ham amal qiladi | Must | M5: ertasi kuni saytda ham, botda ham yo'q |
 | F20 | Butun markazning aksiyasi ham bo'ladi (savol 4), uni kontent-menejer qo'shadi | Should | |
 
@@ -230,7 +233,7 @@ N3 ni 26-dekabrgacha isbotlab bo'lmaydi: buning uchun bir oy kuzatish kerak.
 | N14 | Juda ko'p urinish vaqtincha to'xtatiladi: panelga kirish, qidiruv, bot | Must | Parolni ketma-ket xato kiritamiz, kirish vaqtincha yopiladi |
 | N15 | Odam yozgan matn va yuborgan fayl tekshiriladi | Must | Qidiruvga va aksiyaga kod yozamiz, u oddiy matn bo'lib ko'rinadi; rasm o'rniga boshqa fayl qabul qilinmaydi |
 | N16 | Xaridordan ism, telefon yoki ro'yxatdan o'tish so'ralmaydi, hisobotda faqat sonlar bor | Must | S1–S7 yo'lida hech narsa so'ralmaydi; saqlangan hisobotda shaxsiy ma'lumot yo'q |
-| N17 | Maxfiylik sahifasi, do'konchi roziligi va ma'lumot saqlash muddati bor (savol 32) | Should* | Bot telefon so'rashdan oldin "Roziman" tugmasini ko'rsatadi va bosilgan vaqtni saqlaydi. Huquq olinsa, ma'lumot o'chiriladi. Maxfiylik sahifasida ma'lumot Germaniyada saqlanishi yozilgan (`RESEARCH.md` 2.1) |
+| N17 | Maxfiylik sahifasi, do'konchi roziligi va ma'lumot saqlash muddati bor (savol 32) | Should* | Do'konchi taklif havolasini ochganda bot avval "Roziman" tugmasini ko'rsatadi va bosilgan vaqtni saqlaydi. Telefon so'ralmaydi, faqat Telegram ID saqlanadi (`decisions.md`, 2026-12-21). Huquq olinsa, ma'lumot o'chiriladi. Maxfiylik sahifasida ma'lumot Germaniyada saqlanishi yozilgan (`RESEARCH.md` 2.1) |
 | N18 | Adminlar parol va telefondagi ilova kodi bilan kiradi (2FA), 0.2 da (savol 21) | Should* | |
 
 N17 demo uchun Should, lekin **haqiqiy do'konchilar ulanishidan oldin shart**.
@@ -241,7 +244,7 @@ N17 demo uchun Should, lekin **haqiqiy do'konchilar ulanishidan oldin shart**.
 | HTTPS · rollar · o'zgarishlar jurnali | N12 · F27, N13 · F30 |
 | 2FA | N18, 0.2 da (savol 21) |
 | So'rovlarni cheklash · kiritilgan ma'lumotni tekshirish | N14 · N15 |
-| Telefon va Telegram ID faqat zarurda | N16; do'konchidan faqat bot huquqi uchun olinadi |
+| Telefon va Telegram ID faqat zarurda | N16; do'konchidan faqat Telegram ID olinadi, telefon yig'ilmaydi (`decisions.md`, 2026-12-21) |
 | Rozilik, maxfiylik siyosati, saqlash muddati | N17 (savol 32) |
 | Qonunchilikni yurist tekshirishi | Qilmaymiz, 7-bo'lim |
 | Zaxira nusxa va tiklash · xatolar kuzatuvi | N5 · N4 |
@@ -303,7 +306,7 @@ N17 demo uchun Should, lekin **haqiqiy do'konchilar ulanishidan oldin shart**.
 | E9 | Do'konlar | Ro'yxat, qo'shish, tahrirlash, yashirish, xaritadagi joyi | Ikkala rol | F28 |
 | E10 | Aksiyalar | Tasdiq kutayotganlar, faollar, tugaganlar | Ikkala rol; superadmin zaxira sifatida tasdiqlaydi | F20, F29 |
 | E11 | Hisobot | Umumiy sonlar, QR lar alohida, davr tanlash | Ikkala rol | F31–F34, F38 |
-| E12 | Kirish huquqlari | Xodimlar va do'konchilar, huquq berish va olish | Faqat superadmin | F27 |
+| E12 | Kirish huquqlari | Xodimlar va do'konchilar, huquq berish va olish, do'konchi uchun bir martalik taklif havolasi | Faqat superadmin | F27 |
 | E13 | O'zgarishlar jurnali | Kim, qachon, nimani | Ikkala rol (**ASSUMPTION**) | F30 |
 | E14 | Markaz ma'lumoti | Ish vaqti, manzil, aloqa, banner | Ikkala rol (**ASSUMPTION**) | F36 |
 

@@ -16,7 +16,8 @@
     "mapButton": "Qavatlar xaritasi",
     "contactsTitle": "Manzil va aloqa",
     "call": "Qo'ng'iroq qilish",
-    "telegram": "Telegram"
+    "telegram": "Telegram",
+    "promotionsLink": "Aksiyalar ({count} ta)"
   },
   "Shops": {
     "allFloors": "Hamma qavatlar",
@@ -55,5 +56,128 @@
     "title": "Sahifa topilmadi",
     "text": "Bunday sahifa yo'q yoki o'chirilgan.",
     "home": "Bosh sahifaga qaytish"
+  },
+  "Admin": {
+    "title": "Admin panel",
+    "brand": "Admin panel",
+    "roles": {
+      "superadmin": "Superadmin",
+      "content_manager": "Kontent-menejer"
+    },
+    "nav": {
+      "home": "Bosh sahifa",
+      "access": "Kirish huquqlari",
+      "password": "Parolni o'zgartirish",
+      "signOut": "Chiqish",
+      "site": "Saytga o'tish",
+      "shops": "Do'konlar",
+      "mall": "Markaz ma'lumoti"
+    },
+    "login": {
+      "title": "Panelga kirish",
+      "email": "Email",
+      "password": "Parol",
+      "submit": "Kirish",
+      "pending": "Tekshirilmoqda…",
+      "invalid": "Email yoki parol noto'g'ri, yoki sizda panelga kirish huquqi yo'q."
+    },
+    "home": {
+      "welcome": "Xush kelibsiz",
+      "signedInAs": "Siz {email} sifatida kirdingiz. Rolingiz: {role}.",
+      "next": "Aksiyalar bo'limi keyingi bosqichda qo'shiladi."
+    },
+    "password": {
+      "title": "Parolni o'zgartirish",
+      "mustChange": "Siz vaqtinchalik parol bilan kirdingiz. Davom etish uchun o'zingizning yangi parolingizni o'rnating.",
+      "new": "Yangi parol (kamida 12 belgi)",
+      "repeat": "Yangi parolni takrorlang",
+      "submit": "Saqlash",
+      "pending": "Saqlanmoqda…",
+      "errors": {
+        "tooShort": "Parol kamida 12 belgidan iborat bo'lishi kerak.",
+        "tooLong": "Parol juda uzun.",
+        "mismatch": "Ikkala parol bir xil emas.",
+        "samePassword": "Yangi parol eskisidan farq qilishi kerak.",
+        "failed": "Parolni saqlab bo'lmadi. Qaytadan urinib ko'ring."
+      }
+    },
+    "access": {
+      "title": "Kirish huquqlari",
+      "staffTitle": "Xodimlar",
+      "you": "siz",
+      "active": "faol",
+      "revoked": "huquqi olingan",
+      "revoke": "Huquqni olish",
+      "restore": "Qaytarish",
+      "addTitle": "Xodim qo'shish",
+      "email": "Email",
+      "role": "Rol",
+      "submit": "Qo'shish",
+      "pending": "Qo'shilmoqda…",
+      "created": "{email} qo'shildi. Vaqtinchalik parol:",
+      "createdHint": "Parolni xodimga o'zingiz ayting. U birinchi kirishda parolini o'zgartiradi. Bu parol boshqa ko'rsatilmaydi.",
+      "tenantsLater": "Do'konchilar uchun taklif havolalari bot bilan birga qo'shiladi (2.6).",
+      "errors": {
+        "invalidEmail": "Email noto'g'ri yozilgan.",
+        "invalidRole": "Rolni tanlang.",
+        "emailTaken": "Bu email bilan foydalanuvchi allaqachon bor.",
+        "failed": "Xodimni qo'shib bo'lmadi. Qaytadan urinib ko'ring."
+      }
+    },
+    "fieldErrors": {
+      "required": "To'ldiring.",
+      "tooLong": "Juda uzun.",
+      "invalid": "Noto'g'ri qiymat.",
+      "taken": "Bu band, boshqasini tanlang.",
+      "failed": "Saqlab bo'lmadi. Qaytadan urinib ko'ring."
+    },
+    "saved": "Saqlandi. Saytda bir necha soniyada ko'rinadi.",
+    "save": "Saqlash",
+    "saving": "Saqlanmoqda…",
+    "shops": {
+      "title": "Do'konlar",
+      "add": "Yangi do'kon",
+      "edit": "Tahrirlash",
+      "hidden": "yashirilgan",
+      "noPlace": "xaritada joyi yo'q",
+      "newTitle": "Yangi do'kon",
+      "editTitle": "Do'konni tahrirlash",
+      "back": "Do'konlar ro'yxati",
+      "view": "Saytda ko'rish"
+    },
+    "shopForm": {
+      "name": "Nomi",
+      "nameAlt": "Boshqa alifbodagi nomi (ixtiyoriy)",
+      "slug": "Manzildagi nomi (bo'sh qolsa, nomidan olinadi)",
+      "keywords": "Kalit so'zlar, vergul bilan (qidiruv uchun)",
+      "descriptionUz": "Nima sotadi (o'zbekcha)",
+      "descriptionRu": "Nima sotadi (ruscha)",
+      "place": "Xaritadagi joyi",
+      "noPlace": "Hali joy tanlanmagan",
+      "taken": "band: {name}",
+      "locationUz": "Joyi so'z bilan (o'zbekcha)",
+      "locationRu": "Joyi so'z bilan (ruscha)",
+      "opensAt": "Ochiladi",
+      "closesAt": "Yopiladi",
+      "hoursHint": "Ikkalasi ham bo'sh bo'lsa, markaz ish vaqti ko'rsatiladi.",
+      "phone": "Telefon",
+      "telegram": "Telegram (@nom yoki havola)",
+      "categories": "Bo'limlar",
+      "hidden": "Saytda yashirish"
+    },
+    "mall": {
+      "title": "Markaz ma'lumoti",
+      "nameUz": "Nomi (o'zbekcha)",
+      "nameRu": "Nomi (ruscha)",
+      "addressUz": "Manzil (o'zbekcha)",
+      "addressRu": "Manzil (ruscha)",
+      "bannerLater": "Banner rasmini yuklash keyinroq qo'shiladi."
+    }
+  },
+  "Promotions": {
+    "title": "Aksiyalar",
+    "empty": "Hozircha aksiya yo'q.",
+    "wholeMall": "{name} — butun markaz",
+    "dates": "Muddati: {dates}"
   }
 }
