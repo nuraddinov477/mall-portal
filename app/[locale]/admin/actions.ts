@@ -1,7 +1,7 @@
 "use server";
 
 import { hasLocale } from "next-intl";
-import { refresh } from "next/cache";
+import { refresh, revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import {
   generateTempPassword,
@@ -17,6 +17,13 @@ import { createAdminClient, createUserClient } from "@/lib/supabase-server";
 // data. So each one checks the caller itself and validates every field.
 
 export type FormState = { error?: string; created?: { email: string; password: string } } | undefined;
+
+// After the session changes (sign in, sign out, new password) the browser must
+// not reuse admin pages it cached for the old session, e.g. a cached "go to the
+// password page" answer for /admin. This purges the client cache for the panel.
+function forgetCachedAdminPages(locale: string) {
+  revalidatePath(`/${locale}/admin`, "layout");
+}
 
 function localeOf(form: FormData): string {
   const value = form.get("locale");
@@ -45,6 +52,7 @@ export async function signIn(_prev: FormState, form: FormData): Promise<FormStat
     return { error: "invalid" };
   }
 
+  forgetCachedAdminPages(locale);
   redirect(`/${locale}/admin`);
 }
 
@@ -52,6 +60,7 @@ export async function signOut(form: FormData): Promise<void> {
   const locale = localeOf(form);
   const supabase = await createUserClient();
   await supabase.auth.signOut();
+  forgetCachedAdminPages(locale);
   redirect(`/${locale}/admin/login`);
 }
 
@@ -76,6 +85,7 @@ export async function changePassword(_prev: FormState, form: FormData): Promise<
     await supabase.auth.refreshSession();
   }
 
+  forgetCachedAdminPages(locale);
   redirect(`/${locale}/admin`);
 }
 

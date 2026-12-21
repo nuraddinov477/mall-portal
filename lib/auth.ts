@@ -1,5 +1,6 @@
 import "server-only";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { cache } from "react";
 import type { Role } from "@/lib/admin/validation";
 import { createUserClient } from "@/lib/supabase-server";
@@ -17,6 +18,9 @@ export type Staff = {
 // Server Action calls it, never only a layout: layouts do not re-run on
 // navigation. The database checks the role again through RLS on each query.
 export const getStaff = cache(async (): Promise<Staff | null> => {
+  // Wait for the real request: Supabase reads the clock (Date.now) to check
+  // the token's expiry, which Next.js refuses while prerendering.
+  await connection();
   const supabase = await createUserClient();
   // getClaims() verifies the access token; getSession() would only read the
   // cookie and must not be trusted on the server (Supabase docs).
