@@ -22,6 +22,11 @@ export type BotDeps = {
   findTenant: (telegramId: number) => Promise<{ id: number; shopId: number } | null>;
   // Downloads a Telegram photo into storage; returns its path, or null if too big or failed.
   savePhoto: (fileId: string, fileSize: number | undefined) => Promise<string | null>;
+  // Removes a photo saved by savePhoto that no promotion ended up using.
+  deletePhoto: (path: string) => Promise<void>;
+  // Whether this tenant may still have another promotion waiting. Asked BEFORE a photo is
+  // stored, so a tenant who is over the limit cannot fill the storage with photos.
+  canAddPromotion: (tenantId: number) => Promise<boolean>;
   // Saves a pending promotion; "limit" when the tenant already has too many waiting.
   createPromotion: (p: {
     tenantId: number; shopId: number; lang: Locale; terms: string; endsOn: string; imagePath: string | null;
@@ -65,6 +70,16 @@ export function createBot(token: string, deps: BotDeps, botInfo?: BotConfig<Cont
   bot.command("start", (ctx) =>
     send(ctx, INVITE_CODE.test(ctx.match) ? consentReply(ctx.match, langOf(ctx)) : menu(langOf(ctx), deps.site)));
 
+  // A failed clean-up must not hide the real answer to the shopkeeper.
+  const dropPhoto = async (path: string | null) => {
+    if (!path) return;
+    try {
+      await deps.deletePhoto(path);
+    } catch {
+      console.error("photo clean-up failed");
+    }
+  };
+
   // A promotion: text from "/promo ..." or a photo whose caption starts with "/promo" (F24).
   async function promo(
     ctx: Parameters<typeof send>[0] & { from?: { id: number; language_code?: string } },
@@ -79,10 +94,18 @@ export function createBot(token: string, deps: BotDeps, botInfo?: BotConfig<Cont
     if (typeof parsed === "string") return send(ctx, simple(PROMO_ERRORS[parsed], lang));
     let imagePath: string | null = null;
     if (photo) {
+      if (!(await deps.canAddPromotion(tenant.id))) return send(ctx, simple("promoLimit", lang));
       imagePath = await deps.savePhoto(photo.fileId, photo.size);
       if (!imagePath) return send(ctx, simple("promoPhotoBad", lang));
     }
-    const result = await deps.createPromotion({ tenantId: tenant.id, shopId: tenant.shopId, lang, ...parsed, imagePath });
+    let result: "ok" | "limit";
+    try {
+      result = await deps.createPromotion({ tenantId: tenant.id, shopId: tenant.shopId, lang, ...parsed, imagePath });
+    } catch (error) {
+      await dropPhoto(imagePath); // the promotion was not saved: do not leave its photo behind
+      throw error;
+    }
+    if (result !== "ok") await dropPhoto(imagePath);
     return send(ctx, simple(result === "ok" ? "promoSent" : "promoLimit", lang));
   }
   bot.command("promo", (ctx) => promo(ctx, ctx.match));

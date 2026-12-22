@@ -63,7 +63,9 @@ export async function addMallPromotion(form: FormData): Promise<void> {
 
 export type InviteState = { error?: string; code?: string } | undefined;
 
-// A one-time invite code for a shopkeeper (valid 7 days). Only its SHA-256 hash is stored.
+// A one-time invite code for a shopkeeper (valid 24 hours, as decided on 2026-12-21: whoever opens
+// the link first becomes the shopkeeper, so it must not stay open for long). Only its SHA-256 hash is stored.
+const INVITE_HOURS = 24;
 export async function createInvite(_prev: InviteState, form: FormData): Promise<InviteState> {
   await requireSuperadmin(localeOf(form));
   const shopId = Number(form.get("shop_id"));
@@ -77,7 +79,7 @@ export async function createInvite(_prev: InviteState, form: FormData): Promise<
     shop_id: shopId,
     display_name: name,
     invite_code_hash: createHash("sha256").update(code).digest("hex"),
-    invite_expires_at: new Date(Date.now() + 7 * 86400e3).toISOString(),
+    invite_expires_at: new Date(Date.now() + INVITE_HOURS * 3600e3).toISOString(),
   });
   if (error) return { error: "failed" };
   refresh();

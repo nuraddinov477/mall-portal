@@ -218,7 +218,7 @@
       "create": "Taklif havolasini yaratish",
       "pending": "Yaratilmoqda…",
       "error": "Taklifni yaratib bo'lmadi.",
-      "linkReady": "Taklif tayyor (7 kun amal qiladi):",
+      "linkReady": "Taklif tayyor (24 soat amal qiladi):",
       "linkHint": "Havolani do'konchiga yuboring. U bir marta ishlaydi va boshqa ko'rsatilmaydi.",
       "noBot": "TELEGRAM_BOT_USERNAME o'rnatilmagan: do'konchi botga shu buyruqni yuborsin.",
       "active": "ulangan",

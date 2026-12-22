@@ -31,6 +31,9 @@ let tenants: Set<number>;
 let allowed: boolean;
 let accepted: [string, number][];
 let saved: Parameters<BotDeps["createPromotion"]>[0][];
+let photosSaved: number;
+let photosDeleted: string[];
+let hasRoom: boolean;
 let deps: BotDeps;
 
 function makeBot() {
@@ -68,6 +71,9 @@ beforeEach(() => {
   accepted = [];
   allowed = true;
   saved = [];
+  photosSaved = 0;
+  photosDeleted = [];
+  hasRoom = true;
   deps = {
     site: "https://mall.example",
     getCatalog: async () => catalog,
@@ -77,7 +83,9 @@ beforeEach(() => {
     today: () => "2026-12-21",
     acceptInvite: async (code, id) => { accepted.push([code, id]); return code === "goodcode12"; },
     findTenant: async (id) => (tenants.has(id) ? { id: 7, shopId: 1 } : null),
-    savePhoto: async (_f, size) => ((size ?? 0) > 5_000_000 ? null : "x.jpg"),
+    savePhoto: async (_f, size) => { if ((size ?? 0) > 5_000_000) return null; photosSaved++; return "x.jpg"; },
+    deletePhoto: async (path) => { photosDeleted.push(path); },
+    canAddPromotion: async () => hasRoom,
     createPromotion: async (p) => { saved.push(p); return saved.length > 5 ? "limit" : "ok"; },
   };
 });
@@ -228,6 +236,40 @@ describe("sending a promotion (F24)", () => {
     expect(saved[0].imagePath).toBe("x.jpg");
     await bot.handleUpdate(photo(9_000_000) as never);
     expect(saved).toHaveLength(1);
+  });
+});
+
+describe("photos of promotions that are not saved (security review P1)", () => {
+  const promoText = "/promo\nBarcha poyabzalga 20% chegirma\n31.12.2026";
+  const photo = () => ({ ...message("x"), message: { ...message("x").message, text: undefined, entities: undefined,
+    caption: promoText, photo: [{ file_id: "f1", file_unique_id: "u", width: 1, height: 1, file_size: 1000 }] } });
+
+  it("a tenant who already has the maximum waiting never gets a photo stored", async () => {
+    tenants.add(42);
+    hasRoom = false;
+    await makeBot().handleUpdate(photo() as never);
+    expect(photosSaved).toBe(0);
+    expect(saved).toEqual([]);
+    expect(sent()[0].payload.text).toContain("Tekshiruvda 5 ta aksiyangiz"); // the "too many waiting" answer
+  });
+  it("removes the stored photo when the promotion is refused after all (two messages at once)", async () => {
+    tenants.add(42);
+    deps.createPromotion = async () => "limit";
+    await makeBot().handleUpdate(photo() as never);
+    expect(photosSaved).toBe(1);
+    expect(photosDeleted).toEqual(["x.jpg"]);
+  });
+  it("removes the stored photo when saving the promotion fails (the error still reaches bot.catch)", async () => {
+    tenants.add(42);
+    deps.createPromotion = async () => { throw new Error("promotions insert failed"); };
+    await expect(makeBot().handleUpdate(photo() as never)).rejects.toThrow(/promotions insert failed/);
+    expect(photosDeleted).toEqual(["x.jpg"]);
+  });
+  it("keeps the photo when the promotion is saved", async () => {
+    tenants.add(42);
+    await makeBot().handleUpdate(photo() as never);
+    expect(saved).toHaveLength(1);
+    expect(photosDeleted).toEqual([]);
   });
 });
 

@@ -16,6 +16,11 @@ describe("rate_limit_hit", () => {
     expect([await hit("a"), await hit("a"), await hit("a"), await hit("a")]).toEqual([true, true, true, false]);
     expect(await hit("b")).toBe(true);
   });
+  it("has an index on window_start, so cleaning old windows is not a full table scan (security review L4)", async () => {
+    const { rows } = await db.query<{ indexdef: string }>(
+      "select indexdef from pg_indexes where tablename = 'rate_limits' and indexname = 'rate_limits_window_start_idx'");
+    expect(rows[0]?.indexdef).toContain("(window_start)");
+  });
   it("is closed to visitors and signed-in users", async () => {
     for (const role of ["anon", "authenticated"] as const) {
       await expect(asRole(db, role, (tx) => tx.query("select public.rate_limit_hit('x', 60, 3)"))).rejects.toThrow(/permission denied/);

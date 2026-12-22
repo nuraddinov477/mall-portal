@@ -13,6 +13,13 @@ import { createAdminClient } from "@/lib/supabase-server";
 // Env: TELEGRAM_BOT_TOKEN, TELEGRAM_WEBHOOK_SECRET, SITE_URL (see .env.example).
 const MAX_PHOTO = 5 * 1024 * 1024; // 5 MB
 const MAX_PENDING = 5; // waiting promotions per shopkeeper (anti-spam until 2.8)
+const PHOTO_NAME = /^[0-9a-f-]{36}\.jpg$/; // what savePhoto names its files
+const pendingCount = async (tenantId: number): Promise<number> => {
+  const { count, error } = await createAdminClient()
+    .from("promotions").select("id", { head: true, count: "exact" }).eq("tenant_id", tenantId).eq("status", "pending");
+  if (error) throw new Error("promotions read failed");
+  return count ?? 0;
+};
 const deps: BotDeps = {
   site: (process.env.SITE_URL ?? "").replace(/\/+$/, ""),
   getCatalog,
@@ -64,13 +71,16 @@ const deps: BotDeps = {
     // The site shows image_path as is (like shop pictures), so keep the full public address.
     return error ? null : bucket.getPublicUrl(name).data.publicUrl;
   },
+  deletePhoto: async (path) => {
+    // Only a file we named ourselves is ever removed, whatever string arrives here.
+    const name = path.slice(path.lastIndexOf("/") + 1);
+    if (!PHOTO_NAME.test(name)) return;
+    await createAdminClient().storage.from("promotions").remove([name]);
+  },
+  canAddPromotion: async (tenantId) => (await pendingCount(tenantId)) < MAX_PENDING,
   createPromotion: async ({ tenantId, shopId, lang, terms, endsOn, imagePath }) => {
-    const db = createAdminClient();
-    const { count, error: countError } = await db
-      .from("promotions").select("id", { head: true, count: "exact" }).eq("tenant_id", tenantId).eq("status", "pending");
-    if (countError) throw new Error("promotions read failed");
-    if ((count ?? 0) >= MAX_PENDING) return "limit";
-    const { error } = await db.from("promotions").insert({
+    if ((await pendingCount(tenantId)) >= MAX_PENDING) return "limit";
+    const { error } = await createAdminClient().from("promotions").insert({
       shop_id: shopId, tenant_id: tenantId, image_path: imagePath, source_lang: lang,
       [lang === "ru" ? "terms_ru" : "terms_uz"]: terms, starts_on: tashkentToday(new Date()), ends_on: endsOn,
     });
