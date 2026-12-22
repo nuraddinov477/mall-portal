@@ -1,9 +1,9 @@
 ## Now
-Phase 4: all three stages are live (0.4.0). 0.4.1 (two notes from the phone test) is ready on branch `fix/phone-test-notes`, not pushed.
-Next: PR, merge and tag v0.4.1, then Phase 5 (docs/DEPLOY.md with rollback).
+Phase 4: all three stages are live (0.4.0). 0.4.1 (two notes from the phone test) is ready and open as a PR.
+Next: the developer checks the panel warning on the preview, then merge and tag v0.4.1, then Phase 5 (docs/DEPLOY.md with rollback).
 
 ## Open
-- [ ] 0.4.1: PR, merge, tag v0.4.1, GitHub Release; then open a used invite link on the phone once
+- [ ] 0.4.1: developer checks the translation warning on the preview; merge, tag v0.4.1, GitHub Release; developer opens an old invite link on the phone
 - [ ] From the 0.3.0 phone test: manual and e2e tests run against the live database; decide on a separate test project in Supabase before real mall data goes in
 - [ ] Retake README screenshots: they are from 0.1 and do not show the promotions page or the open/closed badge
 - [ ] Legal check of the consent text shown by the bot (question 32, stakeholder)
