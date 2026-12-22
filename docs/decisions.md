@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-22 — Login limit stays in our server action; direct calls to Supabase Auth are an accepted risk in 0.3 (security review L1, medium)
+Why: our counter runs only inside `signIn`, but the publishable key is public by design, so anyone can call Supabase Auth's password login directly and skip it; then only Supabase's own per-IP limit applies, which an attacker can get around with many IPs. Accepted for now because: passwords must be at least 12 characters, there are very few staff accounts, and the check that sign-ups are off in the Supabase dashboard is an open task in TODOS.md.
+Rejected: CAPTCHA (Turnstile/hCaptcha) now, because it needs a new account, secrets and a widget on the login page; MFA for the superadmin, same reason. Both are the real fix.
+Revisit when: before real mall staff start using the panel, or when Supabase's Auth logs show repeated failed sign-ins; the fix is CAPTCHA in the dashboard plus `options: { captchaToken }` in `signInWithPassword`.
+
 ## 2026-12-22 — Rate limit counted in Postgres (fixed windows), fail-open
 Why: Vercel functions share no memory, so an in-memory counter would reset per instance; Supabase's own login limit sees one Vercel IP. One table and one function (`rate_limit_hit`, service_role only) need no new service. If the counter fails the request goes through and is logged, so a broken counter cannot lock out the admin or shopkeepers.
 Rejected: Upstash Redis (new account and secret for 2 limits); in-memory Map (useless on serverless).

@@ -32,6 +32,12 @@ Source: developer, 2026-12-21/22 ("2.7 ni qil keyin 2.8"; open/closed badge and 
 
 ### Changed
 - The panel home and access pages no longer say "invites come later".
+- Shopkeeper invite links now last 24 hours (they lasted 7 days by mistake; 24 hours was decided on 2026-12-21).
+
+### Fixed
+- Security review: a photo sent with `/promo` is no longer stored when the shopkeeper already has 5 promotions waiting, and is removed if the promotion cannot be saved.
+- Security review: a stranger can no longer lock the admin out by sending wrong passwords for their email (the login counter now counts per email and IP).
+- Security review: the database no longer shows an approved promotion before its start date to visitors; faster clean-up of old rate-limit rows.
 
 ## 2026-12-21 — Admin panel, promotions on the site and the Telegram bot menu (0.2.0)
 Source: developer, 2026-12-21 ("bugungi ishni mainga chiqaramiz, 2.6–2.8 ertaga alohida release")

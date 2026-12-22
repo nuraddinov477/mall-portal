@@ -302,3 +302,19 @@
 - **Muqobil:** har so'rovda serverda hisoblash (kesh o'chadi).
 - **Tekshiruv savoli:** Kesh nima va u bu yerda nimani buzardi?
 - **status:** needs review
+
+## 2026-12-22 — Serverdagi limitni chetlab o'tish: to'g'ridan-to'g'ri API
+- **Faza / stage:** 4 / 2.8 (xavfsizlik tekshiruvi)
+- **Qaror / vaziyat:** Login limiti faqat bizning server action'da turibdi, lekin Supabase Auth API'ni ochiq (publishable) kalit bilan to'g'ridan-to'g'ri chaqirish mumkin.
+- **Nega:** Limit faqat so'rov o'tadigan yo'lda ishlaydi. Hujumchi saytni chetlab o'tsa, bizning hisoblagich hech narsani ko'rmaydi; faqat Supabase'ning IP bo'yicha limiti qoladi.
+- **Muqobil:** Supabase Auth'da CAPTCHA (Turnstile/hCaptcha): token'siz to'g'ridan-to'g'ri so'rov rad etiladi; xodimlarga MFA.
+- **Tekshiruv savoli:** Bizning `allow()` nega `curl` bilan Supabase'ga yuborilgan login so'rovini to'xtata olmaydi?
+- **status:** needs review
+
+## 2026-12-22 — Limit kaliti: nega email'ning o'zi emas, email + IP
+- **Faza / stage:** 4 / 2.8 (xavfsizlik tekshiruvi, L2)
+- **Qaror / vaziyat:** Login urinishlari endi "email + IP" bo'yicha sanaladi (10 ta / 15 daqiqa), alohida IP bo'yicha ham (40 ta).
+- **Nega:** Faqat email bo'yicha sanasak, begona odam admin emailiga 10 ta xato parol yuborib, adminni o'z panelidan 15 daqiqaga chiqarib qo'yadi. Kalitga IP qo'shilsa, u faqat o'z manzilini to'sadi.
+- **Muqobil:** Faqat muvaffaqiyatsiz urinishlarni sanash (lekin to'sib qo'yish baribir mumkin). Qarshi tomoni: ko'p IP'dan bir emailga hujum endi email bo'yicha to'xtamaydi.
+- **Tekshiruv savoli:** Kalitda IP bo'lmasa, begona odam adminga qanday zarar yetkazadi?
+- **status:** needs review
