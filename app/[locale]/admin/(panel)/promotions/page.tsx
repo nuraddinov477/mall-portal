@@ -1,6 +1,7 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import Image from "next/image";
 import { addMallPromotion, reviewPromotion } from "@/app/[locale]/admin/promo-actions";
+import { ApproveButton } from "@/components/admin/ApproveButton";
 import { Field, TextArea } from "@/components/admin/fields";
 import { requireStaff } from "@/lib/auth";
 import { formatDateRange } from "@/lib/format";
@@ -32,6 +33,7 @@ export default async function PromotionsAdminPage({ searchParams }: { searchPara
   const pending = rows.filter((r) => r.status === "pending");
   const others = rows.filter((r) => r.status !== "pending");
   const today = tashkentToday(new Date());
+  const warnings = { uz: t("missing.uz"), ru: t("missing.ru") };
   const button = "rounded-lg px-3 py-2 text-sm font-medium";
 
   return (
@@ -62,7 +64,7 @@ export default async function PromotionsAdminPage({ searchParams }: { searchPara
             <TextArea label={t("termsRu")} name="terms_ru" defaultValue={p.terms_ru ?? ""} maxLength={1000} />
             <Field label={t("reason")} name="reject_reason" maxLength={300} />
             <div className="flex gap-2">
-              <button name="decision" value="approve" className={`${button} bg-teal-700 text-white hover:bg-teal-800`}>{t("approve")}</button>
+              <ApproveButton name="decision" value="approve" warnings={warnings} className={`${button} bg-teal-700 text-white hover:bg-teal-800`}>{t("approve")}</ApproveButton>
               <button name="decision" value="reject" className={`${button} border border-red-300 text-red-700 hover:bg-red-50`}>{t("reject")}</button>
             </div>
           </form>
@@ -77,7 +79,7 @@ export default async function PromotionsAdminPage({ searchParams }: { searchPara
           <TextArea label={t("termsRu")} name="terms_ru" maxLength={1000} />
           <Field label={t("startsOn")} name="starts_on" type="date" defaultValue={today} required />
           <Field label={t("endsOn")} name="ends_on" type="date" defaultValue={today} required />
-          <button className={`${button} bg-teal-700 py-3 text-white hover:bg-teal-800`}>{t("add")}</button>
+          <ApproveButton warnings={warnings} className={`${button} bg-teal-700 py-3 text-white hover:bg-teal-800`}>{t("add")}</ApproveButton>
         </form>
       </section>
 

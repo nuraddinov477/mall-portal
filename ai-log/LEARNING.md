@@ -334,3 +334,11 @@
 - **Muqobil:** Google Analytics: tayyor hisobotlar bor, lekin ma'lumot uchinchi tomonga ketadi va sahifa og'irlashadi.
 - **Tekshiruv savoli:** Odam qidiruvga telefon raqamini yozsa, bizning bazaga nima yoziladi va nega?
 - **status:** understood (2026-12-22: "hech narsa topilmaydi, bazaga faqat none yoziladi, raqamning o'zi yozilmaydi", sababi: shaxsiy ma'lumot — to'g'ri. AI qo'shimchasi: raqam telefondan umuman chiqmaydi, server ham uni ko'rmaydi)
+
+## 2026-12-22 — Deploy tartibi: avval migration, keyin kod
+- **Faza / stage:** 4 / 3.3
+- **Qaror / vaziyat:** `daily_stats` migration'i jonli bazaga PR merge qilinishidan oldin push qilindi.
+- **Nega:** Yangi kod yangi jadvalga murojaat qiladi. Jadval yo'q bo'lsa, xato beradi.
+- **Muqobil:** Jadval yoki ustun O'CHIRILADIGAN bo'lsa, tartib teskari: avval undan foydalanmaydigan kod chiqadi, keyin migration.
+- **Tekshiruv savoli:** Nega migration'ni kodni merge qilishdan oldin push qildik?
+- **status:** understood (2026-12-22: "kod avval chiqsa, mavjud bo'lmagan jadvalga murojaat qilib, sanash va hisobot buzilardi; migration faqat yangi jadval qo'shadi, eski kod unga tegmaydi" — to'liq to'g'ri)

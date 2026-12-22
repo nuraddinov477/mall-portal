@@ -5,6 +5,7 @@
 import { describe, expect, it } from "vitest";
 import { isOpenAt } from "@/lib/hours";
 import { isCronRequest } from "@/lib/cron";
+import { missingTranslation } from "@/lib/admin/missing-translation";
 import { parseMallPromo, parseReview } from "@/lib/admin/promotion-form";
 import { formatDateRange } from "@/lib/format";
 import { tashkentToday } from "@/lib/promotions";
@@ -79,5 +80,15 @@ describe("promotion review forms (F29, F20)", () => {
     expect(parseMallPromo(form(ok), "2026-12-21").ok).toBe(true);
     expect(parseMallPromo(form({ ...ok, ends_on: "2026-12-01" }), "2026-12-21")).toEqual({ ok: false, error: "dates" });
     expect(parseMallPromo(form({ ...ok, terms_uz: " " }), "2026-12-21")).toEqual({ ok: false, error: "invalid" });
+  });
+});
+
+describe("missingTranslation (phone test of 0.3.0)", () => {
+  it("names the empty language, spaces count as empty, and is silent when both are written", () => {
+    expect(missingTranslation("Chegirma", "")).toBe("ru");
+    expect(missingTranslation("Chegirma", "  \n")).toBe("ru");
+    expect(missingTranslation("", "Скидка")).toBe("uz");
+    expect(missingTranslation("Chegirma", null)).toBe("ru");
+    expect(missingTranslation("Chegirma", "Скидка")).toBeNull();
   });
 });

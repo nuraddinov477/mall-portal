@@ -81,6 +81,7 @@ beforeEach(() => {
     deleteTenantData: async (id) => (tenants.delete(id) ? 1 : 0),
     allow: async () => allowed,
     today: () => "2026-12-21",
+    inviteValid: async (code) => code === "goodcode12",
     acceptInvite: async (code, id) => { accepted.push([code, id]); return code === "goodcode12"; },
     findTenant: async (id) => (tenants.has(id) ? { id: 7, shopId: 1 } : null),
     savePhoto: async (_f, size) => { if ((size ?? 0) > 5_000_000) return null; photosSaved++; return "x.jpg"; },
@@ -198,7 +199,20 @@ describe("shopkeeper invite and consent (N17)", () => {
   });
   it("a wrong or used code is refused", async () => {
     await makeBot().handleUpdate(click("cons:y:wrongcode99:ru"));
-    expect(sent()[0].payload.text).toContain("Код приглашения");
+    expect(sent()[0].payload.text).toContain("недействительна");
+  });
+  it("opening a used or expired link says so at once and does not ask for consent (phone test of 0.3.0)", async () => {
+    await makeBot().handleUpdate(message("/start usedcode99"));
+    expect(sent()).toHaveLength(1);
+    expect(sent()[0].payload.text).toContain("yaroqsiz");
+    expect(buttons(sent()[0])).toEqual([]);
+    expect(accepted).toEqual([]);
+  });
+  it("a connected shopkeeper who opens a link again is told they are already connected", async () => {
+    tenants.add(42);
+    await makeBot().handleUpdate(message("/start usedcode99"));
+    expect(sent()[0].payload.text).toContain("allaqachon");
+    expect(sent()[0].payload.text).toContain("/promo");
   });
   it("a plain /start still shows the menu", async () => {
     await makeBot().handleUpdate(message("/start"));

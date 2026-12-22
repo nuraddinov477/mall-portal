@@ -17,6 +17,16 @@ Source: <who asked>, <date> (<their words or the reason>)
 Then: git tag -a vX.Y.Z -m "Short description" && git push --tags
 -->
 
+## 2026-12-22 — Clearer invite link and a warning about a missing translation (0.4.1)
+Source: developer, 2026-12-22 (found in the phone test of 0.3.0: "foydalanuvchini chalg'itadi")
+
+### Changed
+- Panel: approving or adding a promotion with text in one language only asks first and says what the other language's site will show.
+- Bot: a shopkeeper who is already connected and opens an invite link is told so, with how to send a promotion.
+
+### Fixed
+- Bot: a used or expired invite link says so as soon as it is opened; before, it asked for consent and refused only after "Roziman".
+
 ## 2026-12-22 — Anonymous analytics: visits, QR codes, searches and a report in the panel (0.4.0)
 Source: developer, 2026-12-22 ("tayyor bo'lsa panelda kunlik haftalik oylik hisobot ko'rinsin")
 

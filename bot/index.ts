@@ -15,6 +15,8 @@ export type BotDeps = {
   deleteTenantData: (telegramId: number) => Promise<number>;
   // Whether this Telegram user has a tenant row (so /delete knows if there is anything to delete).
   hasTenantData: (telegramId: number) => Promise<boolean>;
+  // Whether an invite code can still be used (known, not used, not expired). Changes nothing.
+  inviteValid: (code: string) => Promise<boolean>;
   // Consent given: stores the Telegram ID and the consent time on the invited tenant row and
   // burns the code. False when the code is unknown, expired or used. Never called on "Rad etaman".
   acceptInvite: (code: string, telegramId: number) => Promise<boolean>;
@@ -66,9 +68,14 @@ export function createBot(token: string, deps: BotDeps, botInfo?: BotConfig<Cont
     await next();
   });
 
-  // /start <code> is a shopkeeper invite: ask for consent first, save nothing yet.
-  bot.command("start", (ctx) =>
-    send(ctx, INVITE_CODE.test(ctx.match) ? consentReply(ctx.match, langOf(ctx)) : menu(langOf(ctx), deps.site)));
+  // /start <code> is a shopkeeper invite: ask for consent first, save nothing yet. A used or
+  // expired link says so at once, instead of asking for a consent that cannot be accepted.
+  bot.command("start", async (ctx) => {
+    const lang = langOf(ctx);
+    if (!INVITE_CODE.test(ctx.match)) return send(ctx, menu(lang, deps.site));
+    if (ctx.from && (await deps.findTenant(ctx.from.id))) return send(ctx, simple("alreadyTenant", lang));
+    return send(ctx, (await deps.inviteValid(ctx.match)) ? consentReply(ctx.match, lang) : simple("inviteBad", lang));
+  });
 
   // A failed clean-up must not hide the real answer to the shopkeeper.
   const dropPhoto = async (path: string | null) => {

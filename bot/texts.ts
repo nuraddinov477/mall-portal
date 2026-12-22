@@ -49,7 +49,8 @@ export const texts = {
     consentNo: "Rad etaman",
     consentOk: "Rahmat! Endi aksiya yuborishingiz mumkin: /promo",
     consentRefused: "Tushunarli. Hech narsa saqlanmadi.",
-    inviteBad: "Taklif kodi noto'g'ri yoki muddati o'tgan. Markaz ma'muriyatidan yangisini so'rang.",
+    inviteBad: "Taklif havolasi yaroqsiz: u ishlatilgan yoki muddati o'tgan. Markaz ma'muriyatidan yangisini so'rang.",
+    alreadyTenant: "Siz allaqachon do'kon vakili sifatida ulangansiz, taklif havolasi endi kerak emas. Aksiya yuborish: /promo",
     notTenant: "Aksiya yuborish faqat do'kon vakillari uchun. Taklif havolasi kerak.",
     promoHelp:
       "Aksiya yuborish: /promo yozing, keyingi qatordan shartini, OXIRGI qatorga tugash sanasini (KK.OO.YYYY). Rasm qo'shsangiz, shu matnni rasm izohiga yozing.\n\n" +
@@ -108,7 +109,8 @@ export const texts = {
     consentNo: "Отказываюсь",
     consentOk: "Спасибо! Теперь можно отправлять акции: /promo",
     consentRefused: "Понятно. Ничего не сохранено.",
-    inviteBad: "Код приглашения неверен или истёк. Попросите новый у администрации центра.",
+    inviteBad: "Ссылка-приглашение недействительна: она уже использована или истекла. Попросите новую у администрации центра.",
+    alreadyTenant: "Вы уже подключены как представитель магазина, ссылка-приглашение больше не нужна. Отправить акцию: /promo",
     notTenant: "Отправлять акции могут только представители магазинов. Нужна ссылка-приглашение.",
     promoHelp:
       "Чтобы отправить акцию, напишите /promo, со следующей строки условия, в ПОСЛЕДНЕЙ строке дату окончания (ДД.ММ.ГГГГ). Если есть фото, напишите этот текст в подписи к фото.\n\n" +
