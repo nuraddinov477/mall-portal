@@ -59,7 +59,7 @@ Matnli maydonlar ikki tilda: `_uz` va `_ru` (masalan, `description_uz`). Ruschas
 1. QR bosh sahifani `?qr=kirish` bilan ochadi. Sahifa CDN'dan tayyor holda keladi.
 2. Qidiruv telefonning o'zida, do'konlarning kichik ro'yxati ustida ishlaydi. Lotin va kirill bir xil topiladi (F7), serverga so'rov ketmaydi.
 3. Do'kon sahifasida SVG xarita bor. `map_shape_id` dagi shakl bo'yaladi (F13).
-4. Tashrif tugaganda bitta analitika so'rovi `/api/track` ga yuboriladi (F31, F32).
+4. Har amal (tashrif, QR, qidiruv, do'kon, aloqa, aksiyalar sahifasi) `/api/track` ga bitta kichik so'rov yuboradi (`sendBeacon`), baza kunlik sonni 1 taga oshiradi (F31, F32). Qidiruv matni yuborilmaydi, faqat mos kelgan do'kon yoki bo'lim. Faqat production sanaydi.
 
 **B. Do'konchi aksiya yuboradi (0.2)**
 0. Bir marta: superadmin panelda do'konchi uchun taklif havolasi (`t.me/<bot>?start=<kod>`) yaratadi va unga o'zi yuboradi. Do'konchi havolani ochadi, "Roziman" ni bosadi va uning Telegram ID si do'konga bog'lanadi. Kod bir marta ishlaydi, 24 soatda eskiradi, bazada faqat xeshi turadi. Telefon so'ralmaydi.

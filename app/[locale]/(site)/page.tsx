@@ -1,4 +1,5 @@
 import { getLocale, getTranslations } from "next-intl/server";
+import { ContactLink } from "@/components/Track";
 import { Link } from "@/i18n/navigation";
 import { getCatalog } from "@/lib/catalog";
 import { formatPhone, type Locale, pick } from "@/lib/format";
@@ -97,20 +98,22 @@ export default async function HomePage() {
           {address && <p className="mb-3">{address}</p>}
           <div className="flex flex-wrap gap-2">
             {mall.phone && (
-              <a
+              <ContactLink
+                shop="mall"
                 href={`tel:${mall.phone}`}
                 className="rounded-full bg-zinc-100 px-3 py-2 font-medium hover:bg-zinc-200"
               >
                 {t("call")}: {formatPhone(mall.phone)}
-              </a>
+              </ContactLink>
             )}
             {mall.telegram && (
-              <a
+              <ContactLink
+                shop="mall"
                 href={`https://t.me/${mall.telegram}`}
                 className="rounded-full bg-zinc-100 px-3 py-2 font-medium hover:bg-zinc-200"
               >
                 {t("telegram")}
-              </a>
+              </ContactLink>
             )}
           </div>
         </section>

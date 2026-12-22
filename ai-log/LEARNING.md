@@ -326,3 +326,11 @@
 - **Muqobil:** Rasmni avval yuklab, kechasi egasiz fayllarni tozalash (cron). Ishlaydi, lekin storage baribir vaqtincha to'ladi va yana bitta ish qo'shiladi.
 - **Tekshiruv savoli:** Bot nega rasmni limit tekshiruvidan keyin yuklaydi?
 - **status:** understood (2026-12-22: "oldin rasm saqlanib, keyin limit tekshirilardi; 100 dan ko'p yuborib Supabase limitini to'ldirish mumkin edi; hozir avval limit, to'lgan bo'lsa rasm yuklanmaydi, aksiya saqlanmasa rasm o'chiriladi" — to'liq to'g'ri. AI qo'shimchasi: o'chirish qadami ikki xabar bir vaqtda kelganda kerak (W2); daqiqasiga 30 xabar limiti hujumni faqat sekinlashtirar edi)
+
+## 2026-12-22 — Shaxsiy ma'lumotsiz analitika: kunlik son va ochiq manzil
+- **Faza / stage:** 4 / 3.1
+- **Qaror / vaziyat:** Har bosish alohida yozilmaydi, kunlik son oshiriladi. Qidiruv matni telefondan chiqmaydi, faqat mos kelgan do'kon yoki bo'lim yuboriladi.
+- **Nega:** Yig'ilmagan ma'lumot sizib chiqmaydi. `/api/track` hammaga ochiq, shuning uchun baza faqat haqiqiy do'kon, bo'lim va QR nomini qabul qiladi, aks holda begona odam jadvalni soxta qatorlar bilan to'ldirardi.
+- **Muqobil:** Google Analytics: tayyor hisobotlar bor, lekin ma'lumot uchinchi tomonga ketadi va sahifa og'irlashadi.
+- **Tekshiruv savoli:** Odam qidiruvga telefon raqamini yozsa, bizning bazaga nima yoziladi va nega?
+- **status:** needs review

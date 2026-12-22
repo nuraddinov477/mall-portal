@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { FloorPlanSvg } from "@/components/FloorPlanSvg";
+import { ContactLink, TrackView } from "@/components/Track";
 import { ZoomableMap } from "@/components/ZoomableMap";
 import { Link } from "@/i18n/navigation";
 import { getCatalog } from "@/lib/catalog";
@@ -41,6 +42,7 @@ export default async function ShopPage({ params }: PageProps<"/[locale]/shops/[s
 
   return (
     <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-4 px-4 py-4">
+      <TrackView metric="shop" trackKey={shop.slug} />
       <div>
         <h1 className="text-2xl font-semibold">{shop.name}</h1>
         {location && <p className="mt-1 text-base font-medium text-teal-800">{location}</p>}
@@ -98,18 +100,19 @@ export default async function ShopPage({ params }: PageProps<"/[locale]/shops/[s
       {(shop.phone || shop.telegram) && (
         <div className="flex gap-2">
           {shop.phone && (
-            <a href={`tel:${shop.phone}`} className={`${button} bg-teal-700 text-white hover:bg-teal-800`}>
+            <ContactLink shop={shop.slug} href={`tel:${shop.phone}`} className={`${button} bg-teal-700 text-white hover:bg-teal-800`}>
               {t("call")}
               <span className="block text-sm font-normal text-teal-50">{formatPhone(shop.phone)}</span>
-            </a>
+            </ContactLink>
           )}
           {shop.telegram && (
-            <a
+            <ContactLink
+              shop={shop.slug}
               href={`https://t.me/${shop.telegram}`}
               className={`${button} border border-teal-700 bg-white text-teal-800 hover:bg-teal-50`}
             >
               {t("telegram")}
-            </a>
+            </ContactLink>
           )}
         </div>
       )}

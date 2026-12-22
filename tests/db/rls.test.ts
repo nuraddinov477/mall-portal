@@ -26,6 +26,7 @@ const PRIVILEGES: Record<ApiRole, Record<string, string[]>> = {
   authenticated: {
     audit_log: ["SELECT"],
     categories: ["SELECT"],
+    daily_stats: ["SELECT"],
     floors: ["SELECT"],
     mall_info: ["SELECT", "UPDATE"],
     promotions: ["INSERT", "SELECT", "UPDATE"],
