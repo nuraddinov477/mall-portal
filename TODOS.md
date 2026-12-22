@@ -1,8 +1,9 @@
 ## Now
-Phase 4, Stage 2. 0.3.0 code (2.6–2.8) is on PR #10, not merged, not tagged; rate-limit migration is now in the live database and TELEGRAM_BOT_USERNAME is in Vercel.
-Security review done and its fixes are on PR #10 (migration is live). Next (Dec 22): merge, one live test, tag v0.3.0.
+Phase 4, Stage 2 done: 0.3.0 merged to main (PR #10) and tagged v0.3.0; security fixes and their migration are live.
+Next: the developer's live test on the phone (list in today's journal), then Stage 3 (analytics, 0.4.0).
 
 ## Open
+- [ ] Retake README screenshots: they are from 0.1 and do not show the promotions page or the open/closed badge
 - [ ] Live test of 0.3.0: panel invite link, `/start` consent, `/promo` with photo, approve in the panel, see it on the site, `/delete` (row gone, `audit_log` has no Telegram ID); legal check of the consent text is open (question 32)
 - [ ] Developer: upgrade local Node to 22 or 24 (CI uses 24; supabase-js needs 22+, on Node 20 scripts need --experimental-websocket)
 - [ ] After the first deploy of 0.2: check that a saved shop and an ended promotion change the live site (measured only on `next start` so far)
@@ -19,6 +20,8 @@ Security review done and its fixes are on PR #10 (migration is live). Next (Dec 
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] Release 0.3.0: PR #10 merged, tag v0.3.0, VERSION, package.json, CHANGELOG and README at 0.3.0 (0.3.0)
+- [x] Security review P4: developer checked in Supabase (2026-12-22) that the `promotions` bucket has no Storage policies, so strangers cannot list or upload files (public reading by link only); bucket limited to 5 MB, JPEG and PNG (0.3.0)
 - [x] Independent security review of 0.3.0 (2026-12-22): no high findings; fixed P1 (photo stored before the limit check), L2 (login lock-out of the admin), I1 (invite now lasts 24 hours, as decided), L4 and P2 (migration `20261222123500_security_review_fixes.sql`, pushed to the live database); L1 recorded in decisions.md (0.3.0, not released yet)
 - [x] Developer pushed migration 20261222090000_rate_limits.sql to the live database (`supabase db push` finished, 2026-12-22); TELEGRAM_BOT_USERNAME is set in Vercel for Production and Preview (0.3.0, not released yet)
 - [x] Developer checked in Vercel Settings (2026-12-22): SUPABASE_SECRET_KEY is set for Production and Preview, CRON_SECRET for Production (0.3.0, not released yet)

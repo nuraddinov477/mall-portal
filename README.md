@@ -2,13 +2,13 @@
 
 <p align="center">
   Xaridorga savdo markazi ichida kerakli do'konni tez topishga, markazga esa aksiyalarni bitta joyda e'lon qilishga yordam beradigan sayt va Telegram bot.<br>
-  <sub>Versiya 0.1.0 · sayt (Telegram bot 0.2 da) · Next.js · Supabase · Vercel</sub>
+  <sub>Versiya 0.3.0 · sayt, admin panel va Telegram bot · Next.js · Supabase · Vercel</sub>
 </p>
 
 <p align="center"><a href="#2-qism-dasturchilar-uchun">Dasturchilar uchun</a></p>
 
-> **Holat (2026-12-20):** 0.1.0 tayyor: xaridor do'konni nomi yoki bo'limi bo'yicha o'zbek yoki rus tilida topadi va uni qavat xaritasida ko'radi. Ma'lumot demo: o'ylab topilgan markaz, 2 qavat, 12 do'kon.
-> Demo: https://mall-portal-sigma.vercel.app (0.1.0, `v0.1.0` tag).
+> **Holat (2026-12-22):** 0.3.0 tayyor: xaridor do'konni o'zbek yoki rus tilida topadi, xaritada ko'radi, aksiyalarni va "hozir ochiq/yopiq" belgisini ko'radi. Do'konchi aksiyani Telegram botdan yuboradi, xodim uni admin panelda tasdiqlaydi. Ma'lumot demo: o'ylab topilgan markaz, 2 qavat, 12 do'kon, 5 ta aksiya.
+> Demo: https://mall-portal-sigma.vercel.app (0.3.0, `v0.3.0` tag). Rasmlar 0.1 dagi sahifalardan.
 > Reja: [docs/STAGES.md](docs/STAGES.md).
 
 ---
@@ -47,8 +47,9 @@ Tezlik (jonli sayt, Lighthouse 13.9 mobil rejimi, 2026-12-20, 3 marta o'lchab me
 | Versiya | Foydalanuvchi nima qila oladi |
 |---|---|
 | 0.1 | Do'konni nomi yoki bo'limi bo'yicha topadi va uni 2 qavatli xaritada ko'radi |
-| 0.2 | Do'konchi aksiyani botdan yuboradi; xodimlar panelda do'konlarni boshqaradi va aksiyalarni tasdiqlaydi |
-| 0.3 | Markaz tashriflar, qidiruvlar va qaysi QR kod ishlayotganini ko'radi |
+| 0.2 | Xodimlar panelda do'konlarni boshqaradi; saytda aksiyalar sahifasi; Telegram botda do'kon qidiruvi |
+| 0.3 | Do'konchi aksiyani botdan yuboradi, xodim panelda tasdiqlaydi; "hozir ochiq/yopiq" belgisi |
+| 0.4 (reja) | Markaz tashriflar, qidiruvlar va qaysi QR kod ishlayotganini ko'radi |
 
 Muddat: 2026-12-26. Talablar: [docs/PRD.md](docs/PRD.md).
 
@@ -58,13 +59,14 @@ Muddat: 2026-12-26. Talablar: [docs/PRD.md](docs/PRD.md).
 
 ## Qanday tuzilgan
 
-- **Next.js ilova** (Vercel, fra1 regioni): sayt, keyin admin panel va Telegram bot webhook'i ham shu kod bazasida.
-  - `app/[locale]/`: sahifalar, har bir til o'z manzilida (`/uz`, `/ru`): bosh sahifa, `sections/[slug]`, `shops` (qidiruv), `shops/[slug]`, `map`
+- **Next.js ilova** (Vercel, fra1 regioni): sayt, admin panel va Telegram bot webhook'i bitta kod bazasida.
+  - `app/[locale]/`: sahifalar, har bir til o'z manzilida (`/uz`, `/ru`): bosh sahifa, `sections/[slug]`, `shops` (qidiruv), `shops/[slug]`, `map`, `promotions`, `admin/` (xodimlar paneli)
+  - `app/api/bot/`: Telegram webhook (secret bilan), `bot/`: bot javoblari; `app/api/cron/`: kunlik aksiya yangilash
   - `components/`: sahifa qismlari (do'kon kartochkasi, qavat filtri, xarita, kattalashtirish)
   - `lib/`: `catalog.ts` (bazadan bitta keshlangan o'qish), `search.ts` (qidiruv), `floorplan.ts` (SVG rejani o'qish)
   - `i18n/`, `messages/`: ikki tilni sozlash va tarjimalar (next-intl)
   - `proxy.ts`: `/` ni `/uz` ga yo'naltiradi
-- **Supabase** (Frankfurt): Postgres baza (RLS bilan), keyin xodimlar uchun login va rasmlar uchun Storage.
+- **Supabase** (Frankfurt): Postgres baza (RLS bilan), xodimlar uchun login (Auth) va aksiya rasmlari uchun Storage (`promotions` bucket).
   - `supabase/migrations/`: jadvallar va RLS qoidalari; `supabase/seed.sql`: demo ma'lumot (2 qavat, 6 bo'lim, 12 do'kon)
   - `app/api/health/`: versiya, region va baza holati
 - **Qavat xaritasi**: har do'kon alohida shakl bo'lgan SVG fayllar (`public/maps/`), kattalashtirish react-zoom-pan-pinch bilan.
@@ -84,9 +86,9 @@ npm run dev
 
 Keyin brauzerda http://localhost:3000 ni oching, sayt o'zi `/uz` ga o'tadi.
 
-Testlar: `npm test` (46 ta). Ular baza himoyasini (RLS), demo ma'lumotni, qidiruvni va qavat rejalarini tekshiradi: migration va seed kompyuter xotirasidagi Postgres'da (PGlite) ishga tushadi, internet va kalit kerak emas.
+Testlar: `npm test` (169 ta). Ular baza himoyasini (RLS, rollar, rate limit), demo ma'lumotni, qidiruvni, botni va qavat rejalarini tekshiradi: migration va seed kompyuter xotirasidagi Postgres'da (PGlite) ishga tushadi, internet va kalit kerak emas.
 Har pull request va `main` ga har push'da GitHub Actions (`.github/workflows/ci.yml`) lint, test va build'ni ishga tushiradi.
-`.env.example` ni `.env.local` ga ko'chirib, Supabase URL va publishable key'ni yozing: sahifalar build paytida ma'lumotni bazadan oladi.
+`.env.example` ni `.env.local` ga ko'chirib, Supabase URL va publishable key'ni yozing: sahifalar build paytida ma'lumotni bazadan oladi. Admin panel va bot uchun `SUPABASE_SECRET_KEY` va `TELEGRAM_*` ham kerak (izohlar `.env.example` da).
 
 Demo ma'lumotni Supabase'ga yuklash (avval `--dry-run` bilan tekshiring):
 
