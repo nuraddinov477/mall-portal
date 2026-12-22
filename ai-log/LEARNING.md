@@ -342,3 +342,11 @@
 - **Muqobil:** Jadval yoki ustun O'CHIRILADIGAN bo'lsa, tartib teskari: avval undan foydalanmaydigan kod chiqadi, keyin migration.
 - **Tekshiruv savoli:** Nega migration'ni kodni merge qilishdan oldin push qildik?
 - **status:** understood (2026-12-22: "kod avval chiqsa, mavjud bo'lmagan jadvalga murojaat qilib, sanash va hisobot buzilardi; migration faqat yangi jadval qo'shadi, eski kod unga tegmaydi" — to'liq to'g'ri)
+
+## 2026-12-22 — Rollback: kod qaytadi, baza qaytmaydi
+- **Faza / stage:** 5
+- **Qaror / vaziyat:** Sayt buzilsa, avval Vercel Instant Rollback, keyin sababini qidirish. Migration'lar faqat qo'shadigan qilib yoziladi.
+- **Nega:** Rollback tayyor eski build'ni qaytaradi, shuning uchun tez. Lekin baza yangi holatda qoladi, eski kod u bilan ham ishlashi kerak.
+- **Muqobil:** `git revert` va yangi deploy: istalgan versiyaga qaytaradi, lekin CI va build'ni kutish kerak.
+- **Tekshiruv savoli:** Rollback'dan keyin tuzatilgan kodni merge qildingiz, lekin sayt o'zgarmadi. Nega?
+- **status:** needs review

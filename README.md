@@ -8,7 +8,7 @@
 <p align="center"><a href="#2-qism-dasturchilar-uchun">Dasturchilar uchun</a></p>
 
 > **Holat (2026-12-22):** 0.4.1 tayyor: xaridor do'konni o'zbek yoki rus tilida topadi, xaritada ko'radi, aksiyalarni va "hozir ochiq/yopiq" belgisini ko'radi. Do'konchi aksiyani Telegram botdan yuboradi, xodim uni admin panelda tasdiqlaydi. Panelda tashriflar, qidiruvlar va har bir QR kod bo'yicha hisobot bor, xaridor haqida shaxsiy ma'lumot yig'ilmaydi. Ma'lumot demo: o'ylab topilgan markaz, 2 qavat, 12 do'kon, 5 ta aksiya.
-> Demo: https://mall-portal-sigma.vercel.app (0.4.1, `v0.4.1` tag). Rasmlar 0.1 dagi sahifalardan.
+> Demo: https://mall-portal-sigma.vercel.app (0.4.1, `v0.4.1` tag).
 > Reja: [docs/STAGES.md](docs/STAGES.md).
 
 ---
@@ -75,7 +75,7 @@ Batafsil: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Kompyuterda ishga tushirish
 
-Node.js 20.9 yoki undan yangi versiya kerak.
+Node.js 22 yoki 24 kerak.
 
 ```bash
 git clone https://github.com/nuraddinov477/mall-portal.git
@@ -99,7 +99,7 @@ npx supabase db push --remote --include-seed
 
 ## Deploy
 
-[docs/DEPLOY.md](docs/DEPLOY.md) birinchi deploy bilan birga yoziladi va unda qaytarish (rollback) qadamlari bo'ladi.
+Noldan ishga tushirish, yangi versiya chiqarish va oldingi versiyaga qaytarish (rollback): [docs/DEPLOY.md](docs/DEPLOY.md).
 
 ## Hujjatlar
 

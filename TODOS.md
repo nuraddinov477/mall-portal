@@ -1,11 +1,14 @@
 ## Now
-Phase 4: all three stages are live (0.4.0). 0.4.1 (two notes from the phone test) is ready and open as a PR.
-Next: the developer checks the panel warning on the preview, then merge and tag v0.4.1, then Phase 5 (docs/DEPLOY.md with rollback).
+Phase 4 is finished: all three stages are live (0.4.1). Phase 5 (Ship) started on branch `docs/deploy`: docs/DEPLOY.md is written, README screenshots renewed.
+Next: PR, a rollback drill by the developer in Vercel, then the test with 3 people (M1).
 
 ## Open
-- [ ] 0.4.1: developer checks the translation warning on the preview; merge, tag v0.4.1, GitHub Release; developer opens an old invite link on the phone
+- [ ] Invite link: when the chat with the bot is already open, tapping the link shows no Start button and sends no code, so the shopkeeper must type `/start <code>` by hand; show that command next to the link in the panel, ready to copy (`components/admin/InviteForm.tsx`)
+- [ ] Rollback drill: developer does one Instant Rollback in Vercel and brings the new version back (docs/DEPLOY.md 3.1)
+- [ ] Try the database backup and restore commands once (docs/DEPLOY.md 3.3)
+- [ ] Test with 3 people (M1) and fix what they find
 - [ ] From the 0.3.0 phone test: manual and e2e tests run against the live database; decide on a separate test project in Supabase before real mall data goes in
-- [ ] Retake README screenshots: they are from 0.1 and do not show the promotions page or the open/closed badge
+- [ ] README: add a screenshot of the promotions page after the test promotion "Rasmli test" ends (Dec 23)
 - [ ] Legal check of the consent text shown by the bot (question 32, stakeholder)
 - [ ] Developer: upgrade local Node to 22 or 24 (CI uses 24; supabase-js needs 22+, on Node 20 scripts need --experimental-websocket)
 - [ ] After the first deploy of 0.2: check that a saved shop and an ended promotion change the live site (measured only on `next start` so far)
@@ -17,12 +20,15 @@ Next: the developer checks the panel warning on the preview, then merge and tag 
 - [ ] Turn on branch protection for main with the CI check required (developer, GitHub settings)
 
 ## Phases
-- [ ] 4. Build: stage by stage, VERSION + CHANGELOG + git tag per stage
 - [ ] 5. Ship: live URL, docs/DEPLOY.md with rollback steps
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
-- [x] Phone test notes: a used invite link says so at once; the panel asks before approving a promotion with one language missing; 187 tests and a browser check pass (0.4.1, not released yet)
+- [x] docs/DEPLOY.md: normal deploy, setup from zero, rollback; README screenshots of home, search, shop and map renewed (0.4.1)
+- [x] Phase 4: Build, stages 1–3 (0.4.1)
+- [x] Live check of 0.4.1: the developer sent the old code in Telegram, the bot said "allaqachon ulangansiz" and did not ask for consent (0.4.1)
+- [x] Release 0.4.1: PR #12, tag v0.4.1, GitHub Release; the developer saw the translation warning on the preview (phone) and pressed Cancel (0.4.1)
+- [x] Phone test notes: a used invite link says so at once; the panel asks before approving a promotion with one language missing; 187 tests and a browser check pass (0.4.1)
 - [x] Live check of 0.4.0 by the developer on the phone (2026-12-22): QR code, search, shop page, phone button and promotions page are all counted and shown in the report (0.4.0)
 - [x] GitHub Release for v0.3.0 created, like 0.1.0 and 0.2.0 (0.3.0)
 - [x] Stage 3.3, release 0.4.0: PR #11, tag v0.4.0, GitHub Release; VERSION, package.json, CHANGELOG and README at 0.4.0; the developer looked at the report page on the preview (0.4.0)
