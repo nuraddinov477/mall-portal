@@ -1,10 +1,8 @@
 ## Now
-Phase 4, Stage 3 (analytics, 0.4.0) on branch `feat/stage-3`. 3.1 (counting) is written and tested, not pushed; its migration is not in the live database yet.
-Next: push migration `20261222191422_daily_stats.sql`, then 3.2 (report page in the panel), 3.3 (release).
+Phase 4, Stage 3 (analytics, 0.4.0) on branch `feat/stage-3`, not pushed. 3.1 (counting) and 3.2 (report page) are done; the `daily_stats` migration is live.
+Next: 3.3, the 0.4.0 release (VERSION, CHANGELOG, README, PR), then one live check of the counters.
 
 ## Open
-- [ ] Stage 3.1: push migration `20261222191422_daily_stats.sql` to the live database BEFORE 0.4.0 is merged (without it every count fails)
-- [ ] Stage 3.2: report page in the panel: totals, day, week and month, each QR code apart (F31, F33)
 - [ ] Stage 3.3: tests, one live check of each counter, release 0.4.0
 - [ ] Retake README screenshots: they are from 0.1 and do not show the promotions page or the open/closed badge
 - [ ] Legal check of the consent text shown by the bot (question 32, stakeholder)
@@ -23,6 +21,7 @@ Next: push migration `20261222191422_daily_stats.sql`, then 3.2 (report page in 
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] Stage 3.2: report page in the panel (today, last 7 and 30 days; QR codes apart), checked end to end; `daily_stats` migration pushed to the live database (0.4.0, not released yet)
 - [x] Stage 3.1 code: anonymous daily counters, `/api/track`, search counted without its text; 181 tests and 10 browser checks pass (0.4.0, not released yet)
 - [x] Live test of 0.3.0 on the phone by the developer (2026-12-22): all 11 points passed, photo promotion appeared on the site, `audit_log` checked (0.3.0)
 - [x] Release 0.3.0: PR #10 merged, tag v0.3.0, VERSION, package.json, CHANGELOG and README at 0.3.0 (0.3.0)

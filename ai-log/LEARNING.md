@@ -333,4 +333,4 @@
 - **Nega:** Yig'ilmagan ma'lumot sizib chiqmaydi. `/api/track` hammaga ochiq, shuning uchun baza faqat haqiqiy do'kon, bo'lim va QR nomini qabul qiladi, aks holda begona odam jadvalni soxta qatorlar bilan to'ldirardi.
 - **Muqobil:** Google Analytics: tayyor hisobotlar bor, lekin ma'lumot uchinchi tomonga ketadi va sahifa og'irlashadi.
 - **Tekshiruv savoli:** Odam qidiruvga telefon raqamini yozsa, bizning bazaga nima yoziladi va nega?
-- **status:** needs review
+- **status:** understood (2026-12-22: "hech narsa topilmaydi, bazaga faqat none yoziladi, raqamning o'zi yozilmaydi", sababi: shaxsiy ma'lumot — to'g'ri. AI qo'shimchasi: raqam telefondan umuman chiqmaydi, server ham uni ko'rmaydi)
