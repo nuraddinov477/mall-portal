@@ -1,14 +1,10 @@
 ## Now
-Phase 4, Stage 2. 0.2.0 released and live (tag v0.2.0, webhook connected Dec 21). 2.6–2.8 code done as 0.3.0 (not tagged). Next: push the rate-limit migration, merge, deploy, then one live test via the panel invite link; tag v0.3.0 after it.
-Bot checked by the developer on the live site (Dec 21): /start, search, buttons, Russian, /privacy, /delete work. Branch `feat/stage-2-6` has 3 docs commits, not pushed.
+Phase 4, Stage 2. 0.3.0 code (2.6–2.8) is on PR #10, not merged, not tagged; rate-limit migration is now in the live database and TELEGRAM_BOT_USERNAME is in Vercel.
+Next (Dec 22): independent security review, merge, one live test, tag v0.3.0.
 
 ## Open
-- [ ] Developer: run `npx supabase db push --remote` (migration 20261222090000_rate_limits.sql) BEFORE deploying
-- [ ] Developer: add TELEGRAM_BOT_USERNAME in Vercel (bot username without @), so the panel shows a full t.me invite link
 - [ ] Live test of 0.3.0: panel invite link, `/start` consent, `/promo` with photo, approve in the panel, see it on the site, `/delete` (row gone, `audit_log` has no Telegram ID); legal check of the consent text is open (question 32)
-- [ ] Developer: add SUPABASE_SECRET_KEY in Vercel for Production and Preview
 - [ ] Developer: upgrade local Node to 22 or 24 (CI uses 24; supabase-js needs 22+, on Node 20 scripts need --experimental-websocket)
-- [ ] Developer: add CRON_SECRET in Vercel (Production), a random string of 32+ characters, e.g. `openssl rand -hex 32`
 - [ ] After the first deploy of 0.2: check that a saved shop and an ended promotion change the live site (measured only on `next start` so far)
 - [ ] Independent security review of 0.3.0 (bot webhook, invites, login limit, promotions RLS) with a fresh session, before the tag
 - [ ] Developer: confirm in the Supabase dashboard (Auth) that sign-ups are off and see the sign-in rate limit
@@ -20,6 +16,8 @@ Bot checked by the developer on the live site (Dec 21): /start, search, buttons,
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] Developer pushed migration 20261222090000_rate_limits.sql to the live database (`supabase db push` finished, 2026-12-22); TELEGRAM_BOT_USERNAME is set in Vercel for Production and Preview (0.3.0, not released yet)
+- [x] Developer checked in Vercel Settings (2026-12-22): SUPABASE_SECRET_KEY is set for Production and Preview, CRON_SECRET for Production (0.3.0, not released yet)
 - [x] Stages 2.7–2.8: review panel, mall promotions, change log, invites, open/closed badge, web app button, 5 demo promotions, rate limits; 160 tests, build passes (0.3.0)
 - [x] Stage 2.6 code: invite + consent, /promo (text or photo), pending promotions, limit of 5 waiting; 152 tests pass (0.3.0, not released yet)
 - [x] Bot tried on the live site: /start, search, buttons, Russian, /privacy work; `/delete` answers "nothing stored" for a customer, as designed (0.2.0)
