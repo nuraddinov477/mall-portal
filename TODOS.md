@@ -1,10 +1,14 @@
 ## Now
-Phase 4, Stage 2 done: 0.3.0 merged to main (PR #10) and tagged v0.3.0; security fixes and their migration are live.
-Next: the developer's live test on the phone (list in today's journal), then Stage 3 (analytics, 0.4.0).
+Phase 4: all three stages are built. 0.4.0 (analytics) merged to main (PR #11) and tagged v0.4.0.
+Next: the developer's live check of the counters on the phone, then the notes from the 0.3.0 phone test and Phase 5 (docs/DEPLOY.md with rollback).
 
 ## Open
+- [ ] Live check of 0.4.0: open `/?qr=kirish` on the phone, search, open a shop, press the phone button; each number in the report grows by 1
+- [ ] From the 0.3.0 phone test: the promotion "Rasmli test" was approved without a Russian translation, so the Russian site shows its Uzbek text; warn in the panel when a promotion is approved with one language missing
+- [ ] From the 0.3.0 phone test: opening a used invite link again shows the consent question, not "invalid"; the code is checked only after "Roziman". Check it already at `/start` (`bot/index.ts`)
+- [ ] From the 0.3.0 phone test: manual and e2e tests run against the live database; decide on a separate test project in Supabase before real mall data goes in
 - [ ] Retake README screenshots: they are from 0.1 and do not show the promotions page or the open/closed badge
-- [ ] Live test of 0.3.0: panel invite link, `/start` consent, `/promo` with photo, approve in the panel, see it on the site, `/delete` (row gone, `audit_log` has no Telegram ID); legal check of the consent text is open (question 32)
+- [ ] Legal check of the consent text shown by the bot (question 32, stakeholder)
 - [ ] Developer: upgrade local Node to 22 or 24 (CI uses 24; supabase-js needs 22+, on Node 20 scripts need --experimental-websocket)
 - [ ] After the first deploy of 0.2: check that a saved shop and an ended promotion change the live site (measured only on `next start` so far)
 - [ ] Security review W1 (low): a bot update that takes over 10 s is retried by Telegram, so one promotion can be saved twice; store `update_id` with a unique constraint (`app/api/bot/route.ts`)
@@ -20,6 +24,11 @@ Next: the developer's live test on the phone (list in today's journal), then Sta
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] GitHub Release for v0.3.0 created, like 0.1.0 and 0.2.0 (0.3.0)
+- [x] Stage 3.3, release 0.4.0: PR #11, tag v0.4.0, GitHub Release; VERSION, package.json, CHANGELOG and README at 0.4.0; the developer looked at the report page on the preview (0.4.0)
+- [x] Stage 3.2: report page in the panel (today, last 7 and 30 days; QR codes apart), checked end to end; `daily_stats` migration pushed to the live database (0.4.0)
+- [x] Stage 3.1 code: anonymous daily counters, `/api/track`, search counted without its text; 181 tests and 10 browser checks pass (0.4.0)
+- [x] Live test of 0.3.0 on the phone by the developer (2026-12-22; Android, Telegram, Chrome): 11 of 11 points passed, photo promotion appeared on the site, `audit_log` checked (0.3.0)
 - [x] Release 0.3.0: PR #10 merged, tag v0.3.0, VERSION, package.json, CHANGELOG and README at 0.3.0 (0.3.0)
 - [x] Security review P4: developer checked in Supabase (2026-12-22) that the `promotions` bucket has no Storage policies, so strangers cannot list or upload files (public reading by link only); bucket limited to 5 MB, JPEG and PNG (0.3.0)
 - [x] Independent security review of 0.3.0 (2026-12-22): no high findings; fixed P1 (photo stored before the limit check), L2 (login lock-out of the admin), I1 (invite now lasts 24 hours, as decided), L4 and P2 (migration `20261222123500_security_review_fixes.sql`, pushed to the live database); L1 recorded in decisions.md (0.3.0, not released yet)

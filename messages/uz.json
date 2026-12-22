@@ -73,7 +73,8 @@
       "shops": "Do'konlar",
       "mall": "Markaz ma'lumoti",
       "promotions": "Aksiyalar",
-      "log": "Jurnal"
+      "log": "Jurnal",
+      "stats": "Hisobot"
     },
     "login": {
       "title": "Panelga kirish",
@@ -224,6 +225,33 @@
       "active": "ulangan",
       "invited": "taklif yuborilgan",
       "remove": "Huquqni olish va ma'lumotni o'chirish"
+    },
+    "stats": {
+      "title": "Hisobot",
+      "period": "Davr",
+      "periods": {
+        "day": "Bugun",
+        "week": "Oxirgi 7 kun",
+        "month": "Oxirgi 30 kun"
+      },
+      "metrics": {
+        "visit": "Saytga tashrif",
+        "qr": "QR koddan kirish",
+        "search": "Qidiruv",
+        "shop": "Do'kon sahifasi ochildi",
+        "contact": "Telefon yoki Telegram bosildi",
+        "promotion": "Aksiyalar sahifasi ochildi"
+      },
+      "qrTitle": "QR kodlar",
+      "searchTitle": "Nimani qidirishdi",
+      "searchNote": "Yozilgan matn saqlanmaydi, faqat u qaysi do'kon yoki bo'limga mos kelgani sanaladi.",
+      "shopTitle": "Eng ko'p ochilgan do'konlar",
+      "contactTitle": "Kim bilan bog'lanishdi",
+      "mall": "Markazning o'zi",
+      "section": "{name} (bo'lim)",
+      "searchNone": "Hech narsa topilmadi",
+      "searchFound": "Boshqa so'z bo'yicha topildi",
+      "empty": "Bu davrda hali ma'lumot yo'q."
     }
   },
   "Promotions": {

@@ -1,5 +1,6 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import Image from "next/image";
+import { TrackView } from "@/components/Track";
 import { Link } from "@/i18n/navigation";
 import { getCatalog } from "@/lib/catalog";
 import { formatDateRange, type Locale, pick } from "@/lib/format";
@@ -20,6 +21,7 @@ export default async function PromotionsPage() {
 
   return (
     <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-4 px-4 py-4">
+      <TrackView metric="promotion" />
       <h1 className="text-2xl font-semibold">{t("title")}</h1>
       {promotions.length === 0 && <p className="text-zinc-600">{t("empty")}</p>}
       <ul className="flex flex-col gap-3">

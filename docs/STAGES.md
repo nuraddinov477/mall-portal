@@ -72,7 +72,7 @@ Har kun oxirida shu jadval bilan solishtiramiz.
 - [ ] 2.1–2.5: VERSION = 0.2.0, CHANGELOG yozildi, `git tag -a v0.2.0`
 - [ ] 2.6–2.8: VERSION = 0.3.0, CHANGELOG yozildi, `git tag -a v0.3.0`
 
-## Stage 3 — Analitika · 0.3.0
+## Stage 3 — Analitika · 0.4.0
 **Maqsad:** Markaz qaysi QR ishlashini va odamlar nimani qidirishini ko'radi (S12).
 
 **Vazifalar:**
@@ -84,7 +84,7 @@ Har kun oxirida shu jadval bilan solishtiramiz.
 
 **Tayyor deb hisoblanadi (Definition of Done):**
 - [ ] Har bir amal 1 marta qilinsa, uning soni 1 taga oshadi, ikkala QR alohida sanaladi
-- [ ] VERSION = 0.3.0, CHANGELOG yozildi, `git tag -a v0.3.0`
+- [ ] VERSION = 0.4.0, CHANGELOG yozildi, `git tag -a v0.4.0`
 
 ## Yakun · 2026-12-26
 | Vazifa | Soat |

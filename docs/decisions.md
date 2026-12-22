@@ -11,6 +11,16 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-22 — The typed search text is not stored (confirmed); report periods are rolling: today, last 7 days, last 30 days
+Why: the developer confirmed that search text may hold a name or phone number, which is personal data; this closes question 38 and confirms the entry below. Rolling periods (AI's choice) always hold a full span, while a calendar week would show almost nothing on a Monday.
+Rejected: F34, the list of searches that found nothing (needs the text); calendar week and month.
+Revisit when: the mall wants to compare calendar months for its own reporting.
+
+## 2026-12-22 — Analytics are our own daily counters; the typed search text is never sent
+Why: N16 allows only numbers in the report, and people may type a name or phone number into search. The phone sends only what the search matched (`shop:<slug>`, `section:<slug>`, `found` or `none`), and the database accepts only keys that exist, so the public endpoint cannot be used to fill the table. One row per day, metric and key. The IP address is used only for the rate limit, as a keyed hash that changes daily. Only production counts, because previews and local runs share the live database. A visit is one browser tab session. Proposed by the AI; the developer was asked and answered that the live test passed, so work went on with the proposal.
+Rejected: storing the search text (shows which missing shops people want, F34, but may hold personal data); Google Analytics or Vercel Analytics (third party, more script on the page, no separate QR report in our panel).
+Revisit when: the mall asks which missing shops people look for (question 38).
+
 ## 2026-12-22 — Login limit stays in our server action; direct calls to Supabase Auth are an accepted risk in 0.3 (security review L1, medium)
 Why: our counter runs only inside `signIn`, but the publishable key is public by design, so anyone can call Supabase Auth's password login directly and skip it; then only Supabase's own per-IP limit applies, which an attacker can get around with many IPs. Accepted for now because: passwords must be at least 12 characters, there are very few staff accounts, and the check that sign-ups are off in the Supabase dashboard is an open task in TODOS.md.
 Rejected: CAPTCHA (Turnstile/hCaptcha) now, because it needs a new account, secrets and a widget on the login page; MFA for the superadmin, same reason. Both are the real fix.

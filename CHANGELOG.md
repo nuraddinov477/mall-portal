@@ -17,6 +17,16 @@ Source: <who asked>, <date> (<their words or the reason>)
 Then: git tag -a vX.Y.Z -m "Short description" && git push --tags
 -->
 
+## 2026-12-22 — Anonymous analytics: visits, QR codes, searches and a report in the panel (0.4.0)
+Source: developer, 2026-12-22 ("tayyor bo'lsa panelda kunlik haftalik oylik hisobot ko'rinsin")
+
+### Added
+- Panel: report page for today, the last 7 days and the last 30 days, for both roles, in Uzbek and Russian (F31, F33).
+- Counting of visits, searches, shop pages, phone and Telegram presses and the promotions page, as daily numbers without anything about the visitor (F31, N16).
+- Each QR code is counted apart: `/?qr=kirish` and `/?qr=lift-1` (F32).
+- A search is counted by the shop or section it matched; the typed text never leaves the phone.
+- `/api/track` accepts only shops, sections and QR codes that exist, at most 300 requests a minute per address; only the live site counts.
+
 ## 2026-12-22 — Shopkeepers send promotions, staff review them, rate limits (0.3.0)
 Source: developer, 2026-12-21/22 ("2.7 ni qil keyin 2.8"; open/closed badge and bot web app button added on request)
 

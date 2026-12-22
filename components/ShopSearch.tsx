@@ -2,12 +2,14 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { SectionLinks } from "@/components/SectionLinks";
 import { ShopList } from "@/components/ShopList";
+import { track } from "@/components/Track";
 import type { Category, Floor, Shop } from "@/lib/catalog";
 import type { Locale } from "@/lib/format";
 import { buildIndex, searchShops } from "@/lib/search";
+import { searchKey } from "@/lib/track";
 
 // Search on the phone itself (F6, F7): the 12 shops are already in the page,
 // so results change while typing and no request goes to the server.
@@ -25,6 +27,24 @@ export function ShopSearch({
   const [query, setQuery] = useState(useSearchParams().get("q") ?? "");
   const index = useMemo(() => buildIndex(shops, categories), [shops, categories]);
   const results = searchShops(index, query);
+
+  // Counts a search (F31) once the visitor stops typing for 1.5 s, or leaves before that.
+  // Only the matched shop or section is sent, never the text (lib/track.ts).
+  const pending = useRef<string | null>(null);
+  const counted = useRef<string | null>(null);
+  const countPending = useCallback(() => {
+    const key = pending.current;
+    pending.current = null;
+    if (!key || key === counted.current) return;
+    counted.current = key;
+    track("search", key);
+  }, []);
+  useEffect(() => {
+    pending.current = searchKey(query, index, categories);
+    const timer = setTimeout(countPending, 1500);
+    return () => clearTimeout(timer);
+  }, [query, index, categories, countPending]);
+  useEffect(() => countPending, [countPending]);
 
   function change(value: string) {
     setQuery(value);

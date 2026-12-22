@@ -318,3 +318,19 @@
 - **Muqobil:** Faqat muvaffaqiyatsiz urinishlarni sanash (lekin to'sib qo'yish baribir mumkin). Qarshi tomoni: ko'p IP'dan bir emailga hujum endi email bo'yicha to'xtamaydi.
 - **Tekshiruv savoli:** Kalitda IP bo'lmasa, begona odam adminga qanday zarar yetkazadi?
 - **status:** needs review
+
+## 2026-12-22 — Avval tekshir, keyin saqla: rasm va limit tartibi (P1)
+- **Faza / stage:** 4 / 2.8 (xavfsizlik tekshiruvi, P1)
+- **Qaror / vaziyat:** Bot rasmni storage'ga yuklab, keyin "5 ta kutayotgan aksiya" limitini tekshirar edi; rad etilgan aksiyaning rasmi storage'da qolib ketardi. Endi limit rasmdan oldin tekshiriladi, aksiya saqlanmasa rasm o'chiriladi.
+- **Nega:** Rad etiladigan so'rov hech narsa qoldirmasligi kerak. Aks holda bitta do'konchi (yoki havolani o'g'irlagan odam) yuzlab rasm yuborib bepul storage hajmini to'ldiradi.
+- **Muqobil:** Rasmni avval yuklab, kechasi egasiz fayllarni tozalash (cron). Ishlaydi, lekin storage baribir vaqtincha to'ladi va yana bitta ish qo'shiladi.
+- **Tekshiruv savoli:** Bot nega rasmni limit tekshiruvidan keyin yuklaydi?
+- **status:** understood (2026-12-22: "oldin rasm saqlanib, keyin limit tekshirilardi; 100 dan ko'p yuborib Supabase limitini to'ldirish mumkin edi; hozir avval limit, to'lgan bo'lsa rasm yuklanmaydi, aksiya saqlanmasa rasm o'chiriladi" — to'liq to'g'ri. AI qo'shimchasi: o'chirish qadami ikki xabar bir vaqtda kelganda kerak (W2); daqiqasiga 30 xabar limiti hujumni faqat sekinlashtirar edi)
+
+## 2026-12-22 — Shaxsiy ma'lumotsiz analitika: kunlik son va ochiq manzil
+- **Faza / stage:** 4 / 3.1
+- **Qaror / vaziyat:** Har bosish alohida yozilmaydi, kunlik son oshiriladi. Qidiruv matni telefondan chiqmaydi, faqat mos kelgan do'kon yoki bo'lim yuboriladi.
+- **Nega:** Yig'ilmagan ma'lumot sizib chiqmaydi. `/api/track` hammaga ochiq, shuning uchun baza faqat haqiqiy do'kon, bo'lim va QR nomini qabul qiladi, aks holda begona odam jadvalni soxta qatorlar bilan to'ldirardi.
+- **Muqobil:** Google Analytics: tayyor hisobotlar bor, lekin ma'lumot uchinchi tomonga ketadi va sahifa og'irlashadi.
+- **Tekshiruv savoli:** Odam qidiruvga telefon raqamini yozsa, bizning bazaga nima yoziladi va nega?
+- **status:** understood (2026-12-22: "hech narsa topilmaydi, bazaga faqat none yoziladi, raqamning o'zi yozilmaydi", sababi: shaxsiy ma'lumot — to'g'ri. AI qo'shimchasi: raqam telefondan umuman chiqmaydi, server ham uni ko'rmaydi)

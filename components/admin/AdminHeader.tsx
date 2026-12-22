@@ -35,6 +35,9 @@ export async function AdminHeader() {
         <Link href="/admin/promotions" className={link}>
           {t("nav.promotions")}
         </Link>
+        <Link href="/admin/stats" className={link}>
+          {t("nav.stats")}
+        </Link>
         <Link href="/admin/log" className={link}>
           {t("nav.log")}
         </Link>
