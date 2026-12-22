@@ -1,9 +1,8 @@
 ## Now
 Phase 4: all three stages are built. 0.4.0 (analytics) merged to main (PR #11) and tagged v0.4.0.
-Next: the developer's live check of the counters on the phone, then the notes from the 0.3.0 phone test and Phase 5 (docs/DEPLOY.md with rollback).
+The live check of the counters passed. Next: the notes from the 0.3.0 phone test (used invite link, missing translation), then Phase 5 (docs/DEPLOY.md with rollback).
 
 ## Open
-- [ ] Live check of 0.4.0: open `/?qr=kirish` on the phone, search, open a shop, press the phone button; each number in the report grows by 1
 - [ ] From the 0.3.0 phone test: the promotion "Rasmli test" was approved without a Russian translation, so the Russian site shows its Uzbek text; warn in the panel when a promotion is approved with one language missing
 - [ ] From the 0.3.0 phone test: opening a used invite link again shows the consent question, not "invalid"; the code is checked only after "Roziman". Check it already at `/start` (`bot/index.ts`)
 - [ ] From the 0.3.0 phone test: manual and e2e tests run against the live database; decide on a separate test project in Supabase before real mall data goes in
@@ -24,6 +23,7 @@ Next: the developer's live check of the counters on the phone, then the notes fr
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] Live check of 0.4.0 by the developer on the phone (2026-12-22): QR code, search, shop page, phone button and promotions page are all counted and shown in the report (0.4.0)
 - [x] GitHub Release for v0.3.0 created, like 0.1.0 and 0.2.0 (0.3.0)
 - [x] Stage 3.3, release 0.4.0: PR #11, tag v0.4.0, GitHub Release; VERSION, package.json, CHANGELOG and README at 0.4.0; the developer looked at the report page on the preview (0.4.0)
 - [x] Stage 3.2: report page in the panel (today, last 7 and 30 days; QR codes apart), checked end to end; `daily_stats` migration pushed to the live database (0.4.0)
