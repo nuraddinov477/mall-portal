@@ -1,6 +1,6 @@
 {
   "name": "mall-portal",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -10,6 +10,7 @@
     "test": "vitest run",
     "e2e:admin": "node --experimental-websocket tests/e2e/admin.mjs",
     "e2e:catalog": "node --experimental-websocket tests/e2e/admin-catalog.mjs",
+    "e2e:invite": "node --experimental-websocket tests/e2e/invite-copy.mjs",
     "e2e:approve": "node --experimental-websocket tests/e2e/approve-warning.mjs",
     "e2e:stats": "node --experimental-websocket tests/e2e/stats.mjs",
     "e2e:track": "node tests/e2e/track.mjs",

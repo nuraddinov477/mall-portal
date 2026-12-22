@@ -3,6 +3,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { useActionState } from "react";
 import { createInvite } from "@/app/[locale]/admin/promo-actions";
+import { CopyLine } from "./CopyLine";
 import { Field, FormError, SubmitButton } from "./fields";
 
 // Creates a shopkeeper invite and shows the link once (the code is not stored, only its hash).
@@ -10,7 +11,7 @@ export function InviteForm({ shops, botUsername }: { shops: { id: number; name: 
   const t = useTranslations("Admin.tenants");
   const locale = useLocale();
   const [state, action, pending] = useActionState(createInvite, undefined);
-  const link = state?.code ? (botUsername ? `https://t.me/${botUsername}?start=${state.code}` : `/start ${state.code}`) : null;
+  const copy = { label: t("copy"), copiedLabel: t("copied") };
 
   return (
     <form action={action} className="flex max-w-sm flex-col gap-4">
@@ -25,11 +26,14 @@ export function InviteForm({ shops, botUsername }: { shops: { id: number; name: 
       </label>
       <Field label={t("name")} name="display_name" maxLength={80} required autoComplete="off" />
       <FormError message={state?.error ? t("error") : undefined} />
-      {link && (
+      {state?.code && (
         <div role="status" className="rounded-xl border border-teal-300 bg-teal-50 p-3 text-sm text-teal-900">
           <p>{t("linkReady")}</p>
-          <p className="my-2 font-mono break-all select-all">{link}</p>
+          {botUsername && <CopyLine key={`link-${state.code}`} text={`https://t.me/${botUsername}?start=${state.code}`} {...copy} />}
           <p>{botUsername ? t("linkHint") : t("noBot")}</p>
+          {/* With the bot's chat already open, Telegram may show no Start button, so the code never arrives. */}
+          {botUsername && <p className="mt-3">{t("commandHint")}</p>}
+          <CopyLine key={`command-${state.code}`} text={`/start ${state.code}`} {...copy} />
         </div>
       )}
       <SubmitButton pending={pending} label={t("create")} pendingLabel={t("pending")} />

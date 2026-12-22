@@ -228,7 +228,10 @@
       "noBot": "TELEGRAM_BOT_USERNAME o'rnatilmagan: do'konchi botga shu buyruqni yuborsin.",
       "active": "ulangan",
       "invited": "taklif yuborilgan",
-      "remove": "Huquqni olish va ma'lumotni o'chirish"
+      "remove": "Huquqni olish va ma'lumotni o'chirish",
+      "commandHint": "Havola bosilganda botda \"Start\" tugmasi chiqmasa, do'konchi shu buyruqni botga yuborsin:",
+      "copy": "Nusxalash",
+      "copied": "Nusxalandi"
     },
     "stats": {
       "title": "Hisobot",
