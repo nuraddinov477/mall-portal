@@ -1,0 +1,97 @@
+"use server";
+
+import { createHash, randomBytes } from "node:crypto";
+import { hasLocale } from "next-intl";
+import { refresh, updateTag } from "next/cache";
+import { redirect } from "next/navigation";
+import { parseMallPromo, parseReview } from "@/lib/admin/promotion-form";
+import { requireStaff, requireSuperadmin } from "@/lib/auth";
+import { routing } from "@/i18n/routing";
+import { tashkentToday } from "@/lib/promotions";
+import { createUserClient } from "@/lib/supabase-server";
+
+// Promotion review, whole-mall promotions and shopkeeper invites (F20, F24, F29).
+// Each action checks the caller first; RLS checks the role again and the audit
+// log trigger records who did it. Staff actions run as the signed-in user.
+
+function localeOf(form: FormData): string {
+  const value = form.get("locale");
+  return typeof value === "string" && hasLocale(routing.locales, value) ? value : routing.defaultLocale;
+}
+
+const back = (locale: string, query: string) => redirect(`/${locale}/admin/promotions?${query}`);
+
+export async function reviewPromotion(form: FormData): Promise<void> {
+  const locale = localeOf(form);
+  const staff = await requireStaff(locale);
+  const parsed = parseReview(form);
+  if (!parsed.ok) return back(locale, `error=${parsed.error}`);
+  const v = parsed.value;
+
+  const db = await createUserClient();
+  const review = { reviewed_by: staff.userId, reviewed_at: new Date().toISOString() };
+  const change =
+    v.decision === "reject"
+      ? { ...review, status: "rejected", reject_reason: v.reason }
+      : {
+          ...review, status: "approved", reject_reason: null,
+          // Empty translation fields stay as they are: the site then shows the original (F29).
+          ...(v.terms_uz ? { terms_uz: v.terms_uz } : {}),
+          ...(v.terms_ru ? { terms_ru: v.terms_ru } : {}),
+        };
+  // Only a waiting promotion can be decided: a double click or an old page changes nothing.
+  const { data, error } = await db.from("promotions").update(change).eq("id", v.id).eq("status", "pending").select("id");
+  if (error || !data?.length) return back(locale, "error=failed");
+  updateTag("promotions");
+  return back(locale, "done=1");
+}
+
+export async function addMallPromotion(form: FormData): Promise<void> {
+  const locale = localeOf(form);
+  const staff = await requireStaff(locale);
+  const parsed = parseMallPromo(form, tashkentToday(new Date()));
+  if (!parsed.ok) return back(locale, `error=${parsed.error}`);
+  const db = await createUserClient();
+  const { error } = await db.from("promotions").insert({
+    ...parsed.value, shop_id: null, source_lang: "uz", status: "approved",
+    reviewed_by: staff.userId, reviewed_at: new Date().toISOString(),
+  });
+  if (error) return back(locale, "error=failed");
+  updateTag("promotions");
+  return back(locale, "done=1");
+}
+
+export type InviteState = { error?: string; code?: string } | undefined;
+
+// A one-time invite code for a shopkeeper (valid 24 hours, as decided on 2026-12-21: whoever opens
+// the link first becomes the shopkeeper, so it must not stay open for long). Only its SHA-256 hash is stored.
+const INVITE_HOURS = 24;
+export async function createInvite(_prev: InviteState, form: FormData): Promise<InviteState> {
+  await requireSuperadmin(localeOf(form));
+  const shopId = Number(form.get("shop_id"));
+  const rawName = form.get("display_name");
+  const name = typeof rawName === "string" ? rawName.trim() : "";
+  if (!Number.isInteger(shopId) || shopId <= 0 || name.length < 1 || name.length > 80) return { error: "invalid" };
+
+  const code = randomBytes(16).toString("base64url"); // 22 characters
+  const db = await createUserClient();
+  const { error } = await db.from("tenants").insert({
+    shop_id: shopId,
+    display_name: name,
+    invite_code_hash: createHash("sha256").update(code).digest("hex"),
+    invite_expires_at: new Date(Date.now() + INVITE_HOURS * 3600e3).toISOString(),
+  });
+  if (error) return { error: "failed" };
+  refresh();
+  return { code };
+}
+
+// Taking access away deletes the row, and the personal data with it (N17).
+export async function removeTenant(form: FormData): Promise<void> {
+  await requireSuperadmin(localeOf(form));
+  const id = Number(form.get("id"));
+  if (!Number.isInteger(id) || id <= 0) return;
+  const db = await createUserClient();
+  await db.from("tenants").delete().eq("id", id);
+  refresh();
+}

@@ -87,6 +87,30 @@ describe("promotions a visitor sees", () => {
     expect(await promotionTerms(OUTSIDER)).toEqual(PUBLIC_PROMOTIONS);
   });
 
+  // Security review P2: before, the database showed an approved promotion before its start
+  // date to anyone with the public key; only the site's own code hid it.
+  it("do not include an approved promotion that has not started yet, but staff still see it", async () => {
+    const future = `insert into public.promotions (terms_uz, source_lang, starts_on, ends_on, status)
+      values ('not started', 'uz', (now() at time zone 'Asia/Tashkent')::date + 2,
+              (now() at time zone 'Asia/Tashkent')::date + 5, 'approved')`;
+    const terms = (tx: Transaction) => tx.query<{ terms_uz: string }>("select terms_uz from public.promotions order by terms_uz");
+    for (const role of ["anon", "authenticated"] as const) {
+      const rows = await asOwner(db, async (tx) => {
+        await tx.exec(future);
+        await tx.exec(`set local role ${role}`);
+        return (await terms(tx)).rows.map((r) => r.terms_uz);
+      });
+      expect(rows).toEqual(PUBLIC_PROMOTIONS);
+    }
+    const seenByManager = await asOwner(db, async (tx) => {
+      await tx.exec(future);
+      await tx.query("select set_config('request.jwt.claims', $1, true)", [JSON.stringify({ sub: MANAGER, role: "authenticated" })]);
+      await tx.exec("set local role authenticated");
+      return (await terms(tx)).rows.map((r) => r.terms_uz);
+    });
+    expect(seenByManager).toContain("not started");
+  });
+
   it("do not include tenants, staff or the audit log", async () => {
     for (const table of ["tenants", "staff", "audit_log"]) {
       await expect(

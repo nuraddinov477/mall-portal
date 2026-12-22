@@ -15,7 +15,7 @@ export function LoginForm() {
       <input type="hidden" name="locale" value={locale} />
       <Field label={t("email")} name="email" type="email" autoComplete="username" required />
       <Field label={t("password")} name="password" type="password" autoComplete="current-password" required />
-      <FormError message={state?.error ? t("invalid") : undefined} />
+      <FormError message={state?.error === "tooMany" ? t("tooMany") : state?.error ? t("invalid") : undefined} />
       <SubmitButton pending={pending} label={t("submit")} pendingLabel={t("pending")} />
     </form>
   );

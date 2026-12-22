@@ -1,18 +1,16 @@
 ## Now
-Phase 4, Stage 2. 2.1–2.5 = release 0.2.0 (PR #9, waiting for merge); 2.6–2.8 = 0.3.0 tomorrow: bot menu, shop search, 2 languages, /privacy, /delete; tests pass, but the bot is not tried with a real token yet.
-Next: developer puts TELEGRAM_BOT_TOKEN, TELEGRAM_WEBHOOK_SECRET, SITE_URL in `.env.local`; then Stage 2.6 (shopkeeper sends a promotion).
+Phase 4, Stage 2 done: 0.3.0 merged to main (PR #10) and tagged v0.3.0; security fixes and their migration are live.
+Next: the developer's live test on the phone (list in today's journal), then Stage 3 (analytics, 0.4.0).
 
 ## Open
-- [ ] Developer: get the bot token from @BotFather; put TELEGRAM_BOT_TOKEN, TELEGRAM_WEBHOOK_SECRET (`openssl rand -hex 32`) and SITE_URL in `.env.local` and in Vercel (Production); after deploy run `node scripts/set-telegram-webhook.mjs`
-- [ ] After the first deploy: write to the bot, check that a shop name and the buttons answer (the route and `getCatalog` inside it are untested with a real token)
-- [ ] 2.6: `/start <code>` invite and consent (the payload is ignored in 2.5); a legal check of the /privacy text is still open (question 32)
-- [ ] Developer: add SUPABASE_SECRET_KEY in Vercel for Production and Preview
+- [ ] Retake README screenshots: they are from 0.1 and do not show the promotions page or the open/closed badge
+- [ ] Live test of 0.3.0: panel invite link, `/start` consent, `/promo` with photo, approve in the panel, see it on the site, `/delete` (row gone, `audit_log` has no Telegram ID); legal check of the consent text is open (question 32)
 - [ ] Developer: upgrade local Node to 22 or 24 (CI uses 24; supabase-js needs 22+, on Node 20 scripts need --experimental-websocket)
-- [ ] Developer: add CRON_SECRET in Vercel (Production), a random string of 32+ characters, e.g. `openssl rand -hex 32`
 - [ ] After the first deploy of 0.2: check that a saved shop and an ended promotion change the live site (measured only on `next start` so far)
-- [ ] 2.7: form for whole-mall promotions (F20), agreed with the developer; until then promotions come only from the database
-- [ ] 2.8: our own rate limit for the admin login (Supabase sees every login as coming from one Vercel IP)
-- [ ] Stage 2.6–2.8 with an independent security review (0.3.0)
+- [ ] Security review W1 (low): a bot update that takes over 10 s is retried by Telegram, so one promotion can be saved twice; store `update_id` with a unique constraint (`app/api/bot/route.ts`)
+- [ ] Security review W2 (low): two `/promo` messages at the same moment can pass the limit of 5 waiting; check it in the database with a trigger (`app/api/bot/route.ts`)
+- [ ] Security review P3 (low): visitors can read every promotions column (`reviewed_by`, `tenant_id`, `reject_reason`) through the API; grant `anon` only the columns the site needs
+- [ ] Security review L3 (low): if the rate-limit counter fails the request goes through; for login consider refusing instead (`lib/rate-limit.ts`)
 - [ ] Developer: confirm in the Supabase dashboard (Auth) that sign-ups are off and see the sign-in rate limit
 - [ ] Turn on branch protection for main with the CI check required (developer, GitHub settings)
 
@@ -22,6 +20,15 @@ Next: developer puts TELEGRAM_BOT_TOKEN, TELEGRAM_WEBHOOK_SECRET, SITE_URL in `.
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] Release 0.3.0: PR #10 merged, tag v0.3.0, VERSION, package.json, CHANGELOG and README at 0.3.0 (0.3.0)
+- [x] Security review P4: developer checked in Supabase (2026-12-22) that the `promotions` bucket has no Storage policies, so strangers cannot list or upload files (public reading by link only); bucket limited to 5 MB, JPEG and PNG (0.3.0)
+- [x] Independent security review of 0.3.0 (2026-12-22): no high findings; fixed P1 (photo stored before the limit check), L2 (login lock-out of the admin), I1 (invite now lasts 24 hours, as decided), L4 and P2 (migration `20261222123500_security_review_fixes.sql`, pushed to the live database); L1 recorded in decisions.md (0.3.0, not released yet)
+- [x] Developer pushed migration 20261222090000_rate_limits.sql to the live database (`supabase db push` finished, 2026-12-22); TELEGRAM_BOT_USERNAME is set in Vercel for Production and Preview (0.3.0, not released yet)
+- [x] Developer checked in Vercel Settings (2026-12-22): SUPABASE_SECRET_KEY is set for Production and Preview, CRON_SECRET for Production (0.3.0, not released yet)
+- [x] Stages 2.7–2.8: review panel, mall promotions, change log, invites, open/closed badge, web app button, 5 demo promotions, rate limits; 160 tests, build passes (0.3.0)
+- [x] Stage 2.6 code: invite + consent, /promo (text or photo), pending promotions, limit of 5 waiting; 152 tests pass (0.3.0, not released yet)
+- [x] Bot tried on the live site: /start, search, buttons, Russian, /privacy work; `/delete` answers "nothing stored" for a customer, as designed (0.2.0)
+- [x] Release 0.2.0: tag v0.2.0, GitHub Release, live site checked, Telegram webhook connected (0.2.0)
 - [x] Stage 2.5: Telegram bot, webhook with secret, uz/ru, shop search, /privacy, /delete (0.2.0)
 - [x] Fork the template (0.0.0)
 - [x] Choose a project: mall-portal (0.0.0)

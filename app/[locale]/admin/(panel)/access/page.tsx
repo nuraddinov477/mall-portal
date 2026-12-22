@@ -1,4 +1,6 @@
 import { getLocale, getTranslations } from "next-intl/server";
+import { removeTenant } from "@/app/[locale]/admin/promo-actions";
+import { InviteForm } from "@/components/admin/InviteForm";
 import { setStaffActive } from "@/app/[locale]/admin/actions";
 import { AddStaffForm } from "@/components/admin/AddStaffForm";
 import type { Role } from "@/lib/admin/validation";
@@ -26,6 +28,15 @@ export default async function AccessPage() {
     .returns<StaffRow[]>();
   const { data: users } = await createAdminClient().auth.admin.listUsers({ perPage: 1000 });
   const emailById = new Map((users?.users ?? []).map((u) => [u.id, u.email ?? ""]));
+
+  const tt = await getTranslations("Admin.tenants");
+  const { data: tenants } = await supabase
+    .from("tenants")
+    .select("id, shop_id, display_name, telegram_id")
+    .order("created_at")
+    .returns<{ id: number; shop_id: number; display_name: string; telegram_id: number | null }[]>();
+  const { data: shops } = await supabase.from("shops").select("id, name").order("name").returns<{ id: number; name: string }[]>();
+  const shopName = new Map((shops ?? []).map((s) => [s.id, s.name]));
 
   return (
     <>
@@ -72,7 +83,27 @@ export default async function AccessPage() {
         <AddStaffForm />
       </section>
 
-      <p className="text-sm text-zinc-600">{t("access.tenantsLater")}</p>
+      <section className="flex flex-col gap-3">
+        <h2 className="font-semibold">{tt("title")}</h2>
+        <ul className="divide-y divide-zinc-200 rounded-xl border border-zinc-200 bg-white">
+          {(tenants ?? []).map((row) => (
+            <li key={row.id} className="flex flex-wrap items-center justify-between gap-3 p-3">
+              <div className="min-w-0">
+                <p className="truncate font-medium">{row.display_name} · {shopName.get(row.shop_id)}</p>
+                <p className="text-sm text-zinc-600">{row.telegram_id ? tt("active") : tt("invited")}</p>
+              </div>
+              <form action={removeTenant}>
+                <input type="hidden" name="locale" value={locale} />
+                <input type="hidden" name="id" value={row.id} />
+                <button type="submit" className="rounded-lg border border-red-300 px-3 py-2 text-sm font-medium text-red-700 hover:bg-red-50">
+                  {tt("remove")}
+                </button>
+              </form>
+            </li>
+          ))}
+        </ul>
+        <InviteForm shops={shops ?? []} botUsername={process.env.TELEGRAM_BOT_USERNAME ?? ""} />
+      </section>
     </>
   );
 }

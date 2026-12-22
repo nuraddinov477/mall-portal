@@ -6,7 +6,7 @@ import { texts } from "./texts";
 // What a reply is: HTML text plus optional inline buttons. Plain data, so tests
 // can check replies without Telegram. Buttons are either a link (url) or a
 // callback (cb, at most 64 bytes); every callback carries the language.
-export type Button = { text: string; url: string } | { text: string; cb: string };
+export type Button = { text: string; url: string } | { text: string; cb: string } | { text: string; web: string };
 export type Reply = { text: string; rows: Button[][] };
 
 const MAX_LISTED = 5;
@@ -31,7 +31,7 @@ export function menu(lang: Locale, site: string): Reply {
         { text: t.btnMap, url: `${site}/${lang}/map` },
         { text: t.btnPromotions, url: `${site}/${lang}/promotions` },
       ],
-      [{ text: t.btnSections, url: `${site}/${lang}` }],
+      [{ text: t.btnSections, url: `${site}/${lang}` }, { text: t.btnWebApp, web: `${site}/${lang}` }],
       [
         { text: t.btnHours, cb: `hours:${lang}` },
         { text: t.btnAddress, cb: `addr:${lang}` },
@@ -104,7 +104,21 @@ export function deleteAskReply(lang: Locale): Reply {
   return { text: t.deleteAsk, rows: [[{ text: t.deleteYes, cb: `del:yes:${lang}` }, { text: t.deleteNo, cb: `del:no:${lang}` }]] };
 }
 
-export const simple = (key: "deleteNothing" | "deleted" | "deleteCancelled" | "error", lang: Locale): Reply => ({
+// Consent screen for an invite link. The code rides in the button (callback data max 64 bytes).
+export function consentReply(code: string, lang: Locale): Reply {
+  const t = texts[lang];
+  return {
+    text: esc(t.consentAsk),
+    rows: [[{ text: t.consentYes, cb: `cons:y:${code}:${lang}` }, { text: t.consentNo, cb: `cons:n:${code}:${lang}` }]],
+  };
+}
+
+export type SimpleKey =
+  | "deleteNothing" | "deleted" | "deleteCancelled" | "error" | "consentOk" | "consentRefused" | "inviteBad"
+  | "notTenant" | "promoHelp" | "promoDate" | "promoPast" | "promoFar" | "promoLong" | "promoPhotoBad"
+  | "promoLimit" | "promoSent";
+
+export const simple = (key: SimpleKey, lang: Locale): Reply => ({
   text: texts[lang][key],
   rows: [],
 });

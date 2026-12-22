@@ -71,7 +71,9 @@
       "signOut": "Chiqish",
       "site": "Saytga o'tish",
       "shops": "Do'konlar",
-      "mall": "Markaz ma'lumoti"
+      "mall": "Markaz ma'lumoti",
+      "promotions": "Aksiyalar",
+      "log": "Jurnal"
     },
     "login": {
       "title": "Panelga kirish",
@@ -79,12 +81,13 @@
       "password": "Parol",
       "submit": "Kirish",
       "pending": "Tekshirilmoqda…",
-      "invalid": "Email yoki parol noto'g'ri, yoki sizda panelga kirish huquqi yo'q."
+      "invalid": "Email yoki parol noto'g'ri, yoki sizda panelga kirish huquqi yo'q.",
+      "tooMany": "Juda ko'p urinish. 15 daqiqadan keyin qayta urinib ko'ring."
     },
     "home": {
       "welcome": "Xush kelibsiz",
       "signedInAs": "Siz {email} sifatida kirdingiz. Rolingiz: {role}.",
-      "next": "Aksiyalar bo'limi keyingi bosqichda qo'shiladi."
+      "next": "Aksiyalarni \"Aksiyalar\" bo'limida ko'rib chiqing."
     },
     "password": {
       "title": "Parolni o'zgartirish",
@@ -116,7 +119,6 @@
       "pending": "Qo'shilmoqda…",
       "created": "{email} qo'shildi. Vaqtinchalik parol:",
       "createdHint": "Parolni xodimga o'zingiz ayting. U birinchi kirishda parolini o'zgartiradi. Bu parol boshqa ko'rsatilmaydi.",
-      "tenantsLater": "Do'konchilar uchun taklif havolalari bot bilan birga qo'shiladi (2.6).",
       "errors": {
         "invalidEmail": "Email noto'g'ri yozilgan.",
         "invalidRole": "Rolni tanlang.",
@@ -172,6 +174,56 @@
       "addressUz": "Manzil (o'zbekcha)",
       "addressRu": "Manzil (ruscha)",
       "bannerLater": "Banner rasmini yuklash keyinroq qo'shiladi."
+    },
+    "promos": {
+      "title": "Aksiyalar",
+      "pending": "Tekshiruvda",
+      "none": "Hozircha yangi aksiya yo'q.",
+      "mall": "Butun markaz",
+      "sentIn": "{lang} tilida yuborilgan",
+      "termsUz": "Shart (o'zbekcha)",
+      "termsRu": "Shart (ruscha)",
+      "reason": "Rad etish sababi (rad etganda majburiy)",
+      "approve": "Tasdiqlash",
+      "reject": "Rad etish",
+      "addTitle": "Butun markaz aksiyasini qo'shish",
+      "startsOn": "Boshlanishi",
+      "endsOn": "Tugashi",
+      "add": "Qo'shish",
+      "others": "Oxirgi qarorlar",
+      "done": "Saqlandi.",
+      "status": {
+        "pending": "tekshiruvda",
+        "approved": "tasdiqlangan",
+        "rejected": "rad etilgan",
+        "cancelled": "bekor qilingan"
+      },
+      "errors": {
+        "invalid": "Maydonlarni tekshiring.",
+        "reasonNeeded": "Rad etish uchun sabab yozing.",
+        "tooLong": "Matn juda uzun.",
+        "dates": "Sanalar noto'g'ri.",
+        "failed": "Saqlab bo'lmadi: aksiya allaqachon ko'rib chiqilgan bo'lishi mumkin."
+      }
+    },
+    "log": {
+      "title": "O'zgarishlar jurnali",
+      "none": "Hozircha yozuv yo'q.",
+      "system": "tizim (bot yoki migration)"
+    },
+    "tenants": {
+      "title": "Do'konchilar (bot orqali aksiya yuboradi)",
+      "shop": "Do'kon",
+      "name": "Do'konchi nomi (faqat siz ko'rasiz)",
+      "create": "Taklif havolasini yaratish",
+      "pending": "Yaratilmoqda…",
+      "error": "Taklifni yaratib bo'lmadi.",
+      "linkReady": "Taklif tayyor (24 soat amal qiladi):",
+      "linkHint": "Havolani do'konchiga yuboring. U bir marta ishlaydi va boshqa ko'rsatilmaydi.",
+      "noBot": "TELEGRAM_BOT_USERNAME o'rnatilmagan: do'konchi botga shu buyruqni yuborsin.",
+      "active": "ulangan",
+      "invited": "taklif yuborilgan",
+      "remove": "Huquqni olish va ma'lumotni o'chirish"
     }
   },
   "Promotions": {
@@ -179,5 +231,9 @@
     "empty": "Hozircha aksiya yo'q.",
     "wholeMall": "{name} — butun markaz",
     "dates": "Muddati: {dates}"
+  },
+  "Hours": {
+    "open": "Hozir ochiq",
+    "closed": "Hozir yopiq"
   }
 }

@@ -2,6 +2,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { LanguageSwitch } from "@/components/LanguageSwitch";
 import { Link } from "@/i18n/navigation";
 import { getCatalog } from "@/lib/catalog";
+import { OpenBadge } from "@/components/OpenBadge";
 import { formatHours, type Locale, pick } from "@/lib/format";
 
 // Top of every page: mall name (home link), language switch, today's hours (F3, F4).
@@ -22,6 +23,7 @@ export async function SiteHeader() {
       </div>
       <p className="mx-auto w-full max-w-3xl px-4 pt-1 pb-2 text-sm text-zinc-600">
         {hours ? t("today", { hours }) : "\u00a0"}
+        {mall && <OpenBadge opensAt={mall.opens_at} closesAt={mall.closes_at} />}
       </p>
     </header>
   );

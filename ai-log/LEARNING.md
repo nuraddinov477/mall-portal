@@ -278,3 +278,43 @@
 - **Muqobil:** Long polling (doimiy server kerak, Vercel'da yo'q). Tilni bazada saqlash (shaxsiy ma'lumot ko'payadi).
 - **Tekshiruv savoli:** Nega maxfiy belgini tekshirmasak, begona odam botimizga zarar yetkaza oladi? Va nega bot tokenini kodga emas, `.env.local` ga qo'yamiz?
 - **Holat:** needs review
+
+## 2026-12-21 — Stateless bot: why /promo is one message (Stage 2.6)
+- **Faza / stage:** 4 / 2.6
+- **Qaror / vaziyat:** aksiya bitta xabarda: `/promo`, shart, oxirgi qatorda sana; rasm bo'lsa shu matn izohda.
+- **Nega:** Vercel funksiyasi xabarlar orasida hech narsani eslamaydi. Bosqichma-bosqich suhbat uchun holat jadvali kerak bo'lardi.
+- **Muqobil:** holat jadvali bilan dialog (qulayroq, lekin ko'proq kod).
+- **Tekshiruv savoli:** Nega "Rad etaman" bosilganda bazaga umuman murojaat qilmaymiz?
+- **status:** needs review
+
+## 2026-12-22 — Rate limit on serverless: why the counter lives in Postgres (Stage 2.8)
+- **Faza / stage:** 4 / 2.8
+- **Qaror / vaziyat:** kirish va bot uchun so'rovlar soni bazadagi jadvalda sanaladi (`rate_limit_hit`).
+- **Nega:** Vercel funksiyalari xotirani bo'lishmaydi: har nusxaning o'z hisobi bo'lardi va limit ishlamasdi.
+- **Muqobil:** Redis (Upstash): tezroq, lekin yangi servis va kalit kerak.
+- **Tekshiruv savoli:** Hisoblagich buzilsa nega so'rovni o'tkazib yuboramiz, to'sib qo'ymaymiz?
+- **status:** needs review
+
+## 2026-12-22 — "Hozir ochiq" belgisi nega brauzerda hisoblanadi
+- **Faza / stage:** 4 / 2.7
+- **Qaror / vaziyat:** `OpenBadge` brauzer soatidan Toshkent vaqtini hisoblaydi.
+- **Nega:** sahifa bir soatga keshlanadi; serverda yozilgan "ochiq" yarim kun xato bo'lardi.
+- **Muqobil:** har so'rovda serverda hisoblash (kesh o'chadi).
+- **Tekshiruv savoli:** Kesh nima va u bu yerda nimani buzardi?
+- **status:** needs review
+
+## 2026-12-22 — Serverdagi limitni chetlab o'tish: to'g'ridan-to'g'ri API
+- **Faza / stage:** 4 / 2.8 (xavfsizlik tekshiruvi)
+- **Qaror / vaziyat:** Login limiti faqat bizning server action'da turibdi, lekin Supabase Auth API'ni ochiq (publishable) kalit bilan to'g'ridan-to'g'ri chaqirish mumkin.
+- **Nega:** Limit faqat so'rov o'tadigan yo'lda ishlaydi. Hujumchi saytni chetlab o'tsa, bizning hisoblagich hech narsani ko'rmaydi; faqat Supabase'ning IP bo'yicha limiti qoladi.
+- **Muqobil:** Supabase Auth'da CAPTCHA (Turnstile/hCaptcha): token'siz to'g'ridan-to'g'ri so'rov rad etiladi; xodimlarga MFA.
+- **Tekshiruv savoli:** Bizning `allow()` nega `curl` bilan Supabase'ga yuborilgan login so'rovini to'xtata olmaydi?
+- **status:** needs review
+
+## 2026-12-22 — Limit kaliti: nega email'ning o'zi emas, email + IP
+- **Faza / stage:** 4 / 2.8 (xavfsizlik tekshiruvi, L2)
+- **Qaror / vaziyat:** Login urinishlari endi "email + IP" bo'yicha sanaladi (10 ta / 15 daqiqa), alohida IP bo'yicha ham (40 ta).
+- **Nega:** Faqat email bo'yicha sanasak, begona odam admin emailiga 10 ta xato parol yuborib, adminni o'z panelidan 15 daqiqaga chiqarib qo'yadi. Kalitga IP qo'shilsa, u faqat o'z manzilini to'sadi.
+- **Muqobil:** Faqat muvaffaqiyatsiz urinishlarni sanash (lekin to'sib qo'yish baribir mumkin). Qarshi tomoni: ko'p IP'dan bir emailga hujum endi email bo'yicha to'xtamaydi.
+- **Tekshiruv savoli:** Kalitda IP bo'lmasa, begona odam adminga qanday zarar yetkazadi?
+- **status:** needs review
