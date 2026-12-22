@@ -318,3 +318,11 @@
 - **Muqobil:** Faqat muvaffaqiyatsiz urinishlarni sanash (lekin to'sib qo'yish baribir mumkin). Qarshi tomoni: ko'p IP'dan bir emailga hujum endi email bo'yicha to'xtamaydi.
 - **Tekshiruv savoli:** Kalitda IP bo'lmasa, begona odam adminga qanday zarar yetkazadi?
 - **status:** needs review
+
+## 2026-12-22 — Avval tekshir, keyin saqla: rasm va limit tartibi (P1)
+- **Faza / stage:** 4 / 2.8 (xavfsizlik tekshiruvi, P1)
+- **Qaror / vaziyat:** Bot rasmni storage'ga yuklab, keyin "5 ta kutayotgan aksiya" limitini tekshirar edi; rad etilgan aksiyaning rasmi storage'da qolib ketardi. Endi limit rasmdan oldin tekshiriladi, aksiya saqlanmasa rasm o'chiriladi.
+- **Nega:** Rad etiladigan so'rov hech narsa qoldirmasligi kerak. Aks holda bitta do'konchi (yoki havolani o'g'irlagan odam) yuzlab rasm yuborib bepul storage hajmini to'ldiradi.
+- **Muqobil:** Rasmni avval yuklab, kechasi egasiz fayllarni tozalash (cron). Ishlaydi, lekin storage baribir vaqtincha to'ladi va yana bitta ish qo'shiladi.
+- **Tekshiruv savoli:** Bot nega rasmni limit tekshiruvidan keyin yuklaydi?
+- **status:** understood (2026-12-22: "oldin rasm saqlanib, keyin limit tekshirilardi; 100 dan ko'p yuborib Supabase limitini to'ldirish mumkin edi; hozir avval limit, to'lgan bo'lsa rasm yuklanmaydi, aksiya saqlanmasa rasm o'chiriladi" — to'liq to'g'ri. AI qo'shimchasi: o'chirish qadami ikki xabar bir vaqtda kelganda kerak (W2); daqiqasiga 30 xabar limiti hujumni faqat sekinlashtirar edi)

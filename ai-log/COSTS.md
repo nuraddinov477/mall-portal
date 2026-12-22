@@ -15,8 +15,9 @@
 | 2026-12-21 (2-sessiya) | Claude Code / Sonnet 5.5 | 4 | unknown | unknown | unknown | 19:05–19:20. Stage 2.5: bot (grammY), webhook, uz/ru, /privacy, /delete, 14 test |
 | 2026-12-21 (3-sessiya) | Claude Code / Sonnet 5.5 | 4 | 1.0 | unknown | unknown | 19:57–20:54 (raw log). 0.2.0 release: xavfsizlik tekshiruvi, PR #9, e2e foydalanuvchilarni tozalash, tag v0.2.0 va Release, webhook ulandi, bot va /delete tekshirildi |
 | 2026-12-21 (4-sessiya) | Claude Code / Sonnet 5.5 | 4 | unknown | unknown | unknown | 20:59–22:10 (raw log). Stage 2.6–2.8: bot /promo va rozilik, panel, ochiq/yopiq belgisi, cheklov, PR #10 |
+| 2026-12-22 | Claude Code / Opus 5.5 (+ Sonnet 5.5 $0.97, Haiku 5.5 $0.0243) | 4 | 2.2 | 33.5k (+ 8.2m cache read, 373.3k cache write) / 79.1k | 5.22 | 11:43–13:52 (`/cost` wall 2h 10m, API 14m 30s). Mustaqil xavfsizlik tekshiruvi, 5 ta tuzatish + migration (jonli), PR #10 merge, tag v0.3.0, /api/health 0.3.0 |
 
-**Jami:** 34.7 soat · token: faqat 20–21-dekabr ma'lum (546.2k out) · narx: $37.74 (faqat 20–21-dekabr; 16–18-dekabr unknown)
+**Jami:** 37.9 soat · token: faqat 20-dekabr, 21-dekabr 1-sessiya va 22-dekabr ma'lum (625.3k out) · narx: $42.96 (16–18-dekabr va 21-dekabr 2–4-sessiyalar unknown)
 
 **Limit holati (2026-12-20 22:38, Claude Code `/cost`):**
 - Sessiya oynasi: 78% ishlatilgan, 00:30 da (Toshkent) yangilanadi.
@@ -31,3 +32,10 @@
 - Sarf manbai (oxirgi 24 soat): uzun sessiya 72% (vazifa almashganda `/clear`); subagent modellari 52% (butun sessiyalar ulushi, ustma-ust tushadi); `AGENTS.md` har so'rovga ~6k token, 19%.
 - Xavf: qolgan 35% ga Stage 2.5–2.8 (22-dekabr) va Stage 3 (23-dekabr) sig'ishi kerak.
 - Choralar: 22-dekabr yangi sessiyadan boshlanadi (`/clear`), holat `TODOS.md` da; har bosqich alohida sessiya.
+
+**Limit holati (2026-12-22 14:14, Claude Code `/cost`):**
+- Sessiya oynasi: 19% ishlatilgan, 16:40 da (Toshkent) yangilanadi.
+- Haftalik limit: 70% ishlatilgan (haftaning 6-kuni), 24-dekabr 00:00 da yangilanadi. Usage credits o'chiq. 3-yanvargacha 2 baravar limit aksiyasi bor.
+- Sarf manbai (oxirgi 24 soat, ustma-ust tushadi): subagent modellari 71% (butun sessiyalar ulushi); uzun sessiya 60% (vazifa almashganda `/clear`); `AGENTS.md` har so'rovga ~6k token, 23%.
+- Xavf: qolgan 30% ga Stage 3 (23-dekabr) va 24-dekabrgacha live test sig'ishi kerak.
+- Choralar: Stage 3 yangi sessiyada (`/clear`), subagent'larsiz; holat `TODOS.md` da.
