@@ -20,6 +20,7 @@ const pendingCount = async (tenantId: number): Promise<number> => {
   if (error) throw new Error("promotions read failed");
   return count ?? 0;
 };
+const inviteHash = (code: string) => createHash("sha256").update(code).digest("hex");
 const deps: BotDeps = {
   site: (process.env.SITE_URL ?? "").replace(/\/+$/, ""),
   getCatalog,
@@ -33,12 +34,22 @@ const deps: BotDeps = {
   },
   allow: (telegramId) => allow(`bot:${telegramId}`, 60, 30),
   today: () => tashkentToday(new Date()),
+  // The same conditions as in acceptInvite, which checks them again when the consent is given.
+  inviteValid: async (code) => {
+    const { count, error } = await createAdminClient()
+      .from("tenants")
+      .select("id", { head: true, count: "exact" })
+      .eq("invite_code_hash", inviteHash(code))
+      .is("telegram_id", null)
+      .gt("invite_expires_at", new Date().toISOString());
+    if (error) throw new Error("tenants read failed");
+    return (count ?? 0) > 0;
+  },
   acceptInvite: async (code, telegramId) => {
-    const hash = createHash("sha256").update(code).digest("hex");
     const { data, error } = await createAdminClient()
       .from("tenants")
       .update({ telegram_id: telegramId, consent_at: new Date().toISOString(), invite_code_hash: null, invite_expires_at: null })
-      .eq("invite_code_hash", hash)
+      .eq("invite_code_hash", inviteHash(code))
       .is("telegram_id", null)
       .gt("invite_expires_at", new Date().toISOString())
       .select("id");

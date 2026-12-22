@@ -1,11 +1,9 @@
 ## Now
-Phase 4: all three stages are built. 0.4.0 (analytics) merged to main (PR #11) and tagged v0.4.0.
-Next: the developer's live check of the counters on the phone, then the notes from the 0.3.0 phone test and Phase 5 (docs/DEPLOY.md with rollback).
+Phase 4: all three stages are live (0.4.0). 0.4.1 (two notes from the phone test) is ready and open as a PR.
+Next: the developer checks the panel warning on the preview, then merge and tag v0.4.1, then Phase 5 (docs/DEPLOY.md with rollback).
 
 ## Open
-- [ ] Live check of 0.4.0: open `/?qr=kirish` on the phone, search, open a shop, press the phone button; each number in the report grows by 1
-- [ ] From the 0.3.0 phone test: the promotion "Rasmli test" was approved without a Russian translation, so the Russian site shows its Uzbek text; warn in the panel when a promotion is approved with one language missing
-- [ ] From the 0.3.0 phone test: opening a used invite link again shows the consent question, not "invalid"; the code is checked only after "Roziman". Check it already at `/start` (`bot/index.ts`)
+- [ ] 0.4.1: developer checks the translation warning on the preview; merge, tag v0.4.1, GitHub Release; developer opens an old invite link on the phone
 - [ ] From the 0.3.0 phone test: manual and e2e tests run against the live database; decide on a separate test project in Supabase before real mall data goes in
 - [ ] Retake README screenshots: they are from 0.1 and do not show the promotions page or the open/closed badge
 - [ ] Legal check of the consent text shown by the bot (question 32, stakeholder)
@@ -24,6 +22,8 @@ Next: the developer's live check of the counters on the phone, then the notes fr
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] Phone test notes: a used invite link says so at once; the panel asks before approving a promotion with one language missing; 187 tests and a browser check pass (0.4.1, not released yet)
+- [x] Live check of 0.4.0 by the developer on the phone (2026-12-22): QR code, search, shop page, phone button and promotions page are all counted and shown in the report (0.4.0)
 - [x] GitHub Release for v0.3.0 created, like 0.1.0 and 0.2.0 (0.3.0)
 - [x] Stage 3.3, release 0.4.0: PR #11, tag v0.4.0, GitHub Release; VERSION, package.json, CHANGELOG and README at 0.4.0; the developer looked at the report page on the preview (0.4.0)
 - [x] Stage 3.2: report page in the panel (today, last 7 and 30 days; QR codes apart), checked end to end; `daily_stats` migration pushed to the live database (0.4.0)

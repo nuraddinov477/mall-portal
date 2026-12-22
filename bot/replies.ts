@@ -114,7 +114,7 @@ export function consentReply(code: string, lang: Locale): Reply {
 }
 
 export type SimpleKey =
-  | "deleteNothing" | "deleted" | "deleteCancelled" | "error" | "consentOk" | "consentRefused" | "inviteBad"
+  | "deleteNothing" | "deleted" | "deleteCancelled" | "error" | "consentOk" | "consentRefused" | "inviteBad" | "alreadyTenant"
   | "notTenant" | "promoHelp" | "promoDate" | "promoPast" | "promoFar" | "promoLong" | "promoPhotoBad"
   | "promoLimit" | "promoSent";
 

@@ -205,6 +205,10 @@
         "tooLong": "Matn juda uzun.",
         "dates": "Sanalar noto'g'ri.",
         "failed": "Saqlab bo'lmadi: aksiya allaqachon ko'rib chiqilgan bo'lishi mumkin."
+      },
+      "missing": {
+        "uz": "O'zbekcha matn yo'q: o'zbekcha saytda ruscha matn chiqadi. Shunday tasdiqlaysizmi?",
+        "ru": "Ruscha matn yo'q: ruscha saytda o'zbekcha matn chiqadi. Shunday tasdiqlaysizmi?"
       }
     },
     "log": {
