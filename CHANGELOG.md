@@ -17,6 +17,16 @@ Source: <who asked>, <date> (<their words or the reason>)
 Then: git tag -a vX.Y.Z -m "Short description" && git push --tags
 -->
 
+## 2026-12-22 — Copy buttons for the shopkeeper invite, deploy guide (0.4.2)
+Source: developer, 2026-12-22 (phone test: with the bot's chat already open the link sends no code)
+
+### Added
+- Panel: a new invite also shows the `/start <code>` command for when Telegram shows no Start button; the link and the command each have a copy button.
+- `docs/DEPLOY.md`: normal deploy, setup from zero, rollback, database backup and a restore test.
+
+### Changed
+- README: new screenshots of the home, search, shop and map pages.
+
 ## 2026-12-22 — Clearer invite link and a warning about a missing translation (0.4.1)
 Source: developer, 2026-12-22 (found in the phone test of 0.3.0: "foydalanuvchini chalg'itadi")
 

@@ -107,12 +107,29 @@ git revert -m 1 <yomon-merge-commit>
 ### 3.3. Baza
 - Rollback **bazani qaytarmaydi**. Shuning uchun migration'lar eski kod ham ishlaydigan qilib yoziladi (faqat qo'shadi).
 - Xato migration **yangi migration** bilan tuzatiladi. Push qilingan faylni o'zgartirmang va o'chirmang.
-- ⚠️ **Avtomatik nusxa (backup) bor deb hisoblamang.** Supabase kunlik nusxani Pro va undan yuqori tariflar uchun va'da qiladi, bepul loyihaga o'zi nusxa olishni tavsiya qiladi ([Supabase](https://supabase.com/docs/guides/platform/backups), 2026-12-22 tekshirildi). Xavfli migration'dan oldin (Docker ishlab turishi kerak):
-  ```bash
-  npx supabase db dump --remote -f ~/mall-backup/schema.sql
-  npx supabase db dump --remote --data-only --use-copy -f ~/mall-backup/data.sql
-  ```
-  Nusxada shaxsiy ma'lumot bor (Telegram ID), uni repozitoriyga **qo'ymang**. Storage'dagi rasmlar nusxaga kirmaydi.
+- ⚠️ **Avtomatik nusxa (backup) bor deb hisoblamang.** Supabase kunlik nusxani Pro va undan yuqori tariflar uchun va'da qiladi, bepul loyihaga o'zi nusxa olishni tavsiya qiladi ([Supabase](https://supabase.com/docs/guides/platform/backups), 2026-12-22 tekshirildi). Nusxani xavfli migration'dan oldin va muntazam oling (N5).
+
+**Nusxa olish** (Docker Desktop ishlab tursin, loyiha papkasida):
+```bash
+umask 077
+B=~/mall-backup/$(date +%F); mkdir -p "$B"; echo "$B"
+npx supabase db dump --remote -f "$B/schema.sql"
+npx supabase db dump --remote --data-only --use-copy --schema public -f "$B/data.sql"
+npx supabase db dump --remote --data-only --use-copy --schema auth -f "$B/auth.sql"
+ls -lh "$B"
+```
+`data.sql` da sayt ma'lumoti, `auth.sql` da xodimlar login'i. Ularda shaxsiy ma'lumot bor (Telegram ID, email, parol xeshi): repozitoriyga **qo'ymang**, hech kimga yubormang. Storage'dagi rasmlar nusxaga kirmaydi.
+
+**Tiklash sinovi** (kompyuterdagi bo'sh bazaga, jonli bazaga tegmaydi):
+```bash
+npx supabase db start
+npx supabase db reset --no-seed
+L=postgresql://postgres:postgres@127.0.0.1:54322/postgres
+psql "$L" -v ON_ERROR_STOP=1 --single-transaction -f "$B/data.sql"
+psql "$L" -c "select (select count(*) from shops) shops, (select count(*) from promotions) promotions, (select count(*) from staff) staff, (select count(*) from audit_log) audit_log;"
+npx supabase stop --no-backup
+```
+`select` ni Supabase → SQL Editor'da ham ishga tushiring: sonlar nusxa olingan paytdagi bilan bir xil bo'lsin. ⚠️ `db reset` ga hech qachon `--remote` qo'shmang: u jonli bazani o'chiradi.
 
 ### 3.4. Kalit sizib chiqdi
 1. Kalitni o'sha joyning o'zida almashtiring: Supabase → API Keys, yoki @BotFather → `/revoke`.

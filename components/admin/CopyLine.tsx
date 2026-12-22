@@ -1,0 +1,33 @@
+"use client";
+
+import { useState } from "react";
+
+// A line of text with a copy button. If the browser refuses the clipboard, the text can
+// still be selected with one tap (select-all).
+export function CopyLine({ text, label, copiedLabel }: { text: string; label: string; copiedLabel: string }) {
+  const [copied, setCopied] = useState(false);
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  }
+
+  return (
+    <div className="my-2 flex items-center gap-2">
+      <p className="min-w-0 flex-1 font-mono break-all select-all">{text}</p>
+      <button
+        type="button"
+        onClick={copy}
+        aria-live="polite"
+        className="shrink-0 rounded-lg border border-teal-700 bg-white px-3 py-2 font-medium text-teal-800 hover:bg-teal-100"
+      >
+        {copied ? copiedLabel : label}
+      </button>
+    </div>
+  );
+}

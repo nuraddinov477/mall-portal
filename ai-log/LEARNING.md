@@ -349,4 +349,4 @@
 - **Nega:** Rollback tayyor eski build'ni qaytaradi, shuning uchun tez. Lekin baza yangi holatda qoladi, eski kod u bilan ham ishlashi kerak.
 - **Muqobil:** `git revert` va yangi deploy: istalgan versiyaga qaytaradi, lekin CI va build'ni kutish kerak.
 - **Tekshiruv savoli:** Rollback'dan keyin tuzatilgan kodni merge qildingiz, lekin sayt o'zgarmadi. Nega?
-- **status:** needs review
+- **status:** understood (2026-12-22: "rollback'dan keyin yangi merge saytga o'zi chiqmaydi, uni qo'lda yoqish kerak" — to'g'ri. AI qo'shimchasi: yangi deploy Vercel'da qo'lda chiqarilgach, avtomatik chiqish yana yoqiladi)
