@@ -229,7 +229,7 @@
 - **Nega:** Bitta o'lchov tasodifan yaxshi yoki yomon chiqishi mumkin, mediana barqarorroq. Lab o'lchovi CDN va haqiqiy tarmoqni ko'rmaydi, shuning uchun deploy'dan keyin jonli saytni ham o'lchaymiz.
 - **Muqobil:** Faqat jonli saytni o'lchash (release'dan oldin muammoni ko'rib bo'lmaydi).
 - **Tekshiruv savoli:** Nega Lighthouse'ni bir marta emas, 3 marta ishlatib, o'rtadagi (median) natijani olamiz?
-- **Holat:** needs review
+- **Holat:** understood (2026-12-23: bitta o'lchov tasodifiy chiqishi mumkin, shuning uchun 3 tadan eng yuqorisi ham, eng pasti ham emas, o'rtadagisi olinadi, dedi)
 
 ## 2026-12-21 — Telefon o'rniga bir martalik taklif havolasi, kod esa xesh qilib saqlanadi
 - **Faza / stage:** 4 (Stage 2.1)
@@ -245,7 +245,7 @@
 - **Nega:** Funksiya `SECURITY DEFINER`: u jadval egasi nomidan ishlaydi. Aks holda `staff` jadvalining qoidasi rolni bilish uchun yana `staff` ni o'qirdi va bu cheksiz aylanib qolardi. Jurnalni ilova kodi emas, trigger yozadi, shuning uchun kodda uni yozish esdan chiqsa ham yoki kimdir bazaga to'g'ridan-to'g'ri kirsa ham, yozuv tushadi. Do'konchi o'chirilganda uning shaxsiy ma'lumoti jurnalda qolmasligi uchun ismi, Telegram ID si va kod xeshi jurnalga yozilmaydi.
 - **Muqobil:** Rolni faqat Next.js kodida tekshirish (bitta joyda xato qilinsa, publishable kalit bilan bazaga to'g'ridan-to'g'ri yozish mumkin bo'lardi). Jurnalni har saqlashda ilova kodidan yozish (bitta joyda unutilsa, yozuv tushmaydi).
 - **Tekshiruv savoli:** Kontent-menejer brauzer konsolidan `update staff set role = 'superadmin'` so'rovini yuborsa, nima bo'ladi va buni qaysi qator to'xtatadi?
-- **Holat:** needs review
+- **Holat:** understood (2026-12-23: rol o'zgarmasligini, sahifani yashirish himoya emasligini, RLS to'xtatishini aytdi)
 
 ## 2026-12-21 — Admin login: Server Action ochiq manzil, getClaims va "faqat server biladigan" belgi
 - **Faza / stage:** 4 (Stage 2.2)
@@ -277,7 +277,7 @@
 - **Nega:** Webhook manzili ochiq, begona odam unga soxta xabar yuborishi mumkin; maxfiy belgisiz bot "kim yubordi" deb bilmaydi. Xaridor haqida hech narsa saqlamasak, o'chiradigan narsa ham, qonun bo'yicha javobgarlik ham kam bo'ladi.
 - **Muqobil:** Long polling (doimiy server kerak, Vercel'da yo'q). Tilni bazada saqlash (shaxsiy ma'lumot ko'payadi).
 - **Tekshiruv savoli:** Nega maxfiy belgini tekshirmasak, begona odam botimizga zarar yetkaza oladi? Va nega bot tokenini kodga emas, `.env.local` ga qo'yamiz?
-- **Holat:** needs review
+- **Holat:** understood (2026-12-23: belgisiz begona odam do'konchi nomidan so'rov yuborishi mumkinligini, ochiq repoga tushgan tokenni o'chirish yetmasligini, bekor qilib almashtirish kerakligini aytdi)
 
 ## 2026-12-21 — Stateless bot: why /promo is one message (Stage 2.6)
 - **Faza / stage:** 4 / 2.6
@@ -421,7 +421,7 @@
 - **Nega:** Markaz ichida internet sekin bo'lishi mumkin. Tugma bosilganda so'rov ketmaydi, xarita darrov almashadi. Sahifa siqilgan holda 11 KB, LCP o'zgarmadi (0.91 s).
 - **Muqobil:** Qavatni bosilganda yuklash. Qavatlar ko'p yoki chizmalar og'ir bo'lsa, shu yaxshiroq.
 - **Tekshiruv savoli:** 10 qavatli markazda nega bu usulni qayta ko'rib chiqamiz?
-- **Holat:** needs review
+- **Holat:** understood (2026-12-23: 10 qavat sekin internetda sahifani og'irlashtiradi, avval xaridorga kerakli qavatni, keyin qolganini yuklash kerak, dedi)
 
 ## 2026-12-23 — sitemap.xml va robots.txt farqi
 - **Faza / stage:** 5 (Stage 4.6)
