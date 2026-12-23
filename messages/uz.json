@@ -15,7 +15,8 @@
     "address": "Manzil",
     "hours": "Ish vaqti",
     "contacts": "Aloqa",
-    "bot": "Telegram bot"
+    "bot": "Telegram bot",
+    "privacy": "Maxfiylik"
   },
   "HomePage": {
     "searchLabel": "Do'konni qidirish",
@@ -293,5 +294,100 @@
   "Hours": {
     "open": "Hozir ochiq",
     "closed": "Hozir yopiq"
+  },
+  "Privacy": {
+    "title": "Maxfiylik",
+    "why": "Nega",
+    "keep": "Qancha saqlanadi",
+    "intro": "Saytdan foydalanish uchun ism, telefon raqami yoki ro'yxatdan o'tish kerak emas. Bu sahifada nimani, nega va qancha saqlashimiz yozilgan.",
+    "groups": [
+      {
+        "title": "Saytga kirgan odam",
+        "items": [
+          {
+            "what": "Kunlik sonlar: nechta tashrif bo'ldi, qaysi QR koddan kirildi, qaysi do'kon va aksiyalar sahifasi ochildi, telefon yoki Telegram tugmasi necha marta bosildi, qidiruv qaysi do'kon yoki bo'limga to'g'ri keldi. Kim ekaningiz va qidiruvga yozgan matningiz saqlanmaydi.",
+            "why": "Savdo markazi odamlar nimani qidirayotganini ko'rishi uchun.",
+            "keep": "Muddat belgilanmagan, chunki bu sonlarda odam haqida ma'lumot yo'q."
+          },
+          {
+            "what": "IP manzilingizdan hisoblangan kod. IP manzilning o'zi bazaga yozilmaydi, kod har kuni o'zgaradi.",
+            "why": "Bitta manzildan juda ko'p so'rov kelsa, to'xtatish uchun.",
+            "keep": "1 kun. Shundan keyingi birinchi so'rovda o'chiriladi."
+          },
+          {
+            "what": "Brauzeringizda: tanlangan til (cookie) va shu oynada tashrif sanalgani haqida belgi.",
+            "why": "Sayt siz tanlagan tilda ochilishi va bitta tashrif ikki marta sanalmasligi uchun.",
+            "keep": "Til brauzer yopilguncha, belgi oyna yopilguncha."
+          }
+        ]
+      },
+      {
+        "title": "Telegram botga yozgan odam",
+        "items": [
+          {
+            "what": "Telegram ID raqamingiz va nechta xabar yuborganingiz. Botga yozgan qidiruv matningiz saqlanmaydi.",
+            "why": "Bir daqiqada juda ko'p xabar yuborilsa, to'xtatish uchun.",
+            "keep": "1 kun. Shundan keyingi birinchi so'rovda o'chiriladi."
+          }
+        ]
+      },
+      {
+        "title": "Do'kon vakili",
+        "items": [
+          {
+            "what": "Telegram ID raqamingiz, rozilik bergan vaqtingiz, do'koningiz va markaz xodimi yozgan ismingiz. Telefon raqamingiz so'ralmaydi.",
+            "why": "Aksiyani haqiqatan do'kon vakili yuborganini bilish uchun.",
+            "keep": "Huquqingiz olib tashlanguncha yoki botga /delete yuborguningizcha."
+          },
+          {
+            "what": "Yuborgan aksiyangiz: matni, rasmi va muddati. Tasdiqlansa, saytda hammaga ko'rinadi.",
+            "why": "Aksiyani saytda ko'rsatish uchun.",
+            "keep": "Muddat belgilanmagan. Ma'lumotingiz o'chirilsa, aksiya qoladi, lekin sizga bog'lanmaydi."
+          },
+          {
+            "what": "O'zgarishlar jurnalida: qaysi do'konga vakil qo'shilgani yoki olib tashlangani va rozilik vaqti. Ism va Telegram ID jurnalga yozilmaydi.",
+            "why": "Kim nimani o'zgartirganini tekshirish uchun.",
+            "keep": "Muddat belgilanmagan."
+          }
+        ]
+      },
+      {
+        "title": "Markaz xodimi",
+        "items": [
+          {
+            "what": "Email, parolning shifrlangan ko'rinishi (xesh), roli va kirish cookie'lari.",
+            "why": "Boshqaruv paneliga faqat xodimlar kirishi uchun.",
+            "keep": "Hisob o'chirilguncha. Ishdan ketgan xodimning huquqi yopiladi, hisobi o'zi o'chib ketmaydi."
+          },
+          {
+            "what": "Panelga kirish urinishlari: IP manzil, email va urinishlar soni.",
+            "why": "Parolni taxmin qilib topishga yo'l qo'ymaslik uchun.",
+            "keep": "1 kun. Shundan keyingi birinchi so'rovda o'chiriladi."
+          },
+          {
+            "what": "Paneldagi o'zgarishlar jurnali: qaysi xodim, qachon, nimani o'zgartirgan.",
+            "why": "Xatoni topish va tuzatish uchun.",
+            "keep": "Muddat belgilanmagan."
+          }
+        ]
+      }
+    ],
+    "notes": [
+      {
+        "title": "Ma'lumot qayerda turadi",
+        "text": [
+          "Baza Germaniyada, Frankfurt shahridagi Supabase serverida. Sayt Vercel xizmatida ishlaydi, bot esa Telegram orqali. Bu xizmatlar sayt ochilganda yoki xabar yuborilganda IP manzil kabi texnik ma'lumotni o'z qoidalari bo'yicha qayta ishlaydi.",
+          "Saytda reklama va begona kuzatuv dasturlari yo'q. Ma'lumotni sotmaymiz."
+        ]
+      },
+      {
+        "title": "Ma'lumotni o'chirish",
+        "text": [
+          "Do'kon vakili botga /delete yuboradi, Telegram ID, ism va rozilik yozuvi darrov o'chadi. Boshqa savollar bilan savdo markaziga murojaat qiling: aloqa sahifa pastida.",
+          "Qonun: O'zbekiston Respublikasining «Shaxsga doir ma'lumotlar to'g'risida»gi ZRU-547-sonli Qonuni."
+        ]
+      }
+    ],
+    "updated": "Oxirgi o'zgarish: 23.12.2026"
   }
 }

@@ -115,8 +115,8 @@ Har kun oxirida shu jadval bilan solishtiramiz.
 - [ ] Bosh sahifada faol aksiyalar ko'rinadi, muddati o'tgani ko'rinmaydi
 - [ ] Ulashish tugmasi telefonda ishlaydi, u yo'q brauzerda havola nusxalanadi
 - [x] Do'kon sahifasida qavat almashadi (360 va 1280 px, uz va ru); boshqa qavatda do'konning qizil belgisi chiqmaydi (test), xarita telefonda birinchi ekranda qoladi
-- [ ] `/sitemap.xml` ochiladi, unda admin sahifalari yo'q
-- [ ] Maxfiylik sahifasida nima saqlanishi, qancha va qayerda (Germaniya) saqlanishi yozilgan
+- [x] `/sitemap.xml` ochiladi, unda admin sahifalari yo'q
+- [x] Maxfiylik sahifasida nima saqlanishi, qancha va qayerda (Germaniya) saqlanishi yozilgan
 - [ ] Mobil Lighthouse, 3 ta o'lchov medianasi, bosh sahifa va do'kon sahifasi: Performance ≥ 80, LCP ≤ 2.5 s (TZ talabi). Fotolar siqilgan. O'tmasa, release chiqmaydi
 - [ ] VERSION = 0.5.0, CHANGELOG yozildi, `git tag -a v0.5.0`
 
