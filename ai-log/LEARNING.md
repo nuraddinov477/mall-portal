@@ -429,4 +429,4 @@
 - **Nega:** Sitemap "mana shu sahifalarni ko'r" deydi, robots "bu yerga kirma" deydi. robots.txt faqat iltimos: yomon niyatli odam uni o'qib, chetlab o'tadi. Panelni login himoya qiladi.
 - **Muqobil:** Hamma sahifani olib, adminni chiqarib tashlash. Unda yangi admin sahifa adashib ro'yxatga tushishi mumkin edi.
 - **Tekshiruv savoli:** Admin manzilini robots.txt ga yozish uni himoya qiladimi?
-- **Holat:** needs review
+- **Holat:** understood (2026-12-23: dasturchi yomon niyatli odamga robots.txt ning qizig'i yo'qligini, u zaiflik orqali kirishga urinishini aytdi)
