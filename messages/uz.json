@@ -48,6 +48,7 @@
   "Map": {
     "title": "Qavatlar xaritasi",
     "floorsLabel": "Qavatni tanlash",
+    "shopHere": "(do'kon shu qavatda)",
     "zoomIn": "Kattalashtirish",
     "zoomOut": "Kichraytirish",
     "zoomReset": "Asl o'lcham",
@@ -65,6 +66,7 @@
     "call": "Qo'ng'iroq qilish",
     "telegram": "Telegramda yozish",
     "sections": "Bo'limlar",
+    "onOtherFloor": "{shop} {floor}da",
     "fullMap": "Hamma qavatlar xaritasi",
     "share": "Ulashish",
     "shareCopied": "Havola nusxalandi",
