@@ -1,9 +1,10 @@
 ## Now
-Phase 5 (Ship): 0.4.2 (invite copy buttons, docs/DEPLOY.md) is open as a PR; the live site runs 0.4.1.
-Next: the developer looks at the preview, then merge and tag v0.4.2; backup and restore test, rollback drill, test with 3 people (M1).
+Phase 5 (Ship): 0.4.2 is live, merged (PR #13) and tagged. Uncommitted notes (TODOS, ai-log) go into the next branch's first commit.
+Dec 23, developer: backup and restore test (docs/DEPLOY.md 3.3), rollback drill (3.1), agree with 3 people for the M1 test, `vercel logout` (the CLI uses an old account).
+Dec 23, AI: remind about these first; README screenshot of promotions once "Rasmli test" is gone.
 
 ## Open
-- [ ] 0.4.2: developer checks the copy buttons on the preview; merge, tag v0.4.2, GitHub Release
+- [ ] Low: the PR #13 preview said "TELEGRAM_BOT_USERNAME o'rnatilmagan" (the live site is fine): developer checks in Vercel that the Preview value covers all branches
 - [ ] Rollback drill: developer does one Instant Rollback in Vercel and brings the new version back (docs/DEPLOY.md 3.1)
 - [ ] Developer: take the first database backup and do the restore test (docs/DEPLOY.md 3.3, N5)
 - [ ] N5 asks for a DAILY backup: choose where it runs and is kept (personal data: not in GitHub artifacts of a public repository)
@@ -25,7 +26,9 @@ Next: the developer looks at the preview, then merge and tag v0.4.2; backup and 
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
-- [x] Invite: `/start <code>` next to the link, copy buttons for both; 187 tests and a browser check pass (0.4.2, not released yet)
+- [x] Live check of 0.4.2 by the developer: link and `/start` command shown together, the link opened the consent question, refusing said "nothing saved"; the link said "yaroqsiz" later, probably after the invite was removed in the panel (refusing does not use up a link) (0.4.2)
+- [x] Release 0.4.2: PR #13, tag v0.4.2, GitHub Release, live /api/health = 0.4.2; the developer saw the command and the copy button on the preview (0.4.2)
+- [x] Invite: `/start <code>` next to the link, copy buttons for both; 187 tests and a browser check pass (0.4.2)
 - [x] docs/DEPLOY.md: normal deploy, setup from zero, rollback; README screenshots of home, search, shop and map renewed (0.4.1)
 - [x] Phase 4: Build, stages 1–3 (0.4.1)
 - [x] Live check of 0.4.1: the developer sent the old code in Telegram, the bot said "allaqachon ulangansiz" and did not ask for consent (0.4.1)

@@ -16,8 +16,9 @@
 | 2026-12-21 (3-sessiya) | Claude Code / Sonnet 5.5 | 4 | 1.0 | unknown | unknown | 19:57–20:54 (raw log). 0.2.0 release: xavfsizlik tekshiruvi, PR #9, e2e foydalanuvchilarni tozalash, tag v0.2.0 va Release, webhook ulandi, bot va /delete tekshirildi |
 | 2026-12-21 (4-sessiya) | Claude Code / Sonnet 5.5 | 4 | unknown | unknown | unknown | 20:59–22:10 (raw log). Stage 2.6–2.8: bot /promo va rozilik, panel, ochiq/yopiq belgisi, cheklov, PR #10 |
 | 2026-12-22 | Claude Code / Opus 5.5 (+ Sonnet 5.5 $0.97, Haiku 5.5 $0.0243) | 4 | 2.2 | 33.5k (+ 8.2m cache read, 373.3k cache write) / 79.1k | 5.22 | 11:43–13:52 (`/cost` wall 2h 10m, API 14m 30s). Mustaqil xavfsizlik tekshiruvi, 5 ta tuzatish + migration (jonli), PR #10 merge, tag v0.3.0, /api/health 0.3.0 |
+| 2026-12-22 (davomi) | Claude Code / Opus 5.6 $10.41 (+ Opus 5.5 $0.20, Haiku 5.5 $0.0032) | 4, 5 | 5.1 | 7.1k (+ 23.0m cache read, 473.3k cache write) / 118.3k | 10.62 | 13:52–22:56, tanaffus bilan. Sessiya jami `/cost`: $15.84, wall 7h 13m, API 33m 23s; bu qator undan ertalabki qatorning ayirmasi. Stage 3 analitika; 0.4.0, 0.4.1, 0.4.2 jonli; docs/DEPLOY.md; /savol 5/5 |
 
-**Jami:** 37.9 soat · token: faqat 20-dekabr, 21-dekabr 1-sessiya va 22-dekabr ma'lum (625.3k out) · narx: $42.96 (16–18-dekabr va 21-dekabr 2–4-sessiyalar unknown)
+**Jami:** 43.0 soat · token: faqat 20-dekabr, 21-dekabr 1-sessiya va 22-dekabr ma'lum (743.6k out) · narx: $53.58 (16–18-dekabr va 21-dekabr 2–4-sessiyalar unknown)
 
 **Limit holati (2026-12-20 22:38, Claude Code `/cost`):**
 - Sessiya oynasi: 78% ishlatilgan, 00:30 da (Toshkent) yangilanadi.
@@ -39,3 +40,9 @@
 - Sarf manbai (oxirgi 24 soat, ustma-ust tushadi): subagent modellari 71% (butun sessiyalar ulushi); uzun sessiya 60% (vazifa almashganda `/clear`); `AGENTS.md` har so'rovga ~6k token, 23%.
 - Xavf: qolgan 30% ga Stage 3 (23-dekabr) va 24-dekabrgacha live test sig'ishi kerak.
 - Choralar: Stage 3 yangi sessiyada (`/clear`), subagent'larsiz; holat `TODOS.md` da.
+
+**Limit holati (2026-12-22 22:56, Claude Code `/cost`):**
+- Sessiya oynasi: 0% ishlatilgan, 03:50 da (Toshkent) yangilanadi.
+- Haftalik limit: 75% ishlatilgan (14:14 da 70% edi), 24-dekabr 00:00 da yangilanadi. 3-yanvargacha 2 baravar limit aksiyasi bor.
+- Sarf manbai (oxirgi 24 soat, ustma-ust tushadi): ko'p soat ochiq turgan sessiyalar 96%; vazifa almashganda `/clear` qilinmagani 70%; `AGENTS.md` 21%.
+- Choralar: 23-dekabr yangi sessiyadan boshlanadi, holat `TODOS.md` da.
