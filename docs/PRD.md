@@ -71,7 +71,7 @@ Vazifalar va soatlar: `STAGES.md` (47.5 / 52 soat, 27-dekabr faqat zaxira).
 
 QR kodlar 0.1 da ham ishlaydi, har birining o'z havolasi bo'ladi. Sanash 0.3 da qo'shiladi (F32).
 
-**Muddat (QAROR):** 2026-12-26 gacha maqsad 0.3, eng kami 0.2, chunki TZ da bot va admin panel majburiy.
+**Muddat (QAROR, 2026-12-23):** topshirish 2026-12-25 kechqurun, 26–27-dekabr zaxira. Dastlabki qaror: 2026-12-26 gacha maqsad 0.3, eng kami 0.2, chunki TZ da bot va admin panel majburiy.
 Ulgurmagan versiya keyin chiqadi, Must qisqarmaydi.
 **ASSUMPTION:** versiya "tugadi" degani uning hamma Must talabi tekshiruvdan o'tgan, mezoni bajarilgan va sayt ishga tushgan.
 

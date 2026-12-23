@@ -11,6 +11,26 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-23 — Font: Onest
+Why: the only one of the three candidates with all Uzbek letters: Cyrillic қ, ғ, ҳ and the Latin oʻ sign (checked in the font files). About 50 KB for Latin and Cyrillic together; served from our own site.
+Rejected: Manrope (no қ, ғ, ҳ; the AI's first suggestion, made before checking); Golos Text (no oʻ sign, about 60 KB); the phone's own font (no download, but looks different on every phone).
+Revisit when: mobile Lighthouse falls below 80 or LCP goes over 2.5 s because of the font.
+
+## 2026-12-23 — Hand-in moves to the evening of Dec 25; Dec 26–27 are spare days
+Why: the developer's decision: two clean spare days instead of one. Supersedes the Dec 26 date (question 18). The 3-person test moves to Dec 24 so its findings can be fixed on Dec 25 (the AI's split of the days). Products and prices only if time is left.
+Rejected: keeping Dec 26 with one spare day.
+Revisit when: 0.5.0 is not released by the end of Dec 24; then 0.6.0 is cut first.
+
+## 2026-12-23 — Mockups chosen: logo A, home page with 6 small sections, shop page with the map on top
+Why: the developer: on this home page the map button and promotions are close, so people scroll less; the client's voice message asks for the map right after a shop is tapped. Sections also show the number of shops; the map shows shop names. Red stays for errors in the admin panel, on visitor pages it is only the map marker. The rejected mockups and logos are in `docs/design/variantlar/`.
+Rejected: large section photos (two sections fall below a small screen); shop page with a large photo (map below the first screen).
+Revisit when: the 3-person test (M1) shows people do not find a shop within a minute.
+
+## 2026-12-23 — Brand: Storeway, dark emerald, yellow only for promotions, red only for the map marker; mockups are approved before site code
+Why: the developer's choice. The name means "the way to a shop", the problem visitors have; two web searches showed no mall or shop with this name (not a trademark check). The client asked for a minimalist, premium look; the developer adds "warm". Search sits on a low photo so both fit the first screen. Until real pictures arrive, photos come from Unsplash or Pexels with the source of each written in a file.
+Rejected: Peshvoz and dark blue (the AI's suggestions); a map pin or a letter in the logo (developer).
+Revisit when: the stakeholder gives the real name, logo or brand book (question 10).
+
 ## 2026-12-23 — Two more releases before Dec 26: 0.5.0 (brand and public pages) today, 0.6.0 (2FA, then products and prices if time is left)
 Why: the developer looked through the live site on Dec 22 and found these missing. Stages 1–3 were released by Dec 22, one day ahead of the plan. They are built during Phase 5 (Ship). Name, main colour and first screen are decided before any design work (questions 39–41), because the logo, buttons and photos all depend on them. Products and prices were out of scope until the stakeholder answers question 3; the developer moved them to 0.6.0 as "if time is left" (developer override).
 Rejected: starting the design at once (it would be redone after the name or colour changes); putting 2FA in 0.5.0 (a change to the login needs its own security review).
