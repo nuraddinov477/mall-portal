@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-23 — The privacy page says what the code stores, also where no time limit is set
+Why: the developer: only data we really collect, why and for how long. The text was written from the tables and the code, not from a template. So it also names what is easy to forget: a bot user's Telegram ID and a staff login's IP and email stay about a day in `rate_limits`; the audit log, promotions and staff accounts have no time limit (question 43). A lawyer has not checked it (question 32).
+Rejected: a ready-made policy template (promises things we do not do); inventing retention periods that no code carries out.
+Revisit when: anything new is stored about a person, or the stakeholder answers question 32 or 43.
+
 ## 2026-12-23 — The shop page map gets its own floor switch
 Why: on a phone the developer had to leave the shop page to see another floor, and section 3 of the TZ asks for a floor choice on the map. Every floor is already in the page, so a tap only shows another drawing: no request, no new address, the shop stays on the screen. The page always opens on the shop's own floor, also after Back (Next.js keeps a hidden page's state, so it is reset when the page is hidden). Switching also resets the zoom. The note "Qadam 1-qavatda" sits in the empty top margin of the drawing: a line of its own would push the map off a 360x640 screen.
 Rejected: a link to `/map` with the floor in the address (leaves the shop); loading the other floor on tap (waits on slow mobile internet).

@@ -422,3 +422,11 @@
 - **Muqobil:** Qavatni bosilganda yuklash. Qavatlar ko'p yoki chizmalar og'ir bo'lsa, shu yaxshiroq.
 - **Tekshiruv savoli:** 10 qavatli markazda nega bu usulni qayta ko'rib chiqamiz?
 - **Holat:** needs review
+
+## 2026-12-23 — sitemap.xml va robots.txt farqi
+- **Faza / stage:** 5 (Stage 4.6)
+- **Qaror / vaziyat:** `sitemap.xml` da faqat xaridor sahifalari ro'yxati bor, `robots.txt` esa qidiruv tizimlaridan admin panelga kirmaslikni so'raydi.
+- **Nega:** Sitemap "mana shu sahifalarni ko'r" deydi, robots "bu yerga kirma" deydi. robots.txt faqat iltimos: yomon niyatli odam uni o'qib, chetlab o'tadi. Panelni login himoya qiladi.
+- **Muqobil:** Hamma sahifani olib, adminni chiqarib tashlash. Unda yangi admin sahifa adashib ro'yxatga tushishi mumkin edi.
+- **Tekshiruv savoli:** Admin manzilini robots.txt ga yozish uni himoya qiladimi?
+- **Holat:** needs review
