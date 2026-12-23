@@ -398,3 +398,11 @@
 - **Muqobil:** Hamma rasmni birinchi navbatda yuklash. Unda ular bir-birini sekinlashtiradi.
 - **Tekshiruv savoli:** Nega bosh sahifadagi bino fotosini birinchi navbatda yuklamadik?
 - **Holat:** needs review
+
+## 2026-12-23 — Layout va page farqi
+- **Faza / stage:** 5 (Stage 4.4)
+- **Qaror / vaziyat:** Banner fotosi har sahifaga alohida yozilmadi, umumiy `layout.tsx` ga qo'yildi. Sahifa nomi esa sahifaning o'zida.
+- **Nega:** Sahifa almashganda Next.js faqat `page` ni almashtiradi, `layout` joyida qoladi. Shuning uchun foto qayta yuklanmaydi va silliq yaqinlasha oladi.
+- **Muqobil:** Banner'ni har sahifaga qo'yish. Unda foto har safar yangidan chiqib, sakrab ketadi.
+- **Tekshiruv savoli:** Footer va menyuni ham nega layout'ga qo'yganmiz?
+- **Holat:** needs review

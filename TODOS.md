@@ -1,5 +1,5 @@
 ## Now
-Phase 5 (Ship): 0.4.2 is live. Stages 4.2 to 4.5 (0.5.0) are in PR #16, not merged. The building photo and the zoom effect are in too. Next: the developer tries the preview on a phone, then 4.6 to 4.8. Hand-in: Dec 25 evening.
+Phase 5 (Ship): 0.4.2 is live. Stages 4.2 to 4.5 (0.5.0) are in PR #16, not merged. The building photo and the banner photo that comes closer are in too. Next: the developer tries the preview on a phone, then 4.6 to 4.8. Hand-in: Dec 25 evening.
 Developer, still open: backup and restore test (docs/DEPLOY.md 3.3), rollback drill (3.1), agree with 3 people for the M1 test, `vercel logout` (the CLI uses an old account).
 
 ## Open
@@ -7,7 +7,7 @@ Developer, still open: backup and restore test (docs/DEPLOY.md 3.3), rollback dr
 - [ ] Stage 4.3: photos for the banner and shops, compressed
 - [ ] Stage 4.4: promotions themselves on the home page, not only a link
 - [ ] Stage 4.5: share button
-- [ ] Developer: try the zoom effect on a real phone, with the Back button and the back swipe
+- [ ] Developer: try the banner photo on a real phone: home, section, shop and Back
 - [ ] Stage 4.6: sitemap in both languages, without admin pages
 - [ ] Stage 4.7: privacy page in Uzbek and Russian (N17)
 - [ ] Stage 4.8: tests, Lighthouse, 360 px check, README screenshots, release 0.5.0

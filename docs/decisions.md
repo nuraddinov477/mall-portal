@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-23 — The banner photo lives in the layout and only the photo moves
+Why: supersedes "The zoom between pages animates only the new page": the developer meant the photo, not the page. A layout stays when the page changes, so the photo is requested once and a plain CSS transition (0.5 s) also works with Back. The text belongs to the page and never waits. Mobile LCP: home 1.07 -> 1.29 s, shop 0.92 -> 1.21 s, because every page now shows the banner and its file is sharper (13 -> 19 KB).
+Rejected: a banner inside each page (it would load and jump again); blur (the developer ruled it out).
+Revisit when: the mall gives its own banner photo; then measure the text contrast again (large text 3, small 4.5).
+
 ## 2026-12-23 — The zoom between pages animates only the new page, without View Transitions
 Why: the developer wants it on the phone's Back button too, and Next.js says its View Transitions do not run there (`node_modules/next/dist/docs/app/guides/view-transitions.md`). `components/PageZoom.tsx` watches the address and scales the new page for 0.25 s; the router is not touched. Shop page LCP is 0.92 s before and after.
 Rejected: View Transitions (no effect on Back); an animation library (not allowed, and heavier).
