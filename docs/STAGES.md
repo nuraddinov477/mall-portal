@@ -92,10 +92,10 @@ Har kun oxirida shu jadval bilan solishtiramiz.
 **Sababi:** Dasturchi 22-dekabrda saytni ko'rib chiqdi va shu narsalar yetishmayotganini aytdi.
 
 **Dizayndan oldin dasturchi hal qiladi** (`OPEN_QUESTIONS.md` 39–42). 39–41 ga javob bo'lmaguncha 4.1–4.4 boshlanmaydi:
-- [ ] Nom: savdo markazi qanday ataladi (39)
-- [ ] Rang: asosiy rang qaysi (40)
-- [ ] Birinchi ekran: telefonda surmasdan nima ko'rinadi (41)
-- [ ] Fotolar qayerdan olinadi (42), 4.3 dan oldin
+- [x] Nom: savdo markazi qanday ataladi (39)
+- [x] Rang: asosiy rang qaysi (40)
+- [x] Birinchi ekran: telefonda surmasdan nima ko'rinadi (41)
+- [x] Fotolar qayerdan olinadi (42), 4.3 dan oldin
 
 **Vazifalar** ("AI ishi" bu AI ning taxminiy vaqti, qaror va tekshirish vaqti kirmaydi):
 | # | Vazifa | Talablar | AI ishi |

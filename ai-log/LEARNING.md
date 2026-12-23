@@ -350,3 +350,11 @@
 - **Muqobil:** `git revert` va yangi deploy: istalgan versiyaga qaytaradi, lekin CI va build'ni kutish kerak.
 - **Tekshiruv savoli:** Rollback'dan keyin tuzatilgan kodni merge qildingiz, lekin sayt o'zgarmadi. Nega?
 - **status:** understood (2026-12-22: "rollback'dan keyin yangi merge saytga o'zi chiqmaydi, uni qo'lda yoqish kerak" — to'g'ri. AI qo'shimchasi: yangi deploy Vercel'da qo'lda chiqarilgach, avtomatik chiqish yana yoqiladi)
+
+## 2026-12-23 — Rang kontrasti
+- **Faza / stage:** 5 (Stage 4.1)
+- **Qaror / vaziyat:** Har rang yozuv bilan birga o'lchandi: zumrad tugmada oq yozuv 9.5, sariq belgida to'q yozuv 9.4.
+- **Nega:** Kontrast yozuv fonda qanchalik aniq ko'rinishini bildiradi. Oddiy matnga kamida 4.5 kerak, aks holda ko'zi xira odam yoki quyoshda turgan odam o'qiy olmaydi.
+- **Muqobil:** Ko'z bilan baholash. Tez, lekin yaxshi monitorda ko'ringan yozuv arzon telefonda ko'rinmasligi mumkin.
+- **Tekshiruv savoli:** Nega sariq fonga oq emas, to'q yozuv qo'ydik?
+- **Holat:** needs review

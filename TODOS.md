@@ -1,9 +1,9 @@
 ## Now
-Phase 5 (Ship): 0.4.2 is live. Next is Stage 4 (0.5.0, docs/STAGES.md): the developer first decides name, colour, first screen and photo source (questions 39–42); no design before that.
+Phase 5 (Ship): 0.4.2 is live. Stage 4.1 (0.5.0): 3 logos and 4 mockups wait for the developer's choice in docs/design; no site code and no merge before that.
 Developer, still open: backup and restore test (docs/DEPLOY.md 3.3), rollback drill (3.1), agree with 3 people for the M1 test, `vercel logout` (the CLI uses an old account).
 
 ## Open
-- [ ] Developer: decide name, main colour, first screen and photo source (docs/OPEN_QUESTIONS.md 39–42)
+- [ ] Developer: choose one logo, one home page and one shop page in docs/design/index.html
 - [ ] Stage 4.1: docs/design with name, colours, font, logo rules and first screen, approved by the developer
 - [ ] Stage 4.2: brand and logo on the site, favicon
 - [ ] Stage 4.3: photos for the banner and shops, compressed

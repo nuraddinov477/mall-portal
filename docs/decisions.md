@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-23 — Brand: Storeway, dark emerald, yellow only for promotions, red only for the map marker; mockups are approved before site code
+Why: the developer's choice. The name means "the way to a shop", the problem visitors have; two web searches showed no mall or shop with this name (not a trademark check). The client asked for a minimalist, premium look; the developer adds "warm". Search sits on a low photo so both fit the first screen. Until real pictures arrive, photos come from Unsplash or Pexels with the source of each written in a file.
+Rejected: Peshvoz and dark blue (the AI's suggestions); a map pin or a letter in the logo (developer).
+Revisit when: the stakeholder gives the real name, logo or brand book (question 10).
+
 ## 2026-12-23 — Two more releases before Dec 26: 0.5.0 (brand and public pages) today, 0.6.0 (2FA, then products and prices if time is left)
 Why: the developer looked through the live site on Dec 22 and found these missing. Stages 1–3 were released by Dec 22, one day ahead of the plan. They are built during Phase 5 (Ship). Name, main colour and first screen are decided before any design work (questions 39–41), because the logo, buttons and photos all depend on them. Products and prices were out of scope until the stakeholder answers question 3; the developer moved them to 0.6.0 as "if time is left" (developer override).
 Rejected: starting the design at once (it would be redone after the name or colour changes); putting 2FA in 0.5.0 (a change to the login needs its own security review).
