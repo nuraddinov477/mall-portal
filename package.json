@@ -15,6 +15,7 @@
     "e2e:stats": "node --experimental-websocket tests/e2e/stats.mjs",
     "e2e:track": "node tests/e2e/track.mjs",
     "e2e:banner": "node tests/e2e/banner.mjs",
+    "e2e:floors": "node tests/e2e/floor-switch.mjs",
     "e2e:promotions": "node --experimental-websocket tests/e2e/promotions.mjs"
   },
   "dependencies": {

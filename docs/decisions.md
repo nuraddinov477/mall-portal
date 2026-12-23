@@ -11,6 +11,21 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-23 — The shop page map gets its own floor switch
+Why: on a phone the developer had to leave the shop page to see another floor, and section 3 of the TZ asks for a floor choice on the map. Every floor is already in the page, so a tap only shows another drawing: no request, no new address, the shop stays on the screen. The page always opens on the shop's own floor, also after Back (Next.js keeps a hidden page's state, so it is reset when the page is hidden). Switching also resets the zoom. The note "Qadam 1-qavatda" sits in the empty top margin of the drawing: a line of its own would push the map off a 360x640 screen.
+Rejected: a link to `/map` with the floor in the address (leaves the shop); loading the other floor on tap (waits on slow mobile internet).
+Revisit when: the mall has more than 4 floors, or real floor plans are heavy enough to slow the page.
+
+## 2026-12-23 — Demo promotions stay on the live site (question 37)
+Why: the developer: judges and testers must see how a promotion works. The site says "Demo" in its name.
+Rejected: removing them now.
+Revisit when: real mall data goes in; delete them before that.
+
+## 2026-12-23 — 2FA only if time is left; the test with 3 people and the backup come first
+Why: hand-in is Dec 25 evening. The test (M1) can find problems that need fixing, and without a tested backup lost data cannot come back. Login already has a rate limit.
+Rejected: 2FA before the test.
+Revisit when: M1 and the restore test are done.
+
 ## 2026-12-23 — The visit numbers of Dec 23 stay as they are and are not used for conclusions
 Why: most of them are our own check of the live site after the merge of PR #16: about 33 of 44 visits, all 10 views of Qadam, 4 of 5 views of the promotions page and 1 Telegram press. 33 is an estimate, so subtracting it would not make the count exact. From now on live checks block `/api/track`.
 Rejected: subtracting our estimate from `daily_stats` in the live database.

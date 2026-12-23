@@ -104,6 +104,7 @@ Har kun oxirida shu jadval bilan solishtiramiz.
 | 4.3 | Fotolar: banner va do'konlar, siqilgan holda | F5, F16, N1 | ~10 daqiqa |
 | 4.4 | Bosh sahifada aksiyalarning o'zi ko'rinadi (hozir faqat havola bor) | F3, F18 | ~5 daqiqa |
 | 4.5 | Ulashish tugmasi: do'kon sahifasida (**ASSUMPTION**: qaysi sahifada ekani aytilmagan) | yangi | ~5 daqiqa |
+| 4.5a | Do'kon sahifasidagi xaritada qavat tanlash: avval do'konning o'z qavati, tugma bosilsa faqat xarita almashadi (dasturchi, 2026-12-23, telefonda sinab topdi) | F12, F13, TZ 3 | ~10 daqiqa |
 | 4.6 | Sitemap: qidiruv tizimlari uchun sahifalar ro'yxati, 2 tilda | N10 | ~5 daqiqa |
 | 4.7 | Maxfiylik sahifasi, 2 tilda. Matnni yurist tekshirmagan bo'ladi (savol 32) | N17 | ~5 daqiqa |
 | 4.8 | Testlar, Lighthouse, 360 px tekshiruv, README rasmlari, release | N1, N2, N7 | ~15 daqiqa |
@@ -113,6 +114,7 @@ Har kun oxirida shu jadval bilan solishtiramiz.
 - [ ] Logotip va fotolar ikkala tilda, 360 px ekranda to'g'ri ko'rinadi; qidiruv surmasdan ko'rinadi (F1, F5)
 - [ ] Bosh sahifada faol aksiyalar ko'rinadi, muddati o'tgani ko'rinmaydi
 - [ ] Ulashish tugmasi telefonda ishlaydi, u yo'q brauzerda havola nusxalanadi
+- [x] Do'kon sahifasida qavat almashadi (360 va 1280 px, uz va ru); boshqa qavatda do'konning qizil belgisi chiqmaydi (test), xarita telefonda birinchi ekranda qoladi
 - [ ] `/sitemap.xml` ochiladi, unda admin sahifalari yo'q
 - [ ] Maxfiylik sahifasida nima saqlanishi, qancha va qayerda (Germaniya) saqlanishi yozilgan
 - [ ] Mobil Lighthouse, 3 ta o'lchov medianasi, bosh sahifa va do'kon sahifasi: Performance ≥ 80, LCP ≤ 2.5 s (TZ talabi). Fotolar siqilgan. O'tmasa, release chiqmaydi
@@ -120,6 +122,7 @@ Har kun oxirida shu jadval bilan solishtiramiz.
 
 ## Stage 5 — 2FA, vaqt qolsa mahsulot va narx · 0.6.0
 **Maqsad:** O'g'irlangan parolning o'zi bilan admin panelga kirib bo'lmaydi.
+**Tartib (dasturchi, 2026-12-23):** avval 3 kishilik test (M1) va backup, 2FA faqat vaqt qolsa.
 
 **Vazifalar:**
 | # | Vazifa | Talablar | AI ishi |

@@ -5,8 +5,8 @@ import { BannerTitle } from "@/components/BannerTitle";
 import { FloorPlanSvg } from "@/components/FloorPlanSvg";
 import { PromoBadge } from "@/components/PromoCard";
 import { ShareButton } from "@/components/ShareButton";
+import { ShopFloorMap } from "@/components/ShopFloorMap";
 import { ContactLink, TrackView } from "@/components/Track";
-import { ZoomableMap } from "@/components/ZoomableMap";
 import { Link } from "@/i18n/navigation";
 import { getCatalog } from "@/lib/catalog";
 import { OpenBadge } from "@/components/OpenBadge";
@@ -98,9 +98,15 @@ export default async function ShopPage({ params }: PageProps<"/[locale]/shops/[s
           <h2 id="map-title" className="sr-only">
             {t("onMap")}
           </h2>
-          <ZoomableMap>
-            <FloorPlanSvg floor={floor} shops={catalog.shops} locale={locale} selectedShopId={shop.id} />
-          </ZoomableMap>
+          <ShopFloorMap
+            shopFloorId={floor.id}
+            shopName={shop.name}
+            floors={catalog.floors.map((f) => ({
+              id: f.id,
+              label: pick(locale, f.name_uz, f.name_ru) ?? "",
+              content: <FloorPlanSvg floor={f} shops={catalog.shops} locale={locale} selectedShopId={shop.id} />,
+            }))}
+          />
           <Link href="/map" className="self-start text-sm font-medium text-brand-800 underline">
             {t("fullMap")}
           </Link>
