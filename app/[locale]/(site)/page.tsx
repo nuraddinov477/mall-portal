@@ -1,8 +1,10 @@
 import { getLocale, getTranslations } from "next-intl/server";
+import Image from "next/image";
 import { ContactLink } from "@/components/Track";
 import { Link } from "@/i18n/navigation";
 import { getCatalog } from "@/lib/catalog";
 import { formatPhone, type Locale, pick } from "@/lib/format";
+import { BANNER, sectionPhoto } from "@/lib/photos";
 import { getPromotions } from "@/lib/promotions";
 
 // E1, the home page. Top to bottom (docs/design/home.html): search (F1) on a
@@ -20,8 +22,14 @@ export default async function HomePage() {
       {/* Search on the banner (F1, F5): low on purpose, so all 6 sections fit the first screen. */}
       <section
         aria-label={mallName}
-        className="flex flex-col justify-end gap-2 rounded-2xl bg-gradient-to-br from-brand-900 to-brand-600 p-3 pt-5 text-white lg:min-h-60 lg:gap-4 lg:rounded-3xl lg:p-8"
+        className="relative isolate flex flex-col justify-end gap-2 overflow-hidden rounded-2xl bg-brand-900 p-3 pt-5 text-white lg:min-h-60 lg:gap-4 lg:rounded-3xl lg:p-8"
       >
+        <picture>
+          <source media="(min-width: 640px)" srcSet={BANNER.wide} />
+          <img src={BANNER.phone} alt="" fetchPriority="high" className="absolute inset-0 -z-20 size-full object-cover" />
+        </picture>
+        {/* Darkens the photo, so the white text stays readable on its bright parts. */}
+        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-brand-900/85 to-brand-900/55" />
         <div className="px-1">
           <p className="text-lg font-bold lg:text-3xl">{t("bannerTitle")}</p>
           <p className="text-sm text-brand-50 lg:text-base">
@@ -54,17 +62,21 @@ export default async function HomePage() {
         </h2>
         <ul className="grid grid-cols-3 gap-2 lg:grid-cols-6 lg:gap-4">
           {categories.map((category) => {
+            const photo = sectionPhoto(category.slug);
             const count = shops.filter((s) => s.category_ids.includes(category.id)).length;
             return (
               <li key={category.id}>
                 <Link
                   href={`/sections/${category.slug}`}
-                  className="flex h-full flex-col justify-center rounded-2xl border border-line bg-white px-1 py-5 text-center hover:border-brand-700 lg:py-8"
+                  className="flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white text-center hover:border-brand-700"
                 >
-                  <span className="text-sm font-bold lg:text-base">
+                  {photo && (
+                    <Image src={photo} alt="" width={420} height={280} unoptimized className="h-18 w-full object-cover sm:h-32" />
+                  )}
+                  <span className="px-1 pt-2 text-sm font-bold lg:text-base">
                     {pick(locale, category.name_uz, category.name_ru)}
                   </span>
-                  <span className="mt-0.5 text-xs text-muted lg:text-sm">{t("shopsCount", { count })}</span>
+                  <span className="px-1 pt-0.5 pb-2.5 text-xs text-muted lg:text-sm">{t("shopsCount", { count })}</span>
                 </Link>
               </li>
             );

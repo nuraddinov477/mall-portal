@@ -7,6 +7,7 @@ import { ZoomableMap } from "@/components/ZoomableMap";
 import { Link } from "@/i18n/navigation";
 import { getCatalog } from "@/lib/catalog";
 import { OpenBadge } from "@/components/OpenBadge";
+import { shopPhoto } from "@/lib/photos";
 import { formatHours, formatPhone, type Locale, pick } from "@/lib/format";
 
 // One page per shop, built ahead of time.
@@ -37,6 +38,7 @@ export default async function ShopPage({ params }: PageProps<"/[locale]/shops/[s
   const location = pick(locale, shop.location_uz, shop.location_ru);
   const description = pick(locale, shop.description_uz, shop.description_ru);
   const hours = formatHours(shop.opens_at, shop.closes_at);
+  const photo = shopPhoto(shop.image_path);
   const sections = catalog.categories.filter((c) => shop.category_ids.includes(c.id));
   const button = "flex-1 rounded-xl px-4 py-3 text-center text-base font-medium";
 
@@ -44,8 +46,8 @@ export default async function ShopPage({ params }: PageProps<"/[locale]/shops/[s
     <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-4 px-4 py-4 lg:grid lg:flex-none lg:grid-cols-[400px_1fr] lg:grid-rows-[auto_auto_1fr] lg:gap-x-8">
       <TrackView metric="shop" trackKey={shop.slug} />
       <div className="flex items-center gap-4">
-        {shop.image_path && (
-          <Image src={shop.image_path} alt="" width={96} height={96} unoptimized className="size-24 shrink-0 rounded-2xl object-cover" />
+        {photo && (
+          <Image src={photo} alt="" width={96} height={96} unoptimized className="size-24 shrink-0 rounded-2xl object-cover" />
         )}
         <div className="min-w-0">
           <h1 className="text-2xl font-bold">{shop.name}</h1>
@@ -65,7 +67,7 @@ export default async function ShopPage({ params }: PageProps<"/[locale]/shops/[s
           {shop.phone && (
             <ContactLink shop={shop.slug} href={`tel:${shop.phone}`} className={`${button} bg-brand-700 text-white hover:bg-brand-800`}>
               {t("call")}
-              <span className="block text-sm font-normal text-brand-50">{formatPhone(shop.phone)}</span>
+              <span className="block text-sm font-normal whitespace-nowrap text-brand-50 max-sm:text-[13px]">{formatPhone(shop.phone)}</span>
             </ContactLink>
           )}
           {shop.telegram && (

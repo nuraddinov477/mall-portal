@@ -35,7 +35,7 @@ insert into public.shops (
 )
 select s.slug, s.name, s.name_alt, s.keywords, s.description_uz, s.description_ru,
        s.location_uz, s.location_ru, f.id, s.map_shape_id, s.opens_at::time, s.closes_at::time,
-       s.phone, '/shops/' || s.slug || '.svg'
+       s.phone, '/shops/' || s.slug || '.webp'
 from (values
   ('moda-line', 'Moda Line', 'Мода Лайн',
    array['ko''ylak', 'yubka', 'bluzka', 'платье', 'юбка', 'блузка'],
