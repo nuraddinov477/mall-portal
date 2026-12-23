@@ -79,7 +79,7 @@ function FloorButtons({
   const t = useTranslations("Map");
   const { resetTransform } = useControls();
   return (
-    <div role="tablist" aria-label={t("floorsLabel")} className="flex min-w-0 -m-0.5 gap-2 overflow-x-auto p-0.5">
+    <div role="tablist" aria-label={t("floorsLabel")} className="flex min-w-0 -m-0.5 gap-2 overflow-x-auto p-0.5 max-[360px]:gap-1">
       {floors.map((floor) => (
         <button
           key={floor.id}
@@ -92,7 +92,7 @@ function FloorButtons({
             onSelect(floor.id);
             resetTransform(0);
           }}
-          className="flex h-10 shrink-0 items-center gap-1.5 rounded-full border border-stone-300 bg-white px-3 text-sm font-medium text-stone-700 aria-selected:border-brand-700 aria-selected:bg-brand-700 aria-selected:text-white"
+          className="flex h-10 shrink-0 items-center gap-1.5 rounded-full border border-stone-300 bg-white px-3 text-sm font-medium text-stone-700 max-[360px]:gap-1 max-[360px]:px-1.5 aria-selected:border-brand-700 aria-selected:bg-brand-700 aria-selected:text-white"
         >
           {floor.label}
           {floor.id === shopFloorId && (

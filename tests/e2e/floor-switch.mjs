@@ -113,7 +113,22 @@ async function everyShop() {
   check(`all ${hrefs.length} shops: red marker on their own floor only`, hrefs.length > 0 && wrong.length === 0, wrong.join(", "));
 }
 
-const runs = [oneCase("uz", 360, 640), oneCase("ru", 360, 640), oneCase("uz", 1280, 800), oneCase("ru", 1280, 800), everyShop()];
+// Narrow phones: both floor buttons are whole, nothing is cut off or scrolls (developer, 2026-12-23).
+async function narrow(locale) {
+  const { page } = await open(320, 640);
+  await page.goto(`${BASE}/${locale}/shops/qadam`, { waitUntil: "networkidle" });
+  for (const width of [320, 330, 345, 359, 360]) {
+    await page.setViewportSize({ width, height: 640 });
+    const row = await page.locator("main [role=tablist]:visible").evaluate((e) => ({ need: e.scrollWidth, have: e.clientWidth, page: document.documentElement.scrollWidth - innerWidth }));
+    check(`${locale} ${width}px: floor buttons fit`, row.need <= row.have && row.page <= 0, JSON.stringify(row));
+  }
+  if (SHOTS) {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.screenshot({ path: `${SHOTS}/${locale}-320.png` });
+  }
+}
+
+const runs = [narrow("uz"), narrow("ru"), oneCase("uz", 360, 640), oneCase("ru", 360, 640), oneCase("uz", 1280, 800), oneCase("ru", 1280, 800), everyShop()];
 for (const result of await Promise.allSettled(runs)) if (result.status === "rejected") check("run finished", false, result.reason.message);
 await browser.close();
 process.exit(failed ? 1 : 0);
