@@ -382,3 +382,11 @@
 - **Muqobil:** Telefon va kompyuter uchun alohida sahifalar. Mazmuni butunlay boshqa bo'lsa kerak bo'ladi.
 - **Tekshiruv savoli:** Nega avval telefon ko'rinishini yozib, `lg:` bilan kompyuterni qo'shdik?
 - **Holat:** needs review
+
+## 2026-12-23 — Rasm ustidagi yozuv kontrasti
+- **Faza / stage:** 5 (Stage 4.3)
+- **Qaror / vaziyat:** Banner pardasi yengillatildi, lekin faqat yozuv turgan tomonda quyuqroq qoldi. O'qilishi ko'z bilan emas, kontrast soni bilan tekshirildi.
+- **Nega:** Birinchi urinish ko'zga yaxshi ko'rindi, o'lchov esa 2.3 chiqdi. Yirik yozuvga kamida 3, mayda yozuvga 4.5 kerak (WCAG AA). Hozir eng yomon nuqtada 3.7 va 5.4.
+- **Muqobil:** Butun fotoni bir xil qoraytirish. O'qiladi, lekin foto ko'rinmay qoladi.
+- **Tekshiruv savoli:** Nega kontrastni fotoning o'rtacha rangida emas, eng och nuqtasida o'lchadik?
+- **Holat:** needs review

@@ -1,5 +1,5 @@
 ## Now
-Phase 5 (Ship): 0.4.2 is live. Stages 4.2 and 4.3 (0.5.0) are in PR #16, not merged: the developer wants a stronger home page first. Hand-in: Dec 25 evening.
+Phase 5 (Ship): 0.4.2 is live. Stages 4.2 to 4.5 (0.5.0) are in PR #16, not merged. Next: the developer picks the building photo (docs/design/bino.html), then the zoom effect between pages in its own commit. Hand-in: Dec 25 evening.
 Developer, still open: backup and restore test (docs/DEPLOY.md 3.3), rollback drill (3.1), agree with 3 people for the M1 test, `vercel logout` (the CLI uses an old account).
 
 ## Open
@@ -7,6 +7,8 @@ Developer, still open: backup and restore test (docs/DEPLOY.md 3.3), rollback dr
 - [ ] Stage 4.3: photos for the banner and shops, compressed
 - [ ] Stage 4.4: promotions themselves on the home page, not only a link
 - [ ] Stage 4.5: share button
+- [ ] Developer: pick the building photo A, B or C for the contacts block (docs/design/bino.html)
+- [ ] Zoom effect home, section, shop: last, in its own commit, at most 0.3 s, works with the phone's Back button
 - [ ] Stage 4.6: sitemap in both languages, without admin pages
 - [ ] Stage 4.7: privacy page in Uzbek and Russian (N17)
 - [ ] Stage 4.8: tests, Lighthouse, 360 px check, README screenshots, release 0.5.0

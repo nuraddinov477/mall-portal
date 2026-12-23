@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-23 — The big promotion on the home page is the one that ends first
+Why: the developer asked for one big card and small ones, not which one is big. The list is already sorted by end date, and the one that ends first is the most urgent for a visitor. A badge shows a percent only when the terms name exactly one; otherwise it says "Aksiya". A picture sent through the bot is kept; only the demo squares became shop photos.
+Rejected: the biggest percent (some promotions have no percent); a "main" switch in the panel (needs a database change).
+Revisit when: the mall wants to choose the main promotion itself.
+
 ## 2026-12-23 — Demo shop photos are mapped in code, not in the database
 Why: the live database still names the old drawings (`/shops/qadam.svg`), and the developer allowed only the Telegram field to change. The current live site also needs those names until 0.5.0 is out. `lib/photos.ts` turns the old name into the photo's name, and a test checks that all 12 files exist.
 Rejected: updating `image_path` in the live database now. The live site has no photo files yet, so its shop pictures would break.
