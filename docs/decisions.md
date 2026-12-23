@@ -11,13 +11,18 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-23 — Font: Onest
+Why: the only one of the three candidates with all Uzbek letters: Cyrillic қ, ғ, ҳ and the Latin oʻ sign (checked in the font files). About 50 KB for Latin and Cyrillic together; served from our own site.
+Rejected: Manrope (no қ, ғ, ҳ; the AI's first suggestion, made before checking); Golos Text (no oʻ sign, about 60 KB); the phone's own font (no download, but looks different on every phone).
+Revisit when: mobile Lighthouse falls below 80 or LCP goes over 2.5 s because of the font.
+
 ## 2026-12-23 — Hand-in moves to the evening of Dec 25; Dec 26–27 are spare days
 Why: the developer's decision: two clean spare days instead of one. Supersedes the Dec 26 date (question 18). The 3-person test moves to Dec 24 so its findings can be fixed on Dec 25 (the AI's split of the days). Products and prices only if time is left.
 Rejected: keeping Dec 26 with one spare day.
 Revisit when: 0.5.0 is not released by the end of Dec 24; then 0.6.0 is cut first.
 
 ## 2026-12-23 — Mockups chosen: logo A, home page with 6 small sections, shop page with the map on top
-Why: the developer: on this home page the map button and promotions are close, so people scroll less; the client's voice message asks for the map right after a shop is tapped. Sections also show the number of shops; the map shows shop names. Red stays for errors in the admin panel, on visitor pages it is only the map marker. The rejected mockups and logos B and C are in commit history of the `docs/design` branch.
+Why: the developer: on this home page the map button and promotions are close, so people scroll less; the client's voice message asks for the map right after a shop is tapped. Sections also show the number of shops; the map shows shop names. Red stays for errors in the admin panel, on visitor pages it is only the map marker. The rejected mockups and logos are in `docs/design/variantlar/`.
 Rejected: large section photos (two sections fall below a small screen); shop page with a large photo (map below the first screen).
 Revisit when: the 3-person test (M1) shows people do not find a shop within a minute.
 

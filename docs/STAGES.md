@@ -109,7 +109,7 @@ Har kun oxirida shu jadval bilan solishtiramiz.
 | 4.8 | Testlar, Lighthouse, 360 px tekshiruv, README rasmlari, release | N1, N2, N7 | ~15 daqiqa |
 
 **Tayyor deb hisoblanadi (Definition of Done):**
-- [ ] `docs/design/` dagi nom, rang va birinchi ekranni dasturchi tasdiqlagan
+- [x] `docs/design/` dagi nom, rang va birinchi ekranni dasturchi tasdiqlagan (2026-12-23)
 - [ ] Logotip va fotolar ikkala tilda, 360 px ekranda to'g'ri ko'rinadi; qidiruv surmasdan ko'rinadi (F1, F5)
 - [ ] Bosh sahifada faol aksiyalar ko'rinadi, muddati o'tgani ko'rinmaydi
 - [ ] Ulashish tugmasi telefonda ishlaydi, u yo'q brauzerda havola nusxalanadi

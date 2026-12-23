@@ -1,11 +1,10 @@
 ## Now
-Phase 5 (Ship): 0.4.2 is live. Stage 4.1 (0.5.0): logo, 3 fonts and the desktop mockup wait for the developer's approval in docs/design/index.html; no site code and no merge before that. Hand-in: Dec 25 evening.
+Phase 5 (Ship): 0.4.2 is live. Stage 4.2 (0.5.0) in progress: name, logo, colours, Onest and favicon on the site. The developer sees the photos before they go in (4.3). Hand-in: Dec 25 evening.
 Developer, still open: backup and restore test (docs/DEPLOY.md 3.3), rollback drill (3.1), agree with 3 people for the M1 test, `vercel logout` (the CLI uses an old account).
 
 ## Open
-- [ ] Developer: approve the logo and the desktop mockup, choose the font (docs/design/index.html)
+- [ ] Developer: approve the photos: 1 banner, 6 sections, 12 shops (Stage 4.3)
 - [ ] Developer: open a Telegram test channel and send its link (question 35)
-- [ ] Stage 4.1: docs/design with name, colours, font, logo rules and first screen, approved by the developer
 - [ ] Stage 4.2: brand and logo on the site, favicon
 - [ ] Stage 4.3: photos for the banner and shops, compressed
 - [ ] Stage 4.4: promotions themselves on the home page, not only a link
@@ -36,6 +35,7 @@ Developer, still open: backup and restore test (docs/DEPLOY.md 3.3), rollback dr
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] Stage 4.1: docs/design with logo, colours, Onest and mockups, approved by the developer (0.5.0, not released yet)
 - [x] Live check of 0.4.2 by the developer: link and `/start` command shown together, the link opened the consent question, refusing said "nothing saved"; the link said "yaroqsiz" later, probably after the invite was removed in the panel (refusing does not use up a link) (0.4.2)
 - [x] Release 0.4.2: PR #13, tag v0.4.2, GitHub Release, live /api/health = 0.4.2; the developer saw the command and the copy button on the preview (0.4.2)
 - [x] Invite: `/start <code>` next to the link, copy buttons for both; 187 tests and a browser check pass (0.4.2)

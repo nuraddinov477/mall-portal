@@ -1,6 +1,6 @@
 # Dizayn: Storeway
 
-**Holat (2026-12-23):** maketlar tanlandi. Logotip, shrift va kompyuter ko'rinishi dasturchi tasdig'ini kutyapti. Ungacha sayt kodi o'zgarmaydi.
+**Holat (2026-12-23):** dasturchi logotip, Onest shrifti va hamma maketni tasdiqladi.
 
 **Ko'rish:** `index.html` ni brauzerda oching.
 
@@ -28,12 +28,23 @@
 
 Ranglarning aniq kodlarini AI tanladi. Oddiy matn uchun kontrast kamida 4.5 bo'lishi kerak.
 
-## Shrift: 3 nomzod
+## Rad etilgan variantlar (`variantlar/`)
+| Fayl | Nega rad etildi |
+|---|---|
+| `logo-a-arch-path.svg` | A logotipining birinchi ko'rinishi: yo'l torayib borishi sezilmasdi, `logo.svg` da tuzatildi |
+| `logo-b-shopfront.svg` | Oddiy do'kon belgisi: "do'konga yo'l" ma'nosi yo'q |
+| `logo-c-bag-door.svg` | Xarid sumkasi ko'p do'konda uchraydi, yo'l ma'nosi yo'q |
+| `home-1.html` | Bo'lim rasmlari katta, xarita tugmasi va aksiyalar pastga tushib ketadi, odam ko'p suradi |
+| `shop-1.html` | Xarita birinchi ekranga sig'maydi, buyurtmachi esa darhol xaritani so'ragan |
+
+B va C ning rad etilish sababini AI yozdi: dasturchi A ni tanlagan, B va C haqida alohida sabab aytmagan.
+
+## Shrift: Onest tanlandi
 Hajm: lotin va kirill fayllari birga. Harflar shrift fayllarining o'zidan tekshirildi.
 
 | Shrift | Hajm | o'zbek kirilli қ ғ ҳ | oʻ belgisi (U+02BB) |
 |---|---|---|---|
-| **Onest** (AI tavsiyasi) | ~50 KB | bor | bor |
+| **Onest** (tanlandi) | ~50 KB | bor | bor |
 | Golos Text | ~60 KB | bor | yo'q |
 | Manrope | ~39 KB | yo'q | yo'q |
 

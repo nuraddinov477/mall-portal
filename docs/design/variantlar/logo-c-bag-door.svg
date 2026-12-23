@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Storeway">
+  <!-- C: a shopping bag with an arched door in it -->
+  <rect width="64" height="64" rx="15" fill="#0B4F3C"/>
+  <path d="M23 24v-4a9 9 0 0 1 18 0v4" fill="none" stroke="#FAF7F2" stroke-width="5" stroke-linecap="round"/>
+  <path d="M15 23h34l4 31H39V43a7 7 0 0 0-14 0v11H11z" fill="#FAF7F2"/>
+</svg>
