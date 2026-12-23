@@ -14,7 +14,7 @@ export default async function AdminMallPage() {
     <>
       <h1 className="text-xl font-semibold">{t("mall.title")}</h1>
       <MallForm mall={mall} />
-      <p className="text-sm text-zinc-600">{t("mall.bannerLater")}</p>
+      <p className="text-sm text-stone-600">{t("mall.bannerLater")}</p>
     </>
   );
 }

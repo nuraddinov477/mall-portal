@@ -47,9 +47,9 @@ export function ShopForm({
       <TextArea label={t("shopForm.descriptionUz")} name="description_uz" defaultValue={v("description_uz", shop?.description_uz)} maxLength={500} error={err("description_uz")} />
       <TextArea label={t("shopForm.descriptionRu")} name="description_ru" defaultValue={v("description_ru", shop?.description_ru)} maxLength={500} error={err("description_ru")} />
 
-      <label className="flex flex-col gap-1 text-sm font-medium text-zinc-700">
+      <label className="flex flex-col gap-1 text-sm font-medium text-stone-700">
         {t("shopForm.place")}
-        <select name="place" defaultValue={v("place", place)} className="rounded-xl border border-zinc-300 bg-white px-3 py-3 text-base text-zinc-900">
+        <select name="place" defaultValue={v("place", place)} className="rounded-xl border border-stone-300 bg-white px-3 py-3 text-base text-stone-900">
           {places.map(({ floorId, shapeIds }) => (
             <optgroup key={floorId} label={floors.find((f) => f.id === floorId)?.name}>
               <option value={`${floorId}:`}>{t("shopForm.noPlace")}</option>
@@ -73,12 +73,12 @@ export function ShopForm({
         <Field label={t("shopForm.opensAt")} name="opens_at" type="time" defaultValue={v("opens_at", shop?.opens_at?.slice(0, 5))} error={err("hours")} />
         <Field label={t("shopForm.closesAt")} name="closes_at" type="time" defaultValue={v("closes_at", shop?.closes_at?.slice(0, 5))} />
       </div>
-      <p className="-mt-2 text-sm text-zinc-600">{t("shopForm.hoursHint")}</p>
+      <p className="-mt-2 text-sm text-stone-600">{t("shopForm.hoursHint")}</p>
       <Field label={t("shopForm.phone")} name="phone" type="tel" defaultValue={v("phone", shop?.phone)} error={err("phone")} />
       <Field label={t("shopForm.telegram")} name="telegram" defaultValue={v("telegram", shop?.telegram)} error={err("telegram")} />
 
       <fieldset className="flex flex-col gap-2">
-        <legend className="mb-1 text-sm font-medium text-zinc-700">{t("shopForm.categories")}</legend>
+        <legend className="mb-1 text-sm font-medium text-stone-700">{t("shopForm.categories")}</legend>
         {categories.map((c) => (
           <label key={c.id} className="flex items-center gap-2">
             <input type="checkbox" name="category" value={c.id} defaultChecked={values ? values.category?.includes(String(c.id)) : shop?.category_ids.includes(c.id)} className="size-5" />

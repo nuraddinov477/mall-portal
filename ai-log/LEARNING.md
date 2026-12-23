@@ -366,3 +366,43 @@
 - **Muqobil:** Ko'z bilan qarash. Matnda shu harf uchramasa, kamchilik sezilmay qoladi.
 - **Tekshiruv savoli:** Sayt matnida қ harfi yo'q, unda nega baribir uni tekshirdik?
 - **Holat:** needs review
+
+## 2026-12-23 — Rangga ma'nosiga qarab nom berish (design token)
+- **Faza / stage:** 5 (Stage 4.2)
+- **Qaror / vaziyat:** Kodda `teal-700` degan tayyor rang o'rniga `brand-700`, aksiyalar uchun `promo` degan nom ochildi. Kodlari bitta faylda: `app/globals.css`.
+- **Nega:** Rang yana o'zgarsa, bitta joy tuzatiladi. "teal" deb nomlansa, yashil rang "teal" nomi ostida qolib, kodni o'qigan odam adashadi.
+- **Muqobil:** Har sahifada rang kodini yozish. Bir sahifalik saytda yetadi.
+- **Tekshiruv savoli:** Buyurtmachi asosiy rangni almashtirsa, nechta faylni o'zgartiramiz?
+- **Holat:** needs review
+
+## 2026-12-23 — Bitta tarif, uchta ekran (breakpoint)
+- **Faza / stage:** 5 (Stage 4.2)
+- **Qaror / vaziyat:** Bir xil sahifa telefonda bitta ustun, 1024 px dan boshlab ikki ustun bo'ladi (`lg:` klasslari). Kompyuter uchun alohida sahifa yozilmadi.
+- **Nega:** Matn yoki tugma bitta joyda o'zgaradi va hamma ekranda bir xil qoladi.
+- **Muqobil:** Telefon va kompyuter uchun alohida sahifalar. Mazmuni butunlay boshqa bo'lsa kerak bo'ladi.
+- **Tekshiruv savoli:** Nega avval telefon ko'rinishini yozib, `lg:` bilan kompyuterni qo'shdik?
+- **Holat:** needs review
+
+## 2026-12-23 — Rasm ustidagi yozuv kontrasti
+- **Faza / stage:** 5 (Stage 4.3)
+- **Qaror / vaziyat:** Banner pardasi yengillatildi, lekin faqat yozuv turgan tomonda quyuqroq qoldi. O'qilishi ko'z bilan emas, kontrast soni bilan tekshirildi.
+- **Nega:** Birinchi urinish ko'zga yaxshi ko'rindi, o'lchov esa 2.3 chiqdi. Yirik yozuvga kamida 3, mayda yozuvga 4.5 kerak (WCAG AA). Hozir eng yomon nuqtada 3.7 va 5.4.
+- **Muqobil:** Butun fotoni bir xil qoraytirish. O'qiladi, lekin foto ko'rinmay qoladi.
+- **Tekshiruv savoli:** Nega kontrastni fotoning o'rtacha rangida emas, eng och nuqtasida o'lchadik?
+- **Holat:** needs review
+
+## 2026-12-23 — LCP va "lazy" rasm
+- **Faza / stage:** 5 (Stage 4.5)
+- **Qaror / vaziyat:** Do'kon sahifasida LCP 2.01 soniya edi. Do'kon fotosi `loading="lazy"` bilan, script va shriftlardan keyin yuklanardi. Endi u birinchi navbatda yuklanadi, LCP 0.92 soniya.
+- **Nega:** LCP bu ekrandagi eng katta element ko'ringan payt. O'sha element rasm bo'lsa, uni kutdirib bo'lmaydi. Pastdagi rasmlar esa "lazy" qolgani yaxshi.
+- **Muqobil:** Hamma rasmni birinchi navbatda yuklash. Unda ular bir-birini sekinlashtiradi.
+- **Tekshiruv savoli:** Nega bosh sahifadagi bino fotosini birinchi navbatda yuklamadik?
+- **Holat:** needs review
+
+## 2026-12-23 — Layout va page farqi
+- **Faza / stage:** 5 (Stage 4.4)
+- **Qaror / vaziyat:** Banner fotosi har sahifaga alohida yozilmadi, umumiy `layout.tsx` ga qo'yildi. Sahifa nomi esa sahifaning o'zida.
+- **Nega:** Sahifa almashganda Next.js faqat `page` ni almashtiradi, `layout` joyida qoladi. Shuning uchun foto qayta yuklanmaydi va silliq yaqinlasha oladi.
+- **Muqobil:** Banner'ni har sahifaga qo'yish. Unda foto har safar yangidan chiqib, sakrab ketadi.
+- **Tekshiruv savoli:** Footer va menyuni ham nega layout'ga qo'yganmiz?
+- **Holat:** needs review

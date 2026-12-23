@@ -11,6 +11,14 @@ export type Promotion = {
   ends_on: string;
 };
 
+// "Barcha poyabzalga 20% chegirma" -> "−20%", for the yellow badge. Null when the terms
+// name no percent, or several different ones: a wrong number is worse than none.
+export function discountBadge(terms: string | null): string | null {
+  const found = new Set([...(terms ?? "").matchAll(/(?<![\d.,])(\d{1,2}|100)\s?%/g)].map((m) => Number(m[1])));
+  const [percent] = found;
+  return found.size === 1 && percent > 0 ? `−${percent}%` : null;
+}
+
 // Today's date in Tashkent (UTC+5, no daylight saving), as Postgres writes it.
 export function tashkentToday(now: Date): string {
   return new Date(now.getTime() + 5 * 60 * 60 * 1000).toISOString().slice(0, 10);

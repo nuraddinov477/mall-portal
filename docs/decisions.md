@@ -11,6 +11,36 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-23 — Banner photos: the building of the address block outside, a neutral shop inside
+Why: supersedes the outside and shop photos of the entry below. The developer asked for the same building as in the "Manzil" block, coming closer to its doors, and for a shop without pillows and plates, which do not fit shoes or coffee. The photo also moves up while it comes closer, because the inner banner is lower and would cut the doors off. The new files are lighter: mobile LCP is 1.14 s on the home page and 0.91 s on a shop page.
+Rejected: shops with goods, brands or people in the photo; the glass building with a New Year tree.
+Revisit when: the mall gives its own photos.
+
+## 2026-12-23 — Three banner photos instead of one: outside, inside the mall, inside a shop
+Why: the developer liked the movement but not the photo: it must look like walking in. One photo cannot show all three places. The outer photo comes closer to the entrance and melts into the next one (0.5 s). The other two load after the page, so mobile LCP is 1.44 s on the home page and 1.29 s on a shop page (limit set by the developer: 1.5 s for a shop).
+Rejected: a video (heavy); each shop's own photo as the inside (they are close-ups of goods, not rooms); a taller banner on inner pages of a phone (the developer's limit is 100 px, and the whole map must fit the first screen).
+Revisit when: the holidays are over (the outside photo has a New Year tree), or the mall gives its own photos.
+
+## 2026-12-23 — The banner photo lives in the layout and only the photo moves
+Why: supersedes "The zoom between pages animates only the new page": the developer meant the photo, not the page. A layout stays when the page changes, so the photo is requested once and a plain CSS transition (0.5 s) also works with Back. The text belongs to the page and never waits. Mobile LCP: home 1.07 -> 1.29 s, shop 0.92 -> 1.21 s, because every page now shows the banner and its file is sharper (13 -> 19 KB).
+Rejected: a banner inside each page (it would load and jump again); blur (the developer ruled it out).
+Revisit when: the mall gives its own banner photo; then measure the text contrast again (large text 3, small 4.5).
+
+## 2026-12-23 — The zoom between pages animates only the new page, without View Transitions
+Why: the developer wants it on the phone's Back button too, and Next.js says its View Transitions do not run there (`node_modules/next/dist/docs/app/guides/view-transitions.md`). `components/PageZoom.tsx` watches the address and scales the new page for 0.25 s; the router is not touched. Shop page LCP is 0.92 s before and after.
+Rejected: View Transitions (no effect on Back); an animation library (not allowed, and heavier).
+Revisit when: it stutters on a real phone (revert commit 0814e16), or Next.js supports Back.
+
+## 2026-12-23 — The big promotion on the home page is the one that ends first
+Why: the developer asked for one big card and small ones, not which one is big. The list is already sorted by end date, and the one that ends first is the most urgent for a visitor. A badge shows a percent only when the terms name exactly one; otherwise it says "Aksiya". A picture sent through the bot is kept; only the demo squares became shop photos.
+Rejected: the biggest percent (some promotions have no percent); a "main" switch in the panel (needs a database change).
+Revisit when: the mall wants to choose the main promotion itself.
+
+## 2026-12-23 — Demo shop photos are mapped in code, not in the database
+Why: the live database still names the old drawings (`/shops/qadam.svg`), and the developer allowed only the Telegram field to change. The current live site also needs those names until 0.5.0 is out. `lib/photos.ts` turns the old name into the photo's name, and a test checks that all 12 files exist.
+Rejected: updating `image_path` in the live database now. The live site has no photo files yet, so its shop pictures would break.
+Revisit when: 0.5.0 is live; then `image_path` can be updated and the mapping removed.
+
 ## 2026-12-23 — Font: Onest
 Why: the only one of the three candidates with all Uzbek letters: Cyrillic қ, ғ, ҳ and the Latin oʻ sign (checked in the font files). About 50 KB for Latin and Cyrillic together; served from our own site.
 Rejected: Manrope (no қ, ғ, ҳ; the AI's first suggestion, made before checking); Golos Text (no oʻ sign, about 60 KB); the phone's own font (no download, but looks different on every phone).

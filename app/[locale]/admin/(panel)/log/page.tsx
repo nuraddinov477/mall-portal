@@ -20,12 +20,12 @@ export default async function LogPage() {
   return (
     <>
       <h1 className="text-xl font-semibold">{t("title")}</h1>
-      {(data ?? []).length === 0 && <p className="text-zinc-600">{t("none")}</p>}
-      <ul className="divide-y divide-zinc-200 rounded-xl border border-zinc-200 bg-white text-sm">
+      {(data ?? []).length === 0 && <p className="text-stone-600">{t("none")}</p>}
+      <ul className="divide-y divide-stone-200 rounded-xl border border-stone-200 bg-white text-sm">
         {(data ?? []).map((e) => (
           <li key={e.id} className="p-3">
             <p className="font-medium">{e.table_name} #{e.row_key} · {e.action}</p>
-            <p className="text-zinc-600">
+            <p className="text-stone-600">
               {new Date(e.created_at).toLocaleString("sv-SE", { timeZone: "Asia/Tashkent" })} · {e.actor_id ? (email.get(e.actor_id) ?? e.actor_id) : t("system")}
             </p>
           </li>

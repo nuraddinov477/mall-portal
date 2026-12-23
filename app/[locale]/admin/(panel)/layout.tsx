@@ -9,7 +9,7 @@ export const instant = false;
 export default function PanelLayout({ children }: LayoutProps<"/[locale]/admin">) {
   return (
     <>
-      <Suspense fallback={<div className="h-14 border-b border-zinc-200 bg-white" />}>
+      <Suspense fallback={<div className="h-14 border-b border-stone-200 bg-white" />}>
         <AdminHeader />
       </Suspense>
       <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 px-4 py-6">{children}</main>

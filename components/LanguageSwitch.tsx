@@ -14,7 +14,7 @@ export function LanguageSwitch() {
       href={pathname}
       locale={otherLocale}
       aria-label={t("switchLanguageLabel")}
-      className="rounded-full border border-zinc-300 px-3 py-1 text-sm font-medium text-zinc-700 hover:bg-zinc-100"
+      className="rounded-full border border-stone-300 px-3 py-1 text-sm font-semibold text-brand-700 hover:bg-brand-50"
     >
       {t("switchLanguage")}
     </Link>

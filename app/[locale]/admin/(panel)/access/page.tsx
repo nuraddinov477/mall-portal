@@ -44,15 +44,15 @@ export default async function AccessPage() {
 
       <section className="flex flex-col gap-3">
         <h2 className="font-semibold">{t("access.staffTitle")}</h2>
-        <ul className="divide-y divide-zinc-200 rounded-xl border border-zinc-200 bg-white">
+        <ul className="divide-y divide-stone-200 rounded-xl border border-stone-200 bg-white">
           {(rows ?? []).map((row) => (
             <li key={row.user_id} className="flex flex-wrap items-center justify-between gap-3 p-3">
               <div className="min-w-0">
                 <p className="truncate font-medium">
                   {emailById.get(row.user_id) || row.user_id}
-                  {row.user_id === me.userId && <span className="text-zinc-500"> ({t("access.you")})</span>}
+                  {row.user_id === me.userId && <span className="text-stone-500"> ({t("access.you")})</span>}
                 </p>
-                <p className="text-sm text-zinc-600">
+                <p className="text-sm text-stone-600">
                   {t(`roles.${row.role}`)} · {row.is_active ? t("access.active") : t("access.revoked")}
                 </p>
               </div>
@@ -66,7 +66,7 @@ export default async function AccessPage() {
                     className={
                       row.is_active
                         ? "rounded-lg border border-red-300 px-3 py-2 text-sm font-medium text-red-700 hover:bg-red-50"
-                        : "rounded-lg border border-zinc-300 px-3 py-2 text-sm font-medium text-zinc-700 hover:bg-zinc-100"
+                        : "rounded-lg border border-stone-300 px-3 py-2 text-sm font-medium text-stone-700 hover:bg-stone-100"
                     }
                   >
                     {row.is_active ? t("access.revoke") : t("access.restore")}
@@ -85,12 +85,12 @@ export default async function AccessPage() {
 
       <section className="flex flex-col gap-3">
         <h2 className="font-semibold">{tt("title")}</h2>
-        <ul className="divide-y divide-zinc-200 rounded-xl border border-zinc-200 bg-white">
+        <ul className="divide-y divide-stone-200 rounded-xl border border-stone-200 bg-white">
           {(tenants ?? []).map((row) => (
             <li key={row.id} className="flex flex-wrap items-center justify-between gap-3 p-3">
               <div className="min-w-0">
                 <p className="truncate font-medium">{row.display_name} · {shopName.get(row.shop_id)}</p>
-                <p className="text-sm text-zinc-600">{row.telegram_id ? tt("active") : tt("invited")}</p>
+                <p className="text-sm text-stone-600">{row.telegram_id ? tt("active") : tt("invited")}</p>
               </div>
               <form action={removeTenant}>
                 <input type="hidden" name="locale" value={locale} />

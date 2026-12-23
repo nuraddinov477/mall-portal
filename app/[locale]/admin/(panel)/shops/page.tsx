@@ -18,21 +18,21 @@ export default async function AdminShopsPage() {
     <>
       <div className="flex items-center justify-between gap-3">
         <h1 className="text-xl font-semibold">{t("shops.title")}</h1>
-        <Link href="/admin/shops/new" className="rounded-xl bg-teal-700 px-4 py-2 font-medium text-white hover:bg-teal-800">
+        <Link href="/admin/shops/new" className="rounded-xl bg-brand-700 px-4 py-2 font-medium text-white hover:bg-brand-800">
           {t("shops.add")}
         </Link>
       </div>
-      <ul className="divide-y divide-zinc-200 rounded-xl border border-zinc-200 bg-white">
+      <ul className="divide-y divide-stone-200 rounded-xl border border-stone-200 bg-white">
         {shops.map((shop) => (
           <li key={shop.id} className="flex items-center justify-between gap-3 p-3">
             <div className="min-w-0">
               <p className="truncate font-medium">{shop.name}</p>
-              <p className="text-sm text-zinc-600">
+              <p className="text-sm text-stone-600">
                 {floorName.get(shop.floor_id)} · {shop.map_shape_id ?? t("shops.noPlace")}
                 {shop.is_hidden && <span className="text-amber-700"> · {t("shops.hidden")}</span>}
               </p>
             </div>
-            <Link href={`/admin/shops/${shop.id}`} className="shrink-0 rounded-lg border border-zinc-300 px-3 py-2 text-sm font-medium hover:bg-zinc-100">
+            <Link href={`/admin/shops/${shop.id}`} className="shrink-0 rounded-lg border border-stone-300 px-3 py-2 text-sm font-medium hover:bg-stone-100">
               {t("shops.edit")}
             </Link>
           </li>

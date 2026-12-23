@@ -13,8 +13,8 @@ function ShopShape({ shape, shop, selected }: { shape: Shape; shop?: Shop; selec
       width={shape.width}
       height={shape.height}
       rx={4}
-      fill={selected ? "#ffe4e6" : shop ? "#ffffff" : "#f4f4f5"}
-      stroke={selected ? "#e11d48" : "#a1a1aa"}
+      fill={selected ? "#dce9e2" : shop ? "#ffffff" : "#f4f4f5"}
+      stroke={selected ? "#0b4f3c" : "#a1a1aa"}
       strokeWidth={selected ? 2.5 : 1}
     />
   );
@@ -29,7 +29,7 @@ function ShopShape({ shape, shop, selected }: { shape: Shape; shop?: Shop; selec
         width={shape.width}
         height={shape.height}
         rx={4}
-        className="fill-teal-700/0 group-hover:fill-teal-700/10"
+        className="fill-brand-700/0 group-hover:fill-brand-700/10"
       />
       {lines.map((line, i) => (
         <text
@@ -39,7 +39,7 @@ function ShopShape({ shape, shop, selected }: { shape: Shape; shop?: Shop; selec
           textAnchor="middle"
           fontSize={FONT}
           fontWeight={600}
-          fill={selected ? "#9f1239" : "#27272a"}
+          fill={selected ? "#0b4f3c" : "#27272a"}
         >
           {line}
         </text>
@@ -47,7 +47,7 @@ function ShopShape({ shape, shop, selected }: { shape: Shape; shop?: Shop; selec
       {/* The "red dot" from the mall's voice message (F13). */}
       {selected && (
         <g aria-hidden>
-          <circle cx={cx} cy={shape.y + 16} r={8} fill="#e11d48" stroke="#ffffff" strokeWidth={2} />
+          <circle cx={cx} cy={shape.y + 16} r={8} fill="#c8321f" stroke="#ffffff" strokeWidth={2} />
           <circle cx={cx} cy={shape.y + 16} r={2.5} fill="#ffffff" />
         </g>
       )}
@@ -78,9 +78,9 @@ export async function FloorPlanSvg({
       role="group"
       aria-label={pick(locale, floor.name_uz, floor.name_ru)}
       className="block h-auto w-full select-none"
-      fontFamily="system-ui, sans-serif"
+      fontFamily="inherit"
     >
-      <g dangerouslySetInnerHTML={{ __html: plan.markup }} />
+      <g className="font-symbol" dangerouslySetInnerHTML={{ __html: plan.markup }} />
       {plan.shapes.map((shape) => {
         const shop = byShape.get(shape.id);
         return <ShopShape key={shape.id} shape={shape} shop={shop} selected={!!shop && shop.id === selectedShopId} />;

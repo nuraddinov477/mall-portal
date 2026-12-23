@@ -11,14 +11,14 @@ export async function AdminHeader() {
   if (!staff) return null;
   const locale = await getLocale();
   const t = await getTranslations("Admin");
-  const link = "rounded-lg px-2 py-1 text-sm font-medium text-zinc-700 hover:bg-zinc-100";
+  const link = "rounded-lg px-2 py-1 text-sm font-medium text-stone-700 hover:bg-stone-100";
 
   return (
-    <header className="border-b border-zinc-200 bg-white">
+    <header className="border-b border-stone-200 bg-white">
       <div className="mx-auto flex w-full max-w-3xl flex-wrap items-center justify-between gap-2 px-4 py-3">
         <div className="flex min-w-0 items-center gap-2">
           <span className="font-semibold">{t("brand")}</span>
-          <span className="truncate text-sm text-zinc-500">{t(`roles.${staff.role}`)}</span>
+          <span className="truncate text-sm text-stone-500">{t(`roles.${staff.role}`)}</span>
         </div>
         <LanguageSwitch />
       </div>

@@ -1,13 +1,18 @@
 import { getTranslations } from "next-intl/server";
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import { BannerTitle } from "@/components/BannerTitle";
 import { FloorPlanSvg } from "@/components/FloorPlanSvg";
+import { PromoBadge } from "@/components/PromoCard";
+import { ShareButton } from "@/components/ShareButton";
 import { ContactLink, TrackView } from "@/components/Track";
 import { ZoomableMap } from "@/components/ZoomableMap";
 import { Link } from "@/i18n/navigation";
 import { getCatalog } from "@/lib/catalog";
 import { OpenBadge } from "@/components/OpenBadge";
-import { formatHours, formatPhone, type Locale, pick } from "@/lib/format";
+import { shopPhoto } from "@/lib/photos";
+import { getPromotions } from "@/lib/promotions";
+import { formatDateRange, formatHours, formatPhone, type Locale, pick } from "@/lib/format";
 
 // One page per shop, built ahead of time.
 export async function generateStaticParams() {
@@ -28,66 +33,111 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/shops/[s
   return { title: shop.name, description: pick(locale, shop.description_uz, shop.description_ru) };
 }
 
-// E3, the shop page (F13, F16, F17), top to bottom as in PRD section 8:
-// name, place in words, map, picture, what it sells, hours, phone, Telegram.
+// E3, the shop page (F13, F16, F17), top to bottom as in docs/design/shop.html:
+// name and share on the banner; picture, place in words and hours; phone and Telegram; map (kept high on a phone); its promotions; what it sells.
 export default async function ShopPage({ params }: PageProps<"/[locale]/shops/[slug]">) {
   const { locale, shop, catalog } = await load(params);
   const t = await getTranslations("Shop");
+  const promotions = (await getPromotions()).filter((p) => p.shop_id === shop.id);
   const floor = catalog.floors.find((f) => f.id === shop.floor_id);
   const location = pick(locale, shop.location_uz, shop.location_ru);
   const description = pick(locale, shop.description_uz, shop.description_ru);
   const hours = formatHours(shop.opens_at, shop.closes_at);
+  const photo = shopPhoto(shop.image_path);
   const sections = catalog.categories.filter((c) => shop.category_ids.includes(c.id));
-  const button = "flex-1 rounded-xl px-4 py-3 text-center text-base font-medium";
+  const button = "flex-1 rounded-xl px-3 py-2 text-center text-base font-medium flex flex-col justify-center";
 
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-4 px-4 py-4">
+    <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-3 px-4 pb-4 lg:grid lg:flex-none lg:grid-cols-[400px_1fr] lg:grid-rows-[auto_auto_auto_auto_1fr] lg:gap-x-8 lg:gap-y-4">
       <TrackView metric="shop" trackKey={shop.slug} />
-      <div>
-        <h1 className="text-2xl font-semibold">{shop.name}</h1>
-        {location && <p className="mt-1 text-base font-medium text-teal-800">{location}</p>}
+      <div className="lg:col-span-2">
+        <BannerTitle title={shop.name}>
+          <ShareButton
+            title={shop.name}
+            className="flex shrink-0 items-center gap-2 rounded-full bg-white px-3 py-2 text-sm font-semibold text-brand-800 hover:bg-brand-50"
+          />
+        </BannerTitle>
+      </div>
+      <div className="flex items-center gap-3 lg:gap-4">
+        {photo && (
+          // On the first screen, so not lazy; the banner photo is larger and goes first.
+          <Image src={photo} alt="" width={96} height={96} unoptimized loading="eager" className="size-16 shrink-0 rounded-2xl object-cover lg:size-24" />
+        )}
+        <div className="min-w-0">
+          {location && <p className="leading-snug font-semibold text-brand-700">{location}</p>}
+          {hours && (
+            <p className="text-sm text-muted">
+              <span className="sr-only">{t("hours")}: </span>
+              {hours}
+              <OpenBadge opensAt={shop.opens_at} closesAt={shop.closes_at} />
+            </p>
+          )}
+        </div>
+      </div>
+
+      <div className="flex flex-wrap gap-2">
+          {shop.phone && (
+            <ContactLink shop={shop.slug} href={`tel:${shop.phone}`} className={`${button} bg-brand-700 text-white hover:bg-brand-800`}>
+              {t("call")}
+              <span className="block text-sm font-normal whitespace-nowrap text-brand-50 max-sm:text-[13px]">{formatPhone(shop.phone)}</span>
+            </ContactLink>
+          )}
+          {shop.telegram && (
+            <ContactLink
+              shop={shop.slug}
+              href={`https://t.me/${shop.telegram}`}
+              className={`${button} border border-brand-700 bg-white text-brand-800 hover:bg-brand-50`}
+            >
+              {t("telegram")}
+            </ContactLink>
+          )}
       </div>
 
       {floor && (
-        <section aria-labelledby="map-title" className="flex flex-col gap-2">
+        <section aria-labelledby="map-title" className="flex flex-col gap-2 lg:col-start-2 lg:row-span-4 lg:row-start-2">
           <h2 id="map-title" className="sr-only">
             {t("onMap")}
           </h2>
           <ZoomableMap>
             <FloorPlanSvg floor={floor} shops={catalog.shops} locale={locale} selectedShopId={shop.id} />
           </ZoomableMap>
-          <Link href="/map" className="self-start text-sm font-medium text-teal-800 underline">
+          <Link href="/map" className="self-start text-sm font-medium text-brand-800 underline">
             {t("fullMap")}
           </Link>
         </section>
       )}
 
-      <section className="flex gap-4 rounded-2xl bg-white p-4 shadow-sm">
-        {shop.image_path && (
-          <Image src={shop.image_path} alt="" width={96} height={96} unoptimized className="size-24 shrink-0 rounded-2xl" />
-        )}
-        <dl className="flex min-w-0 flex-col gap-2 text-sm">
+      {promotions.length > 0 && (
+        <ul aria-label={t("promotions")} className="flex flex-col gap-2">
+          {promotions.map((p) => {
+            const terms = pick(locale, p.terms_uz, p.terms_ru);
+            return (
+              <li key={p.id} className="flex items-center gap-3 rounded-2xl border border-promo bg-promo-soft p-3">
+                <PromoBadge terms={terms} className="shrink-0 text-lg" />
+                <div className="min-w-0">
+                  {terms && <p className="font-semibold whitespace-pre-line">{terms}</p>}
+                  <p className="text-sm text-muted">{t("promotionDates", { dates: formatDateRange(p.starts_on, p.ends_on) })}</p>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+
+      {(description || sections.length > 0) && (
+        <dl className="flex flex-col gap-3 self-start rounded-2xl max-lg:w-full border border-line bg-white p-4 text-sm">
           {description && (
             <div>
-              <dt className="text-zinc-500">{t("about")}</dt>
+              <dt className="text-muted">{t("about")}</dt>
               <dd className="text-base">{description}</dd>
-            </div>
-          )}
-          {hours && (
-            <div>
-              <dt className="text-zinc-500">{t("hours")}</dt>
-              <dd className="text-base">
-                {hours}
-                <OpenBadge opensAt={shop.opens_at} closesAt={shop.closes_at} />
-              </dd>
             </div>
           )}
           {sections.length > 0 && (
             <div>
-              <dt className="text-zinc-500">{t("sections")}</dt>
+              <dt className="text-muted">{t("sections")}</dt>
               <dd className="flex flex-wrap gap-x-3">
                 {sections.map((c) => (
-                  <Link key={c.id} href={`/sections/${c.slug}`} className="text-base text-teal-800 underline">
+                  <Link key={c.id} href={`/sections/${c.slug}`} className="text-base text-brand-700 underline">
                     {pick(locale, c.name_uz, c.name_ru)}
                   </Link>
                 ))}
@@ -95,26 +145,6 @@ export default async function ShopPage({ params }: PageProps<"/[locale]/shops/[s
             </div>
           )}
         </dl>
-      </section>
-
-      {(shop.phone || shop.telegram) && (
-        <div className="flex gap-2">
-          {shop.phone && (
-            <ContactLink shop={shop.slug} href={`tel:${shop.phone}`} className={`${button} bg-teal-700 text-white hover:bg-teal-800`}>
-              {t("call")}
-              <span className="block text-sm font-normal text-teal-50">{formatPhone(shop.phone)}</span>
-            </ContactLink>
-          )}
-          {shop.telegram && (
-            <ContactLink
-              shop={shop.slug}
-              href={`https://t.me/${shop.telegram}`}
-              className={`${button} border border-teal-700 bg-white text-teal-800 hover:bg-teal-50`}
-            >
-              {t("telegram")}
-            </ContactLink>
-          )}
-        </div>
       )}
     </main>
   );

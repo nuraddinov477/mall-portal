@@ -16,9 +16,9 @@ export function InviteForm({ shops, botUsername }: { shops: { id: number; name: 
   return (
     <form action={action} className="flex max-w-sm flex-col gap-4">
       <input type="hidden" name="locale" value={locale} />
-      <label className="flex flex-col gap-1 text-sm font-medium text-zinc-700">
+      <label className="flex flex-col gap-1 text-sm font-medium text-stone-700">
         {t("shop")}
-        <select name="shop_id" required className="rounded-xl border border-zinc-300 bg-white px-3 py-3 text-base text-zinc-900">
+        <select name="shop_id" required className="rounded-xl border border-stone-300 bg-white px-3 py-3 text-base text-stone-900">
           {shops.map((s) => (
             <option key={s.id} value={s.id}>{s.name}</option>
           ))}
@@ -27,7 +27,7 @@ export function InviteForm({ shops, botUsername }: { shops: { id: number; name: 
       <Field label={t("name")} name="display_name" maxLength={80} required autoComplete="off" />
       <FormError message={state?.error ? t("error") : undefined} />
       {state?.code && (
-        <div role="status" className="rounded-xl border border-teal-300 bg-teal-50 p-3 text-sm text-teal-900">
+        <div role="status" className="rounded-xl border border-brand-300 bg-brand-50 p-3 text-sm text-brand-900">
           <p>{t("linkReady")}</p>
           {botUsername && <CopyLine key={`link-${state.code}`} text={`https://t.me/${botUsername}?start=${state.code}`} {...copy} />}
           <p>{botUsername ? t("linkHint") : t("noBot")}</p>

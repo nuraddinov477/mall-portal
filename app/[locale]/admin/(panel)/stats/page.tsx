@@ -28,11 +28,11 @@ function Ranking({ title, note, empty, items }: { title: string; note?: string; 
   return (
     <section className="flex flex-col gap-2">
       <h2 className="font-semibold">{title}</h2>
-      {note && <p className="text-sm text-zinc-600">{note}</p>}
+      {note && <p className="text-sm text-stone-600">{note}</p>}
       {items.length === 0 ? (
-        <p className="text-sm text-zinc-600">{empty}</p>
+        <p className="text-sm text-stone-600">{empty}</p>
       ) : (
-        <ul className="divide-y divide-zinc-200 rounded-xl border border-zinc-200 bg-white text-sm">
+        <ul className="divide-y divide-stone-200 rounded-xl border border-stone-200 bg-white text-sm">
           {items.map((item) => (
             <li key={item.key} className="flex justify-between gap-4 p-3">
               <span className="min-w-0 truncate">{item.label}</span>
@@ -90,19 +90,19 @@ export default async function StatsPage({ searchParams }: PageProps<"/[locale]/a
               key={p}
               href={`/admin/stats?period=${p}`}
               aria-current={p === period ? "page" : undefined}
-              className="rounded-full border border-zinc-300 bg-white px-3 py-1.5 text-sm font-medium text-zinc-700 aria-[current]:border-teal-700 aria-[current]:bg-teal-700 aria-[current]:text-white"
+              className="rounded-full border border-stone-300 bg-white px-3 py-1.5 text-sm font-medium text-stone-700 aria-[current]:border-brand-700 aria-[current]:bg-brand-700 aria-[current]:text-white"
             >
               {t(`periods.${p}`)}
             </Link>
           ))}
         </nav>
-        <p className="text-sm text-zinc-600">{formatDateRange(from, today)}</p>
+        <p className="text-sm text-stone-600">{formatDateRange(from, today)}</p>
       </div>
 
       <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         {(["visit", "qr", "search", "shop", "contact", "promotion"] as const).map((metric) => (
-          <div key={metric} data-metric={metric} className="flex flex-col-reverse justify-end rounded-xl border border-zinc-200 bg-white p-4">
-            <dt className="text-sm text-zinc-600">{t(`metrics.${metric}`)}</dt>
+          <div key={metric} data-metric={metric} className="flex flex-col-reverse justify-end rounded-xl border border-stone-200 bg-white p-4">
+            <dt className="text-sm text-stone-600">{t(`metrics.${metric}`)}</dt>
             <dd className="text-2xl font-semibold tabular-nums">{totals[metric]}</dd>
           </div>
         ))}

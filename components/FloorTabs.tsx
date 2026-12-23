@@ -25,7 +25,7 @@ export function FloorTabs({
             aria-controls={`floor-panel-${tab.key}`}
             aria-selected={i === active}
             onClick={() => setActive(i)}
-            className="rounded-full border border-zinc-300 bg-white px-4 py-2 text-sm font-medium text-zinc-700 aria-selected:border-teal-700 aria-selected:bg-teal-700 aria-selected:text-white"
+            className="rounded-full border border-stone-300 bg-white px-4 py-2 text-sm font-medium text-stone-700 aria-selected:border-brand-700 aria-selected:bg-brand-700 aria-selected:text-white"
           >
             {tab.label}
           </button>
