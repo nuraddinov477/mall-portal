@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-23 — Three banner photos instead of one: outside, inside the mall, inside a shop
+Why: the developer liked the movement but not the photo: it must look like walking in. One photo cannot show all three places. The outer photo comes closer to the entrance and melts into the next one (0.5 s). The other two load after the page, so mobile LCP is 1.44 s on the home page and 1.29 s on a shop page (limit set by the developer: 1.5 s for a shop).
+Rejected: a video (heavy); each shop's own photo as the inside (they are close-ups of goods, not rooms); a taller banner on inner pages of a phone (the developer's limit is 100 px, and the whole map must fit the first screen).
+Revisit when: the holidays are over (the outside photo has a New Year tree), or the mall gives its own photos.
+
 ## 2026-12-23 — The banner photo lives in the layout and only the photo moves
 Why: supersedes "The zoom between pages animates only the new page": the developer meant the photo, not the page. A layout stays when the page changes, so the photo is requested once and a plain CSS transition (0.5 s) also works with Back. The text belongs to the page and never waits. Mobile LCP: home 1.07 -> 1.29 s, shop 0.92 -> 1.21 s, because every page now shows the banner and its file is sharper (13 -> 19 KB).
 Rejected: a banner inside each page (it would load and jump again); blur (the developer ruled it out).

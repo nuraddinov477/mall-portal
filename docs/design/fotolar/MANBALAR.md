@@ -25,3 +25,13 @@ Hammasi Unsplash'dan, [Unsplash litsenziyasi](https://unsplash.com/license): bep
 | `atir-olami.webp` | Atir Olami | Edoardo Cuoghi (@edoardo_cuoghi_98) | https://unsplash.com/photos/a-bottle-of-perfume-sitting-on-top-of-a-table-ufuchdZawng |
 | `telefon-markaz.webp` | Telefon Markaz | Grysell Alvarez (@elsitiomobile) | https://unsplash.com/photos/four-assorted-color-iphone-x-cases-FQXbLmlmvWY |
 | `kitob-uyi.webp` | Kitob Uyi | shraga kopstein (@sfkopstein) | https://unsplash.com/photos/a-shelf-with-many-books-on-it-0ZcByur4Quw |
+
+## Banner uchun 3 ta foto (2026-12-23)
+
+Eski banner fotosi o'rniga. Fayllar `public/banner/` da, brend yozuvlari kesib tashlangan. Preview'da dasturchi ko'rigini kutyapti.
+
+| Fayl | Qayerda | Muallif | Manba |
+|---|---|---|---|
+| `outside-phone.webp`, `outside-wide.webp` | Tashqaridan: bosh sahifa | LEDC (@ledc) | https://unsplash.com/photos/modern-building-entrance-with-large-glass-windows-and-christmas-tree-GtlmRNLLJgc |
+| `inside-phone.webp`, `inside-wide.webp` | Markaz ichi: bo'lim va ro'yxatlar | Arphy (@ar__) | https://unsplash.com/photos/grey-concrete-building-interior--A4yU58VTvA |
+| `store-phone.webp`, `store-wide.webp` | Do'kon ichi: do'kon sahifasi | Armand Khoury (@armand_khoury) | https://unsplash.com/photos/a-room-with-a-bed-and-a-desk-with-a-computer-on-it-cGpQM-snU20 |
