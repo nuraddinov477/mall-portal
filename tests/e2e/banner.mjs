@@ -22,6 +22,8 @@ const state = (page) => page.evaluate(() => {
   return {
     outside: photo("outside"), inside: photo("inside"), store: photo("store"),
     veil: Number(getComputedStyle(box.querySelector("[data-veil]")).opacity), height: box.offsetHeight,
+    // Where the doors of the outside photo are: 86 % down, the point it comes closer to.
+    doors: (() => { const i = box.querySelector('img[src*="outside"]'); if (!i) return null; const r = i.getBoundingClientRect(); return Math.round(r.top + r.height * 0.86 - box.getBoundingClientRect().top); })(),
     title: [...document.querySelectorAll("h1")].find((h) => h.offsetParent)?.innerText ?? null,
     moving: document.getAnimations().filter((a) => a.playState === "running").map((a) => `${a.effect.target.closest("[data-banner]") ? "banner" : "OTHER"} ${a.effect.getTiming().duration}`),
   };
@@ -61,6 +63,7 @@ const seen = (s) => ["outside", "inside", "store"].find((n) => s[n].opacity > 0.
   await go("Back: section -> home", () => page.goBack(), "**/uz", null, "outside");
   check("a photo comes closer as it is left behind, and moves away on the way back",
     steps[0].outside.scale === 1 && steps[1].outside.scale > 1.5 && steps[1].inside.scale < steps[2].inside.scale && steps[4].outside.scale === 1);
+  check("going in, the doors stay inside the banner", steps[1].doors > 20 && steps[1].doors < steps[1].height - 20, `${steps[1].doors} of ${steps[1].height} px`);
   check("the veil gets lighter on the way in", steps[0].veil > steps[1].veil && steps[1].veil > steps[2].veil);
   check("every photo was requested once", ["outside", "inside", "store"].every((n) => photos[n] === 1), JSON.stringify(photos));
   check("inner banner is at most 100 px high", section.height <= 100, `${section.height} px`);

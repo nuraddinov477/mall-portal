@@ -6,8 +6,11 @@ import { bannerStep, HOME_BANNER, PAGE_BANNER } from "@/lib/banner";
 import { BANNER } from "@/lib/photos";
 
 const VEIL = ["opacity-20", "opacity-5", "opacity-0"];
-// The point each photo comes closer to: the entrance, the end of the gallery, the shelves.
-const TARGET = ["origin-[52%_80%]", "origin-[52%_45%]", "origin-[60%_50%]"];
+// The point each photo comes closer to: the doors, the end of the gallery, the counter.
+const TARGET = ["origin-[36%_86%]", "origin-[52%_45%]", "origin-[45%_55%]"];
+// The banner gets lower as the visitor goes in, so the outside photo also moves up:
+// otherwise the doors, near its bottom edge, would be cut off.
+const TO_DOORS = "-translate-y-32 lg:-translate-y-62 motion-reduce:translate-y-0";
 const SMOOTH = "duration-500 ease-in-out motion-reduce:transition-none motion-reduce:scale-100";
 
 // Dark side behind the text. It comes at once, so new text is readable from the first
@@ -39,7 +42,7 @@ export function SiteBanner() {
       {/* The outer photo lies on top: when it melts away, the inner one is already there. */}
       {[2, 1, 0].map((i) => {
         if (i !== step && i !== first && !others) return null;
-        const place = i < step ? "scale-170 opacity-0" : i === step && i > 0 ? "scale-112" : "scale-100";
+        const place = i < step ? `scale-170 opacity-0 ${i === 0 ? TO_DOORS : ""}` : i === step && i > 0 ? "scale-112" : "scale-100";
         return (
           <picture key={i}>
             <source media="(min-width: 640px)" srcSet={BANNER[i].wide} />
@@ -47,7 +50,7 @@ export function SiteBanner() {
               src={BANNER[i].phone}
               alt=""
               fetchPriority={i === first ? "high" : "low"}
-              className={`absolute inset-x-0 top-0 w-full max-w-none object-cover transition-[scale,opacity] ${i === 0 ? HOME_BANNER : PAGE_BANNER} ${TARGET[i]} ${place} ${SMOOTH}`}
+              className={`absolute inset-x-0 top-0 w-full max-w-none object-cover transition-[scale,translate,opacity] ${i === 0 ? HOME_BANNER : PAGE_BANNER} ${TARGET[i]} ${place} ${SMOOTH}`}
             />
           </picture>
         );
