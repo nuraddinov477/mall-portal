@@ -7,7 +7,7 @@ Developer, still open: backup and restore test (docs/DEPLOY.md 3.3), rollback dr
 - [ ] Stage 4.6: sitemap in both languages, without admin pages
 - [ ] Stage 4.7: privacy page in Uzbek and Russian (N17)
 - [ ] Stage 4.8: tests, Lighthouse, 360 px check, README screenshots, release 0.5.0
-- [ ] Stage 5: 2FA for admins (N18), then products and prices if time is left, release 0.6.0
+- [ ] Stage 5, only if time is left after the M1 test and the backup: 2FA for admins (N18), then products and prices if time is left, release 0.6.0
 - [ ] Low: the PR #13 preview said "TELEGRAM_BOT_USERNAME o'rnatilmagan" (the live site is fine): developer checks in Vercel that the Preview value covers all branches
 - [ ] Rollback drill: developer does one Instant Rollback in Vercel and brings the new version back (docs/DEPLOY.md 3.1)
 - [ ] Developer: take the first database backup and do the restore test (docs/DEPLOY.md 3.3, N5)
