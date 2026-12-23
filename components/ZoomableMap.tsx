@@ -13,7 +13,7 @@ function Controls() {
       <button type="button" className={button} onClick={() => zoomOut()} aria-label={t("zoomOut")}>
         −
       </button>
-      <button type="button" className={button} onClick={() => resetTransform()} aria-label={t("zoomReset")}>
+      <button type="button" className={`${button} font-symbol`} onClick={() => resetTransform()} aria-label={t("zoomReset")}>
         ⟲
       </button>
       <button type="button" className={button} onClick={() => zoomIn()} aria-label={t("zoomIn")}>

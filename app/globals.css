@@ -24,6 +24,8 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  /* For ⇅ ▲▼ ⟲: in Onest these few signs cost two more font files on every shop page. */
+  --font-symbol: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --font-sans: var(--font-onest), system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 }
 

@@ -51,7 +51,8 @@ export default async function ShopPage({ params }: PageProps<"/[locale]/shops/[s
       <TrackView metric="shop" trackKey={shop.slug} />
       <div className="flex items-center gap-4">
         {photo && (
-          <Image src={photo} alt="" width={96} height={96} unoptimized className="size-24 shrink-0 rounded-2xl object-cover" />
+          // The largest thing on a phone's first screen: loaded first, not lazily.
+          <Image src={photo} alt="" width={96} height={96} unoptimized loading="eager" fetchPriority="high" className="size-24 shrink-0 rounded-2xl object-cover" />
         )}
         <div className="min-w-0">
           <h1 className="text-2xl font-bold">{shop.name}</h1>

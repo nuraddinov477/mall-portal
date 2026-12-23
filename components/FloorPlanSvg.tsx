@@ -80,7 +80,7 @@ export async function FloorPlanSvg({
       className="block h-auto w-full select-none"
       fontFamily="inherit"
     >
-      <g dangerouslySetInnerHTML={{ __html: plan.markup }} />
+      <g className="font-symbol" dangerouslySetInnerHTML={{ __html: plan.markup }} />
       {plan.shapes.map((shape) => {
         const shop = byShape.get(shape.id);
         return <ShopShape key={shape.id} shape={shape} shop={shop} selected={!!shop && shop.id === selectedShopId} />;
