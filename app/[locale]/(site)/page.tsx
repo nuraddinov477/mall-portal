@@ -5,7 +5,7 @@ import { ContactLink } from "@/components/Track";
 import { Link } from "@/i18n/navigation";
 import { getCatalog } from "@/lib/catalog";
 import { formatPhone, type Locale, pick } from "@/lib/format";
-import { BANNER, sectionPhoto } from "@/lib/photos";
+import { BANNER, BUILDING, sectionPhoto } from "@/lib/photos";
 import { getPromotions } from "@/lib/promotions";
 
 // E1, the home page. Top to bottom (docs/design/home.html): search (F1) on a
@@ -120,8 +120,13 @@ export default async function HomePage() {
       )}
 
       {mall && (
-        <section aria-labelledby="contacts-title" className="rounded-2xl border border-line bg-white p-4 text-sm">
-          <h2 id="contacts-title" className="mb-2 font-medium text-stone-500">
+        <section aria-labelledby="contacts-title" className="overflow-hidden rounded-2xl border border-line bg-white text-sm sm:grid sm:grid-cols-2">
+          <div className="relative h-48 sm:h-64">
+            <Image src={BUILDING.src} alt="" fill sizes="560px" unoptimized className="object-cover" />
+            <span className="absolute top-3 left-3 rounded-lg bg-brand-900/85 px-2 py-0.5 text-xs font-semibold text-white">{t("demoPhoto")}</span>
+          </div>
+          <div className="self-center p-4 lg:px-8">
+          <h2 id="contacts-title" className="mb-2 text-lg font-bold lg:text-xl">
             {t("contactsTitle")}
           </h2>
           {address && <p className="mb-3">{address}</p>}
@@ -144,6 +149,10 @@ export default async function HomePage() {
                 {t("telegram")}
               </ContactLink>
             )}
+          </div>
+          <p className="mt-3 text-xs text-muted">
+            {t("photoBy")}: <a href={BUILDING.source} className="underline">{BUILDING.author}, Unsplash</a>
+          </p>
           </div>
         </section>
       )}

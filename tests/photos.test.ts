@@ -1,7 +1,7 @@
 // Tests for lib/photos.ts: a demo shop or a section must never show a broken picture.
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { BANNER, largeShopPhoto, promotionPhoto, sectionPhoto, shopPhoto } from "@/lib/photos";
+import { BANNER, BUILDING, largeShopPhoto, promotionPhoto, sectionPhoto, shopPhoto } from "@/lib/photos";
 
 const inPublic = (path: string) => existsSync(new URL(`../public${path}`, import.meta.url));
 const seed = readFileSync(new URL("../supabase/seed.sql", import.meta.url), "utf8");
@@ -23,7 +23,7 @@ describe("photos", () => {
   });
   it("the 6 sections and the banner have files; an unknown section has no photo", () => {
     for (const slug of ["erkaklar", "ayollar", "bolalar", "oyoq-kiyim", "kosmetika", "boshqalar"]) expect(inPublic(sectionPhoto(slug)!), slug).toBe(true);
-    expect(inPublic(BANNER.phone) && inPublic(BANNER.wide)).toBe(true);
+    expect([BANNER.phone, BANNER.wide, BUILDING.src].every(inPublic)).toBe(true);
     expect(sectionPhoto("yangi")).toBeNull();
   });
   it("a promotion shows its own picture, else the shop's photo, else the banner", () => {

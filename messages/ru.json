@@ -30,7 +30,9 @@
     "call": "Позвонить",
     "telegram": "Telegram",
     "promotionsLink": "Все ({count})",
-    "promotionsTitle": "Акции"
+    "promotionsTitle": "Акции",
+    "demoPhoto": "Демо-фото",
+    "photoBy": "Фото"
   },
   "Shops": {
     "allFloors": "Все этажи",

@@ -30,7 +30,9 @@
     "call": "Qo'ng'iroq qilish",
     "telegram": "Telegram",
     "promotionsLink": "Hammasi ({count} ta)",
-    "promotionsTitle": "Aksiyalar"
+    "promotionsTitle": "Aksiyalar",
+    "demoPhoto": "Demo surat",
+    "photoBy": "Foto"
   },
   "Shops": {
     "allFloors": "Hamma qavatlar",

@@ -26,3 +26,10 @@ export const sectionPhoto = (slug: string) => (SECTIONS.has(slug) ? `/sections/$
 
 // A phone gets its own smaller file, so it does not download the wide one.
 export const BANNER = { phone: "/banner/phone.webp", wide: "/banner/wide.webp" };
+
+// The building in the contacts block. Not the real mall, so the page says "demo photo".
+export const BUILDING = {
+  src: "/banner/building.webp",
+  author: "David Zieglgänsberger",
+  source: "https://unsplash.com/photos/modern-building-with-curved-roof-and-glass-facade-at-twilight-oUzSTuBP_uc",
+};
