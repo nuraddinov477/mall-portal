@@ -14,7 +14,6 @@
     "e2e:approve": "node --experimental-websocket tests/e2e/approve-warning.mjs",
     "e2e:stats": "node --experimental-websocket tests/e2e/stats.mjs",
     "e2e:track": "node tests/e2e/track.mjs",
-    "e2e:zoom": "node tests/e2e/zoom.mjs",
     "e2e:promotions": "node --experimental-websocket tests/e2e/promotions.mjs"
   },
   "dependencies": {
