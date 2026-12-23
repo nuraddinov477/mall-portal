@@ -44,19 +44,19 @@ export default async function PromotionsAdminPage({ searchParams }: { searchPara
           {t(`errors.${KNOWN_ERRORS.includes(error) ? error : "failed"}`)}
         </p>
       )}
-      {done && <p role="status" className="rounded-xl border border-teal-300 bg-teal-50 p-3 text-sm text-teal-900">{t("done")}</p>}
+      {done && <p role="status" className="rounded-xl border border-brand-300 bg-brand-50 p-3 text-sm text-brand-900">{t("done")}</p>}
 
       <section className="flex flex-col gap-3">
         <h2 className="font-semibold">{t("pending")} ({pending.length})</h2>
-        {pending.length === 0 && <p className="text-zinc-600">{t("none")}</p>}
+        {pending.length === 0 && <p className="text-stone-600">{t("none")}</p>}
         {pending.map((p) => (
-          <form key={p.id} action={reviewPromotion} className="flex flex-col gap-3 rounded-xl border border-zinc-200 bg-white p-3">
+          <form key={p.id} action={reviewPromotion} className="flex flex-col gap-3 rounded-xl border border-stone-200 bg-white p-3">
             <input type="hidden" name="locale" value={locale} />
             <input type="hidden" name="id" value={p.id} />
             <div className="flex gap-3">
               {p.image_path && <Image src={p.image_path} alt="" width={80} height={80} unoptimized className="size-20 shrink-0 rounded-lg object-cover" />}
-              <div className="text-sm text-zinc-600">
-                <p className="font-medium text-zinc-900">{p.shop_id ? shopName.get(p.shop_id) : t("mall")}</p>
+              <div className="text-sm text-stone-600">
+                <p className="font-medium text-stone-900">{p.shop_id ? shopName.get(p.shop_id) : t("mall")}</p>
                 <p>{formatDateRange(p.starts_on, p.ends_on)} · {t("sentIn", { lang: p.source_lang.toUpperCase() })}</p>
               </div>
             </div>
@@ -64,7 +64,7 @@ export default async function PromotionsAdminPage({ searchParams }: { searchPara
             <TextArea label={t("termsRu")} name="terms_ru" defaultValue={p.terms_ru ?? ""} maxLength={1000} />
             <Field label={t("reason")} name="reject_reason" maxLength={300} />
             <div className="flex gap-2">
-              <ApproveButton name="decision" value="approve" warnings={warnings} className={`${button} bg-teal-700 text-white hover:bg-teal-800`}>{t("approve")}</ApproveButton>
+              <ApproveButton name="decision" value="approve" warnings={warnings} className={`${button} bg-brand-700 text-white hover:bg-brand-800`}>{t("approve")}</ApproveButton>
               <button name="decision" value="reject" className={`${button} border border-red-300 text-red-700 hover:bg-red-50`}>{t("reject")}</button>
             </div>
           </form>
@@ -79,17 +79,17 @@ export default async function PromotionsAdminPage({ searchParams }: { searchPara
           <TextArea label={t("termsRu")} name="terms_ru" maxLength={1000} />
           <Field label={t("startsOn")} name="starts_on" type="date" defaultValue={today} required />
           <Field label={t("endsOn")} name="ends_on" type="date" defaultValue={today} required />
-          <ApproveButton warnings={warnings} className={`${button} bg-teal-700 py-3 text-white hover:bg-teal-800`}>{t("add")}</ApproveButton>
+          <ApproveButton warnings={warnings} className={`${button} bg-brand-700 py-3 text-white hover:bg-brand-800`}>{t("add")}</ApproveButton>
         </form>
       </section>
 
       <section className="flex flex-col gap-2">
         <h2 className="font-semibold">{t("others")}</h2>
-        <ul className="divide-y divide-zinc-200 rounded-xl border border-zinc-200 bg-white text-sm">
+        <ul className="divide-y divide-stone-200 rounded-xl border border-stone-200 bg-white text-sm">
           {others.map((p) => (
             <li key={p.id} className="p-3">
               <p className="font-medium">{p.shop_id ? shopName.get(p.shop_id) : t("mall")} · {t(`status.${p.status}`)} · {formatDateRange(p.starts_on, p.ends_on)}</p>
-              <p className="text-zinc-600">{p.terms_uz ?? p.terms_ru}</p>
+              <p className="text-stone-600">{p.terms_uz ?? p.terms_ru}</p>
               {p.reject_reason && <p className="text-red-700">{p.reject_reason}</p>}
             </li>
           ))}

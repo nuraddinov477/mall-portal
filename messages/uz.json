@@ -1,5 +1,6 @@
 {
   "Site": {
+    "demo": "Demo",
     "switchLanguage": "Русский",
     "switchLanguageLabel": "Saytni rus tilida ochish",
     "today": "Bugun {hours}",

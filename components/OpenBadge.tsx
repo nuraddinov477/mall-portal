@@ -21,7 +21,7 @@ export function OpenBadge({ opensAt, closesAt }: { opensAt: string | null; close
   if (open === null) return null;
   return (
     <span
-      className={`ml-2 rounded-full px-2 py-0.5 text-xs font-medium ${open ? "bg-green-100 text-green-800" : "bg-zinc-200 text-zinc-700"}`}
+      className={`ml-2 rounded-full px-2 py-0.5 text-xs font-medium ${open ? "bg-brand-100 text-brand-700" : "bg-stone-200 text-stone-700"}`}
     >
       {open ? t("open") : t("closed")}
     </span>

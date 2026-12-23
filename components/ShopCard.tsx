@@ -9,7 +9,7 @@ export function ShopCard({ shop, floor, locale }: { shop: Shop; floor?: Floor; l
   return (
     <Link
       href={`/shops/${shop.slug}`}
-      className="flex items-center gap-3 rounded-2xl border border-zinc-200 bg-white p-3 shadow-sm hover:border-teal-700"
+      className="flex items-center gap-3 rounded-2xl border border-stone-200 bg-white p-3 shadow-sm hover:border-brand-700"
     >
       {shop.image_path ? (
         <Image
@@ -21,16 +21,16 @@ export function ShopCard({ shop, floor, locale }: { shop: Shop; floor?: Floor; l
           className="size-14 shrink-0 rounded-xl"
         />
       ) : (
-        <span className="size-14 shrink-0 rounded-xl bg-zinc-100" aria-hidden />
+        <span className="size-14 shrink-0 rounded-xl bg-stone-100" aria-hidden />
       )}
       <span className="min-w-0">
         <span className="block truncate text-base font-semibold">{shop.name}</span>
         {floor && (
-          <span className="block text-sm font-medium text-teal-800">
+          <span className="block text-sm font-medium text-brand-800">
             {pick(locale, floor.name_uz, floor.name_ru)}
           </span>
         )}
-        {location && <span className="block truncate text-sm text-zinc-500">{location}</span>}
+        {location && <span className="block truncate text-sm text-stone-500">{location}</span>}
       </span>
     </Link>
   );

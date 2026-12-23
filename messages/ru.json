@@ -1,5 +1,6 @@
 {
   "Site": {
+    "demo": "Демо",
     "switchLanguage": "O'zbekcha",
     "switchLanguageLabel": "Открыть сайт на узбекском",
     "today": "Сегодня {hours}",

@@ -17,12 +17,12 @@ export async function ShopEditor({ shop, saved }: { shop: AdminShop | null; save
 
   return (
     <>
-      <Link href="/admin/shops" className="text-sm text-teal-800 underline">
+      <Link href="/admin/shops" className="text-sm text-brand-800 underline">
         ← {t("shops.back")}
       </Link>
       <h1 className="text-xl font-semibold">{shop ? t("shops.editTitle") : t("shops.newTitle")}</h1>
       {shop && !shop.is_hidden && (
-        <Link href={`/shops/${shop.slug}`} className="text-sm text-teal-800 underline">
+        <Link href={`/shops/${shop.slug}`} className="text-sm text-brand-800 underline">
           {t("shops.view")}
         </Link>
       )}

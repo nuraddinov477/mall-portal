@@ -28,8 +28,8 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/shops/[s
   return { title: shop.name, description: pick(locale, shop.description_uz, shop.description_ru) };
 }
 
-// E3, the shop page (F13, F16, F17), top to bottom as in PRD section 8:
-// name, place in words, map, picture, what it sells, hours, phone, Telegram.
+// E3, the shop page (F13, F16, F17), top to bottom as in docs/design/shop.html:
+// picture, name, place in words and hours; phone and Telegram; map; what it sells.
 export default async function ShopPage({ params }: PageProps<"/[locale]/shops/[slug]">) {
   const { locale, shop, catalog } = await load(params);
   const t = await getTranslations("Shop");
@@ -41,53 +41,73 @@ export default async function ShopPage({ params }: PageProps<"/[locale]/shops/[s
   const button = "flex-1 rounded-xl px-4 py-3 text-center text-base font-medium";
 
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-4 px-4 py-4">
+    <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-4 px-4 py-4 lg:grid lg:flex-none lg:grid-cols-[400px_1fr] lg:grid-rows-[auto_auto_1fr] lg:gap-x-8">
       <TrackView metric="shop" trackKey={shop.slug} />
-      <div>
-        <h1 className="text-2xl font-semibold">{shop.name}</h1>
-        {location && <p className="mt-1 text-base font-medium text-teal-800">{location}</p>}
+      <div className="flex items-center gap-4">
+        {shop.image_path && (
+          <Image src={shop.image_path} alt="" width={96} height={96} unoptimized className="size-24 shrink-0 rounded-2xl object-cover" />
+        )}
+        <div className="min-w-0">
+          <h1 className="text-2xl font-bold">{shop.name}</h1>
+          {location && <p className="font-semibold text-brand-700">{location}</p>}
+          {hours && (
+            <p className="mt-1 text-sm text-muted">
+              <span className="sr-only">{t("hours")}: </span>
+              {hours}
+              <OpenBadge opensAt={shop.opens_at} closesAt={shop.closes_at} />
+            </p>
+          )}
+        </div>
       </div>
 
+      {(shop.phone || shop.telegram) && (
+        <div className="flex gap-2">
+          {shop.phone && (
+            <ContactLink shop={shop.slug} href={`tel:${shop.phone}`} className={`${button} bg-brand-700 text-white hover:bg-brand-800`}>
+              {t("call")}
+              <span className="block text-sm font-normal text-brand-50">{formatPhone(shop.phone)}</span>
+            </ContactLink>
+          )}
+          {shop.telegram && (
+            <ContactLink
+              shop={shop.slug}
+              href={`https://t.me/${shop.telegram}`}
+              className={`${button} border border-brand-700 bg-white text-brand-800 hover:bg-brand-50`}
+            >
+              {t("telegram")}
+            </ContactLink>
+          )}
+        </div>
+      )}
+
       {floor && (
-        <section aria-labelledby="map-title" className="flex flex-col gap-2">
+        <section aria-labelledby="map-title" className="flex flex-col gap-2 lg:col-start-2 lg:row-span-3 lg:row-start-1">
           <h2 id="map-title" className="sr-only">
             {t("onMap")}
           </h2>
           <ZoomableMap>
             <FloorPlanSvg floor={floor} shops={catalog.shops} locale={locale} selectedShopId={shop.id} />
           </ZoomableMap>
-          <Link href="/map" className="self-start text-sm font-medium text-teal-800 underline">
+          <Link href="/map" className="self-start text-sm font-medium text-brand-800 underline">
             {t("fullMap")}
           </Link>
         </section>
       )}
 
-      <section className="flex gap-4 rounded-2xl bg-white p-4 shadow-sm">
-        {shop.image_path && (
-          <Image src={shop.image_path} alt="" width={96} height={96} unoptimized className="size-24 shrink-0 rounded-2xl" />
-        )}
-        <dl className="flex min-w-0 flex-col gap-2 text-sm">
+      {(description || sections.length > 0) && (
+        <dl className="flex flex-col gap-3 self-start rounded-2xl max-lg:w-full border border-line bg-white p-4 text-sm">
           {description && (
             <div>
-              <dt className="text-zinc-500">{t("about")}</dt>
+              <dt className="text-muted">{t("about")}</dt>
               <dd className="text-base">{description}</dd>
-            </div>
-          )}
-          {hours && (
-            <div>
-              <dt className="text-zinc-500">{t("hours")}</dt>
-              <dd className="text-base">
-                {hours}
-                <OpenBadge opensAt={shop.opens_at} closesAt={shop.closes_at} />
-              </dd>
             </div>
           )}
           {sections.length > 0 && (
             <div>
-              <dt className="text-zinc-500">{t("sections")}</dt>
+              <dt className="text-muted">{t("sections")}</dt>
               <dd className="flex flex-wrap gap-x-3">
                 {sections.map((c) => (
-                  <Link key={c.id} href={`/sections/${c.slug}`} className="text-base text-teal-800 underline">
+                  <Link key={c.id} href={`/sections/${c.slug}`} className="text-base text-brand-700 underline">
                     {pick(locale, c.name_uz, c.name_ru)}
                   </Link>
                 ))}
@@ -95,26 +115,6 @@ export default async function ShopPage({ params }: PageProps<"/[locale]/shops/[s
             </div>
           )}
         </dl>
-      </section>
-
-      {(shop.phone || shop.telegram) && (
-        <div className="flex gap-2">
-          {shop.phone && (
-            <ContactLink shop={shop.slug} href={`tel:${shop.phone}`} className={`${button} bg-teal-700 text-white hover:bg-teal-800`}>
-              {t("call")}
-              <span className="block text-sm font-normal text-teal-50">{formatPhone(shop.phone)}</span>
-            </ContactLink>
-          )}
-          {shop.telegram && (
-            <ContactLink
-              shop={shop.slug}
-              href={`https://t.me/${shop.telegram}`}
-              className={`${button} border border-teal-700 bg-white text-teal-800 hover:bg-teal-50`}
-            >
-              {t("telegram")}
-            </ContactLink>
-          )}
-        </div>
       )}
     </main>
   );

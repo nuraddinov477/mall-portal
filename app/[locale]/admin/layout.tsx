@@ -16,7 +16,7 @@ export default async function AdminLayout({ children }: LayoutProps<"/[locale]/a
   const { Site, Admin } = await getMessages();
   return (
     <NextIntlClientProvider messages={{ Site, Admin }}>
-      <div className="flex min-h-full flex-1 flex-col bg-zinc-50">{children}</div>
+      <div className="flex min-h-full flex-1 flex-col bg-stone-50">{children}</div>
     </NextIntlClientProvider>
   );
 }

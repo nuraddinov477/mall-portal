@@ -67,12 +67,12 @@ export function ShopSearch({
           value={query}
           onChange={(e) => change(e.target.value)}
           placeholder={t("searchLabel")}
-          className="w-full rounded-xl border border-zinc-300 bg-white px-4 py-3 text-base shadow-sm outline-none focus:border-teal-700 focus:ring-2 focus:ring-teal-700/20"
+          className="w-full rounded-xl border border-stone-300 bg-white px-4 py-3 text-base shadow-sm outline-none focus:border-brand-700 focus:ring-2 focus:ring-brand-700/20"
         />
       </form>
       {results.length > 0 ? (
         <>
-          <p className="text-sm text-zinc-500" aria-live="polite">
+          <p className="text-sm text-stone-500" aria-live="polite">
             {t("found", { count: results.length })}
           </p>
           <ShopList shops={results} floors={floors} />

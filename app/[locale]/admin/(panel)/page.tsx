@@ -11,10 +11,10 @@ export default async function AdminHomePage() {
   return (
     <>
       <h1 className="text-xl font-semibold">{t("home.welcome")}</h1>
-      <p className="text-zinc-700">
+      <p className="text-stone-700">
         {t("home.signedInAs", { email: staff.email, role: t(`roles.${staff.role}`) })}
       </p>
-      <p className="text-sm text-zinc-600">{t("home.next")}</p>
+      <p className="text-sm text-stone-600">{t("home.next")}</p>
     </>
   );
 }

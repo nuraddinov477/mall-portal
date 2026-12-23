@@ -29,14 +29,14 @@ export function ShopList({ shops, floors }: { shops: Shop[]; floors: Floor[] }) 
             type="button"
             aria-pressed={floorId === option.id}
             onClick={() => setFloorId(option.id)}
-            className="rounded-full border border-zinc-300 bg-white px-3 py-1.5 text-sm font-medium text-zinc-700 aria-pressed:border-teal-700 aria-pressed:bg-teal-700 aria-pressed:text-white"
+            className="rounded-full border border-stone-300 bg-white px-3 py-1.5 text-sm font-medium text-stone-700 aria-pressed:border-brand-700 aria-pressed:bg-brand-700 aria-pressed:text-white"
           >
             {option.label}
           </button>
         ))}
       </div>
       {visible.length > 0 ? (
-        <ul className="flex flex-col gap-2">
+        <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3 lg:gap-3">
           {visible.map((shop) => (
             <li key={shop.id}>
               <ShopCard shop={shop} floor={floorById.get(shop.floor_id)} locale={locale} />
@@ -44,7 +44,7 @@ export function ShopList({ shops, floors }: { shops: Shop[]; floors: Floor[] }) 
           ))}
         </ul>
       ) : (
-        <p className="rounded-2xl bg-white p-4 text-sm text-zinc-600">{t("emptyFloor")}</p>
+        <p className="rounded-2xl bg-white p-4 text-sm text-stone-600">{t("emptyFloor")}</p>
       )}
     </div>
   );

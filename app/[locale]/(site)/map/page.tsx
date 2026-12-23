@@ -28,11 +28,15 @@ export default async function MapPage() {
   }));
 
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-4 px-4 py-4">
+    <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-4 px-4 py-4">
       <h1 className="text-xl font-semibold">{t("title")}</h1>
-      <FloorTabs tabs={tabs} />
-      <p className="text-sm text-zinc-600">{t("hint")}</p>
-      <MapLegend />
+      <div className="grid gap-4 lg:grid-cols-[1fr_320px] lg:items-start lg:gap-8">
+        <FloorTabs tabs={tabs} />
+        <div className="flex flex-col gap-4">
+          <p className="text-sm text-stone-600">{t("hint")}</p>
+          <MapLegend />
+        </div>
+      </div>
     </main>
   );
 }

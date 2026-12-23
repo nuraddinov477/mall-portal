@@ -24,7 +24,7 @@ export function CopyLine({ text, label, copiedLabel }: { text: string; label: st
         type="button"
         onClick={copy}
         aria-live="polite"
-        className="shrink-0 rounded-lg border border-teal-700 bg-white px-3 py-2 font-medium text-teal-800 hover:bg-teal-100"
+        className="shrink-0 rounded-lg border border-brand-700 bg-white px-3 py-2 font-medium text-brand-800 hover:bg-brand-100"
       >
         {copied ? copiedLabel : label}
       </button>

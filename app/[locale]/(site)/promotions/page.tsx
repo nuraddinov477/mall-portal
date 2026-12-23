@@ -20,32 +20,32 @@ export default async function PromotionsPage() {
   const mallName = mall ? pick(locale, mall.name_uz, mall.name_ru) : "";
 
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-4 px-4 py-4">
+    <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-4 px-4 py-4">
       <TrackView metric="promotion" />
       <h1 className="text-2xl font-semibold">{t("title")}</h1>
-      {promotions.length === 0 && <p className="text-zinc-600">{t("empty")}</p>}
-      <ul className="flex flex-col gap-3">
+      {promotions.length === 0 && <p className="text-stone-600">{t("empty")}</p>}
+      <ul className="grid gap-3 lg:grid-cols-2">
         {promotions.map((promotion) => {
           const shop = promotion.shop_id ? shopById.get(promotion.shop_id) : null;
           if (promotion.shop_id && !shop) return null;
           return (
-            <li key={promotion.id} className="flex gap-4 rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm">
+            <li key={promotion.id} className="flex gap-4 rounded-2xl border border-promo bg-promo-soft p-4">
               {promotion.image_path ? (
                 <Image src={promotion.image_path} alt="" width={96} height={96} unoptimized className="size-24 shrink-0 rounded-xl object-cover" />
               ) : (
-                <div aria-hidden className="flex size-24 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-3xl font-semibold text-teal-700">
+                <div aria-hidden className="flex size-24 shrink-0 items-center justify-center rounded-xl bg-promo text-3xl font-semibold">
                   %
                 </div>
               )}
               <div className="min-w-0">
                 {shop ? (
-                  <Link href={`/shops/${shop.slug}`} className="font-semibold text-teal-800 underline">
+                  <Link href={`/shops/${shop.slug}`} className="font-semibold text-brand-800 underline">
                     {shop.name}
                   </Link>
                 ) : (
                   <p className="font-semibold">{t("wholeMall", { name: mallName })}</p>
                 )}
-                <p className="mt-1 text-sm text-zinc-600">{t("dates", { dates: formatDateRange(promotion.starts_on, promotion.ends_on) })}</p>
+                <p className="mt-1 text-sm text-stone-600">{t("dates", { dates: formatDateRange(promotion.starts_on, promotion.ends_on) })}</p>
                 <p className="mt-2 whitespace-pre-line">{pick(locale, promotion.terms_uz, promotion.terms_ru)}</p>
               </div>
             </li>

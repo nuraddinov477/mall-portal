@@ -10,7 +10,7 @@ export function SectionLinks({ categories, locale }: { categories: Category[]; l
         <li key={c.id}>
           <Link
             href={`/sections/${c.slug}`}
-            className="block rounded-full border border-zinc-300 bg-white px-3 py-1.5 text-sm font-medium hover:border-teal-700"
+            className="block rounded-full border border-stone-300 bg-white px-3 py-1.5 text-sm font-medium hover:border-brand-700"
           >
             {pick(locale, c.name_uz, c.name_ru)}
           </Link>
