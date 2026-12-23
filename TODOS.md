@@ -1,9 +1,8 @@
 ## Now
-Phase 5 (Ship): the new design (stages 4.2 to 4.5, PR #16) is live since Dec 23; the version number is still 0.4.2 until stage 4.8. The floor switch (4.5a), the sitemap (4.6) and the privacy page (4.7) are merged (PR #18, #19); the bot's privacy texts wait in a PR for the developer to read; next: 4.8 (release 0.5.0). Hand-in: Dec 25 evening.
+Phase 5 (Ship): the new design (stages 4.2 to 4.5, PR #16) is live since Dec 23; the version number is still 0.4.2 until stage 4.8. The floor switch (4.5a), the sitemap (4.6) and the privacy page (4.7) are live (PR #18, #19), and the bot's privacy, consent and `/delete` texts say the same as the site (PR #20); next: 4.8 (release 0.5.0). Hand-in: Dec 25 evening.
 Developer, still open: backup and restore test (docs/DEPLOY.md 3.3), rollback drill (3.1), agree with 3 people for the M1 test, `vercel logout` (the CLI uses an old account).
 
 ## Open
-- [ ] Bot `/privacy` and consent texts now say the same as the site: developer reads them, then merge
 - [ ] Stage 4.8: tests, Lighthouse, 360 px check, README screenshots, release 0.5.0
 - [ ] Stage 5, only if time is left after the M1 test and the backup: 2FA for admins (N18), then products and prices if time is left, release 0.6.0
 - [ ] Low: the PR #13 preview said "TELEGRAM_BOT_USERNAME o'rnatilmagan" (the live site is fine): developer checks in Vercel that the Preview value covers all branches
@@ -28,6 +27,7 @@ Developer, still open: backup and restore test (docs/DEPLOY.md 3.3), rollback dr
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] Bot `/privacy`, consent and `/delete` texts name everything that is stored, PR #20; the version number comes with stage 4.8
 - [x] Stages 4.6 and 4.7: sitemap, robots.txt and the privacy page in both languages, PR #19; their version number comes with stage 4.8
 - [x] Stage 4.5a: floor switch on the shop page map, live; its version number comes with stage 4.8
 - [x] Stage 4.5: share button and the shop's own promotions on the shop page; live since Dec 23, PR #16 (0.5.0, not released yet)
