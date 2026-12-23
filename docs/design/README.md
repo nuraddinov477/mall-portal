@@ -9,7 +9,7 @@
 | `logo.svg` | Ravoqli eshik; yo'l pastda keng, ichkariga torayadi. 16 px da tekshirildi |
 | `home.html` | Bosh sahifa, telefon. Bo'limlarda do'kon soni bor |
 | `shop.html` | Do'kon sahifasi, telefon. Xaritada do'kon nomlari |
-| `fotolar.html` | 19 ta foto, tasdiq kutyapti. Manbalari: `fotolar/MANBALAR.md` |
+| `fotolar.html` | 19 ta foto, tasdiqlangan (2026-12-23). Manbalari: `fotolar/MANBALAR.md` |
 | `home-desktop.html` | Bosh sahifa, kompyuter (1280 px) |
 
 ## Qarorlar (dasturchi, 2026-12-23)

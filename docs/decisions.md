@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-23 — Demo shop photos are mapped in code, not in the database
+Why: the live database still names the old drawings (`/shops/qadam.svg`), and the developer allowed only the Telegram field to change. The current live site also needs those names until 0.5.0 is out. `lib/photos.ts` turns the old name into the photo's name, and a test checks that all 12 files exist.
+Rejected: updating `image_path` in the live database now. The live site has no photo files yet, so its shop pictures would break.
+Revisit when: 0.5.0 is live; then `image_path` can be updated and the mapping removed.
+
 ## 2026-12-23 — Font: Onest
 Why: the only one of the three candidates with all Uzbek letters: Cyrillic қ, ғ, ҳ and the Latin oʻ sign (checked in the font files). About 50 KB for Latin and Cyrillic together; served from our own site.
 Rejected: Manrope (no қ, ғ, ҳ; the AI's first suggestion, made before checking); Golos Text (no oʻ sign, about 60 KB); the phone's own font (no download, but looks different on every phone).

@@ -2,7 +2,7 @@
 
 Hammasi Unsplash'dan, [Unsplash litsenziyasi](https://unsplash.com/license): bepul, muallifni ko'rsatish shart emas, lekin yozib boramiz. Olingan sana: 2026-12-23. Kesilgan, siqilgan (WebP) va bir xil iliq yorug'likka keltirilgan.
 
-**Holat (2026-12-23):** 15 tasini dasturchi tasdiqladi. 4 tasi almashtirildi yoki kesildi, tasdiq kutyapti: Erkaklar bo'limi, Kichkintoy, Telefon Markaz, Sport Pro. Hech biri hali saytga qo'yilmagan.
+**Holat (2026-12-23):** 19 tasini ham dasturchi tasdiqladi. Saytdagi kichraytirilgan nusxalari: `public/banner/`, `public/sections/`, `public/shops/`.
 
 | Fayl | Qayerda | Muallif | Manba |
 |---|---|---|---|

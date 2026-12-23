@@ -1,10 +1,8 @@
 ## Now
-Phase 5 (Ship): 0.4.2 is live. Stage 4.2 (0.5.0) in progress: name, logo, colours, Onest and favicon on the site. The developer sees the photos before they go in (4.3). Hand-in: Dec 25 evening.
+Phase 5 (Ship): 0.4.2 is live. Stages 4.2 and 4.3 (0.5.0) are in PR #16, not merged: the developer wants a stronger home page first. Hand-in: Dec 25 evening.
 Developer, still open: backup and restore test (docs/DEPLOY.md 3.3), rollback drill (3.1), agree with 3 people for the M1 test, `vercel logout` (the CLI uses an old account).
 
 ## Open
-- [ ] Developer: approve the 4 replaced photos in docs/design/fotolar.html (15 of 19 are approved, Stage 4.3)
-- [ ] Put the test channel storeway_demo on the 12 demo shops in the live database, after the developer allows it (question 35)
 - [ ] Stage 4.2: brand and logo on the site, favicon
 - [ ] Stage 4.3: photos for the banner and shops, compressed
 - [ ] Stage 4.4: promotions themselves on the home page, not only a link
