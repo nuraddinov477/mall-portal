@@ -11,7 +11,7 @@ const SHOPKEEPER = 2;
 describe.each([
   ["uz", uz.Privacy, texts.uz],
   ["ru", ru.Privacy, texts.ru],
-])("privacy texts of the bot, %s", (_lang, site, bot) => {
+])("privacy texts of the bot, %s", (lang, site, bot) => {
   const stored = [...site.groups[BOT_USER].items, ...site.groups[SHOPKEEPER].items];
 
   it.each(["privacy", "consentAsk"] as const)("%s names everything the site names: what, why, how long", (key) => {
@@ -23,6 +23,15 @@ describe.each([
     }
     expect(bot[key]).toContain("/delete");
     expect(bot[key]).toContain(site.notes[1].text[1]); // the law
+  });
+
+  it("/delete names the ID kept for a day, and the name among what is deleted", () => {
+    const [day, name] = lang === "uz" ? ["1 kun", "ism"] : ["1 день", "имя"];
+    for (const text of [bot.deleteAsk, bot.deleteNothing]) {
+      expect(text).toContain("Telegram ID");
+      expect(text).toContain(day);
+    }
+    expect(bot.deleteAsk).toContain(name);
   });
 
   it("fits in one Telegram message (4096 characters)", () => {

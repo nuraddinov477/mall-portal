@@ -50,9 +50,10 @@ export const texts = {
       "Baza Germaniyada, Frankfurt shahridagi Supabase serverida. " +
       "Do'kon vakili botga /delete yuboradi, Telegram ID, ism va rozilik yozuvi darrov o'chadi.\n\n" +
       "Qonun: O'zbekiston Respublikasining «Shaxsga doir ma'lumotlar to'g'risida»gi ZRU-547-sonli Qonuni.",
-    deleteNothing: "Sizning ma'lumotingiz saqlanmagan: o'chiradigan narsa yo'q.",
+    deleteNothing:
+      "Do'kon vakili sifatida ma'lumotingiz saqlanmagan: o'chiradigan narsa yo'q. Botga yozgan har bir odam kabi, Telegram ID raqamingiz xabarlar sonini cheklash uchun 1 kun saqlanadi, keyin o'zi o'chadi.",
     deleteAsk:
-      "Do'konchi sifatida saqlangan ma'lumotingiz (Telegram ID va rozilik vaqti) o'chiriladi va aksiya yuborish huquqingiz yo'qoladi. Davom etamizmi?",
+      "Do'kon vakili sifatida saqlangan ma'lumotingiz (Telegram ID, ism va rozilik vaqti) o'chiriladi va aksiya yuborish huquqingiz yo'qoladi. Xabarlar sonini cheklash uchun Telegram ID raqamingiz yana 1 kun saqlanadi, keyin o'zi o'chadi. Davom etamizmi?",
     deleteYes: "Ha, o'chirish",
     deleteNo: "Yo'q, qoldirish",
     deleted: "Ma'lumotingiz o'chirildi.",
@@ -139,9 +140,10 @@ export const texts = {
       "База находится в Германии, на сервере Supabase во Франкфурте. " +
       "Представитель магазина отправляет боту /delete: Telegram ID, имя и запись о согласии сразу удаляются.\n\n" +
       "Закон: Закон Республики Узбекистан «О персональных данных» № ЗРУ-547.",
-    deleteNothing: "Ваших данных у нас нет: удалять нечего.",
+    deleteNothing:
+      "Как у представителя магазина ваших данных у нас нет: удалять нечего. Как и у каждого, кто пишет боту, ваш Telegram ID хранится 1 день для ограничения числа сообщений, потом удаляется сам.",
     deleteAsk:
-      "Сохранённые данные арендатора (Telegram ID и время согласия) будут удалены, и право отправлять акции пропадёт. Продолжить?",
+      "Ваши данные представителя магазина (Telegram ID, имя и время согласия) будут удалены, и право отправлять акции пропадёт. Для ограничения числа сообщений ваш Telegram ID хранится ещё 1 день, потом удаляется сам. Продолжить?",
     deleteYes: "Да, удалить",
     deleteNo: "Нет, оставить",
     deleted: "Ваши данные удалены.",
