@@ -390,3 +390,11 @@
 - **Muqobil:** Butun fotoni bir xil qoraytirish. O'qiladi, lekin foto ko'rinmay qoladi.
 - **Tekshiruv savoli:** Nega kontrastni fotoning o'rtacha rangida emas, eng och nuqtasida o'lchadik?
 - **Holat:** needs review
+
+## 2026-12-23 — LCP va "lazy" rasm
+- **Faza / stage:** 5 (Stage 4.5)
+- **Qaror / vaziyat:** Do'kon sahifasida LCP 2.01 soniya edi. Do'kon fotosi `loading="lazy"` bilan, script va shriftlardan keyin yuklanardi. Endi u birinchi navbatda yuklanadi, LCP 0.92 soniya.
+- **Nega:** LCP bu ekrandagi eng katta element ko'ringan payt. O'sha element rasm bo'lsa, uni kutdirib bo'lmaydi. Pastdagi rasmlar esa "lazy" qolgani yaxshi.
+- **Muqobil:** Hamma rasmni birinchi navbatda yuklash. Unda ular bir-birini sekinlashtiradi.
+- **Tekshiruv savoli:** Nega bosh sahifadagi bino fotosini birinchi navbatda yuklamadik?
+- **Holat:** needs review

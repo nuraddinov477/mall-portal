@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-23 — The zoom between pages animates only the new page, without View Transitions
+Why: the developer wants it on the phone's Back button too, and Next.js says its View Transitions do not run there (`node_modules/next/dist/docs/app/guides/view-transitions.md`). `components/PageZoom.tsx` watches the address and scales the new page for 0.25 s; the router is not touched. Shop page LCP is 0.92 s before and after.
+Rejected: View Transitions (no effect on Back); an animation library (not allowed, and heavier).
+Revisit when: it stutters on a real phone (revert commit 0814e16), or Next.js supports Back.
+
 ## 2026-12-23 — The big promotion on the home page is the one that ends first
 Why: the developer asked for one big card and small ones, not which one is big. The list is already sorted by end date, and the one that ends first is the most urgent for a visitor. A badge shows a percent only when the terms name exactly one; otherwise it says "Aksiya". A picture sent through the bot is kept; only the demo squares became shop photos.
 Rejected: the biggest percent (some promotions have no percent); a "main" switch in the panel (needs a database change).

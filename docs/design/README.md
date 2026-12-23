@@ -10,7 +10,7 @@
 | `home.html` | Bosh sahifa, telefon. Bo'limlarda do'kon soni bor |
 | `shop.html` | Do'kon sahifasi, telefon. Xaritada do'kon nomlari |
 | `fotolar.html` | 19 ta foto, tasdiqlangan (2026-12-23). Manbalari: `fotolar/MANBALAR.md` |
-| `bino.html` | Manzil bloki uchun bino fotosi, 3 variant, tanlov kutyapti. Manbalari: `bino/MANBALAR.md` |
+| `bino.html` | Manzil bloki uchun bino fotosi, 3 variant, B tanlandi (2026-12-23). Manbalari: `bino/MANBALAR.md` |
 | `home-desktop.html` | Bosh sahifa, kompyuter (1280 px) |
 
 ## Qarorlar (dasturchi, 2026-12-23)

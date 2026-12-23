@@ -1,6 +1,6 @@
 # Bino fotosi: 3 ta variant
 
-**Holat (2026-12-23):** dasturchi tanlovini kutyapti, saytga qo'yilmagan. `a.webp` kesilgan: suratda begona markaz nomi bor edi.
+**Holat (2026-12-23):** dasturchi B ni tanladi, saytdagi nusxasi `public/banner/building.webp`. `a.webp` kesilgan: suratda begona markaz nomi bor edi.
 
 | Fayl | Muallif | Manba |
 |---|---|---|
