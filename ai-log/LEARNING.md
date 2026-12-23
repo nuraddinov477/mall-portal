@@ -358,3 +358,11 @@
 - **Muqobil:** Ko'z bilan baholash. Tez, lekin yaxshi monitorda ko'ringan yozuv arzon telefonda ko'rinmasligi mumkin.
 - **Tekshiruv savoli:** Nega sariq fonga oq emas, to'q yozuv qo'ydik?
 - **Holat:** needs review
+
+## 2026-12-23 — Shriftda kerakli harflar borligini tekshirish
+- **Faza / stage:** 5 (Stage 4.1)
+- **Qaror / vaziyat:** AI avval Manrope'ni "o'zbekchada bir xil ko'rinadi" deb tavsiya qilgan edi. Fayl tekshirilganda unda қ, ғ, ҳ yo'q chiqdi.
+- **Nega:** Shriftda harf bo'lmasa, brauzer uni boshqa shriftdan oladi va so'z ichida bitta harf begona ko'rinadi. "Kirillni qo'llaydi" degani ko'pincha faqat rus harflarini bildiradi.
+- **Muqobil:** Ko'z bilan qarash. Matnda shu harf uchramasa, kamchilik sezilmay qoladi.
+- **Tekshiruv savoli:** Sayt matnida қ harfi yo'q, unda nega baribir uni tekshirdik?
+- **Holat:** needs review

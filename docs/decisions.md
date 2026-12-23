@@ -11,6 +11,16 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-23 — Hand-in moves to the evening of Dec 25; Dec 26–27 are spare days
+Why: the developer's decision: two clean spare days instead of one. Supersedes the Dec 26 date (question 18). The 3-person test moves to Dec 24 so its findings can be fixed on Dec 25 (the AI's split of the days). Products and prices only if time is left.
+Rejected: keeping Dec 26 with one spare day.
+Revisit when: 0.5.0 is not released by the end of Dec 24; then 0.6.0 is cut first.
+
+## 2026-12-23 — Mockups chosen: logo A, home page with 6 small sections, shop page with the map on top
+Why: the developer: on this home page the map button and promotions are close, so people scroll less; the client's voice message asks for the map right after a shop is tapped. Sections also show the number of shops; the map shows shop names. Red stays for errors in the admin panel, on visitor pages it is only the map marker. The rejected mockups and logos B and C are in commit history of the `docs/design` branch.
+Rejected: large section photos (two sections fall below a small screen); shop page with a large photo (map below the first screen).
+Revisit when: the 3-person test (M1) shows people do not find a shop within a minute.
+
 ## 2026-12-23 — Brand: Storeway, dark emerald, yellow only for promotions, red only for the map marker; mockups are approved before site code
 Why: the developer's choice. The name means "the way to a shop", the problem visitors have; two web searches showed no mall or shop with this name (not a trademark check). The client asked for a minimalist, premium look; the developer adds "warm". Search sits on a low photo so both fit the first screen. Until real pictures arrive, photos come from Unsplash or Pexels with the source of each written in a file.
 Rejected: Peshvoz and dark blue (the AI's suggestions); a map pin or a letter in the logo (developer).

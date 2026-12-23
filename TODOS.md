@@ -1,9 +1,10 @@
 ## Now
-Phase 5 (Ship): 0.4.2 is live. Stage 4.1 (0.5.0): 3 logos and 4 mockups wait for the developer's choice in docs/design; no site code and no merge before that.
+Phase 5 (Ship): 0.4.2 is live. Stage 4.1 (0.5.0): logo, 3 fonts and the desktop mockup wait for the developer's approval in docs/design/index.html; no site code and no merge before that. Hand-in: Dec 25 evening.
 Developer, still open: backup and restore test (docs/DEPLOY.md 3.3), rollback drill (3.1), agree with 3 people for the M1 test, `vercel logout` (the CLI uses an old account).
 
 ## Open
-- [ ] Developer: choose one logo, one home page and one shop page in docs/design/index.html
+- [ ] Developer: approve the logo and the desktop mockup, choose the font (docs/design/index.html)
+- [ ] Developer: open a Telegram test channel and send its link (question 35)
 - [ ] Stage 4.1: docs/design with name, colours, font, logo rules and first screen, approved by the developer
 - [ ] Stage 4.2: brand and logo on the site, favicon
 - [ ] Stage 4.3: photos for the banner and shops, compressed

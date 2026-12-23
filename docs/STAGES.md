@@ -2,15 +2,15 @@
 
 > Faza 3. Har bosqich oxirida: VERSION + CHANGELOG + `docs_check.py` + git tag.
 > **Vaqt (2026-12-20 kechqurun yana yangilandi, `decisions.md`; Stage 1 20-dekabrda tugadi, Stage 2 21-dekabrda boshlanadi):** 1.2a va 1.3 (rejada 4.5 soat) AI bilan ~25 daqiqada tugadi, shuning uchun dasturchi rejani tezlashtirdi. Soat ustuni endi faqat ish hajmini solishtirish uchun. Haqiqiy chegara: dasturchi har bosqichni tekshirib, tushunib chiqishi.
-> **27-dekabr rejaga kirmaydi:** u faqat kutilmagan xatolar uchun toza zaxira. Ishlatilsa, tayyor sana 26 dan 27 ga suriladi (savol 18).
-> **Qoida:** Should va Could vazifalar faqat 24–26-dekabrda qilinadi. Release kechiksa, avval shu "vaqt qolsa" ishlar qisqaradi. v0.3.0 26-dekabrgacha chiqmasa, maqsad 0.2 bo'ladi (**ASSUMPTION**, AI taklifi).
+> **Topshirish: 25-dekabr kechqurun** (dasturchi qarori, 2026-12-23; oldin 26-dekabr edi). 26–27-dekabr rejaga kirmaydi: faqat kutilmagan xatolar uchun zaxira.
+> **Qoida:** Should va Could vazifalar faqat 25-dekabrgacha qilinadi. Release kechiksa, avval shu "vaqt qolsa" ishlar qisqaradi. v0.3.0 26-dekabrgacha chiqmasa, maqsad 0.2 bo'ladi (**ASSUMPTION**, AI taklifi).
 
 | Bosqich | Kunlar | Soat |
 |---|---|---|
 | Stage 1 — Sayt, qidiruv, xarita · 0.1.0 | 18–20 | 20 |
 | Stage 2 — Admin, bot, aksiyalar · 0.2.0 | 21–22 | 18 |
 | Stage 3 — Analitika · 0.3.0 | 23 | 5 |
-| Vaqt qolsa (Should, Could) va yakun: sinov, deploy hujjati, tuzatishlar | 24–26 | 11 |
+| Vaqt qolsa (Should, Could) va yakun: sinov, deploy hujjati, tuzatishlar | 24–25 | 11 |
 | **Jami** | | **54** |
 
 **Kunlar bo'yicha:**
@@ -21,10 +21,9 @@
 | 22-dekabr | 2.6–2.8: aksiya yuborish va tasdiqlash, cheklash, testlar; mustaqil xavfsizlik ko'rigi | **v0.3.0** (qaror: docs/decisions.md, 2026-12-21) |
 | 23-dekabr | Stage 3: 3.1–3.3 | **v0.4.0** (oldingi reja: v0.3.0; ta'sir: Stage 3 versiyasi bitta ko'tariladi) |
 | 23-dekabr (davomi) | Stage 4: brend, fotolar va ommaviy sahifalar (2026-12-23 da qo'shildi) | **v0.5.0** |
-| 24-dekabr (**ASSUMPTION**, kunni AI taklif qildi) | Stage 5: 2FA (N18); vaqt qolsa mahsulot va narx, keyin F11, F37, F25, F35 | **v0.6.0** |
-| 25-dekabr | 3 kishi bilan sinov (M1), topilgan xatolarni tuzatish | |
-| 26-dekabr | `docs/DEPLOY.md` (rollback bilan), README skrinshotlari, yakuniy tekshiruv | |
-| 27-dekabr | zaxira: faqat kutilmagan xatolar | |
+| 24-dekabr (**ASSUMPTION**, kunlarga bo'lishni AI taklif qildi) | 3 kishi bilan sinov (M1); Stage 5: 2FA (N18). Faqat vaqt qolsa: mahsulot va narx, keyin F11, F37, F25, F35 | **v0.6.0** |
+| 25-dekabr | Sinovda topilgan xatolar, backup va rollback mashqi, README rasmlari, yakuniy tekshiruv. **Kechqurun topshirish** | |
+| 26–27-dekabr | zaxira: faqat kutilmagan xatolar | |
 
 Har kun oxirida shu jadval bilan solishtiramiz.
 
@@ -116,7 +115,7 @@ Har kun oxirida shu jadval bilan solishtiramiz.
 - [ ] Ulashish tugmasi telefonda ishlaydi, u yo'q brauzerda havola nusxalanadi
 - [ ] `/sitemap.xml` ochiladi, unda admin sahifalari yo'q
 - [ ] Maxfiylik sahifasida nima saqlanishi, qancha va qayerda (Germaniya) saqlanishi yozilgan
-- [ ] Lighthouse 3 ta o'lchov medianasi: LCP ≤ 2.5 s, Performance ≥ 80 (fotolar saytni sekinlashtirmagan)
+- [ ] Mobil Lighthouse, 3 ta o'lchov medianasi, bosh sahifa va do'kon sahifasi: Performance ≥ 80, LCP ≤ 2.5 s (TZ talabi). Fotolar siqilgan. O'tmasa, release chiqmaydi
 - [ ] VERSION = 0.5.0, CHANGELOG yozildi, `git tag -a v0.5.0`
 
 ## Stage 5 — 2FA, vaqt qolsa mahsulot va narx · 0.6.0
@@ -134,7 +133,7 @@ Har kun oxirida shu jadval bilan solishtiramiz.
 - [ ] Telefon yo'qolganda kirishni tiklash yo'li yozilgan va sinalgan
 - [ ] VERSION = 0.6.0, CHANGELOG yozildi, `git tag -a v0.6.0`
 
-## Yakun · 2026-12-26
+## Yakun · 2026-12-25 kechqurun
 | Vazifa | Soat |
 |---|---|
 | 3 kishi bilan sinov (M1) va natijasi | 1.5 |
