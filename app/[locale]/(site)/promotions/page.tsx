@@ -1,9 +1,8 @@
 import { getLocale, getTranslations } from "next-intl/server";
-import Image from "next/image";
+import { PromoCard } from "@/components/PromoCard";
 import { TrackView } from "@/components/Track";
-import { Link } from "@/i18n/navigation";
 import { getCatalog } from "@/lib/catalog";
-import { formatDateRange, type Locale, pick } from "@/lib/format";
+import { type Locale, pick } from "@/lib/format";
 import { getPromotions } from "@/lib/promotions";
 
 export async function generateMetadata() {
@@ -11,7 +10,7 @@ export async function generateMetadata() {
   return { title: t("title") };
 }
 
-// E5: current promotions (F18–F20): picture, dates, terms and whose it is.
+// E5: current promotions (F18–F20): photo, dates, terms and whose it is.
 export default async function PromotionsPage() {
   const locale = (await getLocale()) as Locale;
   const t = await getTranslations("Promotions");
@@ -29,25 +28,8 @@ export default async function PromotionsPage() {
           const shop = promotion.shop_id ? shopById.get(promotion.shop_id) : null;
           if (promotion.shop_id && !shop) return null;
           return (
-            <li key={promotion.id} className="flex gap-4 rounded-2xl border border-promo bg-promo-soft p-4">
-              {promotion.image_path ? (
-                <Image src={promotion.image_path} alt="" width={96} height={96} unoptimized className="size-24 shrink-0 rounded-xl object-cover" />
-              ) : (
-                <div aria-hidden className="flex size-24 shrink-0 items-center justify-center rounded-xl bg-promo text-3xl font-semibold">
-                  %
-                </div>
-              )}
-              <div className="min-w-0">
-                {shop ? (
-                  <Link href={`/shops/${shop.slug}`} className="font-semibold text-brand-800 underline">
-                    {shop.name}
-                  </Link>
-                ) : (
-                  <p className="font-semibold">{t("wholeMall", { name: mallName })}</p>
-                )}
-                <p className="mt-1 text-sm text-stone-600">{t("dates", { dates: formatDateRange(promotion.starts_on, promotion.ends_on) })}</p>
-                <p className="mt-2 whitespace-pre-line">{pick(locale, promotion.terms_uz, promotion.terms_ru)}</p>
-              </div>
+            <li key={promotion.id}>
+              <PromoCard promotion={promotion} shop={shop ?? null} mallName={mallName} />
             </li>
           );
         })}

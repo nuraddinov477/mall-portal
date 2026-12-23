@@ -2,13 +2,16 @@ import { getTranslations } from "next-intl/server";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { FloorPlanSvg } from "@/components/FloorPlanSvg";
+import { PromoBadge } from "@/components/PromoCard";
+import { ShareButton } from "@/components/ShareButton";
 import { ContactLink, TrackView } from "@/components/Track";
 import { ZoomableMap } from "@/components/ZoomableMap";
 import { Link } from "@/i18n/navigation";
 import { getCatalog } from "@/lib/catalog";
 import { OpenBadge } from "@/components/OpenBadge";
 import { shopPhoto } from "@/lib/photos";
-import { formatHours, formatPhone, type Locale, pick } from "@/lib/format";
+import { getPromotions } from "@/lib/promotions";
+import { formatDateRange, formatHours, formatPhone, type Locale, pick } from "@/lib/format";
 
 // One page per shop, built ahead of time.
 export async function generateStaticParams() {
@@ -30,10 +33,11 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/shops/[s
 }
 
 // E3, the shop page (F13, F16, F17), top to bottom as in docs/design/shop.html:
-// picture, name, place in words and hours; phone and Telegram; map; what it sells.
+// picture, name, place in words and hours; phone, Telegram and share; map (kept high on a phone); its promotions; what it sells.
 export default async function ShopPage({ params }: PageProps<"/[locale]/shops/[slug]">) {
   const { locale, shop, catalog } = await load(params);
   const t = await getTranslations("Shop");
+  const promotions = (await getPromotions()).filter((p) => p.shop_id === shop.id);
   const floor = catalog.floors.find((f) => f.id === shop.floor_id);
   const location = pick(locale, shop.location_uz, shop.location_ru);
   const description = pick(locale, shop.description_uz, shop.description_ru);
@@ -43,7 +47,7 @@ export default async function ShopPage({ params }: PageProps<"/[locale]/shops/[s
   const button = "flex-1 rounded-xl px-4 py-3 text-center text-base font-medium";
 
   return (
-    <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-4 px-4 py-4 lg:grid lg:flex-none lg:grid-cols-[400px_1fr] lg:grid-rows-[auto_auto_1fr] lg:gap-x-8">
+    <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-4 px-4 py-4 lg:grid lg:flex-none lg:grid-cols-[400px_1fr] lg:grid-rows-[auto_auto_auto_1fr] lg:gap-x-8">
       <TrackView metric="shop" trackKey={shop.slug} />
       <div className="flex items-center gap-4">
         {photo && (
@@ -62,8 +66,7 @@ export default async function ShopPage({ params }: PageProps<"/[locale]/shops/[s
         </div>
       </div>
 
-      {(shop.phone || shop.telegram) && (
-        <div className="flex gap-2">
+      <div className="flex flex-wrap gap-2">
           {shop.phone && (
             <ContactLink shop={shop.slug} href={`tel:${shop.phone}`} className={`${button} bg-brand-700 text-white hover:bg-brand-800`}>
               {t("call")}
@@ -79,11 +82,14 @@ export default async function ShopPage({ params }: PageProps<"/[locale]/shops/[s
               {t("telegram")}
             </ContactLink>
           )}
-        </div>
-      )}
+          <ShareButton
+            title={shop.name}
+            className="flex w-full items-center justify-center gap-2 rounded-xl border border-line bg-white px-4 py-2 text-sm font-semibold text-brand-800 hover:bg-brand-50"
+          />
+      </div>
 
       {floor && (
-        <section aria-labelledby="map-title" className="flex flex-col gap-2 lg:col-start-2 lg:row-span-3 lg:row-start-1">
+        <section aria-labelledby="map-title" className="flex flex-col gap-2 lg:col-start-2 lg:row-span-4 lg:row-start-1">
           <h2 id="map-title" className="sr-only">
             {t("onMap")}
           </h2>
@@ -94,6 +100,23 @@ export default async function ShopPage({ params }: PageProps<"/[locale]/shops/[s
             {t("fullMap")}
           </Link>
         </section>
+      )}
+
+      {promotions.length > 0 && (
+        <ul aria-label={t("promotions")} className="flex flex-col gap-2">
+          {promotions.map((p) => {
+            const terms = pick(locale, p.terms_uz, p.terms_ru);
+            return (
+              <li key={p.id} className="flex items-center gap-3 rounded-2xl border border-promo bg-promo-soft p-3">
+                <PromoBadge terms={terms} className="shrink-0 text-lg" />
+                <div className="min-w-0">
+                  {terms && <p className="font-semibold whitespace-pre-line">{terms}</p>}
+                  <p className="text-sm text-muted">{t("promotionDates", { dates: formatDateRange(p.starts_on, p.ends_on) })}</p>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
       )}
 
       {(description || sections.length > 0) && (

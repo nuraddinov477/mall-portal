@@ -1,5 +1,6 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import Image from "next/image";
+import { PromoCard } from "@/components/PromoCard";
 import { ContactLink } from "@/components/Track";
 import { Link } from "@/i18n/navigation";
 import { getCatalog } from "@/lib/catalog";
@@ -8,31 +9,36 @@ import { BANNER, sectionPhoto } from "@/lib/photos";
 import { getPromotions } from "@/lib/promotions";
 
 // E1, the home page. Top to bottom (docs/design/home.html): search (F1) on a
-// low banner (F5), the 6 sections (F2), the map button, promotions (F18),
+// banner (F5), the 6 sections (F2), the map button, promotions (F18),
 // address and contacts (F3).
 export default async function HomePage() {
   const locale = (await getLocale()) as Locale;
   const t = await getTranslations("HomePage");
   const [{ categories, shops, floors, mall }, promotions] = await Promise.all([getCatalog(), getPromotions()]);
   const mallName = mall ? pick(locale, mall.name_uz, mall.name_ru) : "";
+  const shopById = new Map(shops.map((s) => [s.id, s]));
+  // Sorted by end date: the one that ends first is the big one.
+  const shown = promotions.filter((p) => !p.shop_id || shopById.has(p.shop_id));
   const address = mall ? pick(locale, mall.address_uz, mall.address_ru) : null;
 
   return (
-    <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-5 px-4 py-4">
-      {/* Search on the banner (F1, F5): low on purpose, so all 6 sections fit the first screen. */}
+    <main className="flex w-full flex-1 flex-col">
+      {/* Search on the banner (F1, F5): low on a phone, so the sections fit the first screen;
+          the full width of the window on a computer. */}
       <section
         aria-label={mallName}
-        className="relative isolate flex flex-col justify-end gap-2 overflow-hidden rounded-2xl bg-brand-900 p-3 pt-5 text-white lg:min-h-60 lg:gap-4 lg:rounded-3xl lg:p-8"
+        className="relative isolate overflow-hidden bg-brand-900 text-white max-lg:mx-4 max-lg:mt-4 max-lg:rounded-2xl"
       >
         <picture>
           <source media="(min-width: 640px)" srcSet={BANNER.wide} />
           <img src={BANNER.phone} alt="" fetchPriority="high" className="absolute inset-0 -z-20 size-full object-cover" />
         </picture>
-        {/* Darkens the photo, so the white text stays readable on its bright parts. */}
-        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-brand-900/85 to-brand-900/55" />
-        <div className="px-1">
-          <p className="text-lg font-bold lg:text-3xl">{t("bannerTitle")}</p>
-          <p className="text-sm text-brand-50 lg:text-base">
+        {/* Darkens only the side where the text is, so the photo stays bright. */}
+        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-brand-900/80 via-brand-900/60 via-65% to-transparent lg:bg-gradient-to-r lg:from-brand-900/85 lg:via-brand-900/65 lg:via-50% lg:to-transparent lg:to-85%" />
+        <div className="mx-auto flex max-w-6xl flex-col justify-end gap-2 p-3 pt-14 lg:min-h-96 lg:justify-center lg:gap-5 lg:px-4">
+        <div className="px-1 lg:px-0">
+          <p className="text-xl font-bold lg:text-5xl">{t("bannerTitle")}</p>
+          <p className="text-sm text-brand-50 lg:mt-3 lg:text-lg">
             {t("bannerText", { shops: shops.length, floors: floors.length })}
           </p>
         </div>
@@ -54,7 +60,10 @@ export default async function HomePage() {
             {t("searchButton")}
           </button>
         </form>
+        </div>
       </section>
+
+      <div className="mx-auto flex w-full max-w-6xl flex-col gap-5 px-4 py-4 lg:gap-9 lg:py-9">
 
       <section aria-labelledby="sections-title">
         <h2 id="sections-title" className="mb-2 text-lg font-bold lg:mb-3 lg:text-xl">
@@ -84,23 +93,31 @@ export default async function HomePage() {
         </ul>
       </section>
 
-      <div className="grid gap-3 lg:grid-cols-2">
+      {/* On a computer the map is in the menu. */}
       <Link
         href="/map"
-        className="rounded-2xl border border-brand-700 bg-white px-4 py-3 text-center text-base font-semibold text-brand-700 hover:bg-brand-50"
+        className="rounded-2xl border border-brand-700 bg-white px-4 py-3 text-center text-base font-semibold text-brand-700 hover:bg-brand-50 lg:hidden"
       >
         {t("mapButton")}
       </Link>
 
-      {promotions.length > 0 && (
-        <Link
-          href="/promotions"
-          className="rounded-2xl border border-promo bg-promo-soft px-4 py-3 text-center text-base font-semibold hover:bg-promo/30"
-        >
-          {t("promotionsLink", { count: promotions.length })}
-        </Link>
+      {shown.length > 0 && (
+        <section aria-labelledby="promotions-title">
+          <div className="mb-2 flex items-baseline justify-between gap-3 lg:mb-3">
+            <h2 id="promotions-title" className="text-lg font-bold lg:text-xl">{t("promotionsTitle")}</h2>
+            <Link href="/promotions" className="py-1 text-sm font-semibold text-brand-700 underline">
+              {t("promotionsLink", { count: shown.length })}
+            </Link>
+          </div>
+          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">
+            {shown.slice(0, 5).map((promotion, i) => (
+              <li key={promotion.id} className={i === 0 ? "sm:max-lg:col-span-2 lg:row-span-2" : undefined}>
+                <PromoCard promotion={promotion} shop={shopById.get(promotion.shop_id ?? 0) ?? null} mallName={mallName} big={i === 0} />
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
-      </div>
 
       {mall && (
         <section aria-labelledby="contacts-title" className="rounded-2xl border border-line bg-white p-4 text-sm">
@@ -130,6 +147,7 @@ export default async function HomePage() {
           </div>
         </section>
       )}
+      </div>
     </main>
   );
 }

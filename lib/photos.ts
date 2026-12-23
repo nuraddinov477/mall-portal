@@ -7,6 +7,19 @@ export function shopPhoto(path: string | null): string | null {
   return path?.replace(/^(\/shops\/[a-z0-9-]+)\.svg$/, "$1.webp") ?? null;
 }
 
+// The same photo in 600x400, for the big promotion card. Only demo photos have one.
+export function largeShopPhoto(path: string | null): string | null {
+  return shopPhoto(path)?.replace(/^\/shops\/([a-z0-9-]+\.webp)$/, "/shops/large/$1") ?? null;
+}
+
+// A promotion shows the picture the shop sent through the bot. The demo ones were
+// coloured squares ("/demo/..."), so they show the shop's photo, like one without a picture.
+// The whole mall's promotion has no shop: it gets the banner photo.
+export function promotionPhoto(path: string | null, shopImage: string | null | undefined, large = false): string {
+  if (path && !path.startsWith("/demo/")) return path;
+  return (large ? largeShopPhoto : shopPhoto)(shopImage ?? null) ?? BANNER.phone;
+}
+
 // The 6 sections of the site (public/sections). A new section shows without a photo.
 const SECTIONS = new Set(["erkaklar", "ayollar", "bolalar", "oyoq-kiyim", "kosmetika", "boshqalar"]);
 export const sectionPhoto = (slug: string) => (SECTIONS.has(slug) ? `/sections/${slug}.webp` : null);
