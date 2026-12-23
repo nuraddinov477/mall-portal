@@ -1,6 +1,6 @@
 ## Now
-Phase 5 (Ship): the new design (stages 4.2 to 4.5, PR #16) is live since Dec 23; the version number is still 0.4.2 until stage 4.8. The floor switch (4.5a), the sitemap (4.6) and the privacy page (4.7) are live (PR #18, #19), and the bot's privacy, consent and `/delete` texts say the same as the site (PR #20); next: 4.8 (release 0.5.0). Hand-in: Dec 25 evening.
-Developer, still open: backup and restore test (docs/DEPLOY.md 3.3), rollback drill (3.1), agree with 3 people for the M1 test, `vercel logout` (the CLI uses an old account).
+Phase 5 (Ship): stages 4.2 to 4.7 and the bot's privacy texts are live (PR #16 to #20); the version number is still 0.4.2. Next, Dec 24: stage 4.8 on a new branch (Lighthouse, 360 px check, README screenshots, CHANGELOG, release 0.5.0). Hand-in: Dec 25 evening.
+Developer, still open: agree with 3 people for the M1 test (first), backup and restore test (docs/DEPLOY.md 3.3), rollback drill (3.1), `vercel logout` (the CLI uses an old account).
 
 ## Open
 - [ ] Stage 4.8: tests, Lighthouse, 360 px check, README screenshots, release 0.5.0
