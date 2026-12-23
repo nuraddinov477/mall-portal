@@ -190,7 +190,7 @@ describe("shopkeeper invite and consent (N17)", () => {
   it("refusing saves nothing: the database is never called", async () => {
     await makeBot().handleUpdate(click("cons:n:goodcode12:uz"));
     expect(accepted).toEqual([]);
-    expect(sent()[0].payload.text).toContain("saqlanmadi");
+    expect(sent()[0].payload.text).toContain("ulanmadingiz");
   });
   it("agreeing stores the consent for this Telegram user only", async () => {
     await makeBot().handleUpdate(click("cons:y:goodcode12:uz"));
