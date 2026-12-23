@@ -1,12 +1,9 @@
 ## Now
-Phase 5 (Ship): the new design (stages 4.2 to 4.5, PR #16) is live since Dec 23; the version number is still 0.4.2 until stage 4.8. Next: 4.6 (sitemap), 4.7 (privacy page), 4.8 (release 0.5.0). Hand-in: Dec 25 evening.
+Phase 5 (Ship): the new design (stages 4.2 to 4.5, PR #16) is live since Dec 23; the version number is still 0.4.2 until stage 4.8. Next: a floor switch on the shop page map (branch `feat/shop-floor-switch`), then 4.6 (sitemap), 4.7 (privacy page), 4.8 (release 0.5.0). Hand-in: Dec 25 evening.
 Developer, still open: backup and restore test (docs/DEPLOY.md 3.3), rollback drill (3.1), agree with 3 people for the M1 test, `vercel logout` (the CLI uses an old account).
 
 ## Open
-- [ ] Stage 4.2: brand and logo on the site, favicon
-- [ ] Stage 4.3: photos for the banner and shops, compressed
-- [ ] Stage 4.4: promotions themselves on the home page, not only a link
-- [ ] Stage 4.5: share button
+- [ ] Shop page map: let the visitor choose the floor (developer, 2026-12-23), before stage 4.6
 - [ ] Stage 4.6: sitemap in both languages, without admin pages
 - [ ] Stage 4.7: privacy page in Uzbek and Russian (N17)
 - [ ] Stage 4.8: tests, Lighthouse, 360 px check, README screenshots, release 0.5.0
@@ -33,6 +30,10 @@ Developer, still open: backup and restore test (docs/DEPLOY.md 3.3), rollback dr
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] Stage 4.5: share button and the shop's own promotions on the shop page; live since Dec 23, PR #16 (0.5.0, not released yet)
+- [x] Stage 4.4: promotions themselves on the home page; live since Dec 23, PR #16 (0.5.0, not released yet)
+- [x] Stage 4.3: photos of the banner (outside, inside the mall, inside a shop), 6 sections and 12 shops; live since Dec 23, PR #16 (0.5.0, not released yet)
+- [x] Stage 4.2: brand, logo, favicon, menu and footer; live since Dec 23, PR #16 (0.5.0, not released yet)
 - [x] Stage 4.1: docs/design with logo, colours, Onest and mockups, approved by the developer (0.5.0, not released yet)
 - [x] Live check of 0.4.2 by the developer: link and `/start` command shown together, the link opened the consent question, refusing said "nothing saved"; the link said "yaroqsiz" later, probably after the invite was removed in the panel (refusing does not use up a link) (0.4.2)
 - [x] Release 0.4.2: PR #13, tag v0.4.2, GitHub Release, live /api/health = 0.4.2; the developer saw the command and the copy button on the preview (0.4.2)
