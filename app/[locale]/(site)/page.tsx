@@ -3,9 +3,10 @@ import Image from "next/image";
 import { PromoCard } from "@/components/PromoCard";
 import { ContactLink } from "@/components/Track";
 import { Link } from "@/i18n/navigation";
+import { HOME_BANNER } from "@/lib/banner";
 import { getCatalog } from "@/lib/catalog";
 import { formatPhone, type Locale, pick } from "@/lib/format";
-import { BANNER, BUILDING, sectionPhoto } from "@/lib/photos";
+import { BUILDING, sectionPhoto } from "@/lib/photos";
 import { getPromotions } from "@/lib/promotions";
 
 // E1, the home page. Top to bottom (docs/design/home.html): search (F1) on a
@@ -24,18 +25,11 @@ export default async function HomePage() {
   return (
     <main className="flex w-full flex-1 flex-col">
       {/* Search on the banner (F1, F5): low on a phone, so the sections fit the first screen;
-          the full width of the window on a computer. */}
+          the full width of the window on a computer. The photo is in components/SiteBanner.tsx. */}
       <section
         aria-label={mallName}
-        className="relative isolate overflow-hidden bg-brand-900 text-white max-lg:mx-4 max-lg:mt-4 max-lg:rounded-2xl"
+        className={`relative mx-auto flex w-full max-w-6xl flex-col justify-end gap-2 px-7 pb-3 text-white lg:justify-center lg:gap-5 lg:px-4 ${HOME_BANNER}`}
       >
-        <picture>
-          <source media="(min-width: 640px)" srcSet={BANNER.wide} />
-          <img src={BANNER.phone} alt="" fetchPriority="high" className="absolute inset-0 -z-20 size-full object-cover" />
-        </picture>
-        {/* Darkens only the side where the text is, so the photo stays bright. */}
-        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-brand-900/80 via-brand-900/60 via-65% to-transparent lg:bg-gradient-to-r lg:from-brand-900/85 lg:via-brand-900/65 lg:via-50% lg:to-transparent lg:to-85%" />
-        <div className="mx-auto flex max-w-6xl flex-col justify-end gap-2 p-3 pt-14 lg:min-h-96 lg:justify-center lg:gap-5 lg:px-4">
         <div className="px-1 lg:px-0">
           <p className="text-xl font-bold lg:text-5xl">{t("bannerTitle")}</p>
           <p className="text-sm text-brand-50 lg:mt-3 lg:text-lg">
@@ -60,7 +54,6 @@ export default async function HomePage() {
             {t("searchButton")}
           </button>
         </form>
-        </div>
       </section>
 
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-5 px-4 py-4 lg:gap-9 lg:py-9">

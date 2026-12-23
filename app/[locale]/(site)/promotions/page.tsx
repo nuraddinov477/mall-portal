@@ -1,4 +1,5 @@
 import { getLocale, getTranslations } from "next-intl/server";
+import { BannerTitle } from "@/components/BannerTitle";
 import { PromoCard } from "@/components/PromoCard";
 import { TrackView } from "@/components/Track";
 import { getCatalog } from "@/lib/catalog";
@@ -19,9 +20,9 @@ export default async function PromotionsPage() {
   const mallName = mall ? pick(locale, mall.name_uz, mall.name_ru) : "";
 
   return (
-    <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-4 px-4 py-4">
+    <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-4 px-4 pb-4">
       <TrackView metric="promotion" />
-      <h1 className="text-2xl font-semibold">{t("title")}</h1>
+      <BannerTitle title={t("title")} />
       {promotions.length === 0 && <p className="text-stone-600">{t("empty")}</p>}
       <ul className="grid gap-3 lg:grid-cols-2">
         {promotions.map((promotion) => {

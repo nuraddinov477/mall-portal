@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import { BannerTitle } from "@/components/BannerTitle";
 import { FloorPlanSvg } from "@/components/FloorPlanSvg";
 import { PromoBadge } from "@/components/PromoCard";
 import { ShareButton } from "@/components/ShareButton";
@@ -33,7 +34,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/shops/[s
 }
 
 // E3, the shop page (F13, F16, F17), top to bottom as in docs/design/shop.html:
-// picture, name, place in words and hours; phone, Telegram and share; map (kept high on a phone); its promotions; what it sells.
+// name and share on the banner; picture, place in words and hours; phone and Telegram; map (kept high on a phone); its promotions; what it sells.
 export default async function ShopPage({ params }: PageProps<"/[locale]/shops/[slug]">) {
   const { locale, shop, catalog } = await load(params);
   const t = await getTranslations("Shop");
@@ -44,21 +45,28 @@ export default async function ShopPage({ params }: PageProps<"/[locale]/shops/[s
   const hours = formatHours(shop.opens_at, shop.closes_at);
   const photo = shopPhoto(shop.image_path);
   const sections = catalog.categories.filter((c) => shop.category_ids.includes(c.id));
-  const button = "flex-1 rounded-xl px-4 py-3 text-center text-base font-medium";
+  const button = "flex-1 rounded-xl px-3 py-2 text-center text-base font-medium flex flex-col justify-center";
 
   return (
-    <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-4 px-4 py-4 lg:grid lg:flex-none lg:grid-cols-[400px_1fr] lg:grid-rows-[auto_auto_auto_1fr] lg:gap-x-8">
+    <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-3 px-4 pb-4 lg:grid lg:flex-none lg:grid-cols-[400px_1fr] lg:grid-rows-[auto_auto_auto_auto_1fr] lg:gap-x-8 lg:gap-y-4">
       <TrackView metric="shop" trackKey={shop.slug} />
-      <div className="flex items-center gap-4">
+      <div className="lg:col-span-2">
+        <BannerTitle title={shop.name}>
+          <ShareButton
+            title={shop.name}
+            className="flex shrink-0 items-center gap-2 rounded-full bg-white px-3 py-2 text-sm font-semibold text-brand-800 hover:bg-brand-50"
+          />
+        </BannerTitle>
+      </div>
+      <div className="flex items-center gap-3 lg:gap-4">
         {photo && (
-          // The largest thing on a phone's first screen: loaded first, not lazily.
-          <Image src={photo} alt="" width={96} height={96} unoptimized loading="eager" fetchPriority="high" className="size-24 shrink-0 rounded-2xl object-cover" />
+          // On the first screen: loaded first, not lazily.
+          <Image src={photo} alt="" width={96} height={96} unoptimized loading="eager" fetchPriority="high" className="size-16 shrink-0 rounded-2xl object-cover lg:size-24" />
         )}
         <div className="min-w-0">
-          <h1 className="text-2xl font-bold">{shop.name}</h1>
-          {location && <p className="font-semibold text-brand-700">{location}</p>}
+          {location && <p className="leading-snug font-semibold text-brand-700">{location}</p>}
           {hours && (
-            <p className="mt-1 text-sm text-muted">
+            <p className="text-sm text-muted">
               <span className="sr-only">{t("hours")}: </span>
               {hours}
               <OpenBadge opensAt={shop.opens_at} closesAt={shop.closes_at} />
@@ -83,14 +91,10 @@ export default async function ShopPage({ params }: PageProps<"/[locale]/shops/[s
               {t("telegram")}
             </ContactLink>
           )}
-          <ShareButton
-            title={shop.name}
-            className="flex w-full items-center justify-center gap-2 rounded-xl border border-line bg-white px-4 py-2 text-sm font-semibold text-brand-800 hover:bg-brand-50"
-          />
       </div>
 
       {floor && (
-        <section aria-labelledby="map-title" className="flex flex-col gap-2 lg:col-start-2 lg:row-span-4 lg:row-start-1">
+        <section aria-labelledby="map-title" className="flex flex-col gap-2 lg:col-start-2 lg:row-span-4 lg:row-start-2">
           <h2 id="map-title" className="sr-only">
             {t("onMap")}
           </h2>

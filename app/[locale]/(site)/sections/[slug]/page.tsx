@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { BannerTitle } from "@/components/BannerTitle";
 import { ShopList } from "@/components/ShopList";
 import { getCatalog } from "@/lib/catalog";
 import { type Locale, pick } from "@/lib/format";
@@ -29,11 +30,9 @@ export default async function SectionPage({ params }: PageProps<"/[locale]/secti
   const shops = catalog.shops.filter((s) => s.category_ids.includes(category.id));
 
   return (
-    <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-4 px-4 py-4">
-      <div>
-        <h1 className="text-xl font-semibold">{pick(locale, category.name_uz, category.name_ru)}</h1>
-        <p className="text-sm text-stone-500">{t("found", { count: shops.length })}</p>
-      </div>
+    <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-4 px-4 pb-4">
+      <BannerTitle title={pick(locale, category.name_uz, category.name_ru)} />
+      <p className="text-sm text-stone-500">{t("found", { count: shops.length })}</p>
       <ShopList shops={shops} floors={catalog.floors} />
     </main>
   );

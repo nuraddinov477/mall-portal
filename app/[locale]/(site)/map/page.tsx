@@ -1,4 +1,5 @@
 import { getLocale, getTranslations } from "next-intl/server";
+import { BannerTitle } from "@/components/BannerTitle";
 import { FloorPlanSvg } from "@/components/FloorPlanSvg";
 import { FloorTabs } from "@/components/FloorTabs";
 import { MapLegend } from "@/components/MapLegend";
@@ -28,8 +29,8 @@ export default async function MapPage() {
   }));
 
   return (
-    <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-4 px-4 py-4">
-      <h1 className="text-xl font-semibold">{t("title")}</h1>
+    <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-4 px-4 pb-4">
+      <BannerTitle title={t("title")} />
       <div className="grid gap-4 lg:grid-cols-[1fr_320px] lg:items-start lg:gap-8">
         <FloorTabs tabs={tabs} />
         <div className="flex flex-col gap-4">

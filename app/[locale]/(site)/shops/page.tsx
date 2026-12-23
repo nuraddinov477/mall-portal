@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
+import { BannerTitle } from "@/components/BannerTitle";
 import { ShopSearch } from "@/components/ShopSearch";
 import { getCatalog } from "@/lib/catalog";
 
@@ -15,8 +16,8 @@ export default async function ShopsPage() {
   const { shops, categories, floors } = await getCatalog();
 
   return (
-    <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-4 px-4 py-4">
-      <h1 className="text-xl font-semibold">{t("searchTitle")}</h1>
+    <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-4 px-4 pb-4">
+      <BannerTitle title={t("searchTitle")} />
       <Suspense fallback={<p className="text-sm text-stone-500">{t("loading")}</p>}>
         <ShopSearch shops={shops} categories={categories} floors={floors} />
       </Suspense>
