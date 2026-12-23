@@ -1,6 +1,7 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { BRAND, Logo } from "@/components/Logo";
 import { ContactLink } from "@/components/Track";
+import { Link } from "@/i18n/navigation";
 import { getCatalog } from "@/lib/catalog";
 import { formatHours, formatPhone, type Locale, pick } from "@/lib/format";
 
@@ -26,6 +27,7 @@ export async function SiteFooter() {
             {BRAND}
           </p>
           <p className="mt-2 text-brand-100">{t("demoProject")}</p>
+          <Link href="/privacy" className={`${link} mt-1 underline`}>{t("privacy")}</Link>
         </div>
         {address && (
           <div>
