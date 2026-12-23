@@ -1,5 +1,5 @@
 ## Now
-Phase 5 (Ship): 0.4.2 is live. Stages 4.2 to 4.5 (0.5.0) are in PR #16, not merged. The building photo and the banner that walks from outside the mall into a shop are in too. Next: the developer tries the preview on a phone, then 4.6 to 4.8. Hand-in: Dec 25 evening.
+Phase 5 (Ship): the new design (stages 4.2 to 4.5, PR #16) is live since Dec 23; the version number is still 0.4.2 until stage 4.8. Next: 4.6 (sitemap), 4.7 (privacy page), 4.8 (release 0.5.0). Hand-in: Dec 25 evening.
 Developer, still open: backup and restore test (docs/DEPLOY.md 3.3), rollback drill (3.1), agree with 3 people for the M1 test, `vercel logout` (the CLI uses an old account).
 
 ## Open

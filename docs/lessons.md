@@ -8,6 +8,7 @@ that prevents it next time. Newest first.
   e.g. 2026-12-20 — Deploy failed because .env was missing on the server → Rule: every new env var goes into .env.example in the same commit.
 -->
 
+- 2026-12-23 — The browser check of the live site was counted as visitors in the live database (`daily_stats`), although the developer said not to write there → Rule: when checking the live site in a browser, block `/api/track` first.
 - 2026-12-23 — next/image is lazy by default; when the layout changed, the shop photo became the largest element and LCP went from 0.78 to 2.01 s → Rule: the largest image of the first screen gets `loading="eager"` and `fetchPriority="high"`; after a layout change, compare LCP with the last number, not only with the limit.
 - 2026-12-22 — Build, lint and both halves of the test suite started at once: every PGlite test file hit its 30 s start limit, though the code was fine (187 pass when run alone in 16 s) → Rule: run `npm test` as one command, not next to a build; when only "Hook timed out" fails, rerun alone before looking for a bug.
 - 2026-12-22 — The security review found that the invite lasted 7 days in code while `decisions.md` and `ARCHITECTURE.md` said 24 hours, and a photo was stored before the limit check → Rule: after writing a number that a decision gave (hours, limits), search the docs for it; in a flow that stores a file, do every check that can refuse the request first, and delete the file if the save fails.
