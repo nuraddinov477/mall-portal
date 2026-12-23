@@ -7,8 +7,6 @@ Developer, still open: backup and restore test (docs/DEPLOY.md 3.3), rollback dr
 - [ ] Stage 4.3: photos for the banner and shops, compressed
 - [ ] Stage 4.4: promotions themselves on the home page, not only a link
 - [ ] Stage 4.5: share button
-- [ ] Developer: approve the 3 new banner photos on the preview, and try home, section, shop and Back on a real phone
-- [ ] After the holidays: replace the outside banner photo, it has a New Year tree
 - [ ] Stage 4.6: sitemap in both languages, without admin pages
 - [ ] Stage 4.7: privacy page in Uzbek and Russian (N17)
 - [ ] Stage 4.8: tests, Lighthouse, 360 px check, README screenshots, release 0.5.0

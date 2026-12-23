@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-23 — Banner photos: the building of the address block outside, a neutral shop inside
+Why: supersedes the outside and shop photos of the entry below. The developer asked for the same building as in the "Manzil" block, coming closer to its doors, and for a shop without pillows and plates, which do not fit shoes or coffee. The photo also moves up while it comes closer, because the inner banner is lower and would cut the doors off. The new files are lighter: mobile LCP is 1.14 s on the home page and 0.91 s on a shop page.
+Rejected: shops with goods, brands or people in the photo; the glass building with a New Year tree.
+Revisit when: the mall gives its own photos.
+
 ## 2026-12-23 — Three banner photos instead of one: outside, inside the mall, inside a shop
 Why: the developer liked the movement but not the photo: it must look like walking in. One photo cannot show all three places. The outer photo comes closer to the entrance and melts into the next one (0.5 s). The other two load after the page, so mobile LCP is 1.44 s on the home page and 1.29 s on a shop page (limit set by the developer: 1.5 s for a shop).
 Rejected: a video (heavy); each shop's own photo as the inside (they are close-ups of goods, not rooms); a taller banner on inner pages of a phone (the developer's limit is 100 px, and the whole map must fit the first screen).

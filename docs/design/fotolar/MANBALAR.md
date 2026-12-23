@@ -28,10 +28,10 @@ Hammasi Unsplash'dan, [Unsplash litsenziyasi](https://unsplash.com/license): bep
 
 ## Banner uchun 3 ta foto (2026-12-23)
 
-Eski banner fotosi o'rniga. Fayllar `public/banner/` da, brend yozuvlari kesib tashlangan. Preview'da dasturchi ko'rigini kutyapti.
+Eski banner fotosi o'rniga. Fayllar `public/banner/` da, brend yozuvlari kesib tashlangan. `inside` ni dasturchi tasdiqladi, `outside` va `store` uning so'rovi bilan almashtirildi.
 
 | Fayl | Qayerda | Muallif | Manba |
 |---|---|---|---|
-| `outside-phone.webp`, `outside-wide.webp` | Tashqaridan: bosh sahifa | LEDC (@ledc) | https://unsplash.com/photos/modern-building-entrance-with-large-glass-windows-and-christmas-tree-GtlmRNLLJgc |
+| `outside-phone.webp`, `outside-wide.webp` | Tashqaridan: bosh sahifa ("Manzil" blokidagi bino) | David Zieglgänsberger (@davidzz) | https://unsplash.com/photos/modern-building-with-curved-roof-and-glass-facade-at-twilight-oUzSTuBP_uc |
 | `inside-phone.webp`, `inside-wide.webp` | Markaz ichi: bo'lim va ro'yxatlar | Arphy (@ar__) | https://unsplash.com/photos/grey-concrete-building-interior--A4yU58VTvA |
-| `store-phone.webp`, `store-wide.webp` | Do'kon ichi: do'kon sahifasi | Armand Khoury (@armand_khoury) | https://unsplash.com/photos/a-room-with-a-bed-and-a-desk-with-a-computer-on-it-cGpQM-snU20 |
+| `store-phone.webp`, `store-wide.webp` | Do'kon ichi: do'kon sahifasi | ULISES RAMIREZ (@ulises_rplt) | https://unsplash.com/photos/modern-empty-interior-with-wooden-furniture-and-concrete-walls-A1bMeaftZi4 |
