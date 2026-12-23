@@ -3,8 +3,8 @@ Phase 5 (Ship): 0.4.2 is live. Stage 4.2 (0.5.0) in progress: name, logo, colour
 Developer, still open: backup and restore test (docs/DEPLOY.md 3.3), rollback drill (3.1), agree with 3 people for the M1 test, `vercel logout` (the CLI uses an old account).
 
 ## Open
-- [ ] Developer: approve the photos: 1 banner, 6 sections, 12 shops (Stage 4.3)
-- [ ] Developer: open a Telegram test channel and send its link (question 35)
+- [ ] Developer: approve the 4 replaced photos in docs/design/fotolar.html (15 of 19 are approved, Stage 4.3)
+- [ ] Put the test channel storeway_demo on the 12 demo shops in the live database, after the developer allows it (question 35)
 - [ ] Stage 4.2: brand and logo on the site, favicon
 - [ ] Stage 4.3: photos for the banner and shops, compressed
 - [ ] Stage 4.4: promotions themselves on the home page, not only a link
