@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-23 — The visit numbers of Dec 23 stay as they are and are not used for conclusions
+Why: most of them are our own check of the live site after the merge of PR #16: about 33 of 44 visits, all 10 views of Qadam, 4 of 5 views of the promotions page and 1 Telegram press. 33 is an estimate, so subtracting it would not make the count exact. From now on live checks block `/api/track`.
+Rejected: subtracting our estimate from `daily_stats` in the live database.
+Revisit when: never for this day; leave Dec 23 out of any report or comparison.
+
 ## 2026-12-23 — Banner photos: the building of the address block outside, a neutral shop inside
 Why: supersedes the outside and shop photos of the entry below. The developer asked for the same building as in the "Manzil" block, coming closer to its doors, and for a shop without pillows and plates, which do not fit shoes or coffee. The photo also moves up while it comes closer, because the inner banner is lower and would cut the doors off. The new files are lighter: mobile LCP is 1.14 s on the home page and 0.91 s on a shop page.
 Rejected: shops with goods, brands or people in the photo; the glass building with a New Year tree.
