@@ -1,0 +1,27 @@
+# Fotolar manbasi
+
+Hammasi Unsplash'dan, [Unsplash litsenziyasi](https://unsplash.com/license): bepul, muallifni ko'rsatish shart emas, lekin yozib boramiz. Olingan sana: 2026-12-23. Kesilgan, siqilgan (WebP) va bir xil iliq yorug'likka keltirilgan.
+
+**Holat:** dasturchi tasdig'ini kutyapti, saytga qo'yilmagan.
+
+| Fayl | Qayerda | Muallif | Manba |
+|---|---|---|---|
+| `banner.webp` | Banner | Declan Sun (@declansun) | https://unsplash.com/photos/modern-building-interior-with-curved-walls-and-skylights-wqGTPWnaduc |
+| `bolim-erkaklar.webp` | Bo'lim: Erkaklar | Jazmin Wong (@jazziwong) | https://unsplash.com/photos/a-modern-clothing-store-with-minimalist-design-qDBxfh5Idak |
+| `bolim-ayollar.webp` | Bo'lim: Ayollar | Highlight ID (@highlightid) | https://unsplash.com/photos/assorted-tops-hanging-indoors-roHpoNuME1w |
+| `bolim-bolalar.webp` | Bo'lim: Bolalar | kids&me Germany (@kidsandme) | https://unsplash.com/photos/brown-bear-plush-toy-Zzgmde4_lYU |
+| `bolim-oyoq-kiyim.webp` | Bo'lim: Oyoq kiyim | Christian Wiediger (@christianw) | https://unsplash.com/photos/tables-near-shelf-I8-T4lMCA6k |
+| `bolim-kosmetika.webp` | Bo'lim: Kosmetika | Ela De Pure (@eladepure) | https://unsplash.com/photos/shelves-with-skincare-products-and-bottles-in-a-salon-y-jhNJt0ZsM |
+| `bolim-boshqalar.webp` | Bo'lim: Boshqalar | Mario Gogh (@mariogogh) | https://unsplash.com/photos/person-preparing-coffee-in-cafe-oSH3bcLnpPU |
+| `moda-line.webp` | Moda Line | Aviv Rachmadian (@avivrchmdn) | https://unsplash.com/photos/blouses-on-rack-in-clothing-store-7F7kEHj72MQ |
+| `gentleman.webp` | Gentleman | Alexander Naglestad (@alexandernaglestad) | https://unsplash.com/photos/man-in-black-suit-jacket-RFhq0SrrgEg |
+| `qadam.webp` | Qadam | Gio Rey Tabernero (@giorey_skylabpixel) | https://unsplash.com/photos/line-of-shoes-in-shelf-PXW0zzu8Qx0 |
+| `gul-kosmetik.webp` | Gul Kosmetik | Poko Skincare (@pokoskincare) | https://unsplash.com/photos/assorted-plastic-bottles-on-brown-woven-basket-hZ7wSMMWGMA |
+| `kichkintoy.webp` | Kichkintoy | Angelo Casto (@jddartphotographer) | https://unsplash.com/photos/wooden-geometric-shapes-are-arranged-on-a-surface-uiTAFzwncL0 |
+| `kofe-burchak.webp` | Kofe Burchak | clement proust (@clementproust) | https://unsplash.com/photos/modern-cafe-interior-with-tables-and-chairs-nD2kZmE6dMQ |
+| `sport-pro.webp` | Sport Pro | Nguyễn Duy Hưng (@hungnguyenvn) | https://unsplash.com/photos/various-athletic-shoes-displayed-on-illuminated-shelves-JIVDJ5xZrWA |
+| `kids-step.webp` | Kids Step | Tatyana M (@tiny_stuff) | https://unsplash.com/photos/a-stuffed-animal-sitting-next-to-a-christmas-tree-qzAoiVHoF5Q |
+| `elegant.webp` | Elegant | Mihaela Claudia Puscas (@mihaela_claudia_p) | https://unsplash.com/photos/a-woman-models-a-sequined-gown-QqIDKVslZzo |
+| `atir-olami.webp` | Atir Olami | Edoardo Cuoghi (@edoardo_cuoghi_98) | https://unsplash.com/photos/a-bottle-of-perfume-sitting-on-top-of-a-table-ufuchdZawng |
+| `telefon-markaz.webp` | Telefon Markaz | shahawb MaghamiRad (@asedshahawb) | https://unsplash.com/photos/a-desk-with-a-computer-and-a-plant-VwXqS9ekblI |
+| `kitob-uyi.webp` | Kitob Uyi | shraga kopstein (@sfkopstein) | https://unsplash.com/photos/a-shelf-with-many-books-on-it-0ZcByur4Quw |

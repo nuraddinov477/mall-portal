@@ -366,3 +366,19 @@
 - **Muqobil:** Ko'z bilan qarash. Matnda shu harf uchramasa, kamchilik sezilmay qoladi.
 - **Tekshiruv savoli:** Sayt matnida қ harfi yo'q, unda nega baribir uni tekshirdik?
 - **Holat:** needs review
+
+## 2026-12-23 — Rangga ma'nosiga qarab nom berish (design token)
+- **Faza / stage:** 5 (Stage 4.2)
+- **Qaror / vaziyat:** Kodda `teal-700` degan tayyor rang o'rniga `brand-700`, aksiyalar uchun `promo` degan nom ochildi. Kodlari bitta faylda: `app/globals.css`.
+- **Nega:** Rang yana o'zgarsa, bitta joy tuzatiladi. "teal" deb nomlansa, yashil rang "teal" nomi ostida qolib, kodni o'qigan odam adashadi.
+- **Muqobil:** Har sahifada rang kodini yozish. Bir sahifalik saytda yetadi.
+- **Tekshiruv savoli:** Buyurtmachi asosiy rangni almashtirsa, nechta faylni o'zgartiramiz?
+- **Holat:** needs review
+
+## 2026-12-23 — Bitta tarif, uchta ekran (breakpoint)
+- **Faza / stage:** 5 (Stage 4.2)
+- **Qaror / vaziyat:** Bir xil sahifa telefonda bitta ustun, 1024 px dan boshlab ikki ustun bo'ladi (`lg:` klasslari). Kompyuter uchun alohida sahifa yozilmadi.
+- **Nega:** Matn yoki tugma bitta joyda o'zgaradi va hamma ekranda bir xil qoladi.
+- **Muqobil:** Telefon va kompyuter uchun alohida sahifalar. Mazmuni butunlay boshqa bo'lsa kerak bo'ladi.
+- **Tekshiruv savoli:** Nega avval telefon ko'rinishini yozib, `lg:` bilan kompyuterni qo'shdik?
+- **Holat:** needs review
