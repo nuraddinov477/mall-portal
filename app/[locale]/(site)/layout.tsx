@@ -9,7 +9,7 @@ export default function SiteLayout({ children }: LayoutProps<"/[locale]">) {
     <>
       <SiteHeader />
       <TrackVisit />
-      <div className="relative flex flex-1 flex-col max-lg:mt-1">
+      <div className="relative flex flex-1 flex-col">
         <SiteBanner />
         {children}
       </div>

@@ -1,40 +1,59 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { usePathname } from "@/i18n/navigation";
 import { bannerStep, HOME_BANNER, PAGE_BANNER } from "@/lib/banner";
 import { BANNER } from "@/lib/photos";
 
-const ZOOM = ["scale-100", "scale-130", "scale-165"];
-const VEIL = ["opacity-30", "opacity-5", "opacity-0"];
-const SMOOTH = "duration-500 ease-in-out motion-reduce:transition-none";
+const VEIL = ["opacity-20", "opacity-5", "opacity-0"];
+// The point each photo comes closer to: the entrance, the end of the gallery, the shelves.
+const TARGET = ["origin-[52%_80%]", "origin-[52%_45%]", "origin-[60%_50%]"];
+const SMOOTH = "duration-500 ease-in-out motion-reduce:transition-none motion-reduce:scale-100";
 
 // Dark side behind the text. It comes at once, so new text is readable from the first
 // moment, and leaves slowly.
 const shade = (on: boolean) => `absolute inset-0 transition-opacity ease-in-out motion-reduce:transition-none ${on ? "opacity-100 duration-0" : "opacity-0 duration-500"}`;
 
-// The photo at the top of every visitor page (F5). It is part of the layout, so it stays in
-// place when the page changes: nothing loads again, the photo only comes closer or moves
-// away. The page puts its own text over it and never waits for the photo.
+// The photo at the top of every visitor page (F5): outside the mall, inside it, inside a
+// shop. Going in, the photo comes closer and melts into the next one; going back is the
+// reverse. It is part of the layout, so it stays in place when the page changes and no
+// photo loads twice. The page puts its own text over it and never waits for it.
 export function SiteBanner() {
   const step = bannerStep(usePathname());
+  const [first] = useState(step);
+  // The other photos load after the page itself, so they do not slow down the first view.
+  const [others, setOthers] = useState(false);
+  useEffect(() => {
+    const load = () => setOthers(true);
+    if (document.readyState === "complete") load();
+    else window.addEventListener("load", load, { once: true });
+    return () => window.removeEventListener("load", load);
+  }, []);
+
   return (
     <div
       aria-hidden
       data-banner={step}
       className={`absolute top-0 overflow-hidden bg-brand-900 max-lg:inset-x-4 max-lg:rounded-2xl lg:inset-x-0 ${step === 0 ? HOME_BANNER : PAGE_BANNER}`}
     >
-      <picture>
-        <source media="(min-width: 640px)" srcSet={BANNER.wide} />
-        {/* Always as high as on the home page: a low banner only shows less of it. */}
-        <img
-          src={BANNER.phone}
-          alt=""
-          fetchPriority="high"
-          className={`w-full max-w-none origin-[70%_12%] object-cover transition-transform motion-reduce:scale-100 ${HOME_BANNER} ${SMOOTH} ${ZOOM[step]}`}
-        />
-      </picture>
-      <div className={`absolute inset-0 bg-brand-900 transition-opacity ${SMOOTH} ${VEIL[step]}`} />
-      <div className={`${shade(step === 0)} bg-gradient-to-t from-brand-900/80 via-brand-900/50 via-65% to-transparent lg:bg-gradient-to-r lg:from-brand-900/80 lg:via-brand-900/55 lg:via-50% lg:to-transparent lg:to-85%`} />
+      {/* The outer photo lies on top: when it melts away, the inner one is already there. */}
+      {[2, 1, 0].map((i) => {
+        if (i !== step && i !== first && !others) return null;
+        const place = i < step ? "scale-170 opacity-0" : i === step && i > 0 ? "scale-112" : "scale-100";
+        return (
+          <picture key={i}>
+            <source media="(min-width: 640px)" srcSet={BANNER[i].wide} />
+            <img
+              src={BANNER[i].phone}
+              alt=""
+              fetchPriority={i === first ? "high" : "low"}
+              className={`absolute inset-x-0 top-0 w-full max-w-none object-cover transition-[scale,opacity] ${i === 0 ? HOME_BANNER : PAGE_BANNER} ${TARGET[i]} ${place} ${SMOOTH}`}
+            />
+          </picture>
+        );
+      })}
+      <div data-veil className={`absolute inset-0 bg-brand-900 transition-opacity ${SMOOTH} ${VEIL[step]}`} />
+      <div className={`${shade(step === 0)} bg-gradient-to-t from-brand-900/80 via-brand-900/60 via-45% to-transparent to-85% lg:bg-gradient-to-r lg:from-brand-900/75 lg:via-brand-900/45 lg:via-50% lg:to-transparent lg:to-75%`} />
       <div className={`${shade(step !== 0)} bg-gradient-to-tr from-brand-900/80 via-brand-900/62 via-45% to-transparent to-90% lg:bg-gradient-to-r lg:from-brand-900/75 lg:via-brand-900/50 lg:via-40% lg:to-transparent lg:to-75%`} />
     </div>
   );

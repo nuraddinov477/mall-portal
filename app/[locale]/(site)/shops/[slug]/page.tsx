@@ -60,8 +60,8 @@ export default async function ShopPage({ params }: PageProps<"/[locale]/shops/[s
       </div>
       <div className="flex items-center gap-3 lg:gap-4">
         {photo && (
-          // On the first screen: loaded first, not lazily.
-          <Image src={photo} alt="" width={96} height={96} unoptimized loading="eager" fetchPriority="high" className="size-16 shrink-0 rounded-2xl object-cover lg:size-24" />
+          // On the first screen, so not lazy; the banner photo is larger and goes first.
+          <Image src={photo} alt="" width={96} height={96} unoptimized loading="eager" className="size-16 shrink-0 rounded-2xl object-cover lg:size-24" />
         )}
         <div className="min-w-0">
           {location && <p className="leading-snug font-semibold text-brand-700">{location}</p>}

@@ -1,4 +1,4 @@
-// Browser check of the banner photo that stays between pages (components/SiteBanner.tsx). Reads only.
+// Browser check of the banner that walks from outside the mall into a shop and back (components/SiteBanner.tsx). Reads only.
 //   npm run build && npx next start -p 3100   then   npm run e2e:banner
 import { chromium } from "playwright-core";
 
@@ -13,48 +13,56 @@ const phone = { viewport: { width: 360, height: 640 } };
 const visible = (page, selector) => page.locator(`${selector}:visible`).first();
 const state = (page) => page.evaluate(() => {
   const box = document.querySelector("[data-banner]");
-  const img = box.querySelector("img");
+  const photo = (name) => {
+    const img = box.querySelector(`img[src*="${name}"]`);
+    if (!img) return null;
+    const { scale, opacity } = getComputedStyle(img);
+    return { scale: scale === "none" ? 1 : Number(scale), opacity: Number(opacity), same: window.photos?.[name] === img };
+  };
   return {
-    same: window.photo === img, scale: Number(getComputedStyle(img).scale === "none" ? 1 : getComputedStyle(img).scale),
-    veil: Number(getComputedStyle(box.children[1]).opacity), height: box.offsetHeight,
+    outside: photo("outside"), inside: photo("inside"), store: photo("store"),
+    veil: Number(getComputedStyle(box.querySelector("[data-veil]")).opacity), height: box.offsetHeight,
     title: [...document.querySelectorAll("h1")].find((h) => h.offsetParent)?.innerText ?? null,
     moving: document.getAnimations().filter((a) => a.playState === "running").map((a) => `${a.effect.target.closest("[data-banner]") ? "banner" : "OTHER"} ${a.effect.getTiming().duration}`),
   };
 });
+// The photo the visitor sees: the outermost one that has not melted away.
+const seen = (s) => ["outside", "inside", "store"].find((n) => s[n].opacity > 0.5);
 
 {
   const context = await browser.newContext(phone);
   const page = await context.newPage();
   const errors = [];
-  let photos = 0;
+  const photos = {};
   page.on("pageerror", (e) => errors.push(e.message));
-  page.on("request", (r) => { if (/banner\/(phone|wide)/.test(r.url())) photos++; });
+  page.on("request", (r) => { const name = r.url().match(/banner\/(outside|inside|store)/)?.[1]; if (name) photos[name] = (photos[name] ?? 0) + 1; });
   await page.goto(`${BASE}/uz`);
   await page.waitForTimeout(700);
-  await page.evaluate(() => { window.photo = document.querySelector("[data-banner] img"); });
+  await page.evaluate(() => { window.photos = Object.fromEntries(["outside", "inside", "store"].map((n) => [n, document.querySelector(`[data-banner] img[src*="${n}"]`)])); });
   const steps = [await state(page)];
   // Every step: the new text is there while the photo is still moving; then the end state.
-  const go = async (name, action, url, title) => {
+  const go = async (name, action, url, title, photo) => {
     await action();
     await page.waitForURL(url);
     await page.waitForFunction((n) => document.querySelector("[data-banner]").dataset.banner === n, url.includes("/shops/") ? "2" : url.endsWith("/uz") ? "0" : "1");
     const during = await state(page);
     await page.waitForTimeout(700);
     const end = await state(page);
-    const from = steps.at(-1);
-    const nearer = end.scale > from.scale, clearer = end.veil < from.veil;
+    const kept = ["outside", "inside", "store"].every((n) => end[n].same);
     steps.push(end);
-    check(name, end.same && nearer === clearer && end.scale !== from.scale && during.title === title && during.moving.length > 0
+    check(name, kept && seen(end) === photo && during.title === title && during.moving.length > 0
       && during.moving.every((m) => m === "banner 500") && end.moving.length === 0,
-    JSON.stringify({ scale: [from.scale, end.scale], veil: [from.veil, end.veil], during: during.title, moving: during.moving }));
+    JSON.stringify({ photo: seen(end), veil: end.veil, during: during.title, moving: during.moving.length }));
     return end;
   };
-  const section = await go("home -> section: closer and clearer", () => visible(page, 'a[href$="/sections/oyoq-kiyim"]').click(), "**/sections/oyoq-kiyim", "Oyoq kiyim");
-  await go("section -> shop: closest", () => visible(page, 'main a[href$="/shops/qadam"]').click(), "**/shops/qadam", "Qadam");
-  await go("Back: shop -> section", () => page.goBack(), "**/sections/oyoq-kiyim", "Oyoq kiyim");
-  await go("Back: section -> home", () => page.goBack(), "**/uz", null);
-  check("scale grows from page to page and comes back", steps[0].scale < steps[1].scale && steps[1].scale < steps[2].scale && steps[3].scale === steps[1].scale && steps[4].scale === steps[0].scale);
-  check("the photo was requested once", photos === 1, String(photos));
+  const section = await go("home -> section: inside the mall", () => visible(page, 'a[href$="/sections/oyoq-kiyim"]').click(), "**/sections/oyoq-kiyim", "Oyoq kiyim", "inside");
+  await go("section -> shop: inside the shop", () => visible(page, 'main a[href$="/shops/qadam"]').click(), "**/shops/qadam", "Qadam", "store");
+  await go("Back: shop -> section", () => page.goBack(), "**/sections/oyoq-kiyim", "Oyoq kiyim", "inside");
+  await go("Back: section -> home", () => page.goBack(), "**/uz", null, "outside");
+  check("a photo comes closer as it is left behind, and moves away on the way back",
+    steps[0].outside.scale === 1 && steps[1].outside.scale > 1.5 && steps[1].inside.scale < steps[2].inside.scale && steps[4].outside.scale === 1);
+  check("the veil gets lighter on the way in", steps[0].veil > steps[1].veil && steps[1].veil > steps[2].veil);
+  check("every photo was requested once", ["outside", "inside", "store"].every((n) => photos[n] === 1), JSON.stringify(photos));
   check("inner banner is at most 100 px high", section.height <= 100, `${section.height} px`);
   check("no page errors", errors.length === 0, errors.join());
   const late = [];
@@ -84,7 +92,7 @@ const state = (page) => page.evaluate(() => {
   await visible(page, 'a[href$="/sections/ayollar"]').click();
   await page.waitForURL("**/sections/ayollar");
   const after = await state(page);
-  check("reduced motion: the photo does not move", before.scale === 1 && after.scale === 1 && after.moving.length === 0 && after.title === "Ayollar", JSON.stringify(after));
+  check("reduced motion: the photo does not move", [before, after].every((s) => s.outside.scale === 1 && s.inside.scale === 1) && seen(after) === "inside" && after.moving.length === 0 && after.title === "Ayollar", JSON.stringify(after));
 }
 await browser.close();
 process.exit(failed ? 1 : 0);

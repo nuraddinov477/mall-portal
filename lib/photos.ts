@@ -14,18 +14,22 @@ export function largeShopPhoto(path: string | null): string | null {
 
 // A promotion shows the picture the shop sent through the bot. The demo ones were
 // coloured squares ("/demo/..."), so they show the shop's photo, like one without a picture.
-// The whole mall's promotion has no shop: it gets the banner photo.
+// The whole mall's promotion has no shop: it gets the photo from inside the mall.
 export function promotionPhoto(path: string | null, shopImage: string | null | undefined, large = false): string {
   if (path && !path.startsWith("/demo/")) return path;
-  return (large ? largeShopPhoto : shopPhoto)(shopImage ?? null) ?? BANNER.phone;
+  return (large ? largeShopPhoto : shopPhoto)(shopImage ?? null) ?? BANNER[1].phone;
 }
 
 // The 6 sections of the site (public/sections). A new section shows without a photo.
 const SECTIONS = new Set(["erkaklar", "ayollar", "bolalar", "oyoq-kiyim", "kosmetika", "boshqalar"]);
 export const sectionPhoto = (slug: string) => (SECTIONS.has(slug) ? `/sections/${slug}.webp` : null);
 
-// A phone gets its own smaller file, so it does not download the wide one.
-export const BANNER = { phone: "/banner/phone.webp", wide: "/banner/wide.webp" };
+// The banner tells a walk: the mall from outside (home), inside it (sections and lists),
+// inside a shop. The order is the step of lib/banner.ts. A phone gets its own smaller files.
+export const BANNER = ["outside", "inside", "store"].map((name) => ({
+  phone: `/banner/${name}-phone.webp`,
+  wide: `/banner/${name}-wide.webp`,
+}));
 
 // The building in the contacts block. Not the real mall, so the page says "demo photo".
 export const BUILDING = {

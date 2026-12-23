@@ -23,7 +23,7 @@ describe("photos", () => {
   });
   it("the 6 sections and the banner have files; an unknown section has no photo", () => {
     for (const slug of ["erkaklar", "ayollar", "bolalar", "oyoq-kiyim", "kosmetika", "boshqalar"]) expect(inPublic(sectionPhoto(slug)!), slug).toBe(true);
-    expect([BANNER.phone, BANNER.wide, BUILDING.src].every(inPublic)).toBe(true);
+    expect([...BANNER.flatMap((b) => [b.phone, b.wide]), BUILDING.src].filter((f) => !inPublic(f))).toEqual([]);
     expect(sectionPhoto("yangi")).toBeNull();
   });
   it("a promotion shows its own picture, else the shop's photo, else the banner", () => {
@@ -31,7 +31,7 @@ describe("photos", () => {
     expect(promotionPhoto(own, "/shops/qadam.svg")).toBe(own);
     expect(promotionPhoto("/demo/promo-1.svg", "/shops/qadam.svg")).toBe("/shops/qadam.webp");
     expect(promotionPhoto(null, "/shops/qadam.svg", true)).toBe("/shops/large/qadam.webp");
-    expect(promotionPhoto(null, null)).toBe(BANNER.phone);
+    expect(promotionPhoto(null, null)).toBe("/banner/inside-phone.webp");
     expect(promotionPhoto(null, own, true)).toBe(own);
   });
 });
