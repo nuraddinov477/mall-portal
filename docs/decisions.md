@@ -12,7 +12,7 @@ Revisit when: <the condition that would change it>
 -->
 
 ## 2026-12-23 — The shop page map gets its own floor switch
-Why: on a phone the developer had to leave the shop page to see another floor, and section 3 of the TZ asks for a floor choice on the map. Every floor is already in the page, so a tap only shows another drawing: no request, no new address, the shop stays on the screen. The page always opens on the shop's own floor, also after Back (Next.js keeps a hidden page's state, so it is reset when the page is hidden). Switching also resets the zoom. The note "Qadam 1-qavatda" sits under the map, so the map never jumps.
+Why: on a phone the developer had to leave the shop page to see another floor, and section 3 of the TZ asks for a floor choice on the map. Every floor is already in the page, so a tap only shows another drawing: no request, no new address, the shop stays on the screen. The page always opens on the shop's own floor, also after Back (Next.js keeps a hidden page's state, so it is reset when the page is hidden). Switching also resets the zoom. The note "Qadam 1-qavatda" sits in the empty top margin of the drawing: a line of its own would push the map off a 360x640 screen.
 Rejected: a link to `/map` with the floor in the address (leaves the shop); loading the other floor on tap (waits on slow mobile internet).
 Revisit when: the mall has more than 4 floors, or real floor plans are heavy enough to slow the page.
 

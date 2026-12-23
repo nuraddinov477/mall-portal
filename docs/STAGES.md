@@ -114,7 +114,7 @@ Har kun oxirida shu jadval bilan solishtiramiz.
 - [ ] Logotip va fotolar ikkala tilda, 360 px ekranda to'g'ri ko'rinadi; qidiruv surmasdan ko'rinadi (F1, F5)
 - [ ] Bosh sahifada faol aksiyalar ko'rinadi, muddati o'tgani ko'rinmaydi
 - [ ] Ulashish tugmasi telefonda ishlaydi, u yo'q brauzerda havola nusxalanadi
-- [ ] Do'kon sahifasida qavat almashadi (360 va 1280 px, uz va ru); boshqa qavatda do'konning qizil belgisi chiqmaydi (test), xarita telefonda birinchi ekranda qoladi
+- [x] Do'kon sahifasida qavat almashadi (360 va 1280 px, uz va ru); boshqa qavatda do'konning qizil belgisi chiqmaydi (test), xarita telefonda birinchi ekranda qoladi
 - [ ] `/sitemap.xml` ochiladi, unda admin sahifalari yo'q
 - [ ] Maxfiylik sahifasida nima saqlanishi, qancha va qayerda (Germaniya) saqlanishi yozilgan
 - [ ] Mobil Lighthouse, 3 ta o'lchov medianasi, bosh sahifa va do'kon sahifasi: Performance ≥ 80, LCP ≤ 2.5 s (TZ talabi). Fotolar siqilgan. O'tmasa, release chiqmaydi

@@ -406,3 +406,19 @@
 - **Muqobil:** Banner'ni har sahifaga qo'yish. Unda foto har safar yangidan chiqib, sakrab ketadi.
 - **Tekshiruv savoli:** Footer va menyuni ham nega layout'ga qo'yganmiz?
 - **Holat:** needs review
+
+## 2026-12-23 — Sahifadan chiqqanda uning holati saqlanib qoladi (Next.js Activity)
+- **Faza / stage:** 5 (Stage 4.5a)
+- **Qaror / vaziyat:** Do'kon sahifasidan chiqilganda tanlangan qavat o'z holiga qaytariladi (`components/ShopFloorMap.tsx`, `useLayoutEffect`).
+- **Nega:** Next.js sahifani o'chirmaydi, yashirib qo'yadi, shunda "Orqaga" tez ishlaydi. Lekin tanlangan qavat ham eslab qolinadi va Qadam'ga qaytgan odam boshqa qavatni ko'rar edi. Siz esa avval do'konning o'z qavati ochilsin dedingiz.
+- **Muqobil:** Holatni saqlab qolish. Uzun forma yoki qidiruv filtrida shu yaxshiroq, chunki odam yozganini yo'qotmaydi.
+- **Tekshiruv savoli:** Qavat tanlovini qaytaramiz, lekin qidiruvga yozilgan so'zni nega saqlab qolgan ma'qul?
+- **Holat:** needs review
+
+## 2026-12-23 — Hamma qavat sahifa bilan birga keladi
+- **Faza / stage:** 5 (Stage 4.5a)
+- **Qaror / vaziyat:** Ikkala qavat chizmasi sahifaning ichida keladi, tugma faqat birini ko'rsatib, ikkinchisini yashiradi.
+- **Nega:** Markaz ichida internet sekin bo'lishi mumkin. Tugma bosilganda so'rov ketmaydi, xarita darrov almashadi. Sahifa siqilgan holda 11 KB, LCP o'zgarmadi (0.91 s).
+- **Muqobil:** Qavatni bosilganda yuklash. Qavatlar ko'p yoki chizmalar og'ir bo'lsa, shu yaxshiroq.
+- **Tekshiruv savoli:** 10 qavatli markazda nega bu usulni qayta ko'rib chiqamiz?
+- **Holat:** needs review
