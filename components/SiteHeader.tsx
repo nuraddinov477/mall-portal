@@ -4,9 +4,10 @@ import { Link } from "@/i18n/navigation";
 import { getCatalog } from "@/lib/catalog";
 import { BRAND, Logo } from "@/components/Logo";
 import { OpenBadge } from "@/components/OpenBadge";
+import { SiteNav } from "@/components/SiteNav";
 import { formatHours } from "@/lib/format";
 
-// Top of every page: logo and name (home link), language switch, today's hours (F3, F4).
+// Top of every page: logo and name (home link), menu (on a computer), language switch, today's hours (F3, F4).
 export async function SiteHeader() {
   const t = await getTranslations("Site");
   const { mall } = await getCatalog();
@@ -21,7 +22,8 @@ export async function SiteHeader() {
         </Link>
         <span className="rounded-md border border-stone-300 px-1.5 text-xs font-semibold text-muted">{t("demo")}</span>
       </div>
-      <div className="ml-auto lg:order-last">
+      <div className="ml-auto flex items-center gap-8 lg:order-last">
+        <SiteNav />
         <LanguageSwitch />
       </div>
       <p className="w-full text-sm text-muted lg:w-auto">

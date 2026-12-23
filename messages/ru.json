@@ -4,13 +4,24 @@
     "switchLanguage": "O'zbekcha",
     "switchLanguageLabel": "Открыть сайт на узбекском",
     "today": "Сегодня {hours}",
-    "home": "Главная"
+    "home": "Главная",
+    "nav": {
+      "label": "Главное меню",
+      "shops": "Магазины",
+      "promotions": "Акции",
+      "map": "Карта"
+    },
+    "demoProject": "Демо-проект: магазины и акции ненастоящие.",
+    "address": "Адрес",
+    "hours": "Часы работы",
+    "contacts": "Контакты",
+    "bot": "Telegram-бот"
   },
   "HomePage": {
     "searchLabel": "Поиск магазина",
     "searchPlaceholder": "Магазин или товар",
     "searchButton": "Найти",
-    "bannerTitle": "Быстро найдите нужный магазин",
+    "bannerTitle": "Путь к вашему магазину",
     "bannerText": "{shops, plural, one {# магазин} few {# магазина} other {# магазинов}}, {floors, plural, one {# этаж} few {# этажа} other {# этажей}}",
     "sectionsTitle": "Разделы",
     "shopsCount": "{count, plural, one {# магазин} few {# магазина} other {# магазинов}}",
@@ -18,7 +29,8 @@
     "contactsTitle": "Адрес и контакты",
     "call": "Позвонить",
     "telegram": "Telegram",
-    "promotionsLink": "Акции ({count})"
+    "promotionsLink": "Все ({count})",
+    "promotionsTitle": "Акции"
   },
   "Shops": {
     "allFloors": "Все этажи",
@@ -51,7 +63,12 @@
     "call": "Позвонить",
     "telegram": "Написать в Telegram",
     "sections": "Разделы",
-    "fullMap": "Карта всех этажей"
+    "fullMap": "Карта всех этажей",
+    "share": "Поделиться",
+    "shareCopied": "Ссылка скопирована",
+    "shareFailed": "Не удалось скопировать",
+    "promotions": "Акции",
+    "promotionDates": "Срок: {dates}"
   },
   "NotFound": {
     "title": "Страница не найдена",
@@ -266,7 +283,8 @@
     "title": "Акции",
     "empty": "Сейчас акций нет.",
     "wholeMall": "{name} — весь центр",
-    "dates": "Срок: {dates}"
+    "dates": "Срок: {dates}",
+    "badge": "Акция"
   },
   "Hours": {
     "open": "Сейчас открыто",

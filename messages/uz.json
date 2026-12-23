@@ -4,13 +4,24 @@
     "switchLanguage": "Русский",
     "switchLanguageLabel": "Saytni rus tilida ochish",
     "today": "Bugun {hours}",
-    "home": "Bosh sahifa"
+    "home": "Bosh sahifa",
+    "nav": {
+      "label": "Asosiy menyu",
+      "shops": "Do'konlar",
+      "promotions": "Aksiyalar",
+      "map": "Xarita"
+    },
+    "demoProject": "Demo loyiha: do'konlar va aksiyalar haqiqiy emas.",
+    "address": "Manzil",
+    "hours": "Ish vaqti",
+    "contacts": "Aloqa",
+    "bot": "Telegram bot"
   },
   "HomePage": {
     "searchLabel": "Do'konni qidirish",
     "searchPlaceholder": "Do'kon yoki mahsulot",
     "searchButton": "Qidirish",
-    "bannerTitle": "Kerakli do'konni tez toping",
+    "bannerTitle": "Do'koningizga yo'l",
     "bannerText": "{shops} ta do'kon, {floors} ta qavat",
     "sectionsTitle": "Bo'limlar",
     "shopsCount": "{count} ta do'kon",
@@ -18,7 +29,8 @@
     "contactsTitle": "Manzil va aloqa",
     "call": "Qo'ng'iroq qilish",
     "telegram": "Telegram",
-    "promotionsLink": "Aksiyalar ({count} ta)"
+    "promotionsLink": "Hammasi ({count} ta)",
+    "promotionsTitle": "Aksiyalar"
   },
   "Shops": {
     "allFloors": "Hamma qavatlar",
@@ -51,7 +63,12 @@
     "call": "Qo'ng'iroq qilish",
     "telegram": "Telegramda yozish",
     "sections": "Bo'limlar",
-    "fullMap": "Hamma qavatlar xaritasi"
+    "fullMap": "Hamma qavatlar xaritasi",
+    "share": "Ulashish",
+    "shareCopied": "Havola nusxalandi",
+    "shareFailed": "Nusxalab bo'lmadi",
+    "promotions": "Aksiyalar",
+    "promotionDates": "Muddati: {dates}"
   },
   "NotFound": {
     "title": "Sahifa topilmadi",
@@ -266,7 +283,8 @@
     "title": "Aksiyalar",
     "empty": "Hozircha aksiya yo'q.",
     "wholeMall": "{name} — butun markaz",
-    "dates": "Muddati: {dates}"
+    "dates": "Muddati: {dates}",
+    "badge": "Aksiya"
   },
   "Hours": {
     "open": "Hozir ochiq",
