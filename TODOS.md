@@ -1,15 +1,25 @@
 ## Now
-Phase 5 (Ship): 0.4.2 (invite copy buttons, docs/DEPLOY.md) is open as a PR; the live site runs 0.4.1.
-Next: the developer looks at the preview, then merge and tag v0.4.2; backup and restore test, rollback drill, test with 3 people (M1).
+Phase 5 (Ship): 0.4.2 is live. Next is Stage 4 (0.5.0, docs/STAGES.md): the developer first decides name, colour, first screen and photo source (questions 39–42); no design before that.
+Developer, still open: backup and restore test (docs/DEPLOY.md 3.3), rollback drill (3.1), agree with 3 people for the M1 test, `vercel logout` (the CLI uses an old account).
 
 ## Open
-- [ ] 0.4.2: developer checks the copy buttons on the preview; merge, tag v0.4.2, GitHub Release
+- [ ] Developer: decide name, main colour, first screen and photo source (docs/OPEN_QUESTIONS.md 39–42)
+- [ ] Stage 4.1: docs/design with name, colours, font, logo rules and first screen, approved by the developer
+- [ ] Stage 4.2: brand and logo on the site, favicon
+- [ ] Stage 4.3: photos for the banner and shops, compressed
+- [ ] Stage 4.4: promotions themselves on the home page, not only a link
+- [ ] Stage 4.5: share button
+- [ ] Stage 4.6: sitemap in both languages, without admin pages
+- [ ] Stage 4.7: privacy page in Uzbek and Russian (N17)
+- [ ] Stage 4.8: tests, Lighthouse, 360 px check, README screenshots, release 0.5.0
+- [ ] Stage 5: 2FA for admins (N18), then products and prices if time is left, release 0.6.0
+- [ ] Low: the PR #13 preview said "TELEGRAM_BOT_USERNAME o'rnatilmagan" (the live site is fine): developer checks in Vercel that the Preview value covers all branches
 - [ ] Rollback drill: developer does one Instant Rollback in Vercel and brings the new version back (docs/DEPLOY.md 3.1)
 - [ ] Developer: take the first database backup and do the restore test (docs/DEPLOY.md 3.3, N5)
 - [ ] N5 asks for a DAILY backup: choose where it runs and is kept (personal data: not in GitHub artifacts of a public repository)
 - [ ] Test with 3 people (M1) and fix what they find
 - [ ] From the 0.3.0 phone test: manual and e2e tests run against the live database; decide on a separate test project in Supabase before real mall data goes in
-- [ ] README: add a screenshot of the promotions page after the test promotion "Rasmli test" ends (Dec 23)
+- [ ] README: add a screenshot of the promotions page with the 0.5.0 design ("Rasmli test" has ended and left the site)
 - [ ] Legal check of the consent text shown by the bot (question 32, stakeholder)
 - [ ] Developer: upgrade local Node to 22 or 24 (CI uses 24; supabase-js needs 22+, on Node 20 scripts need --experimental-websocket)
 - [ ] After the first deploy of 0.2: check that a saved shop and an ended promotion change the live site (measured only on `next start` so far)
@@ -25,7 +35,9 @@ Next: the developer looks at the preview, then merge and tag v0.4.2; backup and 
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
-- [x] Invite: `/start <code>` next to the link, copy buttons for both; 187 tests and a browser check pass (0.4.2, not released yet)
+- [x] Live check of 0.4.2 by the developer: link and `/start` command shown together, the link opened the consent question, refusing said "nothing saved"; the link said "yaroqsiz" later, probably after the invite was removed in the panel (refusing does not use up a link) (0.4.2)
+- [x] Release 0.4.2: PR #13, tag v0.4.2, GitHub Release, live /api/health = 0.4.2; the developer saw the command and the copy button on the preview (0.4.2)
+- [x] Invite: `/start <code>` next to the link, copy buttons for both; 187 tests and a browser check pass (0.4.2)
 - [x] docs/DEPLOY.md: normal deploy, setup from zero, rollback; README screenshots of home, search, shop and map renewed (0.4.1)
 - [x] Phase 4: Build, stages 1–3 (0.4.1)
 - [x] Live check of 0.4.1: the developer sent the old code in Telegram, the bot said "allaqachon ulangansiz" and did not ask for consent (0.4.1)

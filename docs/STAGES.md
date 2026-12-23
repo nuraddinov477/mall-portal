@@ -20,7 +20,8 @@
 | 21-dekabr | 2.1–2.5: jadvallar va RLS, admin login, panel, saytda aksiyalar, bot (xaridor menyusi) | **v0.2.0** |
 | 22-dekabr | 2.6–2.8: aksiya yuborish va tasdiqlash, cheklash, testlar; mustaqil xavfsizlik ko'rigi | **v0.3.0** (qaror: docs/decisions.md, 2026-12-21) |
 | 23-dekabr | Stage 3: 3.1–3.3 | **v0.4.0** (oldingi reja: v0.3.0; ta'sir: Stage 3 versiyasi bitta ko'tariladi) |
-| 24-dekabr | Vaqt qolsa: F11, F37 (Stage 1); 2FA N18, F25, F35, F20 (Stage 2) | |
+| 23-dekabr (davomi) | Stage 4: brend, fotolar va ommaviy sahifalar (2026-12-23 da qo'shildi) | **v0.5.0** |
+| 24-dekabr (**ASSUMPTION**, kunni AI taklif qildi) | Stage 5: 2FA (N18); vaqt qolsa mahsulot va narx, keyin F11, F37, F25, F35 | **v0.6.0** |
 | 25-dekabr | 3 kishi bilan sinov (M1), topilgan xatolarni tuzatish | |
 | 26-dekabr | `docs/DEPLOY.md` (rollback bilan), README skrinshotlari, yakuniy tekshiruv | |
 | 27-dekabr | zaxira: faqat kutilmagan xatolar | |
@@ -67,10 +68,10 @@ Har kun oxirida shu jadval bilan solishtiramiz.
 | | Vaqt qolsa: 2FA (N18) 1 soat, tasdiq yoki rad haqida xabar (F25) 0.5 soat, aksiyani bekor qilish (F35) 1 soat, markaz aksiyasi (F20) 0.5 soat | | |
 
 **Tayyor deb hisoblanadi (Definition of Done):**
-- [ ] Do'konchi botdan yuborgan aksiya tasdiqlangach saytda chiqadi, muddati o'tgach yo'qoladi
-- [ ] Kontent-menejer huquq bera olmaydi, huquqi olingan odam kira olmaydi (RLS testi)
-- [ ] 2.1–2.5: VERSION = 0.2.0, CHANGELOG yozildi, `git tag -a v0.2.0`
-- [ ] 2.6–2.8: VERSION = 0.3.0, CHANGELOG yozildi, `git tag -a v0.3.0`
+- [x] Do'konchi botdan yuborgan aksiya tasdiqlangach saytda chiqadi, muddati o'tgach yo'qoladi (jonli sayt: "Rasmli test" 2026-12-22 da botdan yuborilib tasdiqlandi va saytda ko'rindi; oxirgi kuni 22-dekabr edi, 23-dekabrda saytda yo'q)
+- [x] Kontent-menejer huquq bera olmaydi, huquqi olingan odam kira olmaydi (`tests/db/roles.test.ts`, 2026-12-23 da qayta o'tdi; brauzer testi `tests/e2e/admin.mjs` 2026-12-21 da 16/16)
+- [x] 2.1–2.5: VERSION = 0.2.0, CHANGELOG yozildi, `git tag -a v0.2.0` (2026-12-21)
+- [x] 2.6–2.8: VERSION = 0.3.0, CHANGELOG yozildi, `git tag -a v0.3.0` (2026-12-22)
 
 ## Stage 3 — Analitika · 0.4.0
 **Maqsad:** Markaz qaysi QR ishlashini va odamlar nimani qidirishini ko'radi (S12).
@@ -83,8 +84,55 @@ Har kun oxirida shu jadval bilan solishtiramiz.
 | 3.3 | Testlar va release | | 1 |
 
 **Tayyor deb hisoblanadi (Definition of Done):**
-- [ ] Har bir amal 1 marta qilinsa, uning soni 1 taga oshadi, ikkala QR alohida sanaladi
-- [ ] VERSION = 0.4.0, CHANGELOG yozildi, `git tag -a v0.4.0`
+- [x] Har bir amal 1 marta qilinsa, uning soni 1 taga oshadi, ikkala QR alohida sanaladi (`tests/db/daily-stats.test.ts`; jonli saytda `kirish` QR sanaldi, `lift-1` hali jonli sinalmagan)
+- [x] VERSION = 0.4.0, CHANGELOG yozildi, `git tag -a v0.4.0` (2026-12-22)
+
+## Stage 4 — Brend va ommaviy sahifalar · 0.5.0 (2026-12-23)
+**Maqsad:** Sayt haqiqiy savdo markazi saytiga o'xshaydi: nomi, logotipi va fotolari bor, aksiyalar bosh sahifada ko'rinadi.
+**Sababi:** Dasturchi 22-dekabrda saytni ko'rib chiqdi va shu narsalar yetishmayotganini aytdi.
+
+**Dizayndan oldin dasturchi hal qiladi** (`OPEN_QUESTIONS.md` 39–42). 39–41 ga javob bo'lmaguncha 4.1–4.4 boshlanmaydi:
+- [ ] Nom: savdo markazi qanday ataladi (39)
+- [ ] Rang: asosiy rang qaysi (40)
+- [ ] Birinchi ekran: telefonda surmasdan nima ko'rinadi (41)
+- [ ] Fotolar qayerdan olinadi (42), 4.3 dan oldin
+
+**Vazifalar** ("AI ishi" bu AI ning taxminiy vaqti, qaror va tekshirish vaqti kirmaydi):
+| # | Vazifa | Talablar | AI ishi |
+|---|---|---|---|
+| 4.1 | `docs/design/`: nom, ranglar, shrift, logotip qoidalari, birinchi ekran chizmasi. Kod emas, avval shu tasdiqlanadi | savol 39–41 | ~5 daqiqa |
+| 4.2 | Brend va logotip: sayt tepasi, brauzer belgisi (favicon), rang va shrift | savol 10, 11 | ~10 daqiqa |
+| 4.3 | Fotolar: banner va do'konlar, siqilgan holda | F5, F16, N1 | ~10 daqiqa |
+| 4.4 | Bosh sahifada aksiyalarning o'zi ko'rinadi (hozir faqat havola bor) | F3, F18 | ~5 daqiqa |
+| 4.5 | Ulashish tugmasi: do'kon sahifasida (**ASSUMPTION**: qaysi sahifada ekani aytilmagan) | yangi | ~5 daqiqa |
+| 4.6 | Sitemap: qidiruv tizimlari uchun sahifalar ro'yxati, 2 tilda | N10 | ~5 daqiqa |
+| 4.7 | Maxfiylik sahifasi, 2 tilda. Matnni yurist tekshirmagan bo'ladi (savol 32) | N17 | ~5 daqiqa |
+| 4.8 | Testlar, Lighthouse, 360 px tekshiruv, README rasmlari, release | N1, N2, N7 | ~15 daqiqa |
+
+**Tayyor deb hisoblanadi (Definition of Done):**
+- [ ] `docs/design/` dagi nom, rang va birinchi ekranni dasturchi tasdiqlagan
+- [ ] Logotip va fotolar ikkala tilda, 360 px ekranda to'g'ri ko'rinadi; qidiruv surmasdan ko'rinadi (F1, F5)
+- [ ] Bosh sahifada faol aksiyalar ko'rinadi, muddati o'tgani ko'rinmaydi
+- [ ] Ulashish tugmasi telefonda ishlaydi, u yo'q brauzerda havola nusxalanadi
+- [ ] `/sitemap.xml` ochiladi, unda admin sahifalari yo'q
+- [ ] Maxfiylik sahifasida nima saqlanishi, qancha va qayerda (Germaniya) saqlanishi yozilgan
+- [ ] Lighthouse 3 ta o'lchov medianasi: LCP ≤ 2.5 s, Performance ≥ 80 (fotolar saytni sekinlashtirmagan)
+- [ ] VERSION = 0.5.0, CHANGELOG yozildi, `git tag -a v0.5.0`
+
+## Stage 5 — 2FA, vaqt qolsa mahsulot va narx · 0.6.0
+**Maqsad:** O'g'irlangan parolning o'zi bilan admin panelga kirib bo'lmaydi.
+
+**Vazifalar:**
+| # | Vazifa | Talablar | AI ishi |
+|---|---|---|---|
+| 5.1 | 2FA: telefondagi ilova kodi (Supabase TOTP), ulash va kirish sahifalari, telefon yo'qolganda tiklash yo'li | N18 | ~15 daqiqa |
+| 5.2 | Mustaqil xavfsizlik ko'rigi, testlar, release | N13 | ~15 daqiqa |
+| 5.3 | Vaqt qolsa: do'kon sahifasida mahsulot va narx. Kim yangilashi va eskirgan narx nima bo'lishi oldin hal qilinadi (savol 3) | yangi | hajmi aniqlanmagan |
+
+**Tayyor deb hisoblanadi (Definition of Done):**
+- [ ] 2FA ulangan admin kodsiz panelga kira olmaydi va ma'lumotni o'zgartira olmaydi
+- [ ] Telefon yo'qolganda kirishni tiklash yo'li yozilgan va sinalgan
+- [ ] VERSION = 0.6.0, CHANGELOG yozildi, `git tag -a v0.6.0`
 
 ## Yakun · 2026-12-26
 | Vazifa | Soat |

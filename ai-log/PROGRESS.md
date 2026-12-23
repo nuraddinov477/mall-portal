@@ -1,7 +1,7 @@
 # O'sish hisoboti (Progress)
 
 > `osish` buyrug'i bilan AI yangilaydi (`python3 scripts/prompt_stats.py` natijasi asosida).
-> Oxirgi yangilanish: 2026-12-21, 12:36.
+> Oxirgi yangilanish: 2026-12-22, 22:52.
 
 ## Prompt baholari
 
@@ -11,21 +11,21 @@
 | 2026-12-17 | 15 | 4.5 | 4.0 | 4.3 | 4.5 | 4.9 |
 | 2026-12-18 | 29 | 3.6 | 3.8 | 3.7 | 3.4 | 3.2 |
 | 2026-12-20 | 11 | 3.9 | 3.8 | 3.8 | 3.9 | 3.8 |
-| 2026-12-21 | 1 | 4.0 | 4.0 | 4.0 | 4.0 | 3.0 |
+| 2026-12-21 | 20 | 4.6 | 4.7 | 4.7 | 4.4 | 4.4 |
+| 2026-12-22 | 22 | 4.5 | 4.5 | 4.8 | 4.4 | 3.9 |
 
-- Jami: 61 ta prompt · umumiy o'rtacha **3.9/5** (mentor buyruqlari baholanmaydi).
-- O'lchovlar bo'yicha (hamma kunlar): Clarity 3.8 · Context 3.9 · Goal 3.9 · Constraints 3.8.
-- Trend: 17-dekabr eng yaxshi kun (4.5). 18-dekabrda 29 ta tez debug prompt bo'ldi, Goal va Constraints tushdi (3.4, 3.2). 20-dekabrda 3.9 ga qaytdi.
-- Ko'p takrorlanadigan kamchiliklar (`baho`, 2026-12-20): nima nazarda tutilgani nomi bilan aytilmaydi ("buni", "merge qldm"); bir nechta ish bitta gapda, nuqtasiz yoziladi.
-- Bugungi birinchi promptda ishlar raqamlangan: 20-dekabrdagi maslahat qo'llangan. Kamchilik: Constraints (3), masalan "5 ta needs review" deyilgan, aslida ular 19 ta.
+- Jami: 102 ta prompt · umumiy o'rtacha **4.2/5** (21-dekabrdagi hisobotda 61 ta va 3.9 edi). Mentor buyruqlari va tekshiruv savollariga javoblar baholanmaydi.
+- O'lchovlar bo'yicha (hamma kunlar): Clarity 4.1 · Context 4.2 · Goal 4.1 · Constraints 4.0.
+- Trend: 18-dekabrdagi 3.6 dan keyin 21–22-dekabrda 4.6 va 4.5. Clarity birinchi kundagi 3.2 dan 4.5 ga chiqdi.
+- Kuchli tomon: Context (22-dekabrda 4.8). Xato matni aynan ko'chiriladi, qarorning sababi yoziladi, "tayyor" mezoni beriladi (masalan, "/api/health 0.4.2 ko'rsatsa").
+- Kamchilik: Constraints (22-dekabrda 3.9, eng past). Tartib va chegara ba'zan aytilmaydi: avval nima qilinadi, qayerda to'xtash kerak, "ertangi ishlar" aynan qaysilar.
 
 ## O'rganilgan mavzular
-- Jami: 27 · understood: 13 · needs review: 14
-- Faza bo'yicha: Brainstorm 11 · Research 5 · Build 11.
-- 2026-12-21 `savol`: Stage 2 ga yaqin 5 ta mavzu (huquq tekshiruvi, RLS, kesh, CI, rozilik) so'raldi, 5 tasi ham understood.
-- Qolgan needs review: asosan Brainstorm (mobile-first, consistency, LCP, MoSCoW) va Stage 1.3–1.8 mavzulari.
+- Jami: 42 · understood: 22 · needs review: 20 (21-dekabrdagi hisobotda 27 · 13 · 14).
+- Faza bo'yicha: Brainstorm 11 · Research 5 · Build 25 · Ship 1.
+- 2026-12-22 `savol`: 5 ta mavzu (limit kaliti, kesh, limitni chetlab o'tish, fail open, rozilik), 5 tasi ham understood.
 
 ## Bosqichlar
-- Fazalar: 1 Brainstorm, 2 Research, 3 Planning tugagan; 4 Build davom etmoqda.
-- Bajarilgan stage'lar: 1 / 3 (Stage 1, 0.1.0: jonli, `v0.1.0` tag va GitHub Release bor).
-- Keyingisi: Stage 2 (admin, bot, aksiyalar), 0.2.0, reja bo'yicha 22-dekabr.
+- Fazalar: 1–4 tugagan; 5 Ship davom etmoqda (sayt jonli, `docs/DEPLOY.md` yozilgan; zaxira nusxa, tiklash va rollback hali sinalmagan).
+- Bajarilgan stage'lar: 3 / 3. Oxirgi versiya 0.4.2, jami 6 ta `v` tegi.
+- Keyingisi: zaxira va rollback sinovi, 3 kishi bilan sinov (M1), keyin Phase 6 (`PORTFOLIO.md`).

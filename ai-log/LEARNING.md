@@ -285,7 +285,7 @@
 - **Nega:** Vercel funksiyasi xabarlar orasida hech narsani eslamaydi. Bosqichma-bosqich suhbat uchun holat jadvali kerak bo'lardi.
 - **Muqobil:** holat jadvali bilan dialog (qulayroq, lekin ko'proq kod).
 - **Tekshiruv savoli:** Nega "Rad etaman" bosilganda bazaga umuman murojaat qilmaymiz?
-- **status:** needs review
+- **status:** understood (2026-12-22, /savol: "rad etganini yozish uchun ID kerak; yo'q degan odamni yozib qo'ysak, xohishiga qarshi ish qilamiz; havola 24 soat ishlaydi, qayta kirishi mumkin" — to'g'ri. AI tuzatishi: ID botga har bosishda keladi, biz uni roziliksiz saqlamaymiz)
 
 ## 2026-12-22 — Rate limit on serverless: why the counter lives in Postgres (Stage 2.8)
 - **Faza / stage:** 4 / 2.8
@@ -293,7 +293,7 @@
 - **Nega:** Vercel funksiyalari xotirani bo'lishmaydi: har nusxaning o'z hisobi bo'lardi va limit ishlamasdi.
 - **Muqobil:** Redis (Upstash): tezroq, lekin yangi servis va kalit kerak.
 - **Tekshiruv savoli:** Hisoblagich buzilsa nega so'rovni o'tkazib yuboramiz, to'sib qo'ymaymiz?
-- **status:** needs review
+- **status:** understood (2026-12-22, /savol: "to'sib qo'ysa, halol do'konchi ham so'rov yubora olmaydi; o'tkazsa, juda ko'p so'rov yuborgan odamni to'xtatmaymiz; hisoblagich yordamchi, asosiy ish aksiya yuborish" — to'g'ri, ikkala tomoni ham aytilgan)
 
 ## 2026-12-22 — "Hozir ochiq" belgisi nega brauzerda hisoblanadi
 - **Faza / stage:** 4 / 2.7
@@ -301,7 +301,7 @@
 - **Nega:** sahifa bir soatga keshlanadi; serverda yozilgan "ochiq" yarim kun xato bo'lardi.
 - **Muqobil:** har so'rovda serverda hisoblash (kesh o'chadi).
 - **Tekshiruv savoli:** Kesh nima va u bu yerda nimani buzardi?
-- **status:** needs review
+- **status:** understood (2026-12-22, /savol: "kesh bu tayyor nusxa; 21:50 dagi nusxada ochiq deb yozilgan, 22:10 da kirgan ham shuni ko'radi, aslida markaz yopiq; brauzer hozirgi vaqtga qaraydi" — to'g'ri, eski nusxani birinchi kirgan odam ko'rishini ham o'zi aytdi)
 
 ## 2026-12-22 — Serverdagi limitni chetlab o'tish: to'g'ridan-to'g'ri API
 - **Faza / stage:** 4 / 2.8 (xavfsizlik tekshiruvi)
@@ -309,7 +309,7 @@
 - **Nega:** Limit faqat so'rov o'tadigan yo'lda ishlaydi. Hujumchi saytni chetlab o'tsa, bizning hisoblagich hech narsani ko'rmaydi; faqat Supabase'ning IP bo'yicha limiti qoladi.
 - **Muqobil:** Supabase Auth'da CAPTCHA (Turnstile/hCaptcha): token'siz to'g'ridan-to'g'ri so'rov rad etiladi; xodimlarga MFA.
 - **Tekshiruv savoli:** Bizning `allow()` nega `curl` bilan Supabase'ga yuborilgan login so'rovini to'xtata olmaydi?
-- **status:** needs review
+- **status:** understood (2026-12-22, /savol: "to'xtatmaydi; bizning kod faqat sahifa orqali kelgan xatolarni sanaydi, hujumchi esa sahifani ochmay, parolni to'g'ridan-to'g'ri o'sha yerga yuboradi" — to'g'ri)
 
 ## 2026-12-22 — Limit kaliti: nega email'ning o'zi emas, email + IP
 - **Faza / stage:** 4 / 2.8 (xavfsizlik tekshiruvi, L2)
@@ -317,7 +317,7 @@
 - **Nega:** Faqat email bo'yicha sanasak, begona odam admin emailiga 10 ta xato parol yuborib, adminni o'z panelidan 15 daqiqaga chiqarib qo'yadi. Kalitga IP qo'shilsa, u faqat o'z manzilini to'sadi.
 - **Muqobil:** Faqat muvaffaqiyatsiz urinishlarni sanash (lekin to'sib qo'yish baribir mumkin). Qarshi tomoni: ko'p IP'dan bir emailga hujum endi email bo'yicha to'xtamaydi.
 - **Tekshiruv savoli:** Kalitda IP bo'lmasa, begona odam adminga qanday zarar yetkazadi?
-- **status:** needs review
+- **status:** understood (2026-12-22, /savol: "begona odam email'ni biladi, 10 marta xato parol kiritadi, email 15 daqiqa bloklanadi, shu paytda admin kira olmaydi" — to'g'ri)
 
 ## 2026-12-22 — Avval tekshir, keyin saqla: rasm va limit tartibi (P1)
 - **Faza / stage:** 4 / 2.8 (xavfsizlik tekshiruvi, P1)
