@@ -62,6 +62,10 @@ Saytga kirish markazga kelish degani emas, ularni alohida hisoblaymiz (TZ, 10-bo
 | 0.2 | Admin panel, bot, aksiyalar, 2FA (N18). 22–24-dekabr | F18–F30, F35, F36 | M5 |
 | 0.3 | Analitika. 25-dekabr | F31–F34, F38 | — |
 | 0.4 | Avval qolib ketgan ishlar, CSV import, keyin xaritada "Siz shu yerdasiz" belgisi | — | — |
+| 0.5 | Brend va logotip, fotolar, bosh sahifada aksiyalar, ulashish tugmasi, sitemap, maxfiylik sahifasi. 23-dekabr | F3, F5, N10, N17 | — |
+| 0.6 | 2FA; vaqt qolsa mahsulot va narx (dasturchi qarori, 2026-12-23) | N18 | — |
+
+**Eslatma (2026-12-23):** 0.2–0.4 qatorlari dastlabki reja. Amalda bot orqali aksiya yuborish 0.3.0 da, analitika 0.4.0 da chiqdi. Amaldagi reja: `STAGES.md`.
 
 Vazifalar va soatlar: `STAGES.md` (47.5 / 52 soat, 27-dekabr faqat zaxira).
 
@@ -264,7 +268,7 @@ N17 demo uchun Should, lekin **haqiqiy do'konchilar ulanishidan oldin shart**.
 |---|---|---|
 | Xaritada "Siz shu yerdasiz" belgisi | TZ da ham 2-bosqich | 0.4 (QAROR) |
 | Do'kongacha yo'l chizib berish | TZ da ham 2-bosqich | 0.4 dan keyin |
-| Mahsulotlar katalogi va narxlar | Do'kon topish uchun nima sotilishi yetadi (savol 3) | Buyurtmachi javobidan keyin |
+| Mahsulotlar katalogi va narxlar | Do'kon topish uchun nima sotilishi yetadi (savol 3) | 0.6, vaqt qolsa (dasturchi qarori, 2026-12-23) |
 | Onlayn savdo, to'lov, yetkazib berish, bonus dasturi, promokod | TZ da 3-bosqich yoki ixtiyoriy | Rejada yo'q |
 | Do'konchi uchun alohida kabinet va hisobot | Do'konchi faqat bot orqali ishlaydi | Rejada yo'q |
 | Do'konchi telefon, ish vaqti kabi do'kon ma'lumotini o'zi yangilashi | Bu ma'lumot kam o'zgaradi, kontent-menejer yangilaydi (F28). TZ dan farq | Rejada yo'q |

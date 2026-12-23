@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-23 — Two more releases before Dec 26: 0.5.0 (brand and public pages) today, 0.6.0 (2FA, then products and prices if time is left)
+Why: the developer looked through the live site on Dec 22 and found these missing. Stages 1–3 were released by Dec 22, one day ahead of the plan. They are built during Phase 5 (Ship). Name, main colour and first screen are decided before any design work (questions 39–41), because the logo, buttons and photos all depend on them. Products and prices were out of scope until the stakeholder answers question 3; the developer moved them to 0.6.0 as "if time is left" (developer override).
+Rejected: starting the design at once (it would be redone after the name or colour changes); putting 2FA in 0.5.0 (a change to the login needs its own security review).
+Revisit when: 0.5.0 is not released by the end of Dec 24 (then 0.6.0 is cut so the 3-person test on Dec 25 stays), or the stakeholder answers question 3.
+
 ## 2026-12-22 — The typed search text is not stored (confirmed); report periods are rolling: today, last 7 days, last 30 days
 Why: the developer confirmed that search text may hold a name or phone number, which is personal data; this closes question 38 and confirms the entry below. Rolling periods (AI's choice) always hold a full span, while a calendar week would show almost nothing on a Monday.
 Rejected: F34, the list of searches that found nothing (needs the text); calendar week and month.
