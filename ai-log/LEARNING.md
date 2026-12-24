@@ -430,3 +430,11 @@
 - **Muqobil:** Hamma sahifani olib, adminni chiqarib tashlash. Unda yangi admin sahifa adashib ro'yxatga tushishi mumkin edi.
 - **Tekshiruv savoli:** Admin manzilini robots.txt ga yozish uni himoya qiladimi?
 - **Holat:** understood (2026-12-23: dasturchi yomon niyatli odamga robots.txt ning qizig'i yo'qligini, u zaiflik orqali kirishga urinishini aytdi)
+
+## 2026-12-24 — Grid ustuni matnga qarab kengayib ketishi
+- **Faza / stage:** 5 (Stage 4.8)
+- **Qaror / vaziyat:** O'zbekcha qidiruv sahifasi 360 px telefonda yon tomonga surilardi, jonli saytda ham. `ShopList` ga `grid-cols-1` qo'shildi, bitta so'z.
+- **Nega:** Grid'ga ustun qoidasi berilmasa, ustun eng uzun qatorga qarab kengayadi. Kartochkadagi joy tavsifi bir qatorda turadi (`truncate`), shuning uchun uzun o'zbekcha matn butun ro'yxatni ekrandan chiqarib yubordi. Ruscha matn qisqaroq edi, u yerda xato ko'rinmadi. `grid-cols-1` "ustun ekrandan keng bo'lmasin" deydi, sig'magan matn "..." bilan qisqaradi.
+- **Muqobil:** Sahifaga `overflow-x: hidden` berish. Surilish yo'qolardi, lekin kartochkaning o'ng cheti baribir kesilib qolardi: belgi yashirilardi, sabab qolardi.
+- **Tekshiruv savoli:** Bu xato nega faqat o'zbekcha sahifada chiqdi va bundan test yozishda qanday xulosa chiqaramiz?
+- **Holat:** needs review

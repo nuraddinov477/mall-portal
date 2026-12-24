@@ -36,7 +36,7 @@ export function ShopList({ shops, floors }: { shops: Shop[]; floors: Floor[] }) 
         ))}
       </div>
       {visible.length > 0 ? (
-        <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3 lg:gap-3">
+        <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3 lg:gap-3">
           {visible.map((shop) => (
             <li key={shop.id}>
               <ShopCard shop={shop} floor={floorById.get(shop.floor_id)} locale={locale} />
