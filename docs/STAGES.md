@@ -119,7 +119,7 @@ Har kun oxirida shu jadval bilan solishtiramiz.
 - [x] Maxfiylik sahifasida nima saqlanishi, qancha va qayerda (Germaniya) saqlanishi yozilgan
 - [x] Mobil Lighthouse, 3 ta o'lchov medianasi, bosh sahifa va do'kon sahifasi: Performance ≥ 80, LCP ≤ 2.5 s (TZ talabi). Fotolar siqilgan. O'tmasa, release chiqmaydi (jonli sayt, 2026-12-24: bosh sahifa 96 / 1.21 s, do'kon 95 / 1.11 s; lokal 0.5.0 build: 100 / 1.14 s, 99 / 0.92 s)
 - [x] VERSION = 0.5.0, CHANGELOG yozildi
-- [ ] `git tag -a v0.5.0`: dasturchi PR ni ko'rib, merge bo'lgandan keyin
+- [x] `git tag -a v0.5.0` (2026-12-24, dasturchi telefonda ko'rib tasdiqladi)
 
 ## Stage 5 — 2FA, vaqt qolsa mahsulot va narx · 0.6.0
 **Maqsad:** O'g'irlangan parolning o'zi bilan admin panelga kirib bo'lmaydi.

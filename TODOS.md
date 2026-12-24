@@ -1,9 +1,8 @@
 ## Now
-Phase 5 (Ship): stage 4.8 is done and the developer approved release 0.5.0 (PR #22). After the merge: tag v0.5.0, GitHub Release, check the live /api/health. Hand-in: Dec 25 evening.
+Phase 5 (Ship): 0.5.0 is live (tag v0.5.0, PR #22). Next: the M1 test with 3 people and fixing what they find, then PORTFOLIO.md. Hand-in: Dec 25 evening.
 Developer, still open: agree with 3 people for the M1 test (first), backup and restore test (docs/DEPLOY.md 3.3), rollback drill (3.1), `vercel logout` (the CLI uses an old account).
 
 ## Open
-- [ ] Release 0.5.0: approved by the developer on a phone (search page, Share); merge PR #22, live check, tag v0.5.0, GitHub Release
 - [ ] Stage 5, only if time is left after the M1 test and the backup: 2FA for admins (N18), then products and prices if time is left, release 0.6.0
 - [ ] Low: the PR #13 preview said "TELEGRAM_BOT_USERNAME o'rnatilmagan" (the live site is fine): developer checks in Vercel that the Preview value covers all branches
 - [ ] Rollback drill: developer does one Instant Rollback in Vercel and brings the new version back (docs/DEPLOY.md 3.1)
@@ -26,6 +25,7 @@ Developer, still open: agree with 3 people for the M1 test (first), backup and r
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] Release 0.5.0: PR #22, tag v0.5.0, GitHub Release, live /api/health = 0.5.0, 36 of 36 read-only checks on the live site; the developer checked the search page and Share on a phone (0.5.0)
 - [x] Stage 4.8: 209 tests, 110 browser checks, live Lighthouse medians 96 and 95, sideways scroll on the Uzbek search page fixed, README screenshots renewed with the promotions page (0.5.0)
 - [x] Bot `/privacy`, consent and `/delete` texts name everything that is stored, PR #20 (0.5.0)
 - [x] Stages 4.6 and 4.7: sitemap, robots.txt and the privacy page in both languages, PR #19 (0.5.0)
