@@ -90,12 +90,13 @@ Node 20 da skriptlarga `--experimental-websocket` kerak, Telegram skripti `fetch
 ### 3.1. Sayt yoki bot buzildi: Vercel Instant Rollback (eng tez)
 1. Vercel → loyiha → **Production Deployment** → **Instant Rollback**.
 2. Oldingi deploy'ni tanlang → **Continue** → **Confirm Rollback**.
-3. `/api/health` eski versiyani ko'rsatishini tekshiring.
+3. `/api/health` eski versiyani ko'rsatishini tekshiring. Bir marta emas, **bir necha marta** so'rang: almashganda sayt bir necha soniya goh eski, goh yangi versiyani beradi (mashqda 6–9 soniya).
 
 Bilib qo'ying ([Vercel](https://vercel.com/docs/instant-rollback), 2026-12-22 tekshirildi):
 - Hobby tarifida faqat **bitta oldingi** production deploy'ga qaytish mumkin. Undan eskisi uchun 3.2.
 - ⚠️ Rollback'dan keyin yangi merge'lar jonli saytga **o'zi chiqmaydi**. Tuzatilgan versiya tayyor bo'lgach, uni Vercel'da qo'lda chiqaring: Production Deployment → **Manage** → yangi deploy → **Confirm** (yoki `vercel promote <deploy-manzili>`). Shundan keyin avtomatik chiqish yana yoqiladi.
-- O'zgaruvchilar eski qiymatiga qaytmaydi.
+- O'zgaruvchilar: qaytarilgan deploy o'zi build qilingan paytdagi qiymatlar bilan ishlaydi. Keyin almashtirilgan kalit unda eski holicha qoladi.
+- Rollback'dan oldin ikki versiya orasida migration bor-yo'qligini qarang: `git diff --stat <eski> <yangi> -- supabase`. Bo'lsa, eski kod yangi baza bilan ishlashini avval tekshiring.
 
 ### 3.2. Eskiroq versiyaga qaytish: git revert
 ```bash
@@ -143,7 +144,8 @@ npx supabase stop --no-backup
 |---|---|
 | 1-bo'lim: oddiy deploy, migration, teg | Sinalgan: 0.1.0–0.4.1 |
 | 2-bo'lim: noldan ishga tushirish | Qismlari bajarilgan, bir boshdan to'liq takrorlanmagan |
-| 3.1: Instant Rollback | **Hali sinalmagan** |
+| 3.1: Instant Rollback va qaytarish | Sinalgan, 2026-12-24: 0.5.0 → 0.4.2 → 0.5.0. Qaytarish Confirm'dan keyin 1 daqiqadan kam oldi (ko'pi bilan 37 soniya); rollback'ning o'zi qancha olgani o'lchanmadi. Eski versiya ~5 daqiqa jonli turdi, baza bilan ishladi |
+| 3.1: qaytargandan keyin merge'lar yana o'zi chiqishi | Vercel'da 0.5.0 "Current", rollback ogohlantirishi yo'q. **Keyingi merge'da tasdiqlanadi** |
 | 3.3: nusxa olish va `data.sql` ni tiklash | Sinalgan, 2026-12-24: lokal bazada shops 12, promotions 8, staff 1, audit_log 273, nusxadagi bilan bir xil |
 | 3.3: `auth.sql` (xodimlar login'i) ni tiklash | **Hali sinalmagan**, faqat nusxasi olingan |
 

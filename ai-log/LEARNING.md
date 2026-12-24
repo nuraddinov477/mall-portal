@@ -445,4 +445,12 @@
 - **Nega:** Fayl borligi nusxa yaroqli degani emas: birinchi `schema.sql` 0 bayt edi. Tiklash bitta tranzaksiyada qilindi: bitta xato chiqsa, hammasi bekor bo'ladi, baza yarim to'lgan holda qolmaydi.
 - **Muqobil:** Supabase Pro tarifidagi kunlik avtomatik nusxa. Haqiqiy markazda shu yaxshiroq, lekin uni ham vaqti-vaqti bilan tiklab ko'rish kerak.
 - **Tekshiruv savoli:** Tiklashdan oldin nega bazani `--no-seed` bilan bo'shatdik?
+- **Holat:** understood (2026-12-24: seed'dagi do'konlar nusxadagilar bilan bir xil ID'li, baza takrorni qabul qilmaydi va tiklash to'xtaydi, dedi; AI tuzatishi: seed aksiya qo'shmaydi)
+
+## 2026-12-24 — Instant Rollback nega tez va nimani qaytarmaydi
+- **Faza / stage:** 5 (DEPLOY.md 3.1)
+- **Qaror / vaziyat:** Dasturchi Vercel'da 0.5.0 dan 0.4.2 ga qaytdi va 0.5.0 ni qayta chiqardi. Boshlashdan oldin ikki versiya orasida migration yo'qligi tekshirildi.
+- **Nega:** Vercel qayta build qilmaydi, jonli manzilni oldin yig'ilgan versiyaga ulaydi, shuning uchun tez. Lekin faqat kod qaytadi, baza qaytmaydi: oraliqda migration bo'lsa, eski kod yangi baza bilan ishlamasligi mumkin.
+- **Muqobil:** `git revert` va yangi PR: sekinroq, lekin istalgan eski versiyaga qaytadi va git tarixida ko'rinadi.
+- **Tekshiruv savoli:** Yangi versiya bazadagi ustunni o'chirgan bo'lsa, Instant Rollback saytni tiklaydimi? Nega?
 - **Holat:** needs review

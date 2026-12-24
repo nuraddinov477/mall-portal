@@ -8,6 +8,7 @@ that prevents it next time. Newest first.
   e.g. 2026-12-20 — Deploy failed because .env was missing on the server → Rule: every new env var goes into .env.example in the same commit.
 -->
 
+- 2026-12-24 — In the rollback drill the live site answered with the old and the new version in turn for 6 to 9 seconds, and my timer took one early answer for the end → Rule: after a rollback or a deploy ask `/api/health` several times in a row, never once.
 - 2026-12-24 — The first `schema.sql` of the backup was 0 bytes (`EAUTHQUERY`, probably the temporary login expired while the Docker image was downloading), yet the file was there → Rule: after every backup check that each file is larger than 0 bytes, and trust a backup only after a restore test.
 - 2026-12-24 — `docker` did not work in Ubuntu although Docker Desktop was running: WSL integration was off → Rule: turn it on in Docker Desktop (Settings → Resources → WSL integration) and check with `docker ps` before a backup.
 - 2026-12-24 — The Uzbek search page scrolled sideways by 55 px on a 360 px phone, on the live site too: a CSS grid without a column rule grows to its longest one-line text, and only an Uzbek shop's place was long enough → Rule: give every list grid `grid-cols-1` for phones, and check every page in both languages for sideways scroll (`npm run e2e:release`).
