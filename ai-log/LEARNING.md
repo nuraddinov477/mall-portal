@@ -60,7 +60,7 @@
 - **Nega:** LCP (Largest Contentful Paint) ekrandagi eng katta element qachon ko'ringanini o'lchaydi, ya'ni odam his qiladigan kutishga yaqin. Uni Lighthouse ko'rsatadi, TZ da ham shu vosita aytilgan.
 - **Muqobil:** Faqat Lighthouse ballini olish (TZ da ≥80). Bitta umumiy ball qulay, lekin odam necha soniya kutishini aytmaydi.
 - **Tekshiruv savoli:** Sayt sizning noutbukingizda 1 soniyada ochilsa, markazdagi xaridorda ham shunday bo'ladimi? Nega?
-- **Holat:** needs review
+- **Holat:** understood (2026-12-24: xaridorning telefoni kuchsizroq bo'lishini va birinchi marta ochganda keshi yo'qligini o'zi aytdi; AI qo'shimchasi: markaz ichidagi internet ham sekin bo'lishi mumkin)
 
 ## 2026-12-17 — Test vazifasi nimani tekshirishini belgilaydi
 - **Faza / stage:** 1 (PRD, 1-qism)
@@ -237,7 +237,7 @@
 - **Nega:** Bot do'konchini baribir Telegram ID orqali taniydi, telefon faqat bir martalik ulanish uchun kerak edi. Yig'ilmagan ma'lumotni himoya qilish ham, o'chirish ham shart emas, qonundagi "telefon telekom ma'lumotimi?" degan savol ham yo'qoladi. Kod xesh qilib saqlanadi: baza sizib chiqsa ham, xeshdan havolani tiklab bo'lmaydi. Kod uzun va tasodifiy bo'lgani uchun oddiy SHA-256 yetadi; parollar uchun esa sekin xesh (bcrypt) kerak, chunki ularni taxmin qilish oson.
 - **Muqobil:** Telegram'ning "Raqamni ulashish" tugmasi (telefon saqlanadi va kontakt yuboruvchining o'ziniki ekanini tekshirish kerak).
 - **Tekshiruv savoli:** Nega parolni SHA-256 bilan saqlash yomon, taklif kodini esa yaxshi?
-- **Holat:** needs review
+- **Holat:** needs review (2026-12-24: misoldan keyin o'g'ri parolni topishi mumkinligini, kodni topish qiyinligini aytdi; sababini aytmadi: parolni taxmin qilsa bo'ladi, uzun tasodifiy kodni esa yo'q)
 
 ## 2026-12-21 — Rollar bazaning o'zida: xodimlar jadvali, SECURITY DEFINER funksiya va trigger yozadigan jurnal
 - **Faza / stage:** 4 (Stage 2.1)
@@ -253,7 +253,7 @@
 - **Nega:** Server Action — tugma bosilganda chaqiriladigan server funksiyasi, lekin aslida u ochiq manzil: uni brauzerdan istalgan ma'lumot bilan to'g'ridan-to'g'ri chaqirish mumkin. Shuning uchun har action rolni o'zi tekshiradi, sahifa yoki tugmaning yashirilganiga ishonmaydi. `getSession()` faqat cookie'ni o'qiydi, uni soxtalashtirish mumkin; `getClaims()` esa tokenning imzosini tekshiradi. `user_metadata` ni foydalanuvchining o'zi o'zgartira oladi, `app_metadata` ni esa faqat secret key bilan server o'zgartiradi, shuning uchun belgi o'sha yerda.
 - **Muqobil:** Rolni faqat layout'da tekshirish (layout sahifalar orasida o'tganda qayta ishlamaydi). Taklifni email bilan yuborish (Supabase'ning o'z email xizmati faqat jamoaga, soatiga 2 ta xat yuboradi; tashqi xizmat kerak bo'lardi).
 - **Tekshiruv savoli:** Kontent-menejer brauzer manzil qatoriga `/uz/admin/access` ni yozsa, uni nima to'xtatadi? Sahifa ochilmasa ham, `addStaff` action'ini to'g'ridan-to'g'ri chaqirsa-chi?
-- **Holat:** needs review
+- **Holat:** needs review (2026-12-24: "RLS to'xtatadi" dedi; yarmi to'g'ri, RLS ikkinchi qulf. Aytilmagan: birinchi qulf `requireSuperadmin()`, u sahifada ham, action'da ham ishlaydi; login yaratish secret key bilan bo'ladi, uni RLS to'xtatmaydi)
 
 ## 2026-12-21 — Forma action'dan keyin tozalanadi: yuborilgan qiymatlarni qaytarish
 - **Faza / stage:** 4 (Stage 2.3)
@@ -261,7 +261,7 @@
 - **Nega:** React 19 action tugagach formani avtomatik tozalaydi (boshlang'ich qiymatlariga qaytaradi). Biz buni brauzer testida topdik: bitta noto'g'ri telefon raqami hamma kiritilgan narsani o'chirib yubordi. Xatoni maydon tagida ko'rsatish ham shu yerda: server har maydon uchun xato kodini qaytaradi.
 - **Muqobil:** `preventDefault` bilan action'ni qo'lda chaqirish (JavaScript yuklanmaguncha forma ishlamay qoladi). Har maydonni "controlled" qilish (15 ta maydonga ko'p kod).
 - **Tekshiruv savoli:** Nega server ham, brauzer ham (`required`, `maxLength`) maydonlarni tekshiradi? Faqat brauzer tekshirsa nima bo'ladi?
-- **Holat:** needs review
+- **Holat:** understood (2026-12-24: brauzer xatoni darrov ko'rsatadi, lekin uni chetlab o'tsa bo'ladi, shuning uchun server ham tekshiradi, dedi; to'liq to'g'ri)
 
 ## 2026-12-21 — Kesh, `updateTag` va kunlik cron
 - **Faza / stage:** 4 (Stage 2.3–2.4)
@@ -269,7 +269,7 @@
 - **Nega:** Bazadagi qoida (RLS) tugagan aksiyani bermaydi, lekin keshdagi sahifa eski ma'lumotni bir soatgacha ko'rsatishi mumkin. O'lchadik: kesh eskirgandan keyingi birinchi so'rov hali eski sahifani oladi, yangisi orqada tayyorlanadi. Shuning uchun cron birinchi so'rovni o'zi qiladi. Cron manzili ochiq, shuning uchun u faqat `CRON_SECRET` bilan kelgan so'rovni qabul qiladi.
 - **Muqobil:** Har soatlik cron (Hobby rejada mumkin emas). Keshni qisqartirish (har tashrifda bazaga ko'proq so'rov). Supabase'ning o'z cron'i (Vercel keshini tozalay olmaydi).
 - **Tekshiruv savoli:** Cron bir kun ishlamay qolsa (Vercel qayta urinmaydi), tugagan aksiya saytda qancha turadi va nega abadiy qolmaydi?
-- **Holat:** needs review
+- **Holat:** understood (2026-12-24: kesh soatiga yangilanadi, shuning uchun eski aksiya abadiy qolmaydi, dedi; AI qo'shimchasi: soatdan keyingi birinchi tashrif hali eski sahifani ko'radi, yangisi orqada tayyorlanadi)
 
 ## 2026-12-21 — Telegram bot: webhook, secret token, saqlanmaydigan til
 - **Faza / stage:** 4 (Stage 2.5)
