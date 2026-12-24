@@ -5,7 +5,6 @@ Developer, still open: agree with 3 people for the M1 test (first), `vercel logo
 ## Open
 - [ ] Stage 5, only if time is left after the M1 test and the backup: 2FA for admins (N18), then products and prices if time is left, release 0.6.0
 - [ ] Low: the PR #13 preview said "TELEGRAM_BOT_USERNAME o'rnatilmagan" (the live site is fine): developer checks in Vercel that the Preview value covers all branches
-- [ ] At the next merge to main: check that it reaches the live site by itself after the rollback drill, then update docs/DEPLOY.md section 4
 - [ ] Low: restore test of `auth.sql` (staff logins); only `data.sql` was restored on Dec 24 (docs/DEPLOY.md 3.3)
 - [ ] N5 asks for a DAILY backup: choose where it runs and is kept (personal data: not in GitHub artifacts of a public repository)
 - [ ] Test with 3 people (M1) and fix what they find
@@ -25,6 +24,7 @@ Developer, still open: agree with 3 people for the M1 test (first), `vercel logo
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] After the rollback drill a merge reaches the live site by itself again: PR #23, 33 seconds (0.5.0)
 - [x] Rollback drill by the developer: 0.5.0 to 0.4.2 and back in Vercel, back in under a minute, 36 of 36 live checks after it (0.5.0)
 - [x] First database backup and restore test by the developer: `data.sql` restored into an empty local database, 12 shops, 8 promotions, 1 staff, 273 audit rows, same as in the backup; test database deleted (0.5.0)
 - [x] Release 0.5.0: PR #22, tag v0.5.0, GitHub Release, live /api/health = 0.5.0, 36 of 36 read-only checks on the live site; the developer checked the search page and Share on a phone (0.5.0)
