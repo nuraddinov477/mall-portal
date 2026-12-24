@@ -113,7 +113,7 @@ Har kun oxirida shu jadval bilan solishtiramiz.
 - [x] `docs/design/` dagi nom, rang va birinchi ekranni dasturchi tasdiqlagan (2026-12-23)
 - [x] Logotip va fotolar ikkala tilda, 360 px ekranda to'g'ri ko'rinadi; qidiruv surmasdan ko'rinadi (F1, F5) (`npm run e2e:release`: 7 sahifa, uz va ru, 360 va 1280 px; qidiruv 640 px ekranning 280-pikselida tugaydi)
 - [x] Bosh sahifada faol aksiyalar ko'rinadi, muddati o'tgani ko'rinmaydi (bazadagi 5 ta faol aksiya chiqadi, tugagan yoki tasdiqlanmagani chiqmaydi)
-- [x] Ulashish tugmasi telefonda ishlaydi, u yo'q brauzerda havola nusxalanadi (brauzer testida taqlid qilingan ulashish oynasi bilan; haqiqiy telefonda dasturchi bir marta bosib ko'radi)
+- [x] Ulashish tugmasi telefonda ishlaydi, u yo'q brauzerda havola nusxalanadi (brauzer testi; dasturchi haqiqiy telefonda ham sinadi, 2026-12-24)
 - [x] Do'kon sahifasida qavat almashadi (360 va 1280 px, uz va ru); boshqa qavatda do'konning qizil belgisi chiqmaydi (test), xarita telefonda birinchi ekranda qoladi
 - [x] `/sitemap.xml` ochiladi, unda admin sahifalari yo'q
 - [x] Maxfiylik sahifasida nima saqlanishi, qancha va qayerda (Germaniya) saqlanishi yozilgan

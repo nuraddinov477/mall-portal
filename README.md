@@ -5,7 +5,7 @@
   <sub>Versiya 0.5.0 · sayt, admin panel va Telegram bot · Next.js · Supabase · Vercel</sub>
 </p>
 
-<p align="center"><a href="https://mall-portal-sigma.vercel.app"><b>Saytni ochish</b></a> · <a href="#2-qism-dasturchilar-uchun">Dasturchilar uchun</a></p>
+<p align="center"><a href="https://mall-portal-sigma.vercel.app"><b>Saytni ochish</b></a> · <a href="https://t.me/mall_savdo_markazi_bot"><b>Telegram bot</b></a> · <a href="#2-qism-dasturchilar-uchun">Dasturchilar uchun</a></p>
 
 <p align="center"><img src="docs/readme/desktop.webp" alt="Storeway bosh sahifasi kompyuterda: bino fotosi ustida qidiruv, pastda fotoli 6 ta bo'lim" width="100%"></p>
 

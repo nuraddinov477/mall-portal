@@ -1,9 +1,9 @@
 ## Now
-Phase 5 (Ship): stage 4.8 is done and release 0.5.0 waits in a pull request for the developer to look at the preview. After the merge: tag v0.5.0, GitHub Release, check the live /api/health. Hand-in: Dec 25 evening.
+Phase 5 (Ship): stage 4.8 is done and the developer approved release 0.5.0 (PR #22). After the merge: tag v0.5.0, GitHub Release, check the live /api/health. Hand-in: Dec 25 evening.
 Developer, still open: agree with 3 people for the M1 test (first), backup and restore test (docs/DEPLOY.md 3.3), rollback drill (3.1), `vercel logout` (the CLI uses an old account).
 
 ## Open
-- [ ] Release 0.5.0: developer looks at the preview and presses Share once on a real phone; then merge, tag v0.5.0, GitHub Release, live check
+- [ ] Release 0.5.0: approved by the developer on a phone (search page, Share); merge PR #22, live check, tag v0.5.0, GitHub Release
 - [ ] Stage 5, only if time is left after the M1 test and the backup: 2FA for admins (N18), then products and prices if time is left, release 0.6.0
 - [ ] Low: the PR #13 preview said "TELEGRAM_BOT_USERNAME o'rnatilmagan" (the live site is fine): developer checks in Vercel that the Preview value covers all branches
 - [ ] Rollback drill: developer does one Instant Rollback in Vercel and brings the new version back (docs/DEPLOY.md 3.1)
