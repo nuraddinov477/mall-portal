@@ -453,4 +453,4 @@
 - **Nega:** Vercel qayta build qilmaydi, jonli manzilni oldin yig'ilgan versiyaga ulaydi, shuning uchun tez. Lekin faqat kod qaytadi, baza qaytmaydi: oraliqda migration bo'lsa, eski kod yangi baza bilan ishlamasligi mumkin.
 - **Muqobil:** `git revert` va yangi PR: sekinroq, lekin istalgan eski versiyaga qaytadi va git tarixida ko'rinadi.
 - **Tekshiruv savoli:** Yangi versiya bazadagi ustunni o'chirgan bo'lsa, Instant Rollback saytni tiklaydimi? Nega?
-- **Holat:** needs review
+- **Holat:** understood (2026-12-24: yo'q, chunki rollback faqat sayt kodini qaytaradi, dedi; AI qo'shimchasi: eski kod o'chirilgan ustunni so'rab xato beradi)
