@@ -437,4 +437,20 @@
 - **Nega:** Grid'ga ustun qoidasi berilmasa, ustun eng uzun qatorga qarab kengayadi. Kartochkadagi joy tavsifi bir qatorda turadi (`truncate`), shuning uchun uzun o'zbekcha matn butun ro'yxatni ekrandan chiqarib yubordi. Ruscha matn qisqaroq edi, u yerda xato ko'rinmadi. `grid-cols-1` "ustun ekrandan keng bo'lmasin" deydi, sig'magan matn "..." bilan qisqaradi.
 - **Muqobil:** Sahifaga `overflow-x: hidden` berish. Surilish yo'qolardi, lekin kartochkaning o'ng cheti baribir kesilib qolardi: belgi yashirilardi, sabab qolardi.
 - **Tekshiruv savoli:** Bu xato nega faqat o'zbekcha sahifada chiqdi va bundan test yozishda qanday xulosa chiqaramiz?
-- **Holat:** needs review
+- **Holat:** understood (2026-12-24: o'zbekcha matn uzunroq, ustun matnga qarab kengaygan, ruscha matn sig'gan, dedi; test haqidagi xulosani AI qo'shdi: har sahifa ikkala tilda tekshiriladi)
+
+## 2026-12-24 — Backup faqat tiklab ko'rilgandan keyin ishonchli
+- **Faza / stage:** 5 (DEPLOY.md 3.3)
+- **Qaror / vaziyat:** Dasturchi jonli bazadan nusxa oldi va `data.sql` ni kompyuteridagi bo'sh bazaga tikladi. 4 ta jadvaldagi sonlar mos keldi, keyin sinov bazasi o'chirildi.
+- **Nega:** Fayl borligi nusxa yaroqli degani emas: birinchi `schema.sql` 0 bayt edi. Tiklash bitta tranzaksiyada qilindi: bitta xato chiqsa, hammasi bekor bo'ladi, baza yarim to'lgan holda qolmaydi.
+- **Muqobil:** Supabase Pro tarifidagi kunlik avtomatik nusxa. Haqiqiy markazda shu yaxshiroq, lekin uni ham vaqti-vaqti bilan tiklab ko'rish kerak.
+- **Tekshiruv savoli:** Tiklashdan oldin nega bazani `--no-seed` bilan bo'shatdik?
+- **Holat:** understood (2026-12-24: seed'dagi do'konlar nusxadagilar bilan bir xil ID'li, baza takrorni qabul qilmaydi va tiklash to'xtaydi, dedi; AI tuzatishi: seed aksiya qo'shmaydi)
+
+## 2026-12-24 — Instant Rollback nega tez va nimani qaytarmaydi
+- **Faza / stage:** 5 (DEPLOY.md 3.1)
+- **Qaror / vaziyat:** Dasturchi Vercel'da 0.5.0 dan 0.4.2 ga qaytdi va 0.5.0 ni qayta chiqardi. Boshlashdan oldin ikki versiya orasida migration yo'qligi tekshirildi.
+- **Nega:** Vercel qayta build qilmaydi, jonli manzilni oldin yig'ilgan versiyaga ulaydi, shuning uchun tez. Lekin faqat kod qaytadi, baza qaytmaydi: oraliqda migration bo'lsa, eski kod yangi baza bilan ishlamasligi mumkin.
+- **Muqobil:** `git revert` va yangi PR: sekinroq, lekin istalgan eski versiyaga qaytadi va git tarixida ko'rinadi.
+- **Tekshiruv savoli:** Yangi versiya bazadagi ustunni o'chirgan bo'lsa, Instant Rollback saytni tiklaydimi? Nega?
+- **Holat:** understood (2026-12-24: yo'q, chunki rollback faqat sayt kodini qaytaradi, dedi; AI qo'shimchasi: eski kod o'chirilgan ustunni so'rab xato beradi)
