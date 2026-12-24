@@ -437,4 +437,4 @@
 - **Nega:** Grid'ga ustun qoidasi berilmasa, ustun eng uzun qatorga qarab kengayadi. Kartochkadagi joy tavsifi bir qatorda turadi (`truncate`), shuning uchun uzun o'zbekcha matn butun ro'yxatni ekrandan chiqarib yubordi. Ruscha matn qisqaroq edi, u yerda xato ko'rinmadi. `grid-cols-1` "ustun ekrandan keng bo'lmasin" deydi, sig'magan matn "..." bilan qisqaradi.
 - **Muqobil:** Sahifaga `overflow-x: hidden` berish. Surilish yo'qolardi, lekin kartochkaning o'ng cheti baribir kesilib qolardi: belgi yashirilardi, sabab qolardi.
 - **Tekshiruv savoli:** Bu xato nega faqat o'zbekcha sahifada chiqdi va bundan test yozishda qanday xulosa chiqaramiz?
-- **Holat:** needs review
+- **Holat:** understood (2026-12-24: o'zbekcha matn uzunroq, ustun matnga qarab kengaygan, ruscha matn sig'gan, dedi; test haqidagi xulosani AI qo'shdi: har sahifa ikkala tilda tekshiriladi)
