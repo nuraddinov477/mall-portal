@@ -438,3 +438,11 @@
 - **Muqobil:** Sahifaga `overflow-x: hidden` berish. Surilish yo'qolardi, lekin kartochkaning o'ng cheti baribir kesilib qolardi: belgi yashirilardi, sabab qolardi.
 - **Tekshiruv savoli:** Bu xato nega faqat o'zbekcha sahifada chiqdi va bundan test yozishda qanday xulosa chiqaramiz?
 - **Holat:** understood (2026-12-24: o'zbekcha matn uzunroq, ustun matnga qarab kengaygan, ruscha matn sig'gan, dedi; test haqidagi xulosani AI qo'shdi: har sahifa ikkala tilda tekshiriladi)
+
+## 2026-12-24 — Backup faqat tiklab ko'rilgandan keyin ishonchli
+- **Faza / stage:** 5 (DEPLOY.md 3.3)
+- **Qaror / vaziyat:** Dasturchi jonli bazadan nusxa oldi va `data.sql` ni kompyuteridagi bo'sh bazaga tikladi. 4 ta jadvaldagi sonlar mos keldi, keyin sinov bazasi o'chirildi.
+- **Nega:** Fayl borligi nusxa yaroqli degani emas: birinchi `schema.sql` 0 bayt edi. Tiklash bitta tranzaksiyada qilindi: bitta xato chiqsa, hammasi bekor bo'ladi, baza yarim to'lgan holda qolmaydi.
+- **Muqobil:** Supabase Pro tarifidagi kunlik avtomatik nusxa. Haqiqiy markazda shu yaxshiroq, lekin uni ham vaqti-vaqti bilan tiklab ko'rish kerak.
+- **Tekshiruv savoli:** Tiklashdan oldin nega bazani `--no-seed` bilan bo'shatdik?
+- **Holat:** needs review

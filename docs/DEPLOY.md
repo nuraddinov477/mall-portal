@@ -109,7 +109,7 @@ git revert -m 1 <yomon-merge-commit>
 - Xato migration **yangi migration** bilan tuzatiladi. Push qilingan faylni o'zgartirmang va o'chirmang.
 - ⚠️ **Avtomatik nusxa (backup) bor deb hisoblamang.** Supabase kunlik nusxani Pro va undan yuqori tariflar uchun va'da qiladi, bepul loyihaga o'zi nusxa olishni tavsiya qiladi ([Supabase](https://supabase.com/docs/guides/platform/backups), 2026-12-22 tekshirildi). Nusxani xavfli migration'dan oldin va muntazam oling (N5).
 
-**Nusxa olish** (Docker Desktop ishlab tursin, loyiha papkasida):
+**Nusxa olish** (Docker Desktop ishlab tursin, loyiha papkasida). Windows'da WSL ishlatsangiz, avval Docker Desktop → Settings → Resources → WSL integration'da Ubuntu'ni yoqing, aks holda `docker` buyrug'i Ubuntu'da topilmaydi. Tekshirish: `docker ps` xatosiz ishlasin.
 ```bash
 umask 077
 B=~/mall-backup/$(date +%F); mkdir -p "$B"; echo "$B"
@@ -118,6 +118,8 @@ npx supabase db dump --remote --data-only --use-copy --schema public -f "$B/data
 npx supabase db dump --remote --data-only --use-copy --schema auth -f "$B/auth.sql"
 ls -lh "$B"
 ```
+⚠️ **Uchala fayl ham 0 baytdan katta ekanini tekshiring.** Buyruq xato bersa ham bo'sh fayl qoladi va nusxa bordek ko'rinadi. 2026-12-24 da `schema.sql` birinchi urinishda `EAUTHQUERY` xatosi bilan 0 bayt chiqdi. Taxminiy sabab: Docker obrazi uzoq yuklanguncha vaqtinchalik login eskirgan. O'sha buyruqni qayta ishga tushirish yetdi.
+
 `data.sql` da sayt ma'lumoti, `auth.sql` da xodimlar login'i. Ularda shaxsiy ma'lumot bor (Telegram ID, email, parol xeshi): repozitoriyga **qo'ymang**, hech kimga yubormang. Storage'dagi rasmlar nusxaga kirmaydi.
 
 **Tiklash sinovi** (kompyuterdagi bo'sh bazaga, jonli bazaga tegmaydi):
@@ -142,7 +144,8 @@ npx supabase stop --no-backup
 | 1-bo'lim: oddiy deploy, migration, teg | Sinalgan: 0.1.0–0.4.1 |
 | 2-bo'lim: noldan ishga tushirish | Qismlari bajarilgan, bir boshdan to'liq takrorlanmagan |
 | 3.1: Instant Rollback | **Hali sinalmagan** |
-| 3.3: baza nusxasi va uni tiklash | **Hali sinalmagan** |
+| 3.3: nusxa olish va `data.sql` ni tiklash | Sinalgan, 2026-12-24: lokal bazada shops 12, promotions 8, staff 1, audit_log 273, nusxadagi bilan bir xil |
+| 3.3: `auth.sql` (xodimlar login'i) ni tiklash | **Hali sinalmagan**, faqat nusxasi olingan |
 
 ## 5. Haqiqiy markazga topshirishdan oldin
 - Vercel Hobby tijorat uchun emas: pullik tarif yoki boshqa hosting kerak (`RESEARCH.md` 3.2, savol 14).
