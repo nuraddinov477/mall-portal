@@ -111,14 +111,15 @@ Har kun oxirida shu jadval bilan solishtiramiz.
 
 **Tayyor deb hisoblanadi (Definition of Done):**
 - [x] `docs/design/` dagi nom, rang va birinchi ekranni dasturchi tasdiqlagan (2026-12-23)
-- [ ] Logotip va fotolar ikkala tilda, 360 px ekranda to'g'ri ko'rinadi; qidiruv surmasdan ko'rinadi (F1, F5)
-- [ ] Bosh sahifada faol aksiyalar ko'rinadi, muddati o'tgani ko'rinmaydi
-- [ ] Ulashish tugmasi telefonda ishlaydi, u yo'q brauzerda havola nusxalanadi
+- [x] Logotip va fotolar ikkala tilda, 360 px ekranda to'g'ri ko'rinadi; qidiruv surmasdan ko'rinadi (F1, F5) (`npm run e2e:release`: 7 sahifa, uz va ru, 360 va 1280 px; qidiruv 640 px ekranning 280-pikselida tugaydi)
+- [x] Bosh sahifada faol aksiyalar ko'rinadi, muddati o'tgani ko'rinmaydi (bazadagi 5 ta faol aksiya chiqadi, tugagan yoki tasdiqlanmagani chiqmaydi)
+- [x] Ulashish tugmasi telefonda ishlaydi, u yo'q brauzerda havola nusxalanadi (brauzer testi; dasturchi haqiqiy telefonda ham sinadi, 2026-12-24)
 - [x] Do'kon sahifasida qavat almashadi (360 va 1280 px, uz va ru); boshqa qavatda do'konning qizil belgisi chiqmaydi (test), xarita telefonda birinchi ekranda qoladi
 - [x] `/sitemap.xml` ochiladi, unda admin sahifalari yo'q
 - [x] Maxfiylik sahifasida nima saqlanishi, qancha va qayerda (Germaniya) saqlanishi yozilgan
-- [ ] Mobil Lighthouse, 3 ta o'lchov medianasi, bosh sahifa va do'kon sahifasi: Performance ≥ 80, LCP ≤ 2.5 s (TZ talabi). Fotolar siqilgan. O'tmasa, release chiqmaydi
-- [ ] VERSION = 0.5.0, CHANGELOG yozildi, `git tag -a v0.5.0`
+- [x] Mobil Lighthouse, 3 ta o'lchov medianasi, bosh sahifa va do'kon sahifasi: Performance ≥ 80, LCP ≤ 2.5 s (TZ talabi). Fotolar siqilgan. O'tmasa, release chiqmaydi (jonli sayt, 2026-12-24: bosh sahifa 96 / 1.21 s, do'kon 95 / 1.11 s; lokal 0.5.0 build: 100 / 1.14 s, 99 / 0.92 s)
+- [x] VERSION = 0.5.0, CHANGELOG yozildi
+- [ ] `git tag -a v0.5.0`: dasturchi PR ni ko'rib, merge bo'lgandan keyin
 
 ## Stage 5 — 2FA, vaqt qolsa mahsulot va narx · 0.6.0
 **Maqsad:** O'g'irlangan parolning o'zi bilan admin panelga kirib bo'lmaydi.

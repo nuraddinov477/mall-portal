@@ -1,9 +1,9 @@
 ## Now
-Phase 5 (Ship): stages 4.2 to 4.7 and the bot's privacy texts are live (PR #16 to #20); the version number is still 0.4.2. Next, Dec 24: stage 4.8 on a new branch (Lighthouse, 360 px check, README screenshots, CHANGELOG, release 0.5.0). Hand-in: Dec 25 evening.
+Phase 5 (Ship): stage 4.8 is done and the developer approved release 0.5.0 (PR #22). After the merge: tag v0.5.0, GitHub Release, check the live /api/health. Hand-in: Dec 25 evening.
 Developer, still open: agree with 3 people for the M1 test (first), backup and restore test (docs/DEPLOY.md 3.3), rollback drill (3.1), `vercel logout` (the CLI uses an old account).
 
 ## Open
-- [ ] Stage 4.8: tests, Lighthouse, 360 px check, README screenshots, release 0.5.0
+- [ ] Release 0.5.0: approved by the developer on a phone (search page, Share); merge PR #22, live check, tag v0.5.0, GitHub Release
 - [ ] Stage 5, only if time is left after the M1 test and the backup: 2FA for admins (N18), then products and prices if time is left, release 0.6.0
 - [ ] Low: the PR #13 preview said "TELEGRAM_BOT_USERNAME o'rnatilmagan" (the live site is fine): developer checks in Vercel that the Preview value covers all branches
 - [ ] Rollback drill: developer does one Instant Rollback in Vercel and brings the new version back (docs/DEPLOY.md 3.1)
@@ -11,7 +11,6 @@ Developer, still open: agree with 3 people for the M1 test (first), backup and r
 - [ ] N5 asks for a DAILY backup: choose where it runs and is kept (personal data: not in GitHub artifacts of a public repository)
 - [ ] Test with 3 people (M1) and fix what they find
 - [ ] From the 0.3.0 phone test: manual and e2e tests run against the live database; decide on a separate test project in Supabase before real mall data goes in
-- [ ] README: add a screenshot of the promotions page with the 0.5.0 design ("Rasmli test" has ended and left the site)
 - [ ] Legal check of the consent text shown by the bot (question 32, stakeholder)
 - [ ] Developer: upgrade local Node to 22 or 24 (CI uses 24; supabase-js needs 22+, on Node 20 scripts need --experimental-websocket)
 - [ ] After the first deploy of 0.2: check that a saved shop and an ended promotion change the live site (measured only on `next start` so far)
@@ -27,14 +26,15 @@ Developer, still open: agree with 3 people for the M1 test (first), backup and r
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
-- [x] Bot `/privacy`, consent and `/delete` texts name everything that is stored, PR #20; the version number comes with stage 4.8
-- [x] Stages 4.6 and 4.7: sitemap, robots.txt and the privacy page in both languages, PR #19; their version number comes with stage 4.8
-- [x] Stage 4.5a: floor switch on the shop page map, live; its version number comes with stage 4.8
-- [x] Stage 4.5: share button and the shop's own promotions on the shop page; live since Dec 23, PR #16 (0.5.0, not released yet)
-- [x] Stage 4.4: promotions themselves on the home page; live since Dec 23, PR #16 (0.5.0, not released yet)
-- [x] Stage 4.3: photos of the banner (outside, inside the mall, inside a shop), 6 sections and 12 shops; live since Dec 23, PR #16 (0.5.0, not released yet)
-- [x] Stage 4.2: brand, logo, favicon, menu and footer; live since Dec 23, PR #16 (0.5.0, not released yet)
-- [x] Stage 4.1: docs/design with logo, colours, Onest and mockups, approved by the developer (0.5.0, not released yet)
+- [x] Stage 4.8: 209 tests, 110 browser checks, live Lighthouse medians 96 and 95, sideways scroll on the Uzbek search page fixed, README screenshots renewed with the promotions page (0.5.0)
+- [x] Bot `/privacy`, consent and `/delete` texts name everything that is stored, PR #20 (0.5.0)
+- [x] Stages 4.6 and 4.7: sitemap, robots.txt and the privacy page in both languages, PR #19 (0.5.0)
+- [x] Stage 4.5a: floor switch on the shop page map, live (0.5.0)
+- [x] Stage 4.5: share button and the shop's own promotions on the shop page; live since Dec 23, PR #16 (0.5.0)
+- [x] Stage 4.4: promotions themselves on the home page; live since Dec 23, PR #16 (0.5.0)
+- [x] Stage 4.3: photos of the banner (outside, inside the mall, inside a shop), 6 sections and 12 shops; live since Dec 23, PR #16 (0.5.0)
+- [x] Stage 4.2: brand, logo, favicon, menu and footer; live since Dec 23, PR #16 (0.5.0)
+- [x] Stage 4.1: docs/design with logo, colours, Onest and mockups, approved by the developer (0.5.0)
 - [x] Live check of 0.4.2 by the developer: link and `/start` command shown together, the link opened the consent question, refusing said "nothing saved"; the link said "yaroqsiz" later, probably after the invite was removed in the panel (refusing does not use up a link) (0.4.2)
 - [x] Release 0.4.2: PR #13, tag v0.4.2, GitHub Release, live /api/health = 0.4.2; the developer saw the command and the copy button on the preview (0.4.2)
 - [x] Invite: `/start <code>` next to the link, copy buttons for both; 187 tests and a browser check pass (0.4.2)

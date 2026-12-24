@@ -17,6 +17,27 @@ Source: <who asked>, <date> (<their words or the reason>)
 Then: git tag -a vX.Y.Z -m "Short description" && git push --tags
 -->
 
+## 2026-12-24 — Storeway brand with photos, promotions on the home page, privacy page (0.5.0)
+Source: developer, 2026-12-22/23 (looked at the site and named what was missing: a name, a logo, photos, promotions on the home page)
+
+### Added
+- Storeway name, logo, favicon, emerald colours and the Onest font; a menu on computers and a footer on every page.
+- Photos (Unsplash, sources in `docs/design/fotolar/MANBALAR.md`) on the banner, the 6 sections and the 12 shops.
+- The banner walks from outside the mall into a shop as the visitor opens a section and a shop.
+- Home page: the current promotions themselves, with the discount in a yellow badge (before, only a link).
+- Shop page: share button (copies the link where the browser has no share window) and the shop's own promotions.
+- Shop page: floor switch on the map without leaving the page.
+- `/sitemap.xml` and `/robots.txt` (the panel is left out).
+- Privacy page in Uzbek and Russian: what is stored, why, for how long and where (Germany). Not checked by a lawyer.
+- `npm run e2e:release`: a read-only browser check of the 0.5.0 criteria.
+
+### Changed
+- Bot: the consent, `/privacy` and `/delete` texts name everything that is stored.
+- README: new screenshots with the 0.5.0 design, also of the promotions page and of a computer.
+
+### Fixed
+- Search page in Uzbek: the shop list was wider than a 360 px phone, so the page scrolled sideways.
+
 ## 2026-12-22 — Copy buttons for the shopkeeper invite, deploy guide (0.4.2)
 Source: developer, 2026-12-22 (phone test: with the bot's chat already open the link sends no code)
 
