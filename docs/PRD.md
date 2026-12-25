@@ -47,9 +47,10 @@ yordamsiz va tez topadi.
 - **Vaqt (ASSUMPTION):** har do'kon uchun alohida 1 daqiqa, bosh sahifa ochilgandan boshlab. Odam do'kon qavati va joyini aytsa, topgan hisoblanadi.
 - **Natija:** bitta odam topa olmasa ham, test o'tmaydi. U to'xtagan ekranni tuzatib, testni qaytaramiz.
 
-**M1 holati: qisman (dasturchi, 2026-12-25).**
+**M1 holati: birinchi versiya uchun o'tdi (dasturchi qarori, 2026-12-25, `decisions.md`).**
 - 3 kishining hammasi kerakli do'konni yordamsiz topdi.
-- Vaqt sekundomer bilan o'lchanmadi, shuning uchun "1 daqiqada" sharti isbotlanmagan.
+- Ustoz o'ziga kerakli bo'limni 1 daqiqaga yetmasdan topdi va "oson" dedi.
+- Chegarasi: qolganlarning vaqti o'lchanmagan. 3 kishi kam, keyingi versiyalarda sinov ko'proq odam bilan o'tkaziladi.
 - Kuzatuv: birinchi kirishda saytga biroz ko'nikish kerak bo'ldi.
 - Kuzatuv: bitta telefonda birinchi ochilish sal sekinroq bo'ldi. Sababi mobil internet yoki eskiroq, protsessori kuchsizroq telefon bo'lishi mumkin, tekshirilmagan.
 

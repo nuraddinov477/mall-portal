@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-25 — M1 counts as passed for the first version
+Why: the developer: 3 of 3 people found the shop without help, and the teacher found the section needed in under 1 minute and called it easy. The first version is itself a trial. Known gap: M1 in `docs/PRD.md` asks for a shop within 1 minute for each of the 3 people, and the others were not timed.
+Rejected: keeping M1 as partial until every person is timed.
+Revisit when: the next version: the developer tests with more people, because 3 are too few.
+
 ## 2026-12-23 — The privacy page says what the code stores, also where no time limit is set
 Why: the developer: only data we really collect, why and for how long. The text was written from the tables and the code, not from a template. So it also names what is easy to forget: a bot user's Telegram ID and a staff login's IP and email stay about a day in `rate_limits`; the audit log, promotions and staff accounts have no time limit (question 43). A lawyer has not checked it (question 32).
 Rejected: a ready-made policy template (promises things we do not do); inventing retention periods that no code carries out.
