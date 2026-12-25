@@ -1,11 +1,11 @@
 ## Now
-Phase 5 (Ship): stage 5.5 (staff change the banner and a shop's photo in the panel, F36) is ready in a PR, not merged: the developer looks at the preview first. Next: F11 and F37 (stage 5.2) in a PR of their own, then release 0.6.0 and the last corrections of PORTFOLIO.md by the developer. Hand-in: Dec 25 evening.
+Phase 5 (Ship): two PRs wait for the developer's look, not merged: #26 (banner and shop photo in the panel, F36), then the one with F11 and F37 (a misspelled name, a section on the map), which contains #26. Next: merge both, release 0.6.0, last corrections of PORTFOLIO.md by the developer. Hand-in: Dec 25 evening.
 Developer, still open: `vercel logout` (the CLI uses an old account).
 
 ## Open
 - [ ] Stage 5.1 on a real phone: a wrong address and the promotion buttons in the panel (so far: the developer on a computer, and browser tests 360 px wide)
-- [ ] Stage 5.2, search: suggest a similar shop for a misspelled name (F11); a search of emoji only must not list every shop (site and bot)
-- [ ] Stage 5.2, map: show every shop of a section on the map (F37); let the arrow keys change the floor
+- [ ] Stage 5.2, last look by the developer: a misspelled name on the site and in the bot, "Xaritada ko'rish" on a section page
+- [ ] Low, map: let the arrow keys change the floor
 - [ ] Stage 5.3, site look: a picture and a description of its own for shared links; a main heading on the home page; no sideways scroll at 200% text size; our own message when a page breaks; a "skip to content" link and a clearer language button for screen readers
 - [ ] Stage 5.4, bot: find the shop in a whole sentence; tell the shopkeeper the decision, a stop included (F25); the shopkeeper cancels a promotion (F35)
 - [ ] Stage 5.5, last look by the developer: change the banner and a shop's photo with a real phone photo. The preview uses the live database, so a photo saved there is also the live site's photo

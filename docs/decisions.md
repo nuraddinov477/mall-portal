@@ -11,6 +11,16 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-25 — A misspelled name is compared with shop names letter by letter (F11)
+Why: 12 shops are already on the phone, so counting the changed letters takes no request and no library (35 lines in `lib/search.ts`, shared with the bot). Words of 4-7 letters may have 1 mistake, longer ones 2, shorter ones none. The suggestion appears only when nothing was found and says "maybe", and the statistics still count it as not found.
+Rejected: a search library such as Fuse.js (more script on the page for 12 names); fuzzy matching of goods and sections too (false suggestions).
+Revisit when: the mall has hundreds of shops, or people often misspell goods.
+
+## 2026-12-25 — A section on the map has its own page (F37)
+Why: `/sections/<name>/map` can be built ahead like the others, shared as a link and found by Back. It opens on the first floor that has a shop of the section, and each floor button shows how many are there.
+Rejected: `/map?section=...` (reading the address would make the map page wait for the server on every visit).
+Revisit when: the map gets more filters than the section.
+
 ## 2026-12-25 — The browser makes a panel photo small before sending it (F36)
 Why: the developer asked for 5-8 MB phone photos without a new library, and Vercel refuses a request over 4.5 MB. A canvas cuts the photo to the two sizes the site shows (a 5.6 MB test photo became 446 KB for the banner, 66 KB for a shop), which also removes hidden data such as the place where it was taken. The server does not trust that: it checks the staff role, the size and the first and last bytes of each file.
 Rejected: sending the original straight to the storage with a signed link (visitors would then download 5-8 MB, or we would need resizing on the server); `sharp` (a new library, and the 4.5 MB limit stays).

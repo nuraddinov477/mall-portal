@@ -129,7 +129,7 @@ Har kun oxirida shu jadval bilan solishtiramiz.
 | # | Vazifa | Talablar | AI ishi |
 |---|---|---|---|
 | 5.1 | Ikki tuzatish: xato aksiyani to'xtatish, qaytarish va tuzatish; noto'g'ri manzilda o'zimizning sahifa | F39, F40 | ~1 soat (haqiqiy) |
-| 5.2 | Xarita va qidiruv: xato yozilgan nomga o'xshash do'kon taklifi; bo'limning hamma do'koni xaritada | F11, F37 | ~40 daqiqa |
+| 5.2 | Xarita va qidiruv: xato yozilgan nomga o'xshash do'kon taklifi; bo'limning hamma do'koni xaritada | F11, F37 | tayyor, PR da |
 | 5.3 | Sayt ko'rinishi: ulashilgan havolada rasm va tavsif; katta shriftda yon tomonga surilmaslik; sahifa buzilganda o'zimizning xabar | N7, N9, N10 | ~40 daqiqa |
 | 5.4 | Bot: butun gapdan do'kon topish; do'konchiga natija xabari; do'konchi o'z aksiyasini bekor qilishi | F25, F35 | ~40 daqiqa |
 | 5.5 | Panelda rasm yuklash: banner va do'kon rasmi. 5.2 dan oldin qilindi, chunki F36 Must (dasturchi, 2026-12-25) | F36 | tayyor, PR da |
