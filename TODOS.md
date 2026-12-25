@@ -1,5 +1,5 @@
 ## Now
-Phase 5 (Ship): stage 5.1 is on the live site (PR #25): staff stop a wrong promotion, a wrong address gets our own page. Next: PORTFOLIO.md, written by the developer, then stage 5.2. Hand-in: Dec 25 evening.
+Phase 5 (Ship): stage 5.5 (staff change the banner and a shop's photo in the panel, F36) is ready in a PR, not merged: the developer looks at the preview first. Next: F11 and F37 (stage 5.2) in a PR of their own, then release 0.6.0 and the last corrections of PORTFOLIO.md by the developer. Hand-in: Dec 25 evening.
 Developer, still open: `vercel logout` (the CLI uses an old account).
 
 ## Open
@@ -8,15 +8,17 @@ Developer, still open: `vercel logout` (the CLI uses an old account).
 - [ ] Stage 5.2, map: show every shop of a section on the map (F37); let the arrow keys change the floor
 - [ ] Stage 5.3, site look: a picture and a description of its own for shared links; a main heading on the home page; no sideways scroll at 200% text size; our own message when a page breaks; a "skip to content" link and a clearer language button for screen readers
 - [ ] Stage 5.4, bot: find the shop in a whole sentence; tell the shopkeeper the decision, a stop included (F25); the shopkeeper cancels a promotion (F35)
-- [ ] Stage 5.5, photos in the panel: the banner (F36, Must) and the shop photo; delete the photos of rejected, stopped and ended promotions
+- [ ] Stage 5.5, last look by the developer: change the banner and a shop's photo with a real phone photo. The preview uses the live database, so a photo saved there is also the live site's photo
+- [ ] Photos of rejected, stopped and ended promotions, and replaced photos of the panel, stay in the storage; delete them once no cached page can still show them
 - [ ] Stage 5.6, protection: shorter panel sessions and a stricter password change, response headers, limits for the visit counter and `/api/health`, monitoring of errors and downtime (N4), then N5, W1, W2, P3 and L3 below
 - [ ] Stage 5.7, documents and release 0.6.0: a short guide for the staff (N11); the change log with plain names and more than 50 rows; CHANGELOG, VERSION, tag
 - [ ] Stage 5.8, last and only if time is left: 2FA for admins (N18)
 - [ ] Next version: products and prices (phase 2 in the TZ; developer, Dec 25). Question 3 comes first
 - [ ] N8 (Must): the developer goes through S1–S3 once on an iPhone; only Android is recorded so far
 - [ ] Low, panel: an expired invite still looks "invited"; the mall promotion and the correction form accept a last day years ahead (the bot refuses more than 366 days)
-- [ ] Developer, in the panel after the merge: add the Russian text to "Barcha atirlarga 15% chegirma". The last demo promotion ends on 2027-01-20, after that the home page has none
+- [ ] Developer, in the panel (possible since PR #25): add the Russian text to "Barcha atirlarga 15% chegirma". The last demo promotion ends on 2027-01-20, after that the home page has none
 - [ ] Developer: turn on Dependabot alerts in the GitHub settings
+- [ ] Low: the 8 files in `.claude/commands/` point to section 7 of `AGENTS.md`; the mentor commands are in section 8
 - [ ] Low: the PR #13 preview said "TELEGRAM_BOT_USERNAME o'rnatilmagan" (the live site is fine): developer checks in Vercel that the Preview value covers all branches
 - [ ] Low: restore test of `auth.sql` (staff logins); only `data.sql` was restored on Dec 24 (docs/DEPLOY.md 3.3)
 - [ ] N5 asks for a DAILY backup: choose where it runs and is kept (personal data: not in GitHub artifacts of a public repository)

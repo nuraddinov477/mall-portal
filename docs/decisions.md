@@ -11,6 +11,21 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-25 — The browser makes a panel photo small before sending it (F36)
+Why: the developer asked for 5-8 MB phone photos without a new library, and Vercel refuses a request over 4.5 MB. A canvas cuts the photo to the two sizes the site shows (a 5.6 MB test photo became 446 KB for the banner, 66 KB for a shop), which also removes hidden data such as the place where it was taken. The server does not trust that: it checks the staff role, the size and the first and last bytes of each file.
+Rejected: sending the original straight to the storage with a signed link (visitors would then download 5-8 MB, or we would need resizing on the server); `sharp` (a new library, and the 4.5 MB limit stays).
+Revisit when: staff need HEIC files from a computer, or sharper photos.
+
+## 2026-12-25 — Panel photos use the `promotions` bucket; replaced files are kept
+Why: that bucket already exists on the live project with a 5 MB limit, pictures only and no public writing, so nothing has to be set up by hand on the hand-in day. Files go to its `catalog/` folder under new names, so no cache can show an old photo under the same address. A replaced file is not deleted: a cached page or a rolled back version may still show it (seen in our own test: after deleting the files the cached pages had broken pictures). The address in the database changes last, so any failure keeps the old photo.
+Rejected: a bucket of its own (cleaner, but one more manual step on the live project); deleting the old file at once.
+Revisit when: the storage gets near 1 GB (about 2,000 photos), or the bucket needs other limits.
+
+## 2026-12-25 — Only the home page photo of the banner can be changed (ASSUMPTION)
+Why: the requirement and the database have one banner. The photos inside the mall and inside a shop belong to the effect of walking in and stay as they are.
+Rejected: three upload fields (nobody asked for them).
+Revisit when: the mall sends its own photos (question 10).
+
 ## 2026-12-25 — Stage 5 closes the weak points first; 2FA comes last, products and prices go to the next version
 Why: the developer set the order after the check of the site: the two fixes, map and search, site look, bot, photos in the panel, protection, documents and 0.6.0, then 2FA if time is left. The TZ puts the product catalogue in phase 2. Supersedes the order of 2026-12-23 ("2FA only if time is left") and its "then products and prices".
 Rejected: 2FA before the weak points that visitors and staff meet every day.

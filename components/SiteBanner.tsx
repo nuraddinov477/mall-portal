@@ -21,7 +21,8 @@ const shade = (on: boolean) => `absolute inset-0 transition-opacity ease-in-out 
 // shop. Going in, the photo comes closer and melts into the next one; going back is the
 // reverse. It is part of the layout, so it stays in place when the page changes and no
 // photo loads twice. The page puts its own text over it and never waits for it.
-export function SiteBanner() {
+// home: the first photo, which staff can change in the panel.
+export function SiteBanner({ home }: { home: { phone: string; wide: string } }) {
   const step = bannerStep(usePathname());
   const [first] = useState(step);
   // The other photos load after the page itself, so they do not slow down the first view.
@@ -42,12 +43,13 @@ export function SiteBanner() {
       {/* The outer photo lies on top: when it melts away, the inner one is already there. */}
       {[2, 1, 0].map((i) => {
         if (i !== step && i !== first && !others) return null;
+        const photo = i === 0 ? home : BANNER[i];
         const place = i < step ? `scale-170 opacity-0 ${i === 0 ? TO_DOORS : ""}` : i === step && i > 0 ? "scale-112" : "scale-100";
         return (
           <picture key={i}>
-            <source media="(min-width: 640px)" srcSet={BANNER[i].wide} />
+            <source media="(min-width: 640px)" srcSet={photo.wide} />
             <img
-              src={BANNER[i].phone}
+              src={photo.phone}
               alt=""
               fetchPriority={i === first ? "high" : "low"}
               className={`absolute inset-x-0 top-0 w-full max-w-none object-cover transition-[scale,translate,opacity] ${i === 0 ? HOME_BANNER : PAGE_BANNER} ${TARGET[i]} ${place} ${SMOOTH}`}

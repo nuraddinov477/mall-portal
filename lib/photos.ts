@@ -1,14 +1,19 @@
 // Demo photos from Unsplash, stored in public/ (sources: docs/design/fotolar/MANBALAR.md).
 
+// An address written by app/[locale]/admin/photo-actions.ts.
+const UPLOADED = /(\/catalog\/[0-9a-f-]{36})-large\.jpg$/;
+
 // The live database still names the old drawings of the 12 demo shops
 // ("/shops/qadam.svg"). Each has a photo with the same name, so only the ending
-// changes. Any other address, such as a real shop's own picture, stays as it is.
+// changes. A photo uploaded in the panel has two files, and the database names the large
+// one: here the small one is enough. Any other address stays as it is.
 export function shopPhoto(path: string | null): string | null {
-  return path?.replace(/^(\/shops\/[a-z0-9-]+)\.svg$/, "$1.webp") ?? null;
+  return path?.replace(/^(\/shops\/[a-z0-9-]+)\.svg$/, "$1.webp").replace(UPLOADED, "$1-small.jpg") ?? null;
 }
 
-// The same photo in 600x400, for the big promotion card. Only demo photos have one.
+// The same photo in a larger size, for the big promotion card.
 export function largeShopPhoto(path: string | null): string | null {
+  if (path && UPLOADED.test(path)) return path;
   return shopPhoto(path)?.replace(/^\/shops\/([a-z0-9-]+\.webp)$/, "/shops/large/$1") ?? null;
 }
 
@@ -30,6 +35,11 @@ export const BANNER = ["outside", "inside", "store"].map((name) => ({
   phone: `/banner/${name}-phone.webp`,
   wide: `/banner/${name}-wide.webp`,
 }));
+
+// The home page's photo is the one uploaded in the panel, if there is one (F36).
+export function homeBanner(path: string | null | undefined) {
+  return path ? { phone: path.replace(UPLOADED, "$1-small.jpg"), wide: path } : BANNER[0];
+}
 
 // The building in the contacts block. Not the real mall, so the page says "demo photo".
 export const BUILDING = {

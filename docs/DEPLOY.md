@@ -41,7 +41,7 @@ Kerak: Node.js 22 yoki 24, GitHub, Vercel va Supabase hisoblari, Telegram.
    npx supabase db push --remote --include-seed --dry-run
    npx supabase db push --remote --include-seed
    ```
-3. **Storage:** `promotions` nomli **public** bucket oching, limit 5 MB, faqat `image/jpeg` va `image/png`. Policy **qo'shmang**: rasmni faqat server yuklaydi. Bu qadam migration'da yo'q, qo'lda qilinadi.
+3. **Storage:** `promotions` nomli **public** bucket oching, limit 5 MB, faqat `image/jpeg` va `image/png`. Policy **qo'shmang**: rasmni faqat server yuklaydi. Paneldagi banner va do'kon rasmlari ham shu bucket'ga, `catalog/` papkasiga tushadi. Bu qadam migration'da yo'q, qo'lda qilinadi.
 4. **Authentication:** yangi foydalanuvchi ro'yxatdan o'tishini (sign-ups) o'chiring. Xodimni faqat superadmin qo'shadi.
 
 ### 2.2. O'zgaruvchilar

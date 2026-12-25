@@ -1,7 +1,7 @@
 // Tests for lib/photos.ts: a demo shop or a section must never show a broken picture.
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { BANNER, BUILDING, largeShopPhoto, promotionPhoto, sectionPhoto, shopPhoto } from "@/lib/photos";
+import { BANNER, BUILDING, homeBanner, largeShopPhoto, promotionPhoto, sectionPhoto, shopPhoto } from "@/lib/photos";
 
 const inPublic = (path: string) => existsSync(new URL(`../public${path}`, import.meta.url));
 const seed = readFileSync(new URL("../supabase/seed.sql", import.meta.url), "utf8");
@@ -33,5 +33,12 @@ describe("photos", () => {
     expect(promotionPhoto(null, "/shops/qadam.svg", true)).toBe("/shops/large/qadam.webp");
     expect(promotionPhoto(null, null)).toBe("/banner/inside-phone.webp");
     expect(promotionPhoto(null, own, true)).toBe(own);
+  });
+  it("a photo uploaded in the panel: the small file in lists, the large one on big cards and computers", () => {
+    const base = "https://example.supabase.co/storage/v1/object/public/promotions/catalog/0b6f3c1e-5a53-4a51-9d0e-0a5b6f1f2c3d";
+    expect(shopPhoto(`${base}-large.jpg`)).toBe(`${base}-small.jpg`);
+    expect(largeShopPhoto(`${base}-large.jpg`)).toBe(`${base}-large.jpg`);
+    expect(homeBanner(`${base}-large.jpg`)).toEqual({ phone: `${base}-small.jpg`, wide: `${base}-large.jpg` });
+    expect(homeBanner(null)).toBe(BANNER[0]);
   });
 });
