@@ -145,7 +145,7 @@ npx supabase stop --no-backup
 | 1-bo'lim: oddiy deploy, migration, teg | Sinalgan: 0.1.0–0.4.1 |
 | 2-bo'lim: noldan ishga tushirish | Qismlari bajarilgan, bir boshdan to'liq takrorlanmagan |
 | 3.1: Instant Rollback va qaytarish | Sinalgan, 2026-12-24: 0.5.0 → 0.4.2 → 0.5.0. Qaytarish Confirm'dan keyin 1 daqiqadan kam oldi (ko'pi bilan 37 soniya); rollback'ning o'zi qancha olgani o'lchanmadi. Eski versiya ~5 daqiqa jonli turdi, baza bilan ishladi |
-| 3.1: qaytargandan keyin merge'lar yana o'zi chiqishi | Vercel'da 0.5.0 "Current", rollback ogohlantirishi yo'q. **Keyingi merge'da tasdiqlanadi** |
+| 3.1: qaytargandan keyin merge'lar yana o'zi chiqishi | Sinalgan, 2026-12-24: PR #23 merge'idan (`63826ff`) 33 soniya keyin jonli sayt yangi build'ga o'zi o'tdi |
 | 3.3: nusxa olish va `data.sql` ni tiklash | Sinalgan, 2026-12-24: lokal bazada shops 12, promotions 8, staff 1, audit_log 273, nusxadagi bilan bir xil |
 | 3.3: `auth.sql` (xodimlar login'i) ni tiklash | **Hali sinalmagan**, faqat nusxasi olingan |
 

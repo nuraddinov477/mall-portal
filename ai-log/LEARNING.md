@@ -454,3 +454,11 @@
 - **Muqobil:** `git revert` va yangi PR: sekinroq, lekin istalgan eski versiyaga qaytadi va git tarixida ko'rinadi.
 - **Tekshiruv savoli:** Yangi versiya bazadagi ustunni o'chirgan bo'lsa, Instant Rollback saytni tiklaydimi? Nega?
 - **Holat:** understood (2026-12-24: yo'q, chunki rollback faqat sayt kodini qaytaradi, dedi; AI qo'shimchasi: eski kod o'chirilgan ustunni so'rab xato beradi)
+
+## 2026-12-25 — Bitta sonni ikki yo'l bilan tekshirish
+- **Faza / stage:** 5 (xarajat jurnali)
+- **Qaror / vaziyat:** `COSTS.md` dagi noma'lum token va narxlar Claude Code jurnalidagi oxirgi `cost-state` yozuvidan olindi. Xabarlarni alohida sanash tekshiruv uchun ishlatildi.
+- **Nega:** Jurnal bitta javobni bir necha qatorga bo'lib yozadi va har qatorda o'sha token sonini takrorlaydi, hammasini qo'shsak, 2–4 baravar oshib ketadi. Har xabar bir marta sanalganda bitta sessiyada `/cost` bilan aynan mos chiqdi, qolganlarida chiqish tokenlari 1–6% kam: `/cost` jurnalga xabar bo'lib yozilmagan so'rovlarni ham sanaydi. `cost-state` esa `/cost` ning o'z hisobi, shuning uchun eski qatorlar bilan bir xil o'lchov.
+- **Muqobil:** Xabarlar yig'indisini yozish. `cost-state` yo'q vositada shu qoladi, lekin son biroz kam chiqadi.
+- **Tekshiruv savoli:** Ikki usul bir-biriga yaqin, lekin bir xil bo'lmagan son bersa, qaysi birini yozamiz va nega?
+- **Holat:** needs review

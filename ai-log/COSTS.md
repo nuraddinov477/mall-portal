@@ -7,20 +7,23 @@
 
 | Sana | Vosita / model | Faza | Vaqt (soat) | Tokenlar (in / out) | Narx ($) | Izoh |
 |---|---|---|---|---|---|---|
-| 2026-12-16 | Claude Code / Opus 5.5 | 1 | 3.4 | unknown | unknown | 16:32–19:57, tanaffuslar bilan. Brainstorm, hajm va qarorlar |
-| 2026-12-17 | Claude Code / Opus 5.5 | 1, 2 | 9.1 | unknown | unknown | 12:25–21:33, tanaffuslar bilan. Dizayn, PRD v1, Phase 1 yopildi, 6 ta savdo markazi sayti solishtirildi |
-| 2026-12-18 | Claude Code / Opus 5.5 | 2, 3, 4 | 12.7 | unknown | unknown | 10:10–22:53 (raw log), tanaffuslar bilan. Research va reja yopildi; Stage 1.1 (demo, LCP 1.09 s) va 1.2 (Supabase, RLS, /api/health fra1) |
+| 2026-12-16 | Claude Code / Opus 5.5 (+ Haiku 5.5 $0.0001) | 1 | 3.4 | 5.1k (+ 4.3m cache read, 172.9k cache write) / 58.7k | 3.43 | 16:32–19:57, tanaffuslar bilan. Brainstorm, hajm va qarorlar |
+| 2026-12-17 | Claude Code / Opus 5.5 (+ Haiku 5.5 $0.0479) | 1, 2 | 9.1 | 62.9k (+ 14.5m cache read, 543.9k cache write) / 183.7k | 10.90 | 12:25–21:33, tanaffuslar bilan. Dizayn, PRD v1, Phase 1 yopildi, 6 ta savdo markazi sayti solishtirildi |
+| 2026-12-18 | Claude Code / Opus 5.5 (+ Haiku 5.5 $0.5215) | 2, 3, 4 | 12.7 | 629.2k (+ 51.3m cache read, 1.3m cache write) / 353.3k | 24.50 | 10:10–22:53 (raw log), tanaffuslar bilan. Research va reja yopildi; Stage 1.1 (demo, LCP 1.09 s) va 1.2 (Supabase, RLS, /api/health fra1) |
 | 2026-12-20 | Claude Code / Opus 5.5 (+ Haiku 5.5 $0.0001) | 4 | 3.0 | 8.8k (+ 46.2m cache read, 447.5k cache write) / 239.3k | 17.64 | 19:40–22:39 (`/cost` wall 2h 59m, API 44m). Reja tezlashtirildi; Stage 1.2a–1.8; 0.1.0 jonli, `v0.1.0` tag |
 | 2026-12-21 | Claude Code / Opus 5.5 (+ Haiku 5.5 $0.0149) | 4 | 6.5 | 7.7k (+ 46.0m cache read, 589.0k cache write) / 306.9k | 20.10 | 12:32–19:01 (`/cost` wall 6h 30m, API 53m). GitHub Release v0.1.0; Stage 2.1 (jadvallar, RLS, jonli bazada), 2.2 (admin login), 2.3 (do'kon va markaz formalari), 2.4 (aksiyalar, cron); +1418 qator |
-| 2026-12-21 (2-sessiya) | Claude Code / Sonnet 5.5 | 4 | unknown | unknown | unknown | 19:05–19:20. Stage 2.5: bot (grammY), webhook, uz/ru, /privacy, /delete, 14 test |
-| 2026-12-21 (3-sessiya) | Claude Code / Sonnet 5.5 | 4 | 1.0 | unknown | unknown | 19:57–20:54 (raw log). 0.2.0 release: xavfsizlik tekshiruvi, PR #9, e2e foydalanuvchilarni tozalash, tag v0.2.0 va Release, webhook ulandi, bot va /delete tekshirildi |
-| 2026-12-21 (4-sessiya) | Claude Code / Sonnet 5.5 | 4 | unknown | unknown | unknown | 20:59–22:10 (raw log). Stage 2.6–2.8: bot /promo va rozilik, panel, ochiq/yopiq belgisi, cheklov, PR #10 |
+| 2026-12-21 (2-sessiya) | Claude Code / Sonnet 5.5 (+ Haiku 5.5 $0.0003) | 4 | unknown | 2.2k (+ 2.4m cache read, 83.7k cache write) / 26.4k | 0.84 | 19:05–19:20. Stage 2.5: bot (grammY), webhook, uz/ru, /privacy, /delete, 14 test |
+| 2026-12-21 (3-sessiya) | Claude Code / Sonnet 5.5 (+ Haiku 5.5 $0.0002) | 4 | 1.0 | 3.0k (+ 4.1m cache read, 79.5k cache write) / 24.7k | 0.98 | 19:57–20:54 (raw log). 0.2.0 release: xavfsizlik tekshiruvi, PR #9, e2e foydalanuvchilarni tozalash, tag v0.2.0 va Release, webhook ulandi, bot va /delete tekshirildi |
+| 2026-12-21 (4-sessiya) | Claude Code / Sonnet 5.5 (+ Haiku 5.5 $0.0003) | 4 | unknown | 2.8k (+ 4.4m cache read, 125.6k cache write) / 54.7k | 1.49 | 20:59–22:10 (raw log). Stage 2.6–2.8: bot /promo va rozilik, panel, ochiq/yopiq belgisi, cheklov, PR #10 |
 | 2026-12-22 | Claude Code / Opus 5.5 (+ Sonnet 5.5 $0.97, Haiku 5.5 $0.0243) | 4 | 2.2 | 33.5k (+ 8.2m cache read, 373.3k cache write) / 79.1k | 5.22 | 11:43–13:52 (`/cost` wall 2h 10m, API 14m 30s). Mustaqil xavfsizlik tekshiruvi, 5 ta tuzatish + migration (jonli), PR #10 merge, tag v0.3.0, /api/health 0.3.0 |
 | 2026-12-22 (davomi) | Claude Code / Opus 5.6 $10.41 (+ Opus 5.5 $0.20, Haiku 5.5 $0.0032) | 4, 5 | 5.1 | 7.1k (+ 23.0m cache read, 473.3k cache write) / 118.3k | 10.62 | 13:52–22:56, tanaffus bilan. Sessiya jami `/cost`: $15.84, wall 7h 13m, API 33m 23s; bu qator undan ertalabki qatorning ayirmasi. Stage 3 analitika; 0.4.0, 0.4.1, 0.4.2 jonli; docs/DEPLOY.md; /savol 5/5 |
 | 2026-12-23 | Claude Code / Opus 5.6 $18.18 (+ Haiku 5.5 $0.0708) | 4, 5 | 7.2 | 102.6k (+ 24.7m cache read, 1.0m cache write) / 255.8k | 18.25 | 12:40–19:49, tanaffuslar bilan (`/cost` wall 7h 11m, API 37m 36s). 0.5.0 dizayni: logo, 19 foto, aksiyalar, ulashish, 3 fotoli banner; PR #15, #16, #17 merge, yangi ko'rinish jonli |
 | 2026-12-23 (2-sessiya) | Claude Code / Opus 5.6 $5.58 (+ Haiku 5.5 $0.0003) | 5 | 2.0 | 1.3k (+ 10.1m cache read, 245.0k cache write) / 80.3k | 5.58 | 19:54–21:55 (`/cost` wall 2h 2m, API 13m 59s). Qavat tanlash, sitemap, maxfiylik sahifasi, bot matnlari; PR #18, #19, #20 merge va jonli; /savol 5/5 |
+| 2026-12-24 | Claude Code / Opus 5.6 $7.15 (+ Haiku 5.5 $0.0003) | 5 | 3.7 | 16.3k (+ 17.6m cache read, 276.4k cache write) / 68.3k | 7.15 | 10:44–14:25 (wall 3h 41m) va 21:13–21:17 (`/holat`), API 12m. Stage 4.8, 0.5.0 jonli (PR #22, `v0.5.0` tegi); zaxiradan tiklash sinovi; rollback mashqi; PR #23 merge; /savol |
 
-**Jami:** 52.2 soat · token: faqat 20-dekabr, 21-dekabr 1-sessiya, 22 va 23-dekabr ma'lum (1079.7k out) · narx: $77.41 (16–18-dekabr va 21-dekabr 2–4-sessiyalar unknown)
+**Jami:** 55.9 soat (21-dekabr 2- va 4-sessiya vaqti unknown) · token: 1849.5k out · narx: $126.70. Jurnal bo'yicha 24-dekabrgacha hamma sessiya: 1900.2k out, $130.63. Farq $3.93: 2 ta qisqa sessiya (22-dekabr 11:43, 23-dekabr 22:07) jadvalda yo'q, ayrim qatorlarga esa `/cost` dan keyingi ish kirmagan.
+
+**Manba (2026-12-25):** 16–18-dekabr, 21-dekabr 2–4-sessiyalar va 24-dekabr token va narxi Claude Code jurnalidan olindi: `~/.claude/projects/` dagi har sessiyaning oxirgi `cost-state` yozuvi. Bu `/cost` ning saqlangan hisobi, narx ham undagi "Estimated cost". Tekshirish uchun xabarlar alohida sanaldi, takror yozuv bir marta.
 
 **Limit holati (2026-12-20 22:38, Claude Code `/cost`):**
 - Sessiya oynasi: 78% ishlatilgan, 00:30 da (Toshkent) yangilanadi.
