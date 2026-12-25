@@ -1,0 +1,7 @@
+/* Shop names on every map, in units of the drawing (400 across): 12 px or more on the screen of
+   a phone 360 px wide. */
+.plan-name { font-size: 15px; letter-spacing: -0.01em; }
+
+@media (min-width: 64rem) {
+  .plan-name { font-size: 13px; }
+}

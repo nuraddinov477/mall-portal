@@ -1,7 +1,8 @@
 import { Link } from "@/i18n/navigation";
 import type { Floor, Shop } from "@/lib/catalog";
-import { LABEL_FONT as FONT, loadFloorPlan, type Shape, wrapLabel } from "@/lib/floorplan";
+import { loadFloorPlan, type Shape, wrapLabel } from "@/lib/floorplan";
 import { type Locale, pick } from "@/lib/format";
+import "./plan.css";
 
 function ShopShape({ shape, shop, selected }: { shape: Shape; shop?: Shop; selected: boolean }) {
   const cx = shape.x + shape.width / 2;
@@ -19,7 +20,8 @@ function ShopShape({ shape, shop, selected }: { shape: Shape; shop?: Shop; selec
     />
   );
   if (!shop) return box;
-  const lines = wrapLabel(shop.name, shape.width);
+  // Room for the letters of .plan-name on a phone, which are the larger ones.
+  const lines = wrapLabel(shop.name, shape.width, 8.2, 2);
   return (
     <Link href={`/shops/${shop.slug}`} aria-label={shop.name} className="group">
       {box}
@@ -35,9 +37,9 @@ function ShopShape({ shape, shop, selected }: { shape: Shape; shop?: Shop; selec
         <text
           key={i}
           x={cx}
-          y={cy + 4 + (i - (lines.length - 1) / 2) * (FONT + 2) + (selected ? 6 : 0)}
+          y={cy + 5 + (i - (lines.length - 1) / 2) * 17 + (selected ? 8 : 0)}
           textAnchor="middle"
-          fontSize={FONT}
+          className="plan-name"
           fontWeight={600}
           fill={selected ? "#0b4f3c" : "#27272a"}
         >

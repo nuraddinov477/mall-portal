@@ -6,7 +6,7 @@ const FIRST = [/^\/$/, /^\/sections\/[^/]+$/];
 const SHOPS: RegExp[] = [/^\/shops\/[^/]+$/];
 
 // The map, also of one section.
-const MAPS: RegExp[] = [];
+const MAPS: RegExp[] = [/^(\/sections\/[^/]+)?\/map$/];
 
 // Search, promotions, privacy.
 const LISTS: RegExp[] = [];

@@ -1,8 +1,8 @@
 import { getLocale, getTranslations } from "next-intl/server";
-import { BannerTitle } from "@/components/BannerTitle";
 import { FloorPlanSvg } from "@/components/FloorPlanSvg";
 import { FloorTabs } from "@/components/FloorTabs";
 import { MapLegend } from "@/components/MapLegend";
+import { PageTop } from "@/components/PageTop";
 import { ZoomableMap } from "@/components/ZoomableMap";
 import { getCatalog } from "@/lib/catalog";
 import { type Locale, pick } from "@/lib/format";
@@ -29,9 +29,9 @@ export default async function MapPage() {
   }));
 
   return (
-    <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-4 px-4 pb-4">
-      <BannerTitle title={t("title")} />
-      <div className="grid gap-4 lg:grid-cols-[1fr_320px] lg:items-start lg:gap-8">
+    <main className="flex w-full flex-1 flex-col">
+      <PageTop title={t("title")} />
+      <div className="mx-auto grid w-full max-w-6xl gap-4 px-4 py-4 lg:py-8 lg:grid-cols-[1fr_320px] lg:items-start lg:gap-8">
         <FloorTabs tabs={tabs} />
         <div className="flex flex-col gap-4">
           <p className="text-sm text-stone-600">{t("hint")}</p>
