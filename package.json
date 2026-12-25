@@ -19,7 +19,8 @@
     "e2e:privacy": "node tests/e2e/privacy.mjs",
     "e2e:release": "node tests/e2e/release.mjs",
     "e2e:promotions": "node --experimental-websocket tests/e2e/promotions.mjs",
-    "e2e:stop": "node --experimental-websocket tests/e2e/stop-promotion.mjs"
+    "e2e:stop": "node --experimental-websocket tests/e2e/stop-promotion.mjs",
+    "e2e:notfound": "node tests/e2e/not-found.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
