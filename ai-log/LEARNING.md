@@ -237,7 +237,7 @@
 - **Nega:** Bot do'konchini baribir Telegram ID orqali taniydi, telefon faqat bir martalik ulanish uchun kerak edi. Yig'ilmagan ma'lumotni himoya qilish ham, o'chirish ham shart emas, qonundagi "telefon telekom ma'lumotimi?" degan savol ham yo'qoladi. Kod xesh qilib saqlanadi: baza sizib chiqsa ham, xeshdan havolani tiklab bo'lmaydi. Kod uzun va tasodifiy bo'lgani uchun oddiy SHA-256 yetadi; parollar uchun esa sekin xesh (bcrypt) kerak, chunki ularni taxmin qilish oson.
 - **Muqobil:** Telegram'ning "Raqamni ulashish" tugmasi (telefon saqlanadi va kontakt yuboruvchining o'ziniki ekanini tekshirish kerak).
 - **Tekshiruv savoli:** Nega parolni SHA-256 bilan saqlash yomon, taklif kodini esa yaxshi?
-- **Holat:** needs review (2026-12-24: misoldan keyin o'g'ri parolni topishi mumkinligini, kodni topish qiyinligini aytdi; sababini aytmadi: parolni taxmin qilsa bo'ladi, uzun tasodifiy kodni esa yo'q)
+- **Holat:** understood (2026-12-24: misoldan keyin o'g'ri parolni topishi mumkinligini, kodni topish qiyinligini aytdi; sababini aytmadi: parolni taxmin qilsa bo'ladi, uzun tasodifiy kodni esa yo'q; 2026-12-25: o'g'ri taxminlarni xeshlab solishtirishini, oson parol tez topilishini, bcrypt har taxminni sekinlashtirishini, uzun tasodifiy kodni esa taxmin qilib bo'lmasligini o'zi aytdi)
 
 ## 2026-12-21 — Rollar bazaning o'zida: xodimlar jadvali, SECURITY DEFINER funksiya va trigger yozadigan jurnal
 - **Faza / stage:** 4 (Stage 2.1)
@@ -253,7 +253,7 @@
 - **Nega:** Server Action — tugma bosilganda chaqiriladigan server funksiyasi, lekin aslida u ochiq manzil: uni brauzerdan istalgan ma'lumot bilan to'g'ridan-to'g'ri chaqirish mumkin. Shuning uchun har action rolni o'zi tekshiradi, sahifa yoki tugmaning yashirilganiga ishonmaydi. `getSession()` faqat cookie'ni o'qiydi, uni soxtalashtirish mumkin; `getClaims()` esa tokenning imzosini tekshiradi. `user_metadata` ni foydalanuvchining o'zi o'zgartira oladi, `app_metadata` ni esa faqat secret key bilan server o'zgartiradi, shuning uchun belgi o'sha yerda.
 - **Muqobil:** Rolni faqat layout'da tekshirish (layout sahifalar orasida o'tganda qayta ishlamaydi). Taklifni email bilan yuborish (Supabase'ning o'z email xizmati faqat jamoaga, soatiga 2 ta xat yuboradi; tashqi xizmat kerak bo'lardi).
 - **Tekshiruv savoli:** Kontent-menejer brauzer manzil qatoriga `/uz/admin/access` ni yozsa, uni nima to'xtatadi? Sahifa ochilmasa ham, `addStaff` action'ini to'g'ridan-to'g'ri chaqirsa-chi?
-- **Holat:** needs review (2026-12-24: "RLS to'xtatadi" dedi; yarmi to'g'ri, RLS ikkinchi qulf. Aytilmagan: birinchi qulf `requireSuperadmin()`, u sahifada ham, action'da ham ishlaydi; login yaratish secret key bilan bo'ladi, uni RLS to'xtatmaydi)
+- **Holat:** understood (2026-12-24: "RLS to'xtatadi" dedi; yarmi to'g'ri, RLS ikkinchi qulf. Aytilmagan: birinchi qulf `requireSuperadmin()`, u sahifada ham, action'da ham ishlaydi; login yaratish secret key bilan bo'ladi, uni RLS to'xtatmaydi; 2026-12-25: rolni funksiyaning o'zi, kalit ishlatilishidan oldin tekshirishini va bosh kalit RLS ni chetlab o'tishini o'zi aytdi)
 
 ## 2026-12-21 — Forma action'dan keyin tozalanadi: yuborilgan qiymatlarni qaytarish
 - **Faza / stage:** 4 (Stage 2.3)
@@ -469,7 +469,7 @@
 - **Nega:** Baza xaridorga faqat `approved` aksiyani beradi (RLS), shuning uchun holat o'zgarishi bilan u saytda ko'rinmaydi. Qator joyida turgani uchun adashganda qaytarsa bo'ladi, jurnal esa kim va qachon to'xtatganini saqlaydi.
 - **Muqobil:** Qatorni butunlay o'chirish. Shaxsiy ma'lumotda aynan shu to'g'ri: do'konchining huquqi olinganda qatori o'chiriladi (N17).
 - **Tekshiruv savoli:** Nega aksiyani to'xtatganda qatorni qoldiramiz, do'konchining huquqini olganda esa o'chirib tashlaymiz?
-- **Holat:** needs review
+- **Holat:** understood (2026-12-25: aksiya xato to'xtatilsa qaytarish mumkinligini, do'konchi qatorida esa shaxsiy ma'lumot borligini va kerak bo'lsa qayta so'rash mumkinligini o'zi aytdi; AI qo'shimchasi: jurnalda kim va qachon to'xtatgani qoladi)
 
 ## 2026-12-25 — Kesh: birinchi kirgan odam nega eskisini ko'rdi
 - **Faza / stage:** 5 (Stage 5.1)
@@ -477,7 +477,7 @@
 - **Nega:** Kesh — oldindan tayyorlab qo'yilgan javob, sayt shuning uchun tez. Next.js birinchi odamni kuttirmaslik uchun unga build paytida saqlangan nusxani berardi, uning ichida esa o'sha paytdagi aksiyalar turardi. Endi birinchi odam yangi sahifani kutadi: kompyuterda ~0,1 soniya, keyingilar ~0,01 soniya.
 - **Muqobil:** Keshni butunlay o'chirish (hamma har safar kutadi) yoki o'zgarishdan keyin sahifani o'zimiz ochib qo'yish (cron shunday qiladi, lekin xaridor bizdan oldin kirib qolishi mumkin).
 - **Tekshiruv savoli:** Keshni butunlay o'chirsak, bu xato yo'qoladimi? Evaziga nimani yo'qotamiz?
-- **Holat:** needs review
+- **Holat:** understood (2026-12-25: keshsiz eski narsa ko'rinmasligini, lekin har kirgan odam uchun bazaga yangi so'rov ketib, server va baza zo'riqishini aytdi; AI qo'shimchasi: har bir xaridor sahifani uzoqroq kutadi)
 
 ## 2026-12-25 — "Sahifa topilmadi" o'zi chiqmaydi
 - **Faza / stage:** 5 (Stage 5.1)

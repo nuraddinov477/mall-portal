@@ -140,7 +140,7 @@ Har kun oxirida shu jadval bilan solishtiramiz.
 5.2–5.8 vaqti 5.1 ga qarab taxmin qilindi, dasturchining telefonda tekshirishi kirmaydi.
 
 **Tayyor deb hisoblanadi (Definition of Done):**
-- [ ] 5.1: testlar o'tdi (229 ta va brauzerda 360 va 1280 px), dasturchi telefonda ko'rdi va PR'ni merge qildi
+- [x] 5.1: testlar o'tdi (229 ta va brauzerda 360 va 1280 px), dasturchi preview'ni kompyuterda tekshirdi (2026-12-25, PR #25). Haqiqiy telefonda hali ko'rilmagan, `TODOS.md` da
 - [ ] 5.2–5.7: har vazifa test bilan, 360 va 1280 px da tekshirilgan
 - [ ] 2FA qilinsa: ulangan admin kodsiz panelga kira olmaydi va ma'lumotni o'zgartira olmaydi; telefon yo'qolganda tiklash yo'li yozilgan va sinalgan
 - [ ] VERSION = 0.6.0, CHANGELOG yozildi, `git tag -a v0.6.0`
