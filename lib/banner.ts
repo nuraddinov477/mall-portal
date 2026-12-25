@@ -3,7 +3,7 @@
 const FIRST = [/^\/$/, /^\/sections\/[^/]+$/];
 
 // A shop.
-const SHOPS: RegExp[] = [];
+const SHOPS: RegExp[] = [/^\/shops\/[^/]+$/];
 
 // The map, also of one section.
 const MAPS: RegExp[] = [];

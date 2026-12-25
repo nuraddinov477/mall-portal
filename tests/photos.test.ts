@@ -1,7 +1,7 @@
 // Tests for lib/photos.ts: a demo shop or a section must never show a broken picture.
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { BANNER, homeBanner, largeShopPhoto, promotionPhoto, sectionArch, sectionPhoto, shopPhoto } from "@/lib/photos";
+import { BANNER, homeBanner, largeShopPhoto, promotionPhoto, sectionArch, sectionPhoto, shopArch, shopPhoto } from "@/lib/photos";
 
 const inPublic = (path: string) => existsSync(new URL(`../public${path}`, import.meta.url));
 const seed = readFileSync(new URL("../supabase/seed.sql", import.meta.url), "utf8");
@@ -26,6 +26,11 @@ describe("photos", () => {
     expect([...[homeBanner(null), ...BANNER].flatMap((b) => [b.phone, b.wide])].filter((f) => !inPublic(f))).toEqual([]);
     expect(sectionPhoto("yangi")).toBeNull();
     expect(sectionArch("yangi")).toEqual(homeBanner(null));
+  });
+  it("the arch of a shop is never empty: its photo, else its section's, else the logo", () => {
+    expect(shopArch("/shops/qadam.svg", ["oyoq-kiyim"])).toEqual({ phone: "/shops/qadam.webp", wide: "/shops/large/qadam.webp" });
+    expect(shopArch(null, ["yangi", "oyoq-kiyim"])).toEqual(sectionArch("oyoq-kiyim"));
+    expect(shopArch(null, ["yangi"])).toBeNull();
   });
   it("a promotion shows its own picture, else the shop's photo, else the banner", () => {
     const own = "https://example.supabase.co/storage/v1/object/public/promotions/a.jpg";

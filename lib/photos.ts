@@ -37,6 +37,14 @@ export function sectionArch(slug: string) {
   return SECTIONS.has(slug) ? { phone: `/sections/${slug}.webp`, wide: `/sections/large/${slug}.webp` } : GATE;
 }
 
+// The arch of a shop page: the shop's own photo; without one the photo of its section, and
+// null (the logo) when there is none either.
+export function shopArch(path: string | null, sections: string[]) {
+  if (path) return { phone: shopPhoto(path)!, wide: largeShopPhoto(path)! };
+  const section = sections.find((slug) => SECTIONS.has(slug));
+  return section ? sectionArch(section) : null;
+}
+
 // The low banner of the other pages: inside the mall (lists, map, promotions), then inside a
 // shop. A phone gets its own smaller files.
 export const BANNER = ["inside", "store"].map((name) => ({
