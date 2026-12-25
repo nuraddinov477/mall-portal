@@ -13,6 +13,7 @@
 | `logo-telegram.png` | Bot rasmi uchun, BotFather'da qo'yiladi |
 | `bosh-sahifa-2026-12-25.png` | Yangi bosh sahifa: 360 va 1280 px, o'zbekcha va ruscha |
 | `bolim-sahifasi-2026-12-25.png` | Bo'lim sahifasi: tepasida o'z eshigi, 360 va 1280 px |
+| `ichki-sahifalar-uz-2026-12-26.png`, `ichki-sahifalar-ru-2026-12-26.png` | Do'kon, xarita, bo'lim xaritasi, qidiruv, aksiyalar, maxfiylik: 360 va 1280 px |
 | `logo-tanlov.png` | Eski logotip va 3 ta variant yonma-yon |
 | `home.html` | Bosh sahifa, telefon. Bo'limlarda do'kon soni bor |
 | `shop.html` | Do'kon sahifasi, telefon. Xaritada do'kon nomlari |

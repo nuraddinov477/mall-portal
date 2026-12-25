@@ -11,6 +11,12 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-26 — Every inner page gets the dark top; the maps stay light
+Why: the developer: after the new home page the other pages looked like another site. One component (`components/PageTop.tsx`) makes the top; the map drawing stays light because names are easier to read and the red mark is clear. An arch is never empty: the shop's photo, else its section's, else the logo. Each step is a commit of its own and was undone alone in a trial copy without errors.
+Safe choices made while the developer was away: the yellow "Aksiya" mark on a shop page stays as it was (the plan names only the lists); the code of the old banner stays until the developer accepts the new look, because a step taken back needs it.
+Rejected: a dark map; a photo at the top of the map and the lists (pushes the map and the results down).
+Revisit when: the developer accepts the look (then remove `SiteBanner`, `BannerTitle`, `lib/banner.ts` and the old banner photos).
+
 ## 2026-12-25 — Wide doors, the evening building in the gate, small photos in the promotions list
 Why: the developer updated the sample: in narrow arches half of each section photo was cut off, so the doors are wide now, three on a line on a computer and two on a phone (the page gets a little longer there, accepted). The gate shows the evening building with its sky, cut from the 6000 px original, and grows to 1.3 at most, so it stays sharp. The arch of a section page is as wide as its door.
 Rejected: the photo of people inside the mall (built an hour earlier, replaced by the developer); six narrow doors on one line.

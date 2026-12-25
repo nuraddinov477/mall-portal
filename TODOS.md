@@ -1,10 +1,10 @@
 ## Now
-Phase 5 (Ship): the new design (PR #28) is on the live site since Dec 25, 23:39. Next: the developer reads the plan for the shop, map and list pages (docs/STAGES.md, 5.3a), then the code; after that release 0.6.0 with new README screenshots and the last corrections of PORTFOLIO.md. The developer still tries the photo upload. Hand-in: Dec 26 (developer).
+Phase 5 (Ship): the inner pages in the new look (stage 5.3a) wait in a PR for the developer's morning look, not merged. Next: merge, release 0.6.0 with new README screenshots, last corrections of PORTFOLIO.md by the developer. The developer still tries the photo upload. Hand-in: Dec 26.
 Developer, still open: `vercel logout` (the CLI uses an old account).
 
 ## Open
-- [ ] Stage 5.3a: shop, map and list pages in the new look, plan in docs/STAGES.md; later: a shorter home page on a phone
-- [ ] Russian home page: the arch moves while loading when the Cyrillic font comes late (CLS 0.112 in 2 of 3 runs on the live site, Dec 25; good is up to 0.1)
+- [ ] Stage 5.3a: after the developer accepts it, remove the old banner code and photos; later: a shorter home page on a phone
+- [ ] `ai-log/COSTS.md`: rows for Dec 25 after 13:46 and Dec 26 (the developer runs `/cost`)
 - [ ] Developer: set the new picture of the Telegram bot in BotFather (`docs/design/logo-telegram.png`)
 - [ ] Stage 5.1 on a real phone: a wrong address and the promotion buttons in the panel (so far: the developer on a computer, and browser tests 360 px wide)
 - [ ] Low, map: let the arrow keys change the floor

@@ -139,7 +139,7 @@ Har kun oxirida shu jadval bilan solishtiramiz.
 
 5.2–5.8 vaqti 5.1 ga qarab taxmin qilindi, dasturchining telefonda tekshirishi kirmaydi.
 
-### 5.3a — Ichki sahifalar yangi ko'rinishda (reja, dasturchi hali tasdiqlamagan, 2026-12-25)
+### 5.3a — Ichki sahifalar yangi ko'rinishda (reja tasdiqlandi 2026-12-25, kod PR da 2026-12-26)
 **Maqsad:** bosh sahifadan o'tgan odam boshqa saytga tushib qolgandek bo'lmasin.
 
 | Qadam | Sahifa | Nima o'zgaradi |
@@ -151,7 +151,7 @@ Har kun oxirida shu jadval bilan solishtiramiz.
 
 **Tegilmaydi:** qidiruv mantig'i, xaritani kattalashtirish va bosish, qizil belgi, qo'ng'iroq, Telegram va ulashish tugmalari, manzillar (URL), matnlar, statistika, panel, bot, baza.
 **Tayyor:** 360x640 da 12 ta do'konning hammasida xarita birinchi ekranga sig'adi (hozirgi talab); 360 va 1280 px, ikkala til; kontrast kamida 4.5; JavaScript'siz ishlaydi; eski brauzer tekshiruvlari o'tadi; tezlik 3 ta o'lchov medianasi: kamida 90 va 2.5 soniyagacha.
-**Dasturchi hal qiladi:** xarita chizmasi och qoladimi (AI tavsiyasi: ha, nomlar yaxshi o'qiladi) yoki bosh sahifadagidek to'q bo'ladimi.
+**Qaror (dasturchi):** xarita chizmasi och fonda qoladi: nomlar yaxshi o'qiladi, qizil belgi aniq ko'rinadi.
 
 **Tayyor deb hisoblanadi (Definition of Done):**
 - [x] 5.1: testlar o'tdi (229 ta va brauzerda 360 va 1280 px), dasturchi preview'ni kompyuterda tekshirdi (2026-12-25, PR #25). Haqiqiy telefonda hali ko'rilmagan, `TODOS.md` da
