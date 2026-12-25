@@ -462,3 +462,27 @@
 - **Muqobil:** Xabarlar yig'indisini yozish. `cost-state` yo'q vositada shu qoladi, lekin son biroz kam chiqadi.
 - **Tekshiruv savoli:** Ikki usul bir-biriga yaqin, lekin bir xil bo'lmagan son bersa, qaysi birini yozamiz va nega?
 - **Holat:** needs review
+
+## 2026-12-25 — O'chirmasdan to'xtatish (soft delete)
+- **Faza / stage:** 5 (Stage 5.1)
+- **Qaror / vaziyat:** Xato aksiya bazadan o'chirilmaydi, faqat holati `approved` dan `cancelled` ga o'zgaradi. "Qaytarish" uni yana `approved` qiladi.
+- **Nega:** Baza xaridorga faqat `approved` aksiyani beradi (RLS), shuning uchun holat o'zgarishi bilan u saytda ko'rinmaydi. Qator joyida turgani uchun adashganda qaytarsa bo'ladi, jurnal esa kim va qachon to'xtatganini saqlaydi.
+- **Muqobil:** Qatorni butunlay o'chirish. Shaxsiy ma'lumotda aynan shu to'g'ri: do'konchining huquqi olinganda qatori o'chiriladi (N17).
+- **Tekshiruv savoli:** Nega aksiyani to'xtatganda qatorni qoldiramiz, do'konchining huquqini olganda esa o'chirib tashlaymiz?
+- **Holat:** needs review
+
+## 2026-12-25 — Kesh: birinchi kirgan odam nega eskisini ko'rdi
+- **Faza / stage:** 5 (Stage 5.1)
+- **Qaror / vaziyat:** Aksiya to'xtatilgach, do'kon sahifasiga birinchi kirgan odam uni baribir ko'rardi, ikkinchisi ko'rmasdi. Do'kon va bo'lim sahifasiga bitta qator qo'shildi: `ensureStatic = "navigation"`.
+- **Nega:** Kesh — oldindan tayyorlab qo'yilgan javob, sayt shuning uchun tez. Next.js birinchi odamni kuttirmaslik uchun unga build paytida saqlangan nusxani berardi, uning ichida esa o'sha paytdagi aksiyalar turardi. Endi birinchi odam yangi sahifani kutadi: kompyuterda ~0,1 soniya, keyingilar ~0,01 soniya.
+- **Muqobil:** Keshni butunlay o'chirish (hamma har safar kutadi) yoki o'zgarishdan keyin sahifani o'zimiz ochib qo'yish (cron shunday qiladi, lekin xaridor bizdan oldin kirib qolishi mumkin).
+- **Tekshiruv savoli:** Keshni butunlay o'chirsak, bu xato yo'qoladimi? Evaziga nimani yo'qotamiz?
+- **Holat:** needs review
+
+## 2026-12-25 — "Sahifa topilmadi" o'zi chiqmaydi
+- **Faza / stage:** 5 (Stage 5.1)
+- **Qaror / vaziyat:** O'zimizning `not-found.tsx` 0.1.0 dan beri bor edi, lekin noto'g'ri manzilda inglizcha sahifa chiqardi. `[...rest]` nomli sahifa qo'shildi: hech bir sahifaga mos kelmagan manzilni u ushlaydi.
+- **Nega:** Next.js bizning sahifani faqat kodimiz `notFound()` ni chaqirganda ko'rsatadi. Manzil hech bir sahifaga mos kelmasa, kodimiz umuman ishlamaydi va chaqiradigan joy bo'lmaydi.
+- **Muqobil:** `global-not-found` fayli. U hali sinov (experimental) holatida va sahifa tilini bilmaydi.
+- **Tekshiruv savoli:** `/uz/shops/yoq` da oldin ham o'zimizning sahifa chiqardi, `/uz/yoq` da esa yo'q. Farqi nimada?
+- **Holat:** needs review

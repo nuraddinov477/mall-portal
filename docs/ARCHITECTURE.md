@@ -42,7 +42,7 @@ flowchart LR
 | `categories` | 6 ta bo'lim, o'zbek va rus nomi | |
 | `shops` | Nomi, boshqa alifbodagi nomi, kalit so'zlar, tavsif, joyi so'z bilan, ish vaqti, telefon, Telegram, rasm, yashirilganmi | `floor_id` → `floors`; `map_shape_id` = SVG dagi shakl `id` si |
 | `shop_categories` | Do'kon qaysi bo'limlarda chiqadi (F9) | `shop_id`, `category_id` |
-| `promotions` | Rasm, shart, boshlanish va tugash kuni, tili, tarjimasi, holati (kutmoqda / tasdiqlandi / rad etildi / bekor qilindi), rad etish sababi | `shop_id` → `shops`; bo'sh bo'lsa, butun markaz aksiyasi (F20) |
+| `promotions` | Rasm, shart, boshlanish va tugash kuni, tili, tarjimasi, holati (kutmoqda / tasdiqlandi / rad etildi / to'xtatildi), rad etish sababi | `shop_id` → `shops`; bo'sh bo'lsa, butun markaz aksiyasi (F20) |
 | `tenants` | Do'konchi: ismi, Telegram ID, rozilik vaqti, bir martalik taklif kodining xeshi va muddati. Telefon saqlanmaydi. Huquq olinganda qator o'chiriladi (N17), shuning uchun "faolmi" ustuni yo'q | `shop_id` → `shops` |
 | `staff` | Xodim roli: superadmin yoki kontent-menejer, faolmi | `user_id` → Supabase Auth foydalanuvchisi |
 | `mall_info` | Bitta qator: ish vaqti, manzil, aloqa, banner (F36) | |
@@ -66,7 +66,7 @@ Matnli maydonlar ikki tilda: `_uz` va `_ru` (masalan, `description_uz`). Ruschas
 1. Do'konchi botga yozadi. Telegram xabarni `/api/bot` ga yuboradi.
 2. Server Telegram ID ni `tenants` jadvalida tekshiradi: topilmasa, rad etadi (F24).
 3. Bot rasm, shart va muddatni so'raydi. Aksiya `kutmoqda` holatida saqlanadi, rasm Storage'ga tushadi.
-4. Kontent-menejer panelda tasdiqlaydi yoki rad etadi (F29). Tasdiqlansa, sahifalar yangilanadi, do'konchiga xabar boradi (F25).
+4. Kontent-menejer panelda tasdiqlaydi yoki rad etadi (F29). Tasdiqlansa, sahifalar yangilanadi, do'konchiga xabar boradi (F25). Tasdiqlanganini ikkala rol to'xtatadi, qaytaradi yoki tuzatadi (F39): qator o'chirilmaydi, holati `cancelled` bo'ladi va RLS uni saytga bermaydi. Do'kon sahifasida `ensureStatic = "navigation"` turadi: birinchi kirgan odam ham yangi sahifani oladi.
 5. Har kuni yarim tundan keyin cron (`/api/cron`) muddati o'tgan aksiyalarni saytdan olib tashlaydi (F19). Jadval `vercel.json` da: `0 19 * * *`, ya'ni 19:00 UTC. Hobby'da cron shu soat ichida istalgan daqiqada ishlaydi, bu Toshkentda 00:00–00:59 ([Vercel](https://vercel.com/docs/cron-jobs/usage-and-pricing), 2026-12-21 tekshirildi). Cron faqat production'da ishlaydi va xato bo'lsa qayta urinmaydi. Vercel `Authorization: Bearer <CRON_SECRET>` yuboradi, boshqa so'rov 401 oladi. Cron "promotions" tegini darhol eskirtiradi (`revalidateTag(..., { expire: 0 })`), javobdan keyin (`after()`) aksiya ko'rinadigan 4 sahifani bir marta ochadi. Shunda eski sahifani birinchi tashrif buyuruvchi emas, cron o'zi oladi. Cron o'tkazib yuborilsa ham, kesh bir soatda yangilanadi, baza esa tugagan aksiyani o'zi bermaydi (RLS). Vercel Hobby'da cron kuniga bir marta ishlaydi, bizga shuning o'zi yetadi. Bu cron har kuni jadvalni haqiqatan o'qiydi, shuning uchun Supabase bepul loyihani "7 kun faolsiz" deb to'xtatmaydi. Saytga kirishning o'zi yetmaydi, chunki sahifalar keshdan keladi va bazaga tegmaydi ([Supabase](https://supabase.com/docs/guides/platform/free-project-pausing)).
 
 **C. Admin kiradi (0.2)**
@@ -81,7 +81,7 @@ Matnli maydonlar ikki tilda: `_uz` va `_ru` (masalan, `description_uz`). Ruschas
   - Kontent-menejer do'kon va aksiyalarni o'zgartiradi. Kirish huquqini faqat superadmin beradi (N13).
   - Do'konchi bazaga to'g'ridan-to'g'ri kirmaydi, faqat bot kodi orqali ishlaydi.
 - **Maxfiy kalitlar** `.env.local` da turadi va faqat serverda ishlatiladi: `SUPABASE_SECRET_KEY` (`sb_secret_...`), `TELEGRAM_BOT_TOKEN`, `TELEGRAM_WEBHOOK_SECRET`. `NEXT_PUBLIC_SUPABASE_URL` va `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (`sb_publishable_...`) brauzerga chiqadi. Bu xavfsiz, chunki ularni RLS himoya qiladi. Eski `anon` va `service_role` kalitlari ishlatilmaydi: Supabase ularni 2027 boshida o'chiradi ([Supabase](https://supabase.com/docs/guides/getting-started/api-keys), 2026-12-18 tekshirildi).
-- **Ikkinchi qulf:** API rollari (`anon`, `authenticated`) faqat ro'yxatdagi huquqlarni oladi (`tests/db/rls.test.ts` dagi `PRIVILEGES`). `anon` hamma joyda faqat `SELECT`. `authenticated` xodimlar uchun yozish huquqini oladi (Stage 2.1), lekin qaysi qatorga yetishini RLS hal qiladi: xodim qatori bo'lmagan foydalanuvchi hech narsani o'zgartira olmaydi. O'chirish faqat `tenants` (superadmin) va `shop_categories` da bor; do'kon yashiriladi, aksiya bekor qilinadi.
+- **Ikkinchi qulf:** API rollari (`anon`, `authenticated`) faqat ro'yxatdagi huquqlarni oladi (`tests/db/rls.test.ts` dagi `PRIVILEGES`). `anon` hamma joyda faqat `SELECT`. `authenticated` xodimlar uchun yozish huquqini oladi (Stage 2.1), lekin qaysi qatorga yetishini RLS hal qiladi: xodim qatori bo'lmagan foydalanuvchi hech narsani o'zgartira olmaydi. O'chirish faqat `tenants` (superadmin) va `shop_categories` da bor; do'kon yashiriladi, aksiya to'xtatiladi.
 - **Rolni tekshiruvchi funksiyalar** (`private.is_staff()`, `private.is_superadmin()`) API ko'rsatmaydigan `private` sxemasida turadi, shuning uchun ularni HTTP orqali chaqirib bo'lmaydi.
 - **Bot manzilini begona chaqira olmaydi:** Telegram har so'rovga maxfiy belgi qo'shadi, server uni tekshiradi.
 - **So'rovlarni cheklash (N14):** Supabase'ning o'z cheklovi IP bo'yicha ishlaydi (token so'rovi: 5 daqiqada 150 ta). Login Server Action orqali serverdan ketgani uchun Supabase barcha xodimlarni bitta IP (Vercel) sifatida ko'radi, shuning uchun bu cheklov login'ni himoya qilmaydi. Login, `/api/bot` va `/api/track` uchun o'z cheklovimiz 2.8 da qo'shiladi.
@@ -98,6 +98,7 @@ app/
       shops/[slug]/      # do'kon sahifasi
       map/               # xarita
       promotions/        # aksiyalar
+    [...rest]/           # boshqa hamma manzil: o'zimizning "Sahifa topilmadi" (not-found.tsx)
     admin/               # panel (0.2), o'z sarlavhasi bilan: login, (panel)/access, (panel)/password
   api/
     bot/route.ts         # Telegram webhook (0.2)

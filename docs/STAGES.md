@@ -21,8 +21,8 @@
 | 22-dekabr | 2.6–2.8: aksiya yuborish va tasdiqlash, cheklash, testlar; mustaqil xavfsizlik ko'rigi | **v0.3.0** (qaror: docs/decisions.md, 2026-12-21) |
 | 23-dekabr | Stage 3: 3.1–3.3 | **v0.4.0** (oldingi reja: v0.3.0; ta'sir: Stage 3 versiyasi bitta ko'tariladi) |
 | 23-dekabr (davomi) | Stage 4: brend, fotolar va ommaviy sahifalar (2026-12-23 da qo'shildi) | **v0.5.0** |
-| 24-dekabr (**ASSUMPTION**, kunlarga bo'lishni AI taklif qildi) | 3 kishi bilan sinov (M1); Stage 5: 2FA (N18). Faqat vaqt qolsa: mahsulot va narx, keyin F11, F37, F25, F35 | **v0.6.0** |
-| 25-dekabr | Sinovda topilgan xatolar, backup va rollback mashqi, README rasmlari, yakuniy tekshiruv. **Kechqurun topshirish** | |
+| 24-dekabr | 3 kishi bilan sinov (M1), backup va rollback mashqi | |
+| 25-dekabr | Kamchiliklarni topish; Stage 5: 5.1, keyin ulgurganicha (**ASSUMPTION**); yakuniy tekshiruv. **Kechqurun topshirish** | **v0.6.0** |
 | 26–27-dekabr | zaxira: faqat kutilmagan xatolar | |
 
 Har kun oxirida shu jadval bilan solishtiramiz.
@@ -121,20 +121,28 @@ Har kun oxirida shu jadval bilan solishtiramiz.
 - [x] VERSION = 0.5.0, CHANGELOG yozildi
 - [x] `git tag -a v0.5.0` (2026-12-24, dasturchi telefonda ko'rib tasdiqladi)
 
-## Stage 5 — 2FA, vaqt qolsa mahsulot va narx · 0.6.0
-**Maqsad:** O'g'irlangan parolning o'zi bilan admin panelga kirib bo'lmaydi.
-**Tartib (dasturchi, 2026-12-23):** avval 3 kishilik test (M1) va backup, 2FA faqat vaqt qolsa.
+## Stage 5 — Topilgan kamchiliklar, oxirida 2FA · 0.6.0
+**Maqsad:** 25-dekabrda topilgan kamchiliklarni yopish.
+**Tartib (dasturchi, 2026-12-25):** jadvaldagidek. 2FA oxirida, vaqt qolsa. Mahsulot va narx keyingi versiyada, chunki TZ da ular 2-bosqich. 23-dekabrdagi tartib o'rniga (`decisions.md`).
 
-**Vazifalar:**
+**Vazifalar** (kamchiliklarning to'liq ro'yxati `TODOS.md` da):
 | # | Vazifa | Talablar | AI ishi |
 |---|---|---|---|
-| 5.1 | 2FA: telefondagi ilova kodi (Supabase TOTP), ulash va kirish sahifalari, telefon yo'qolganda tiklash yo'li | N18 | ~15 daqiqa |
-| 5.2 | Mustaqil xavfsizlik ko'rigi, testlar, release | N13 | ~15 daqiqa |
-| 5.3 | Vaqt qolsa: do'kon sahifasida mahsulot va narx. Kim yangilashi va eskirgan narx nima bo'lishi oldin hal qilinadi (savol 3) | yangi | hajmi aniqlanmagan |
+| 5.1 | Ikki tuzatish: xato aksiyani to'xtatish, qaytarish va tuzatish; noto'g'ri manzilda o'zimizning sahifa | F39, F40 | ~1 soat (haqiqiy) |
+| 5.2 | Xarita va qidiruv: xato yozilgan nomga o'xshash do'kon taklifi; bo'limning hamma do'koni xaritada | F11, F37 | ~40 daqiqa |
+| 5.3 | Sayt ko'rinishi: ulashilgan havolada rasm va tavsif; katta shriftda yon tomonga surilmaslik; sahifa buzilganda o'zimizning xabar | N7, N9, N10 | ~40 daqiqa |
+| 5.4 | Bot: butun gapdan do'kon topish; do'konchiga natija xabari; do'konchi o'z aksiyasini bekor qilishi | F25, F35 | ~40 daqiqa |
+| 5.5 | Panelda rasm yuklash: banner va do'kon rasmi | F36 | ~40 daqiqa |
+| 5.6 | Himoya: panel sessiyasi va parol almashtirish, cheklovlar, xatolarni kuzatish, kunlik nusxa, oxirida mustaqil ko'rik | N4, N5, N13, N14 | ~1 soat |
+| 5.7 | Hujjatlar va release 0.6.0: admin uchun qo'llanma, iPhone sinovi (dasturchi) | N8, N11 | ~30 daqiqa |
+| 5.8 | Vaqt qolsa: 2FA, telefondagi ilova kodi (Supabase TOTP), telefon yo'qolganda tiklash yo'li | N18 | ~40 daqiqa |
+
+5.2–5.8 vaqti 5.1 ga qarab taxmin qilindi, dasturchining telefonda tekshirishi kirmaydi.
 
 **Tayyor deb hisoblanadi (Definition of Done):**
-- [ ] 2FA ulangan admin kodsiz panelga kira olmaydi va ma'lumotni o'zgartira olmaydi
-- [ ] Telefon yo'qolganda kirishni tiklash yo'li yozilgan va sinalgan
+- [ ] 5.1: testlar o'tdi (229 ta va brauzerda 360 va 1280 px), dasturchi telefonda ko'rdi va PR'ni merge qildi
+- [ ] 5.2–5.7: har vazifa test bilan, 360 va 1280 px da tekshirilgan
+- [ ] 2FA qilinsa: ulangan admin kodsiz panelga kira olmaydi va ma'lumotni o'zgartira olmaydi; telefon yo'qolganda tiklash yo'li yozilgan va sinalgan
 - [ ] VERSION = 0.6.0, CHANGELOG yozildi, `git tag -a v0.6.0`
 
 ## Yakun · 2026-12-25 kechqurun
