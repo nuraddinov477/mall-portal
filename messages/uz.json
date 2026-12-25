@@ -196,8 +196,7 @@
       "nameUz": "Nomi (o'zbekcha)",
       "nameRu": "Nomi (ruscha)",
       "addressUz": "Manzil (o'zbekcha)",
-      "addressRu": "Manzil (ruscha)",
-      "bannerLater": "Banner rasmini yuklash keyinroq qo'shiladi."
+      "addressRu": "Manzil (ruscha)"
     },
     "promos": {
       "title": "Aksiyalar",
@@ -293,6 +292,25 @@
       "searchNone": "Hech narsa topilmadi",
       "searchFound": "Boshqa so'z bo'yicha topildi",
       "empty": "Bu davrda hali ma'lumot yo'q."
+    },
+    "photo": {
+      "bannerTitle": "Bosh sahifa banneri",
+      "shopTitle": "Do'kon rasmi",
+      "currentAlt": "Hozirgi rasm",
+      "newAlt": "Yangi rasm, hali saqlanmagan",
+      "none": "Hozircha rasm yo'q.",
+      "choose": "Yangi rasm tanlash",
+      "bannerHint": "Yotiq (gorizontal) rasm yaxshi chiqadi: chetlari qirqiladi, o'rtasi qoladi. Telefonda olingan katta rasm ham bo'ladi.",
+      "shopHint": "JPG, PNG yoki WebP. Chetlari qirqiladi, o'rtasi qoladi. Telefonda olingan katta rasm ham bo'ladi.",
+      "newShopHint": "Rasmni do'kon saqlangandan keyin shu sahifada qo'shasiz.",
+      "preparing": "Rasm tayyorlanmoqda…",
+      "save": "Rasmni saqlash",
+      "saving": "Yuklanmoqda…",
+      "saved": "Rasm almashdi. Saytda yangisi ko'rinadi.",
+      "errors": {
+        "notPhoto": "Bu faylni rasm sifatida ochib bo'lmadi. JPG, PNG yoki WebP rasm tanlang. Eski rasm joyida.",
+        "failed": "Rasmni yuklab bo'lmadi, eski rasm joyida. Internetni tekshirib, qayta urinib ko'ring."
+      }
     }
   },
   "Promotions": {

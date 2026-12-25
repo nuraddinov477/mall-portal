@@ -11,6 +11,8 @@ const nextConfig: NextConfig = {
   // Floor plans are read from disk when a page is rebuilt on the server (lib/floorplan.ts).
   outputFileTracingIncludes: { "/**": ["./public/maps/*.svg"] },
   partialPrefetching: true,
+  // A panel photo arrives as two files of at most 0.9 MB each (lib/photo-file.ts).
+  experimental: { serverActions: { bodySizeLimit: "2mb" } },
   turbopack: {
     rules: {
       "*.css": {

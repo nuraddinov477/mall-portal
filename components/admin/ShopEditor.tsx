@@ -1,8 +1,10 @@
 import { getLocale, getTranslations } from "next-intl/server";
+import { PhotoForm } from "@/components/admin/PhotoForm";
 import { ShopForm } from "@/components/admin/ShopForm";
 import { Link } from "@/i18n/navigation";
 import { type AdminShop, getAdminCatalog, getPlaces } from "@/lib/admin/catalog-data";
 import { type Locale, pick } from "@/lib/format";
+import { largeShopPhoto } from "@/lib/photos";
 
 // Shared by "new shop" and "edit shop": loads the choices the form needs.
 export async function ShopEditor({ shop, saved }: { shop: AdminShop | null; saved: boolean }) {
@@ -25,6 +27,11 @@ export async function ShopEditor({ shop, saved }: { shop: AdminShop | null; save
         <Link href={`/shops/${shop.slug}`} className="text-sm text-brand-800 underline">
           {t("shops.view")}
         </Link>
+      )}
+      {shop ? (
+        <PhotoForm key={shop.id} kind="shop" target={String(shop.id)} current={largeShopPhoto(shop.image_path)} />
+      ) : (
+        <p className="text-sm text-stone-600">{t("photo.newShopHint")}</p>
       )}
       <ShopForm
         shop={shop}
