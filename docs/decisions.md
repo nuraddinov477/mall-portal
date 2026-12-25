@@ -11,6 +11,32 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-25 — Wide doors, the evening building in the gate, small photos in the promotions list
+Why: the developer updated the sample: in narrow arches half of each section photo was cut off, so the doors are wide now, three on a line on a computer and two on a phone (the page gets a little longer there, accepted). The gate shows the evening building with its sky, cut from the 6000 px original, and grows to 1.3 at most, so it stays sharp. The arch of a section page is as wide as its door.
+Rejected: the photo of people inside the mall (built an hour earlier, replaced by the developer); six narrow doors on one line.
+Revisit when: the mall sends its own photos (question 10).
+
+## 2026-12-25 — A section page opens with the photo of its own door
+Why: the developer: who enters through the "Shoes" door saw a general photo of the mall, so it did not feel like going in. The top is dark green now, with the same photo in the same arch. The section's map, the lists and the shop pages keep the low banner. In the promotions list a gift stands where the terms name no percent; shop names on the home page map are at least 12 px on a phone (names that do not fit go on two lines).
+Rejected: the same change on every page now (the developer: other pages later).
+Revisit when: the other pages get the new look.
+
+## 2026-12-25 — New logo: arches one inside another, with the name in wide capitals
+Why: the developer: in the old logo the way is unclear and the door looks heavy; the new one says "shopping mall" best and is the clearest at 16 px. The style (no box, thin and thick lines, calm lettering) is inspired by Tashkent City Mall, the drawing is our own. The name is a drawing, so no font file is loaded. Supersedes logo A of 2026-12-23.
+Rejected: 2 (open door: blurred at 16 px); 3 (a way shaped like an S: people see only the letter). All are in `docs/design/variantlar/`.
+Revisit when: the stakeholder gives the real name, logo or brand book (question 10).
+
+## 2026-12-25 — The home page becomes a walk into the mall (supersedes the taller banner below)
+Why: the developer chose a sample of their own: the arch fits the logo and the words "the way to your shop", and no other mall site looks like it. Only the look was taken; the code is ours, without a library or a video. Arches open in 0.98 s, then lamps, then light on the floor. The way on the map is worked out from the real floor plans (`lib/route.ts`) for both floors, from the entrance or the escalator. The door says until when the mall is open only while it is open. Without JavaScript or with motion switched off everything is visible and still.
+Price: the block with the address and the photo of a building is gone (address and contacts are in the footer of every page); yellow is no longer only for promotions; a banner uploaded in the panel is now shown inside the arch, so its middle part is what visitors see.
+Rejected: scroll animations in pure CSS (missing in Firefox and older iPhones); hiding things on the server until JavaScript lights them (nothing would show without it).
+Revisit when: visitors get lost on the way to the search or the map.
+
+## 2026-12-25 — Home page: a taller, lighter banner and larger section cards shaped like the logo
+Why: the developer found the design lifeless. The banner is taller (240 px on a phone, 500 px on a computer), its veil is lighter and the title is larger and thinner. The cards are arches that come up one after another within 0.95 s; nothing moves for people who switched motion off. Price: the map button and promotions are lower on the page than in the choice of 2026-12-23. A banner uploaded in the panel gets a stronger veil, because on a white photo the title could not be read (contrast 1.6; now at least 4.8).
+Rejected: a new font for titles (more to load; Marcellus has no Cyrillic).
+Revisit when: visitors stop finding the map button or the promotions.
+
 ## 2026-12-25 — A misspelled name is compared with shop names letter by letter (F11)
 Why: 12 shops are already on the phone, so counting the changed letters takes no request and no library (35 lines in `lib/search.ts`, shared with the bot). Words of 4-7 letters may have 1 mistake, longer ones 2, shorter ones none. The suggestion appears only when nothing was found and says "maybe", and the statistics still count it as not found.
 Rejected: a search library such as Fuse.js (more script on the page for 12 names); fuzzy matching of goods and sections too (false suggestions).

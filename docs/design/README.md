@@ -1,12 +1,19 @@
 # Dizayn: Storeway
 
 **Holat (2026-12-23):** dasturchi logotip, Onest shrifti va hamma maketni tasdiqladi.
+**2026-12-25:** logotip yangilandi, bosh sahifa dasturchi tanlagan "ravoq" namunasi bo'yicha qayta qurildi. `home.html` va `home-desktop.html` maketlarida ular hali eski ko'rinishda.
 
 **Ko'rish:** `index.html` ni brauzerda oching.
 
 | Fayl | Nima |
 |---|---|
-| `logo.svg` | Ravoqli eshik; yo'l pastda keng, ichkariga torayadi. 16 px da tekshirildi |
+| `logo.svg` | Belgi: ichma-ich ravoqlar, odam ichkariga yuradi (2026-12-25). 24 px va undan katta joyda |
+| `logo-16px.svg` | Shu belgining juda kichik joy uchun soddasi: brauzer belgisi |
+| `logo-yozuv.svg` | STOREWAY yozuvi, Marcellus shriftidan (bepul, OFL) chizmaga aylantirilgan: saytga shrift fayli qo'shilmaydi |
+| `logo-telegram.png` | Bot rasmi uchun, BotFather'da qo'yiladi |
+| `bosh-sahifa-2026-12-25.png` | Yangi bosh sahifa: 360 va 1280 px, o'zbekcha va ruscha |
+| `bolim-sahifasi-2026-12-25.png` | Bo'lim sahifasi: tepasida o'z eshigi, 360 va 1280 px |
+| `logo-tanlov.png` | Eski logotip va 3 ta variant yonma-yon |
 | `home.html` | Bosh sahifa, telefon. Bo'limlarda do'kon soni bor |
 | `shop.html` | Do'kon sahifasi, telefon. Xaritada do'kon nomlari |
 | `fotolar.html` | 19 ta foto, tasdiqlangan (2026-12-23). Manbalari: `fotolar/MANBALAR.md` |
@@ -23,7 +30,7 @@
 | Rang | Kod | Qayerda | Kontrast |
 |---|---|---|---|
 | To'q zumrad | `#0B4F3C` | Tugmalar, havolalar, logotip | oq bilan 9.5 |
-| Sariq | `#F2B933` | Faqat aksiyalar | to'q yozuv bilan 9.4 |
+| Sariq | `#F2B933` | Aksiyalar; bosh sahifada chiroqlar, xaritadagi yo'l va kechki derazalar (2026-12-25) | to'q yozuv bilan 9.4 |
 | Qizil | `#C8321F` | Xaridor sahifalarida faqat xaritadagi belgi; panelda xato xabari | oq bilan 5.3 |
 | Iliq oqish | `#FAF7F2` | Fon | to'q yozuv bilan 15.7 |
 | To'q yozuv / xira yozuv | `#1F1D1A` / `#6B645A` | Matn | fon bilan 15.7 / 5.5 |
@@ -34,6 +41,8 @@ Ranglarning aniq kodlarini AI tanladi. Oddiy matn uchun kontrast kamida 4.5 bo'l
 | Fayl | Nega rad etildi |
 |---|---|
 | `logo-a-arch-path.svg` | A logotipining birinchi ko'rinishi: yo'l torayib borishi sezilmasdi, `logo.svg` da tuzatildi |
+| `logo-eski-2026-12-23.svg` | 2026-12-23 dan 25 gacha saytda turgan logotip: yo'l tushunarsiz, eshik og'ir (dasturchi) |
+| `logo-2-open-door.svg`, `logo-3-path.svg` | 2026-12-25 dagi boshqa ikki variant; `logo-1-gallery.svg` tanlandi |
 | `logo-b-shopfront.svg` | Oddiy do'kon belgisi: "do'konga yo'l" ma'nosi yo'q |
 | `logo-c-bag-door.svg` | Xarid sumkasi ko'p do'konda uchraydi, yo'l ma'nosi yo'q |
 | `home-1.html` | Bo'lim rasmlari katta, xarita tugmasi va aksiyalar pastga tushib ketadi, odam ko'p suradi |
