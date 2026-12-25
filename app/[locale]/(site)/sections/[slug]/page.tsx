@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { BannerTitle } from "@/components/BannerTitle";
 import { ShopList } from "@/components/ShopList";
+import { Link } from "@/i18n/navigation";
 import { getCatalog } from "@/lib/catalog";
 import { type Locale, pick } from "@/lib/format";
 
@@ -35,7 +36,17 @@ export default async function SectionPage({ params }: PageProps<"/[locale]/secti
   return (
     <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-4 px-4 pb-4">
       <BannerTitle title={pick(locale, category.name_uz, category.name_ru)} />
-      <p className="text-sm text-stone-500">{t("found", { count: shops.length })}</p>
+      <div className="flex items-center justify-between gap-3">
+        <p className="text-sm text-stone-500">{t("found", { count: shops.length })}</p>
+        {shops.some((s) => s.map_shape_id) && (
+          <Link
+            href={`/sections/${category.slug}/map`}
+            className="rounded-full border border-brand-700 bg-white px-4 py-2 text-sm font-semibold text-brand-700 hover:bg-brand-50"
+          >
+            {t("showOnMap")}
+          </Link>
+        )}
+      </div>
       <ShopList shops={shops} floors={catalog.floors} />
     </main>
   );

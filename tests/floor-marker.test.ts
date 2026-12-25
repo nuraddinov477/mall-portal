@@ -27,7 +27,7 @@ const shops = [shop(1, "qadam", 1), shop(2, "elegant", 2)];
 const MARKER = 'fill="#c8321f"';
 const HIGHLIGHT = 'fill="#dce9e2"';
 const draw = async (n: number, selectedShopId: number) =>
-  renderToStaticMarkup(await FloorPlanSvg({ floor: floor(n), shops, locale: "uz", selectedShopId }));
+  renderToStaticMarkup(await FloorPlanSvg({ floor: floor(n), shops, locale: "uz", selectedShopIds: [selectedShopId] }));
 
 describe("red marker of the shop", () => {
   it.each([

@@ -70,7 +70,7 @@ async function pages(locale, width, height) {
 // The secret key only reads here: visitors' own key cannot see the ended ones.
 async function promotions() {
   const get = async (path) => {
-    const r = await fetch(`${env.NEXT_PUBLIC_SUPABASE_URL}/rest/v1/${path}`, { headers: { apikey: env.SUPABASE_SECRET_KEY } });
+    const r = await fetch(`${process.env.NEXT_PUBLIC_SUPABASE_URL ?? env.NEXT_PUBLIC_SUPABASE_URL}/rest/v1/${path}`, { headers: { apikey: process.env.SUPABASE_SECRET_KEY ?? env.SUPABASE_SECRET_KEY } });
     if (!r.ok) throw new Error(`database answered ${r.status}`);
     return r.json();
   };

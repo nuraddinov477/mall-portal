@@ -16,7 +16,7 @@ const urls = entries.map((e) => e.url);
 
 describe("sitemap", () => {
   it("has every visitor page in Uzbek and Russian, once", () => {
-    const pages = ["", "/shops", "/map", "/promotions", "/privacy", "/sections/oyoq-kiyim", "/shops/qadam"];
+    const pages = ["", "/shops", "/map", "/promotions", "/privacy", "/sections/oyoq-kiyim", "/sections/oyoq-kiyim/map", "/shops/qadam"];
     expect(urls.sort()).toEqual(pages.flatMap((p) => [`https://mall.example/uz${p}`, `https://mall.example/ru${p}`]).sort());
   });
 

@@ -11,7 +11,7 @@ export function sitemapEntries(site: string, { shops, categories }: Pick<Catalog
     "/map",
     "/promotions",
     "/privacy",
-    ...categories.map((c) => `/sections/${c.slug}`),
+    ...categories.flatMap((c) => [`/sections/${c.slug}`, `/sections/${c.slug}/map`]),
     ...shops.map((s) => `/shops/${s.slug}`),
   ];
   return paths.flatMap((path) => {

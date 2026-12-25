@@ -44,7 +44,9 @@
     "found": "{count} ta do'kon",
     "notFound": "\"{query}\" bo'yicha do'kon topilmadi. Yozilishini tekshiring yoki bo'limni tanlang.",
     "emptyFloor": "Bu qavatda bu bo'limdan do'kon yo'q.",
-    "sectionsTitle": "Bo'limlar"
+    "sectionsTitle": "Bo'limlar",
+    "notFoundSimilar": "\"{query}\" bo'yicha do'kon topilmadi. Balki shuni qidirgandirsiz:",
+    "showOnMap": "Xaritada ko'rish"
   },
   "Map": {
     "title": "Qavatlar xaritasi",
@@ -58,7 +60,9 @@
     "legendWc": "Hojatxona",
     "legendEscalator": "Eskalator",
     "legendLift": "Lift",
-    "legendEntrance": "Asosiy kirish (1-qavat)"
+    "legendEntrance": "Asosiy kirish (1-qavat)",
+    "sectionHint": "{section}: {count} ta do'kon qizil belgi bilan ajratilgan. Do'konni bosing, uning sahifasi ochiladi.",
+    "toList": "Ro'yxatga qaytish"
   },
   "Shop": {
     "onMap": "Xaritadagi joyi",

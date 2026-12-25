@@ -494,3 +494,11 @@
 - **Muqobil:** Asl rasmni to'g'ridan-to'g'ri omborga yuklash. Asl sifat kerak bo'lsa (masalan, chop etish uchun) shu yaxshiroq.
 - **Tekshiruv savoli:** Brauzer allaqachon faqat rasm yuborayotgan bo'lsa, server nega fayl ichini yana tekshiradi?
 - **Holat:** needs review
+
+## 2026-12-25 — Xato yozilgan so'zni topish: harflar farqini sanash (edit distance)
+- **Faza / stage:** 5 (Stage 5.2)
+- **Qaror / vaziyat:** "Qaddam" yozilsa, sayt va bot "Balki shuni qidirgandirsiz: Qadam" deydi.
+- **Nega:** Dastur bir so'zni ikkinchisiga aylantirish uchun nechta harfni qo'shish, o'chirish yoki almashtirish kerakligini sanaydi. "Qaddam" → "Qadam" uchun 1 ta. Uzun so'zda 2 tagacha, qisqasida 1 ta xatoga ruxsat bor, 3 harfgacha umuman yo'q: qisqa so'zlar bir-biriga juda o'xshash.
+- **Muqobil:** Tayyor kutubxona (Fuse.js). Minglab do'kon yoki mahsulot bo'lsa, shu yaxshiroq.
+- **Tekshiruv savoli:** Nega 3 harfli so'zda bitta xatoga ham ruxsat bermadik?
+- **Holat:** needs review
