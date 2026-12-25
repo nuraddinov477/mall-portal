@@ -1,5 +1,5 @@
 ## Now
-Phase 5 (Ship): stage 5.1 is on the live site (PR #25): staff stop a wrong promotion, a wrong address gets our own page. Next: PORTFOLIO.md, written by the developer, then stage 5.2. Hand-in: Dec 25 evening.
+Phase 5 (Ship): stage 5.1 (stop a promotion, our own page for a wrong address) is on the live site and was checked there on Dec 25 (PR #25); a look on a real phone is still open. Next: PORTFOLIO.md, written by the developer, then stage 5.2 (map and search) in a new session. Hand-in: Dec 25 evening.
 Developer, still open: `vercel logout` (the CLI uses an old account).
 
 ## Open
@@ -15,8 +15,9 @@ Developer, still open: `vercel logout` (the CLI uses an old account).
 - [ ] Next version: products and prices (phase 2 in the TZ; developer, Dec 25). Question 3 comes first
 - [ ] N8 (Must): the developer goes through S1–S3 once on an iPhone; only Android is recorded so far
 - [ ] Low, panel: an expired invite still looks "invited"; the mall promotion and the correction form accept a last day years ahead (the bot refuses more than 366 days)
-- [ ] Developer, in the panel after the merge: add the Russian text to "Barcha atirlarga 15% chegirma". The last demo promotion ends on 2027-01-20, after that the home page has none
+- [ ] Developer, in the panel (possible since PR #25): add the Russian text to "Barcha atirlarga 15% chegirma". The last demo promotion ends on 2027-01-20, after that the home page has none
 - [ ] Developer: turn on Dependabot alerts in the GitHub settings
+- [ ] Low: the 8 files in `.claude/commands/` point to section 7 of `AGENTS.md`; the mentor commands are in section 8
 - [ ] Low: the PR #13 preview said "TELEGRAM_BOT_USERNAME o'rnatilmagan" (the live site is fine): developer checks in Vercel that the Preview value covers all branches
 - [ ] Low: restore test of `auth.sql` (staff logins); only `data.sql` was restored on Dec 24 (docs/DEPLOY.md 3.3)
 - [ ] N5 asks for a DAILY backup: choose where it runs and is kept (personal data: not in GitHub artifacts of a public repository)
