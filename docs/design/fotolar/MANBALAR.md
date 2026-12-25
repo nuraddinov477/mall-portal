@@ -33,6 +33,6 @@ Eski banner fotosi o'rniga. Fayllar `public/banner/` da, brend yozuvlari kesib t
 | Fayl | Qayerda | Muallif | Manba |
 |---|---|---|---|
 | `outside-phone.webp`, `outside-wide.webp` | Tashqaridan: bosh sahifa ("Manzil" blokidagi bino) | David Zieglgänsberger (@davidzz) | https://unsplash.com/photos/modern-building-with-curved-roof-and-glass-facade-at-twilight-oUzSTuBP_uc |
-| `gate-phone.webp`, `gate-wide.webp` | Bosh sahifadagi ravoq ichi: pastdagi `inside` fotosining boshqa joyi (2026-12-25) | Arphy (@ar__) | https://unsplash.com/photos/grey-concrete-building-interior--A4yU58VTvA |
+| `gate-phone.webp`, `gate-wide.webp` | Bosh sahifadagi ravoq ichi: kechki bino, `bino/b.webp` ning asl nusxasidan (2026-12-25) | David Zieglgänsberger (@davidzz) | https://unsplash.com/photos/modern-building-with-curved-roof-and-glass-facade-at-twilight-oUzSTuBP_uc |
 | `inside-phone.webp`, `inside-wide.webp` | Markaz ichi: bo'lim va ro'yxatlar | Arphy (@ar__) | https://unsplash.com/photos/grey-concrete-building-interior--A4yU58VTvA |
 | `store-phone.webp`, `store-wide.webp` | Do'kon ichi: do'kon sahifasi | ULISES RAMIREZ (@ulises_rplt) | https://unsplash.com/photos/modern-empty-interior-with-wooden-furniture-and-concrete-walls-A1bMeaftZi4 |

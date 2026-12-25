@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-25 — Wide doors, the evening building in the gate, small photos in the promotions list
+Why: the developer updated the sample: in narrow arches half of each section photo was cut off, so the doors are wide now, three on a line on a computer and two on a phone (the page gets a little longer there, accepted). The gate shows the evening building with its sky, cut from the 6000 px original, and grows to 1.3 at most, so it stays sharp. The arch of a section page is as wide as its door.
+Rejected: the photo of people inside the mall (built an hour earlier, replaced by the developer); six narrow doors on one line.
+Revisit when: the mall sends its own photos (question 10).
+
 ## 2026-12-25 — A section page opens with the photo of its own door
 Why: the developer: who enters through the "Shoes" door saw a general photo of the mall, so it did not feel like going in. The top is dark green now, with the same photo in the same arch. The section's map, the lists and the shop pages keep the low banner. In the promotions list a gift stands where the terms name no percent; shop names on the home page map are at least 12 px on a phone (names that do not fit go on two lines).
 Rejected: the same change on every page now (the developer: other pages later).
