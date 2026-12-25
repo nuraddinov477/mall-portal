@@ -1,8 +1,9 @@
 ## Now
-Phase 5 (Ship): PR #28 has the new logo and the new home page (arch gate, doors, way on the map), not merged: the developer looks at it and names what to correct. Next: corrections, merge, release 0.6.0 with new README screenshots, last corrections of PORTFOLIO.md by the developer. The developer still tries the photo upload. Hand-in: Dec 25 evening.
+Phase 5 (Ship): PR #28 (new logo, new home page, section pages with their own door) waits for the developer's last look, not merged. Next: merge, release 0.6.0 with new README screenshots, last corrections of PORTFOLIO.md by the developer. The developer still tries the photo upload. Hand-in: Dec 25 evening or Dec 26 (developer).
 Developer, still open: `vercel logout` (the CLI uses an old account).
 
 ## Open
+- [ ] Design, later: shop, map and list pages in the new look; a shorter home page on a phone
 - [ ] Developer: set the new picture of the Telegram bot in BotFather (`docs/design/logo-telegram.png`)
 - [ ] Stage 5.1 on a real phone: a wrong address and the promotion buttons in the panel (so far: the developer on a computer, and browser tests 360 px wide)
 - [ ] Low, map: let the arrow keys change the floor

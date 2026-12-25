@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-25 — A section page opens with the photo of its own door
+Why: the developer: who enters through the "Shoes" door saw a general photo of the mall, so it did not feel like going in. The top is dark green now, with the same photo in the same arch. The section's map, the lists and the shop pages keep the low banner. In the promotions list a gift stands where the terms name no percent; shop names on the home page map are at least 12 px on a phone (names that do not fit go on two lines).
+Rejected: the same change on every page now (the developer: other pages later).
+Revisit when: the other pages get the new look.
+
 ## 2026-12-25 — New logo: arches one inside another, with the name in wide capitals
 Why: the developer: in the old logo the way is unclear and the door looks heavy; the new one says "shopping mall" best and is the clearest at 16 px. The style (no box, thin and thick lines, calm lettering) is inspired by Tashkent City Mall, the drawing is our own. The name is a drawing, so no font file is loaded. Supersedes logo A of 2026-12-23.
 Rejected: 2 (open door: blurred at 16 px); 3 (a way shaped like an S: people see only the letter). All are in `docs/design/variantlar/`.
