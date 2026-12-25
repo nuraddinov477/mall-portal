@@ -22,28 +22,22 @@ export function largeShopPhoto(path: string | null): string | null {
 // The whole mall's promotion has no shop: it gets the photo from inside the mall.
 export function promotionPhoto(path: string | null, shopImage: string | null | undefined, large = false): string {
   if (path && !path.startsWith("/demo/")) return path;
-  return (large ? largeShopPhoto : shopPhoto)(shopImage ?? null) ?? BANNER[1].phone;
+  return (large ? largeShopPhoto : shopPhoto)(shopImage ?? null) ?? BANNER[0].phone;
 }
 
 // The 6 sections of the site (public/sections). A new section shows without a photo.
 const SECTIONS = new Set(["erkaklar", "ayollar", "bolalar", "oyoq-kiyim", "kosmetika", "boshqalar"]);
 export const sectionPhoto = (slug: string) => (SECTIONS.has(slug) ? `/sections/${slug}.webp` : null);
 
-// The banner tells a walk: the mall from outside (home), inside it (sections and lists),
-// inside a shop. The order is the step of lib/banner.ts. A phone gets its own smaller files.
-export const BANNER = ["outside", "inside", "store"].map((name) => ({
+// The low banner of the inner pages: inside the mall (sections and lists), then inside a
+// shop. A phone gets its own smaller files.
+export const BANNER = ["inside", "store"].map((name) => ({
   phone: `/banner/${name}-phone.webp`,
   wide: `/banner/${name}-wide.webp`,
 }));
 
-// The home page's photo is the one uploaded in the panel, if there is one (F36).
+// The photo in the gate of the home page: the one uploaded in the panel, if there is one (F36).
+const GATE = { phone: "/banner/gate-phone.webp", wide: "/banner/gate-wide.webp" };
 export function homeBanner(path: string | null | undefined) {
-  return path ? { phone: path.replace(UPLOADED, "$1-small.jpg"), wide: path } : BANNER[0];
+  return path ? { phone: path.replace(UPLOADED, "$1-small.jpg"), wide: path } : GATE;
 }
-
-// The building in the contacts block. Not the real mall, so the page says "demo photo".
-export const BUILDING = {
-  src: "/banner/building.webp",
-  author: "David Zieglgänsberger",
-  source: "https://unsplash.com/photos/modern-building-with-curved-roof-and-glass-facade-at-twilight-oUzSTuBP_uc",
-};

@@ -16,7 +16,11 @@
     "hours": "Часы работы",
     "contacts": "Контакты",
     "bot": "Telegram-бот",
-    "privacy": "Конфиденциальность"
+    "privacy": "Конфиденциальность",
+    "doorHours": "Мы открыты каждый день {open}–{close}",
+    "doorOpen": "Мы открыты до {close}",
+    "doorClosed": "Мы откроемся в {open}",
+    "doorAlways": "Мы открыты круглосуточно"
   },
   "HomePage": {
     "searchLabel": "Поиск магазина",
@@ -27,13 +31,16 @@
     "sectionsTitle": "Разделы",
     "shopsCount": "{count, plural, one {# магазин} few {# магазина} other {# магазинов}}",
     "mapButton": "Карта этажей",
-    "contactsTitle": "Адрес и контакты",
-    "call": "Позвонить",
-    "telegram": "Telegram",
     "promotionsLink": "Все ({count})",
     "promotionsTitle": "Акции",
-    "demoPhoto": "Демо-фото",
-    "photoBy": "Фото"
+    "mapOpen": "Открыть карту",
+    "wayHint": "Нажмите на магазин, и путь нарисуется сам.",
+    "wayFloors": "Выбор этажа",
+    "wayFromEntrance": "Путь начинается от главного входа.",
+    "wayFromEscalator": "Путь начинается от эскалатора.",
+    "until": "до {date}",
+    "today": "Сегодня {hours}",
+    "wayIn": "Вход"
   },
   "Shops": {
     "allFloors": "Все этажи",

@@ -1,22 +1,23 @@
+import { DoorPassage } from "@/components/home/DoorPassage";
 import { SiteBanner } from "@/components/SiteBanner";
 import { SiteFooter } from "@/components/SiteFooter";
+import { SiteFrame } from "@/components/SiteFrame";
 import { SiteHeader } from "@/components/SiteHeader";
 import { TrackVisit } from "@/components/Track";
-import { getCatalog } from "@/lib/catalog";
-import { homeBanner } from "@/lib/photos";
+import "./home.css";
 
 // The visitor site: every page has the site header, banner and footer. The admin panel has its own.
-export default async function SiteLayout({ children }: LayoutProps<"/[locale]">) {
-  const { mall } = await getCatalog();
+export default function SiteLayout({ children }: LayoutProps<"/[locale]">) {
   return (
-    <>
+    <SiteFrame>
       <SiteHeader />
       <TrackVisit />
+      <DoorPassage />
       <div className="relative flex flex-1 flex-col">
-        <SiteBanner home={homeBanner(mall?.banner_path)} />
+        <SiteBanner />
         {children}
       </div>
       <SiteFooter />
-    </>
+    </SiteFrame>
   );
 }

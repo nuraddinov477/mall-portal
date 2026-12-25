@@ -16,7 +16,11 @@
     "hours": "Ish vaqti",
     "contacts": "Aloqa",
     "bot": "Telegram bot",
-    "privacy": "Maxfiylik"
+    "privacy": "Maxfiylik",
+    "doorHours": "Eshigimiz har kuni {open}–{close} ochiq",
+    "doorOpen": "Eshigimiz {close} gacha ochiq",
+    "doorClosed": "Eshigimiz {open} da ochiladi",
+    "doorAlways": "Eshigimiz kechayu kunduz ochiq"
   },
   "HomePage": {
     "searchLabel": "Do'konni qidirish",
@@ -27,13 +31,16 @@
     "sectionsTitle": "Bo'limlar",
     "shopsCount": "{count} ta do'kon",
     "mapButton": "Qavatlar xaritasi",
-    "contactsTitle": "Manzil va aloqa",
-    "call": "Qo'ng'iroq qilish",
-    "telegram": "Telegram",
     "promotionsLink": "Hammasi ({count} ta)",
     "promotionsTitle": "Aksiyalar",
-    "demoPhoto": "Demo surat",
-    "photoBy": "Foto"
+    "mapOpen": "Xaritani ochish",
+    "wayHint": "Do'konni bosing, yo'l o'zi chiziladi.",
+    "wayFloors": "Qavatni tanlash",
+    "wayFromEntrance": "Yo'l asosiy kirishdan boshlanadi.",
+    "wayFromEscalator": "Yo'l eskalatordan chiqqan joydan boshlanadi.",
+    "until": "{date} gacha",
+    "today": "Bugun {hours}",
+    "wayIn": "Kirish"
   },
   "Shops": {
     "allFloors": "Hamma qavatlar",

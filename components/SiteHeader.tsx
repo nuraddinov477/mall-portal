@@ -14,19 +14,20 @@ export async function SiteHeader() {
   const hours = mall ? formatHours(mall.opens_at, mall.closes_at) : null;
 
   return (
-    <header className="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-x-5 gap-y-1 px-4 pt-3 pb-2 lg:pt-4 lg:pb-3">
+    <header className="relative z-10 mx-auto flex w-full max-w-6xl flex-wrap items-center gap-x-5 gap-y-1 px-4 pt-3 pb-2 lg:pt-4 lg:pb-3">
       <div className="flex min-w-0 items-center gap-2">
-        <Link href="/" className="flex items-center gap-2 text-brand-700 lg:gap-3">
+        <Link href="/" className="flex items-center gap-2 text-brand-700 group-data-home/site:text-background lg:gap-3">
           <Logo className="size-8 shrink-0 lg:size-11" />
           <Wordmark className="h-3 w-auto shrink-0 lg:h-4.5" />
         </Link>
-        <span className="rounded-md border border-stone-300 px-1.5 text-xs font-semibold text-muted">{t("demo")}</span>
+        <span className="rounded-md border border-stone-300 px-1.5 text-xs font-semibold text-muted group-data-home/site:border-brand-300 group-data-home/site:text-brand-100">{t("demo")}</span>
       </div>
       <div className="ml-auto flex items-center gap-8 lg:order-last">
         <SiteNav />
         <LanguageSwitch />
       </div>
-      <p className="w-full text-sm text-muted lg:w-auto">
+      {/* The home page says the hours next to its title. */}
+      <p className="w-full text-sm text-muted group-data-home/site:hidden lg:w-auto">
         {hours ? t("today", { hours }) : "\u00a0"}
         {mall && <OpenBadge opensAt={mall.opens_at} closesAt={mall.closes_at} />}
       </p>

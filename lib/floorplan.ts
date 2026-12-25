@@ -11,9 +11,25 @@ export type FloorPlan = {
   markup: string;
   // One rectangle per shop place, in the file's order.
   shapes: Shape[];
+  // For drawing a way to a shop (lib/route.ts): the corridor and where people come in,
+  // the entrance on the ground floor or the escalator on the others.
+  corridor: Omit<Shape, "id"> | null;
+  start: { kind: "entrance" | "escalator"; x: number; top: number; bottom: number } | null;
 };
 
 const SHOP_RECT = /<rect id="([a-z0-9-]+)" class="shop" x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="([\d.]+)"/g;
+
+const BOX = 'x="([\\d.]+)" y="([\\d.]+)" width="([\\d.]+)" height="([\\d.]+)"';
+
+function wayParts(svg: string): Pick<FloorPlan, "corridor" | "start"> {
+  const box = (m: RegExpMatchArray | null) => m && { x: Number(m[1]), y: Number(m[2]), width: Number(m[3]), height: Number(m[4]) };
+  const corridor = box(svg.match(new RegExp(`<rect class="corridor" ${BOX}`)));
+  // The entrance is a triangle "M230 288 L250 270 L270 288 Z": its tip points into the mall.
+  const door = svg.match(/id="landmark-entrance"[\s\S]*?<path d="M[\d.]+ ([\d.]+) L([\d.]+) ([\d.]+)/);
+  if (door) return { corridor, start: { kind: "entrance", x: Number(door[2]), top: Number(door[3]), bottom: Number(door[1]) } };
+  const stairs = box(svg.match(new RegExp(`id="landmark-escalator"[\\s\\S]*?<rect ${BOX}`)));
+  return { corridor, start: stairs && { kind: "escalator", x: stairs.x + stairs.width / 2, top: stairs.y, bottom: stairs.y + stairs.height } };
+}
 
 export function parseFloorPlan(svg: string): FloorPlan {
   const open = svg.match(/<svg[^>]*viewBox="([^"]+)"[^>]*>/);
@@ -30,6 +46,7 @@ export function parseFloorPlan(svg: string): FloorPlan {
       width: Number(m[4]),
       height: Number(m[5]),
     })),
+    ...wayParts(svg),
   };
 }
 
