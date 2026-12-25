@@ -1,13 +1,13 @@
 ## Now
-Phase 5 (Ship): 0.5.0 is live (tag v0.5.0, PR #22). Next: the M1 test with 3 people and fixing what they find, then PORTFOLIO.md. Hand-in: Dec 25 evening.
-Developer, still open: agree with 3 people for the M1 test (first), `vercel logout` (the CLI uses an old account).
+Phase 5 (Ship): 0.5.0 is live (tag v0.5.0, PR #22). M1 is partial: 3 of 3 people found the shop without help, but nobody was timed. Next: PORTFOLIO.md, written by the developer. Hand-in: Dec 25 evening.
+Developer, still open: `vercel logout` (the CLI uses an old account).
 
 ## Open
 - [ ] Stage 5, only if time is left after the M1 test and the backup: 2FA for admins (N18), then products and prices if time is left, release 0.6.0
 - [ ] Low: the PR #13 preview said "TELEGRAM_BOT_USERNAME o'rnatilmagan" (the live site is fine): developer checks in Vercel that the Preview value covers all branches
 - [ ] Low: restore test of `auth.sql` (staff logins); only `data.sql` was restored on Dec 24 (docs/DEPLOY.md 3.3)
 - [ ] N5 asks for a DAILY backup: choose where it runs and is kept (personal data: not in GitHub artifacts of a public repository)
-- [ ] Test with 3 people (M1) and fix what they find
+- [ ] M1, what is left: time each person with a stopwatch (limit: 1 minute). 3 of 3 already found the shop without help (developer, Dec 25). Seen in the test: the first visit takes some getting used to; on one phone the first opening was slower (mobile internet or an older phone, cause not checked)
 - [ ] From the 0.3.0 phone test: manual and e2e tests run against the live database; decide on a separate test project in Supabase before real mall data goes in
 - [ ] Legal check of the consent text shown by the bot (question 32, stakeholder)
 - [ ] Developer: upgrade local Node to 22 or 24 (CI uses 24; supabase-js needs 22+, on Node 20 scripts need --experimental-websocket)
