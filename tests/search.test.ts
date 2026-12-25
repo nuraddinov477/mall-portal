@@ -3,7 +3,7 @@
 import { readFileSync } from "node:fs";
 import { beforeAll, describe, expect, it } from "vitest";
 import type { Category, Shop } from "@/lib/catalog";
-import { buildIndex, fold, onFloor, type SearchIndex, searchShops } from "@/lib/search";
+import { buildIndex, editDistance, fold, onFloor, type SearchIndex, searchShops, similarShops } from "@/lib/search";
 import { createTestDb } from "./db/test-db";
 
 let shops: Shop[];
@@ -76,6 +76,27 @@ describe("searchShops", () => {
   it("returns every shop for an empty query and none for nonsense", () => {
     expect(slugs("   ")).toHaveLength(12);
     expect(slugs("qwerty12345")).toEqual([]);
+  });
+});
+
+describe("similarShops (F11)", () => {
+  const similar = (query: string) => similarShops(index, query).map((s) => s.slug);
+
+  it("counts a missing, extra, wrong or swapped letter as one mistake", () => {
+    expect(["zarra", "zra", "zera", "zaar", "zara"].map((w) => editDistance(w, "zara"))).toEqual([1, 1, 1, 1, 0]);
+  });
+  it("suggests the shop when its name is misspelled, in either alphabet", () => {
+    for (const typed of ["qaddam", "qadm", "Каддам", "qadma"]) expect(similar(typed), typed).toEqual(["qadam"]);
+    expect(similar("gentelman")).toEqual(["gentleman"]);
+    expect(similar("Джентелмен")).toEqual(["gentleman"]);
+    expect(similar("modda line")).toEqual(["moda-line"]);
+  });
+  it("suggests nothing for a found name, a very short word, nonsense or an emoji", () => {
+    for (const typed of ["qadam", "oyoq kiyim", "zzz", "qwerty12345", "😀", ""]) expect(similar(typed), typed).toEqual([]);
+  });
+  it("a search with no letters finds no shop instead of all of them", () => {
+    expect(searchShops(index, "😀")).toEqual([]);
+    expect(searchShops(index, "...")).toEqual([]);
   });
 });
 

@@ -60,12 +60,12 @@ export async function FloorPlanSvg({
   floor,
   shops,
   locale,
-  selectedShopId,
+  selectedShopIds = [],
 }: {
   floor: Floor;
   shops: Shop[];
   locale: Locale;
-  selectedShopId?: number;
+  selectedShopIds?: number[];
 }) {
   const plan = await loadFloorPlan(floor.svg_path);
   const byShape = new Map(
@@ -83,7 +83,7 @@ export async function FloorPlanSvg({
       <g className="font-symbol" dangerouslySetInnerHTML={{ __html: plan.markup }} />
       {plan.shapes.map((shape) => {
         const shop = byShape.get(shape.id);
-        return <ShopShape key={shape.id} shape={shape} shop={shop} selected={!!shop && shop.id === selectedShopId} />;
+        return <ShopShape key={shape.id} shape={shape} shop={shop} selected={!!shop && selectedShopIds.includes(shop.id)} />;
       })}
     </svg>
   );

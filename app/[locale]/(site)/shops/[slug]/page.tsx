@@ -108,7 +108,7 @@ export default async function ShopPage({ params }: PageProps<"/[locale]/shops/[s
             floors={catalog.floors.map((f) => ({
               id: f.id,
               label: pick(locale, f.name_uz, f.name_ru) ?? "",
-              content: <FloorPlanSvg floor={f} shops={catalog.shops} locale={locale} selectedShopId={shop.id} />,
+              content: <FloorPlanSvg floor={f} shops={catalog.shops} locale={locale} selectedShopIds={[shop.id]} />,
             }))}
           />
           <Link href="/map" className="self-start text-sm font-medium text-brand-800 underline">

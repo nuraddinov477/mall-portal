@@ -4,11 +4,12 @@ import { useLocale, useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { SectionLinks } from "@/components/SectionLinks";
+import { ShopCard } from "@/components/ShopCard";
 import { ShopList } from "@/components/ShopList";
 import { track } from "@/components/Track";
 import type { Category, Floor, Shop } from "@/lib/catalog";
 import type { Locale } from "@/lib/format";
-import { buildIndex, searchShops } from "@/lib/search";
+import { buildIndex, searchShops, similarShops } from "@/lib/search";
 import { searchKey } from "@/lib/track";
 
 // Search on the phone itself (F6, F7): the 12 shops are already in the page,
@@ -27,6 +28,7 @@ export function ShopSearch({
   const [query, setQuery] = useState(useSearchParams().get("q") ?? "");
   const index = useMemo(() => buildIndex(shops, categories), [shops, categories]);
   const results = searchShops(index, query);
+  const similar = similarShops(index, query);
 
   // Counts a search (F31) once the visitor stops typing for 1.5 s, or leaves before that.
   // Only the matched shop or section is sent, never the text (lib/track.ts).
@@ -79,7 +81,16 @@ export function ShopSearch({
         </>
       ) : (
         <div className="flex flex-col gap-3 rounded-2xl bg-white p-4" aria-live="polite">
-          <p className="text-base">{t("notFound", { query: query.trim() })}</p>
+          <p className="text-base">{t(similar.length > 0 ? "notFoundSimilar" : "notFound", { query: query.trim() })}</p>
+          {similar.length > 0 && (
+            <ul data-similar className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3 lg:gap-3">
+              {similar.map((shop) => (
+                <li key={shop.id}>
+                  <ShopCard shop={shop} floor={floors.find((f) => f.id === shop.floor_id)} locale={locale} />
+                </li>
+              ))}
+            </ul>
+          )}
           <SectionLinks categories={categories} locale={locale} />
         </div>
       )}

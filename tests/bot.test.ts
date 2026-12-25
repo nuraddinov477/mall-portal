@@ -117,6 +117,17 @@ describe("shop search (F21)", () => {
     await makeBot().handleUpdate(message("zzzz"));
     expect(sent()[0].payload.text).toContain("topilmadi");
   });
+
+  it("offers a shop with a similar name when the typed one is misspelled (F11)", async () => {
+    await makeBot().handleUpdate(message("ayakabi"));
+    expect(sent()[0].payload.text).toContain("Balki");
+    expect(buttons(sent()[0])[0].callback_data).toBe("shop:1:uz");
+  });
+
+  it("does not list every shop for an emoji", async () => {
+    await makeBot().handleUpdate(message("👍"));
+    expect(buttons(sent()[0]).filter((b) => b.callback_data?.startsWith("shop:"))).toEqual([]);
+  });
 });
 
 describe("languages (F23)", () => {

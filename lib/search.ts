@@ -42,14 +42,53 @@ export function buildIndex(shops: Shop[], categories: Category[]): SearchIndex {
 }
 
 // Every word of the query must appear somewhere. Name matches come first,
-// then the rest by name. An empty query returns every shop.
+// then the rest by name. An empty query returns every shop; one without a single letter or
+// number, such as an emoji, finds none.
 export function searchShops(index: SearchIndex, query: string): Shop[] {
   const words = fold(query).split(" ").filter(Boolean);
+  if (words.length === 0 && query.trim()) return [];
   const hits = index.filter((entry) => words.every((w) => entry.text.includes(w)));
   const rank = (entry: SearchIndex[number]) =>
     words.length === 0 ? 0 : words.every((w) => entry.name.includes(w)) ? 0 : 1;
   return hits
     .sort((a, b) => rank(a) - rank(b) || a.shop.name.localeCompare(b.shop.name))
+    .map((entry) => entry.shop);
+}
+
+// How many letters to add, drop, change or swap with a neighbour to turn a into b.
+export function editDistance(a: string, b: string): number {
+  const d = Array.from({ length: a.length + 1 }, (_, i) => Array.from({ length: b.length + 1 }, (_, j) => (i === 0 ? j : j === 0 ? i : 0)));
+  for (let i = 1; i <= a.length; i++)
+    for (let j = 1; j <= b.length; j++) {
+      const same = a[i - 1] === b[j - 1];
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (same ? 0 : 1));
+      if (!same && i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+    }
+  return d[a.length][b.length];
+}
+
+const MAX_SIMILAR = 3;
+
+// Shops with a name like the typed one (F11), closest first. Only for a search that found
+// nothing, and shown as a guess. A long word may have 2 mistakes, a short one 1; up to 3
+// letters none, because there almost every word is one letter away from another.
+export function similarShops(index: SearchIndex, query: string): Shop[] {
+  const words = fold(query).split(" ").filter(Boolean);
+  if (words.length === 0 || query.length > 60 || searchShops(index, query).length > 0) return [];
+  const near = index.flatMap(({ shop, name, text }) => {
+    let mistakes = 0;
+    for (const word of words) {
+      if (text.includes(word)) continue;
+      const allowed = word.length < 4 ? 0 : word.length < 8 ? 1 : 2;
+      const best = Math.min(...name.split(" ").map((part) => editDistance(word, part)));
+      if (best > allowed) return [];
+      mistakes += best;
+    }
+    return [{ shop, mistakes }];
+  });
+  return near
+    .sort((a, b) => a.mistakes - b.mistakes || a.shop.name.localeCompare(b.shop.name))
+    .slice(0, MAX_SIMILAR)
     .map((entry) => entry.shop);
 }
 

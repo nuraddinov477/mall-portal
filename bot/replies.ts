@@ -1,6 +1,6 @@
 import type { Catalog, Shop } from "@/lib/catalog";
 import { formatHours, formatPhone, pick, type Locale } from "@/lib/format";
-import { buildIndex, searchShops } from "@/lib/search";
+import { buildIndex, searchShops, similarShops } from "@/lib/search";
 import { texts } from "./texts";
 
 // What a reply is: HTML text plus optional inline buttons. Plain data, so tests
@@ -59,11 +59,15 @@ export function shopReply(shop: Shop, catalog: Catalog, lang: Locale, site: stri
   return { text: lines.join("\n"), rows: [[{ text: t.openOnMap, url: `${site}/${lang}/shops/${shop.slug}` }]] };
 }
 
-// A typed name (F21): nothing found, one shop (its card), or a short list to choose from.
+// A typed name (F21): nothing found (with shops of a similar name to choose from, F11), one shop (its card), or a short list to choose from.
 export function searchReply(query: string, catalog: Catalog, lang: Locale, site: string): Reply {
   const t = texts[lang];
-  const hits = searchShops(buildIndex(catalog.shops, catalog.categories), query);
-  if (hits.length === 0) return { text: t.notFound, rows: [[{ text: t.btnSections, url: `${site}/${lang}` }]] };
+  const index = buildIndex(catalog.shops, catalog.categories);
+  const hits = searchShops(index, query);
+  if (hits.length === 0) {
+    const similar = similarShops(index, query).map((s) => [{ text: s.name, cb: `shop:${s.id}:${lang}` }]);
+    return { text: similar.length > 0 ? t.similarFound : t.notFound, rows: [...similar, [{ text: t.btnSections, url: `${site}/${lang}` }]] };
+  }
   if (hits.length === 1) return shopReply(hits[0], catalog, lang, site);
   return {
     text: t.manyFound,
