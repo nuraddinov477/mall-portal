@@ -1,10 +1,10 @@
 ## Now
-Phase 5 (Ship): two PRs wait for the developer's look, not merged: #26 (banner and shop photo in the panel, F36), then the one with F11 and F37 (a misspelled name, a section on the map), which contains #26. Next: merge both, release 0.6.0, last corrections of PORTFOLIO.md by the developer. Hand-in: Dec 25 evening.
+Phase 5 (Ship): the new logo, home page banner and section cards wait in a PR for the developer's look on a phone. Next: merge, release 0.6.0 with new README screenshots, last corrections of PORTFOLIO.md by the developer. The developer still tries the photo upload. Hand-in: Dec 25 evening.
 Developer, still open: `vercel logout` (the CLI uses an old account).
 
 ## Open
+- [ ] Developer: set the new picture of the Telegram bot in BotFather (`docs/design/logo-telegram.png`)
 - [ ] Stage 5.1 on a real phone: a wrong address and the promotion buttons in the panel (so far: the developer on a computer, and browser tests 360 px wide)
-- [ ] Stage 5.2, last look by the developer: a misspelled name on the site and in the bot, "Xaritada ko'rish" on a section page
 - [ ] Low, map: let the arrow keys change the floor
 - [ ] Stage 5.3, site look: a picture and a description of its own for shared links; a main heading on the home page; no sideways scroll at 200% text size; our own message when a page breaks; a "skip to content" link and a clearer language button for screen readers
 - [ ] Stage 5.4, bot: find the shop in a whole sentence; tell the shopkeeper the decision, a stop included (F25); the shopkeeper cancels a promotion (F35)
@@ -40,6 +40,7 @@ Developer, still open: `vercel logout` (the CLI uses an old account).
 
 ## Done
 - [x] Stage 5.1 code: staff of both roles stop, bring back and correct an approved promotion (F39); a stopped one leaves every page for the first visitor too; wrong addresses get our own page (F40); 229 tests and browser checks at 360 and 1280 px; the developer checked the preview on a computer, PR #25 (0.6.0, not released yet)
+- [x] Stage 5.2 code: a misspelled name suggests the shop (F11), a section on the map (F37); the developer checked the preview on a computer, PR #27, read-only checks on the live site (0.6.0, not released yet)
 - [x] Weak points of the site found on Dec 25 without changing anything; what is left is in Open and in docs/STAGES.md, Stage 5 (0.5.0)
 - [x] M1 test, accepted by the developer for the first version: 3 of 3 people found the shop without help, the teacher found the section needed in under 1 minute and called it easy; the others were not timed (0.5.0)
 - [x] After the rollback drill a merge reaches the live site by itself again: PR #23, 33 seconds (0.5.0)

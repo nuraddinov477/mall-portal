@@ -502,3 +502,11 @@
 - **Muqobil:** Tayyor kutubxona (Fuse.js). Minglab do'kon yoki mahsulot bo'lsa, shu yaxshiroq.
 - **Tekshiruv savoli:** Nega 3 harfli so'zda bitta xatoga ham ruxsat bermadik?
 - **Holat:** needs review
+
+## 2026-12-25 — O'lchov natijasini solishtirishdan oldin sharoit bir xilligini tekshirish
+- **Faza / stage:** 5 (dizayn)
+- **Qaror / vaziyat:** Yangi dizayndan keyin tezlik 2.8 soniya chiqdi, 24-dekabrda 1.14 edi. Eski versiyani ham shu yerda o'lchadik: u ham 3.1 chiqdi.
+- **Nega:** Farq koddan emas, o'lchov dasturining boshqa versiyasi va kompyuter bandligidan edi. Ikki natijani faqat bir xil sharoitda solishtirsa bo'ladi.
+- **Muqobil:** Faqat jonli saytni o'lchash. Haqiqiy odam ko'radigan natijaga yaqin, lekin buning uchun avval merge kerak.
+- **Tekshiruv savoli:** Kecha 1.1, bugun 2.8 chiqsa, kodni tuzatishdan oldin nimani tekshirasiz?
+- **Holat:** needs review
