@@ -4,7 +4,6 @@ Developer, still open: `vercel logout` (the CLI uses an old account).
 
 ## Open
 - [ ] Stage 5.3a: after the developer accepts it, remove the old banner code and photos; later: a shorter home page on a phone
-- [ ] `ai-log/COSTS.md`: rows for Dec 25 after 13:46 and Dec 26 (the developer runs `/cost`)
 - [ ] Developer: set the new picture of the Telegram bot in BotFather (`docs/design/logo-telegram.png`)
 - [ ] Stage 5.1 on a real phone: a wrong address and the promotion buttons in the panel (so far: the developer on a computer, and browser tests 360 px wide)
 - [ ] Low, map: let the arrow keys change the floor
