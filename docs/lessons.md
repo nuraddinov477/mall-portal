@@ -8,6 +8,7 @@ that prevents it next time. Newest first.
   e.g. 2026-12-20 — Deploy failed because .env was missing on the server → Rule: every new env var goes into .env.example in the same commit.
 -->
 
+- 2026-12-25 — Six rows of `ai-log/COSTS.md` had no tokens or price because `/cost` was not run before the session was closed; Claude Code keeps the same totals in `~/.claude/projects/<project>/<session>.jsonl` → Rule: take them from the last `cost-state` record of the session. When adding up messages instead, count each message id once: the journal repeats its usage on every row, which gave 2 to 4 times too much.
 - 2026-12-25 — The M1 test asks for a shop within 1 minute, but the three people were not timed, so the main criterion is only partly proven → Rule: before a test with people write down the number it must give, and hand one person a stopwatch.
 - 2026-12-24 — In the rollback drill the live site answered with the old and the new version in turn for 6 to 9 seconds, and my timer took one early answer for the end → Rule: after a rollback or a deploy ask `/api/health` several times in a row, never once.
 - 2026-12-24 — The first `schema.sql` of the backup was 0 bytes (`EAUTHQUERY`, probably the temporary login expired while the Docker image was downloading), yet the file was there → Rule: after every backup check that each file is larger than 0 bytes, and trust a backup only after a restore test.
