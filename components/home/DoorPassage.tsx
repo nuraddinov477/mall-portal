@@ -27,11 +27,11 @@ export async function openDoor(arch: HTMLElement, src: string): Promise<void> {
   curtain = box;
   // If the page cannot open (no connection), the visitor must not stay behind the photo.
   setTimeout(() => { if (curtain === box) clear(); }, 3000);
-  const round = `${from.width / 2}px ${from.width / 2}px 0 0`;
+  const round = "50% 50% 0 0 / 62% 62% 0 0"; // .door-arch in home.css
   await box.animate(
     [
       { left: `${from.left}px`, top: `${from.top}px`, width: `${from.width}px`, height: `${from.height}px`, borderRadius: round },
-      { left: "0px", top: "0px", width: "100vw", height: "100vh", borderRadius: "0px 0px 0 0" },
+      { left: "0px", top: "0px", width: "100vw", height: "100vh", borderRadius: "0% 0% 0 0 / 0% 0% 0 0" },
     ],
     { duration: 520, easing: "cubic-bezier(.6, 0, .2, 1)", fill: "forwards" },
   ).finished;

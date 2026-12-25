@@ -29,7 +29,7 @@ export function promotionPhoto(path: string | null, shopImage: string | null | u
 const SECTIONS = new Set(["erkaklar", "ayollar", "bolalar", "oyoq-kiyim", "kosmetika", "boshqalar"]);
 export const sectionPhoto = (slug: string) => (SECTIONS.has(slug) ? `/sections/${slug}.webp` : null);
 
-// The mall inside, with people and warm lights: the gate of the home page.
+// The mall in the evening: the gate of the home page.
 const GATE = { phone: "/banner/gate-phone.webp", wide: "/banner/gate-wide.webp" };
 
 // The arch at the top of a section page: the photo of its door, larger for a computer.

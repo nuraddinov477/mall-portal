@@ -43,7 +43,13 @@ async function walk(width, height, locale) {
   await page.waitForTimeout(400);
   const after = await gate();
   check(`${label}: scrolling makes the arch larger and the photo clearer`, after.width > before.width * 1.05 && after.mist < before.mist * 0.8, `${Math.round(before.width)} -> ${Math.round(after.width)} px, mist ${before.mist.toFixed(2)} -> ${after.mist.toFixed(2)}`);
+  await page.mouse.wheel(0, 900);
+  await page.waitForTimeout(400);
+  const most = (await gate()).width / before.width;
+  check(`${label}: the photo never grows more than 1.3 times`, most > 1.25 && most <= 1.301, most.toFixed(2));
   await page.evaluate(() => scrollTo(0, 0));
+  const doors = await page.locator("a.door").evaluateAll((all) => new Set(all.map((a) => Math.round(a.getBoundingClientRect().left))).size);
+  check(`${label}: ${width < 1024 ? 2 : 3} wide doors on a line`, doors === (width < 1024 ? 2 : 3));
 
   for (const what of ["way", "windows"]) {
     check(`${label}: ${what} waits in the dark, lights up in view`, (await lit(page, what)) === "no" && (await bring(page, what), (await lit(page, what)) === "yes"));
@@ -67,9 +73,10 @@ async function walk(width, height, locale) {
   const letters = await map.locator(".way-shop text:visible").evaluateAll((all) => Math.min(...all.map((e) => parseFloat(getComputedStyle(e).fontSize) * e.getScreenCTM().a)));
   const inside = await map.locator("a.way-shop:visible").evaluateAll((all) => all.every((a) => { const r = a.querySelector("rect").getBoundingClientRect(); return [...a.querySelectorAll("text")].every((t) => { const b = t.getBoundingClientRect(); return b.left > r.left && b.right < r.right && !t.textContent.includes("…"); }); }));
   check(`${label}: shop names on the map are at least 12 px and fit their places`, letters >= 12 && inside, `${letters.toFixed(1)} px`);
+  await bring(page, "big");
   // In the list every mark, a percent or the gift, has one size and one colour.
-  const marks = await page.locator('section[aria-labelledby="promotions-title"] li a > span:first-child').evaluateAll((all) => all.map((e) => ({ look: getComputedStyle(e).fontSize + getComputedStyle(e).color, gift: e.querySelector("svg")?.getBoundingClientRect().height ?? null, text: e.textContent })));
-  check(`${label}: a promotion without a percent has a gift, as large and green as the percents`, new Set(marks.map((m) => m.look)).size === 1 && marks.every((m) => (m.gift ? Math.round(m.gift) === 30 : /^(−\d+%|\d\+\d)$/.test(m.text))), marks.map((m) => m.text || "gift").join(" "));
+  const marks = await page.locator('section[aria-labelledby="promotions-title"] li a > span:first-child').evaluateAll((all) => all.map((e) => ({ size: parseFloat(getComputedStyle(e).fontSize), look: getComputedStyle(e).fontSize + getComputedStyle(e).color, photo: e.nextElementSibling.querySelector("img")?.naturalWidth > 0, gift: e.querySelector("svg")?.getBoundingClientRect().height ?? null, text: e.textContent })));
+  check(`${label}: a promotion without a percent has a gift, as large and green as the percents, and each shop its photo`, new Set(marks.map((m) => m.look)).size === 1 && marks.every((m) => m.photo) && marks.every((m) => (m.gift ? Math.abs(m.gift - m.size) < 1 : /^(−\d+%|\d\+\d)$/.test(m.text))), marks.map((m) => m.text || "gift").join(" "));
   check(`${label}: the page stays while choosing`, new URL(page.url()).pathname === `/${locale}`);
   check(`${label}: nothing scrolls sideways`, (await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)) <= 0);
   if (SHOTS) {

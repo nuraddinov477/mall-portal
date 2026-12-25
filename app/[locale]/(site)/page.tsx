@@ -1,5 +1,4 @@
 import { getLocale, getTranslations } from "next-intl/server";
-import Image from "next/image";
 import { Door } from "@/components/home/Door";
 import { Gate } from "@/components/home/Gate";
 import { HomePromotions } from "@/components/home/HomePromotions";
@@ -9,7 +8,7 @@ import { OpenBadge } from "@/components/OpenBadge";
 import { type Catalog, getCatalog } from "@/lib/catalog";
 import { loadFloorPlan, wrapLabel } from "@/lib/floorplan";
 import { formatHours, type Locale, pick } from "@/lib/format";
-import { homeBanner, sectionPhoto } from "@/lib/photos";
+import { homeBanner, sectionArch, sectionPhoto } from "@/lib/photos";
 import { getPromotions } from "@/lib/promotions";
 import { routeTo } from "@/lib/route";
 
@@ -35,7 +34,7 @@ async function wayMap({ floors, shops }: Catalog, locale: Locale) {
 }
 
 // E1, the home page: a walk into the mall. The gate with the search (F1, F5) and today's hours
-// (F3), the 6 sections as doors on one line (F2), promotions (F18), the way to a shop on the
+// (F3), the 6 sections as doors (F2), promotions (F18), the way to a shop on the
 // map; address and contacts are in the footer. Movement and light are in home.css.
 export default async function HomePage() {
   const locale = (await getLocale()) as Locale;
@@ -82,15 +81,20 @@ export default async function HomePage() {
         <section aria-labelledby="sections-title">
           <h2 id="sections-title" className="mb-4 text-2xl tracking-tight text-brand-900 lg:mb-7 lg:text-[2rem]">{t("sectionsTitle")}</h2>
           <Reveal threshold={0.25} data-doors>
-            <ul className="grid grid-cols-3 gap-y-6 lg:grid-cols-6">
+            <ul className="grid grid-cols-2 gap-y-6 lg:grid-cols-3 lg:gap-y-10">
               {categories.map((category, i) => {
-                const photo = sectionPhoto(category.slug);
+                const photo = sectionPhoto(category.slug) && sectionArch(category.slug);
                 return (
                   <li key={category.id}>
                     <Door href={`/sections/${category.slug}`}>
                       <span className="door-frame">
                         <span className="door-arch" data-arch>
-                          {photo && <Image src={photo} alt="" width={320} height={400} unoptimized style={{ transitionDelay: `${i * 110}ms` }} />}
+                          {photo && (
+                            <picture>
+                              <source media="(min-width: 640px)" srcSet={photo.wide} />
+                              <img src={photo.phone} alt="" loading="lazy" style={{ transitionDelay: `${i * 110}ms` }} />
+                            </picture>
+                          )}
                         </span>
                       </span>
                       <span className="block px-1.5 pt-2.5 font-semibold group-hover:text-brand-700 lg:px-2.5 lg:text-lg">{pick(locale, category.name_uz, category.name_ru)}</span>

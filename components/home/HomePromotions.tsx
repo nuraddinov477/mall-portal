@@ -33,6 +33,7 @@ export async function HomePromotions({ promotions, shops, mallName }: { promotio
       mark: discountBadge(terms) ?? terms?.match(/(?<!\d)\d\s?\+\s?\d(?!\d)/)?.[0].replace(/\s/g, "") ?? null,
       until: t("until", { date: p.ends_on.split("-").reverse().join(".") }),
       photo: promotionPhoto(p.image_path, shop?.image_path, true),
+      small: promotionPhoto(p.image_path, shop?.image_path),
     };
   });
   const [big, ...rest] = cards;
@@ -62,9 +63,10 @@ export async function HomePromotions({ promotions, shops, mallName }: { promotio
           <ul className="flex flex-col border-b border-line">
             {rest.map((card) => (
               <li key={card.id} className="flex flex-1 border-t border-line">
-                {wrap(card, "group grid w-full grid-cols-[5.25rem_1fr] items-center gap-2 py-4", (
+                {wrap(card, "group grid w-full grid-cols-[4.25rem_auto_1fr] items-center gap-3 py-3 lg:grid-cols-[5.25rem_auto_1fr] lg:gap-4", (
                   <>
-                    <span className="text-3xl font-light tracking-tight text-brand-700">{card.mark ?? <Gift label={words("badge")} />}</span>
+                    <span className="text-[1.6rem] font-light tracking-tight text-brand-700 lg:text-3xl">{card.mark ?? <Gift label={words("badge")} />}</span>
+                    <span className="promo-small"><Image src={card.small} alt="" width={288} height={288} unoptimized /></span>
                     <span className="min-w-0">
                       <span className="block font-semibold group-hover:underline">{card.name}</span>
                       {card.terms && <span className="block whitespace-pre-line">{card.terms}</span>}
