@@ -199,7 +199,7 @@ Qisqarsa, TZ dan chetga chiqish sifatida `decisions.md` ga yoziladi.
 |---|---|---|---|
 | F27 | 2 ta rol 3-bo'limdagi huquqlar jadvali bo'yicha ishlaydi | Must | Kontent-menejer huquq bera olmaydi; huquqi olingan odam kira olmaydi |
 | F28 | Do'kon qo'shiladi, tahrirlanadi, yashiriladi, xaritadagi joyga biriktiriladi, joyi so'z bilan yoziladi | Must | Bitta do'konni o'zgartiramiz: saytda ham, botda ham yangisi ko'rinadi |
-| F36 | Markazning ish vaqti, manzili, aloqasi va banneri paneldan o'zgartiriladi | Must | Ish vaqtini o'zgartiramiz: dasturchisiz saytda ham, botda ham yangisi ko'rinadi |
+| F36 | Markazning ish vaqti, manzili, aloqasi va banneri paneldan o'zgartiriladi | Must | Ish vaqtini o'zgartiramiz: dasturchisiz saytda ham, botda ham yangisi ko'rinadi. Banner va do'kon rasmi telefonda olingan 5–8 MB rasm bilan almashadi, saytda darhol ko'rinadi; yuklash xato bersa, eskisi qoladi |
 | F29 | Kontent-menejer aksiyani tasdiqlaydi, rad etadi, tahrirlaydi va tarjima qo'sha oladi. U yo'q bo'lsa, superadmin tasdiqlaydi | Must | Tasdiqlanmagan va rad etilgan aksiya xaridorga ko'rinmaydi; superadmin ham tasdiqlay oladi; tarjimasiz aksiya ikkala tildagi saytda yuborilgan tilida chiqadi |
 | F39 | Tasdiqlangan aksiyani ikkala rol ham to'xtatadi, adashsa qaytaradi, matni va sanalarini tuzatadi (dasturchi, 2026-12-25) | Must | To'xtatilgani saytdan darhol yo'qoladi, bazada va jurnalda qoladi; kutayotgan va rad etilgan aksiyaga bu tugmalar ta'sir qilmaydi |
 | F30 | O'zgarishlar jurnali: kim, qachon, nimani o'zgartirgan | Must | Do'kon va aksiyani o'zgartiramiz, ikkalasi ham jurnalda bor |

@@ -486,3 +486,11 @@
 - **Muqobil:** `global-not-found` fayli. U hali sinov (experimental) holatida va sahifa tilini bilmaydi.
 - **Tekshiruv savoli:** `/uz/shops/yoq` da oldin ham o'zimizning sahifa chiqardi, `/uz/yoq` da esa yo'q. Farqi nimada?
 - **Holat:** needs review
+
+## 2026-12-25 — Rasmni yuborishdan oldin telefonning o'zida kichraytirish
+- **Faza / stage:** 5 (Stage 5.5)
+- **Qaror / vaziyat:** Telefonda olingan 5–8 MB rasm panelda tanlanganda brauzerning o'zi uni ikki o'lchamga qirqadi va faqat shu kichik nusxalarni yuboradi. 5.6 MB rasm 446 KB bo'ldi.
+- **Nega:** Vercel 4.5 MB dan katta so'rovni qabul qilmaydi. Kichik rasm xaridorda ham tez ochiladi. Qayta chizilganda rasm ichidagi yashirin ma'lumot (qayerda olingani) ham yo'qoladi. Lekin brauzerdan kelganga ishonib bo'lmaydi: server rol, hajm va fayl ichini o'zi yana tekshiradi.
+- **Muqobil:** Asl rasmni to'g'ridan-to'g'ri omborga yuklash. Asl sifat kerak bo'lsa (masalan, chop etish uchun) shu yaxshiroq.
+- **Tekshiruv savoli:** Brauzer allaqachon faqat rasm yuborayotgan bo'lsa, server nega fayl ichini yana tekshiradi?
+- **Holat:** needs review

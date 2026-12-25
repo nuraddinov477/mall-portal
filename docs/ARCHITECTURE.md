@@ -45,7 +45,7 @@ flowchart LR
 | `promotions` | Rasm, shart, boshlanish va tugash kuni, tili, tarjimasi, holati (kutmoqda / tasdiqlandi / rad etildi / to'xtatildi), rad etish sababi | `shop_id` → `shops`; bo'sh bo'lsa, butun markaz aksiyasi (F20) |
 | `tenants` | Do'konchi: ismi, Telegram ID, rozilik vaqti, bir martalik taklif kodining xeshi va muddati. Telefon saqlanmaydi. Huquq olinganda qator o'chiriladi (N17), shuning uchun "faolmi" ustuni yo'q | `shop_id` → `shops` |
 | `staff` | Xodim roli: superadmin yoki kontent-menejer, faolmi | `user_id` → Supabase Auth foydalanuvchisi |
-| `mall_info` | Bitta qator: ish vaqti, manzil, aloqa, banner (F36) | |
+| `mall_info` | Bitta qator: ish vaqti, manzil, aloqa, banner (F36). Paneldagi banner va do'kon rasmi `promotions` bucket'ining `catalog/` papkasida, ikki o'lchamda; bazada kattasining manzili turadi | |
 | `qr_codes` | QR nomi ("Kirish", "Lift") | |
 | `daily_stats` | Kun, nima sanaldi (tashrif, qidiruv, do'kon, aloqa, aksiya, QR), kalit, son | `qr_codes`, `shops` |
 | `audit_log` | Kim, qachon, qaysi jadvalda nimani o'zgartirdi (F30). Uni faqat trigger yozadi, API orqali o'zgartirib bo'lmaydi. Do'konchining ismi, Telegram ID si va taklif kodi jurnalga tushmaydi | `staff` |
