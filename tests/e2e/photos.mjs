@@ -18,8 +18,8 @@ const admin = createClient(env.NEXT_PUBLIC_SUPABASE_URL, env.SUPABASE_SECRET_KEY
 let failed = 0;
 const check = (name, ok, extra = "") => { if (!ok) failed++; console.log(`${ok ? "PASS" : "FAIL"}  ${name}${extra ? `  (${extra})` : ""}`); };
 const text = {
-  uz: { login: "Kirish", save: "Rasmni saqlash", bad: "rasm sifatida ochib bo'lmadi", failed: "eski rasm joyida", saved: "Rasm almashdi" },
-  ru: { login: "Войти", save: "Сохранить фото", bad: "Не удалось открыть файл", failed: "старое на месте", saved: "Фото заменено" },
+  uz: { login: "Kirish", save: "Rasmni saqlash", bad: "rasm sifatida ochib bo'lmadi", failed: "Rasmni yuklab bo'lmadi", saving: "Yuklanmoqda", saved: "Rasm almashdi" },
+  ru: { login: "Войти", save: "Сохранить фото", bad: "Не удалось открыть файл", failed: "Не удалось загрузить", saving: "Загрузка", saved: "Фото заменено" },
 };
 // The bucket as docs/DEPLOY.md asks for it.
 const BUCKET = { public: true, fileSizeLimit: 5 * 1024 * 1024, allowedMimeTypes: ["image/jpeg", "image/png"] };
@@ -114,15 +114,27 @@ async function scenario(role, width, height, locale, shop, photo) {
     await admin.storage.updateBucket("promotions", BUCKET);
 
     // The chosen photo is still there: one more press is enough.
-    await save.click();
+    let posts = 0;
+    await page.route("**/admin/**", async (r) => {
+      if (r.request().method() === "POST") { posts++; await new Promise((done) => setTimeout(done, 400)); }
+      return r.continue();
+    });
+    await save.dblclick();
+    const waiting = await form.getByRole("button", { name: t.saving }).isDisabled();
     await form.getByRole("status").filter({ hasText: t.saved }).waitFor();
+    check(`${label}, ${kind}: a double tap sends one photo, the button waits`, posts === 1 && waiting, `${posts} sent`);
+    await page.unroute("**/admin/**");
     const large = await now();
     const small = large.replace("-large", "-small");
     // One request each, no waiting: "at once" means the very next visit.
     const pages = kind === "banner"
       ? [["/uz", large], ["/ru", large], ["/uz", small], ["/ru", small]]
       : ["uz", "ru"].flatMap((l) => [[`/${l}/shops/${shop.slug}`, small], [`/${l}/shops`, small], [`/${l}/sections/${shop.section}`, small]]);
-    const seen = await Promise.all(pages.map(async ([path, src]) => new RegExp(`<(img|source)[^>]*${src.split("/").pop()}`).test(await html(path)) ? null : path));
+    const seen = await Promise.all(pages.map(async ([path, src]) => {
+      // The search page draws its list in the browser: there the address is in the page's data.
+      const name = path.endsWith("/shops") ? src.match(/[0-9a-f-]{36}/)[0] : `<(img|source)[^>]*${src.split("/").pop()}`;
+      return new RegExp(name).test(await html(path)) ? null : path;
+    }));
     check(`${label}, ${kind}: the new photo is on the site at once`, large !== old && seen.every((s) => s === null), seen.filter(Boolean).join(" "));
     const files = await Promise.all([large, small].map((u) => fetch(u)));
     check(`${label}, ${kind}: both files open as JPEG`, files.every((f) => f.ok && f.headers.get("content-type") === "image/jpeg"));

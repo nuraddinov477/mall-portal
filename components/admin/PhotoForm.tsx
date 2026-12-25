@@ -68,7 +68,7 @@ export function PhotoForm({ kind, target, current }: { kind: PhotoKind; target: 
   }
 
   async function save() {
-    if (!ready) return;
+    if (!ready || busy) return;
     setBusy("save");
     setResult(null);
     const form = new FormData();
@@ -116,7 +116,9 @@ export function PhotoForm({ kind, target, current }: { kind: PhotoKind; target: 
       <FormError message={result === "notPhoto" || result === "failed" ? t(`errors.${result}`) : undefined} />
       <Saved show={result === "saved"} message={t("saved")} />
       {ready && (
-        <form action={save} className="flex flex-col">
+        // onSubmit, not action: inside an action React shows "busy" only when it is over, so
+        // a second tap would send the photo twice.
+        <form onSubmit={(e) => { e.preventDefault(); save(); }} className="flex flex-col">
           <SubmitButton pending={busy === "save"} label={t("save")} pendingLabel={t("saving")} />
         </form>
       )}
