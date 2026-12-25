@@ -47,9 +47,10 @@ yordamsiz va tez topadi.
 - **Vaqt (ASSUMPTION):** har do'kon uchun alohida 1 daqiqa, bosh sahifa ochilgandan boshlab. Odam do'kon qavati va joyini aytsa, topgan hisoblanadi.
 - **Natija:** bitta odam topa olmasa ham, test o'tmaydi. U to'xtagan ekranni tuzatib, testni qaytaramiz.
 
-**M1 holati: qisman (dasturchi, 2026-12-25).**
+**M1 holati: birinchi versiya uchun o'tdi (dasturchi qarori, 2026-12-25, `decisions.md`).**
 - 3 kishining hammasi kerakli do'konni yordamsiz topdi.
-- Vaqt sekundomer bilan o'lchanmadi, shuning uchun "1 daqiqada" sharti isbotlanmagan.
+- Ustoz o'ziga kerakli bo'limni 1 daqiqaga yetmasdan topdi va "oson" dedi.
+- Chegarasi: qolganlarning vaqti o'lchanmagan. 3 kishi kam, keyingi versiyalarda sinov ko'proq odam bilan o'tkaziladi.
 - Kuzatuv: birinchi kirishda saytga biroz ko'nikish kerak bo'ldi.
 - Kuzatuv: bitta telefonda birinchi ochilish sal sekinroq bo'ldi. Sababi mobil internet yoki eskiroq, protsessori kuchsizroq telefon bo'lishi mumkin, tekshirilmagan.
 
@@ -69,7 +70,8 @@ Saytga kirish markazga kelish degani emas, ularni alohida hisoblaymiz (TZ, 10-bo
 | 0.3 | Analitika. 25-dekabr | F31–F34, F38 | — |
 | 0.4 | Avval qolib ketgan ishlar, CSV import, keyin xaritada "Siz shu yerdasiz" belgisi | — | — |
 | 0.5 | Brend va logotip, fotolar, bosh sahifada aksiyalar, ulashish tugmasi, sitemap, maxfiylik sahifasi. 23-dekabr | F3, F5, N10, N17 | — |
-| 0.6 | 2FA; vaqt qolsa mahsulot va narx (dasturchi qarori, 2026-12-23) | N18 | — |
+| 0.6 | Topilgan kamchiliklar, tartibi `STAGES.md` Stage 5 da; 2FA oxirida, vaqt qolsa (dasturchi qarori, 2026-12-25) | F39, F40, F11, F37, F25, F35, F36, N4, N5, N8, N11, N18 | — |
+| Keyingi versiya | Mahsulot va narx: TZ da ham 2-bosqich (dasturchi qarori, 2026-12-25) | — | — |
 
 **Eslatma (2026-12-23):** 0.2–0.4 qatorlari dastlabki reja. Amalda bot orqali aksiya yuborish 0.3.0 da, analitika 0.4.0 da chiqdi. Amaldagi reja: `STAGES.md`.
 
@@ -147,6 +149,7 @@ Qisqarsa, TZ dan chetga chiqish sifatida `decisions.md` ga yoziladi.
 | F3 | Bugungi ish vaqti tepada bitta qatorda ("Bugun 10:00–22:00"); manzil, aloqa, faol aksiyalar va "Xarita" tugmasi ham bor | Must | 360 px ekranda ish vaqti surmasdan ko'rinadi; qolganlari bosh sahifada topiladi, tugma xaritani ochadi |
 | F4 | Sayt o'zbek va rus tilida, til tugmasi tepada | Must | Har ekranda til almashtiriladi: tugma va sarlavhalar o'zgaradi, odam o'sha ekranda qoladi |
 | F5 | Qidiruvni pastga surmaydigan kichik rasm (banner) | Must | Banner bosh sahifada ko'rinadi, 360 px ekranda qidiruv va bo'limlar boshi surmasdan ko'rinib turadi |
+| F40 | Noto'g'ri manzilda o'zimizning sahifa chiqadi: o'zbekcha yoki ruscha, logotip va bosh sahifa tugmasi bilan (dasturchi, 2026-12-25) | Must | Yo'q sahifa, yo'q do'kon va `/index.html` kabi manzil: 404 va bizning sahifa, 360 va 1280 px da |
 
 ### Qidiruv va bo'limlar
 | ID | Talab | Muhimlik | Qanday tekshiramiz |
@@ -198,6 +201,7 @@ Qisqarsa, TZ dan chetga chiqish sifatida `decisions.md` ga yoziladi.
 | F28 | Do'kon qo'shiladi, tahrirlanadi, yashiriladi, xaritadagi joyga biriktiriladi, joyi so'z bilan yoziladi | Must | Bitta do'konni o'zgartiramiz: saytda ham, botda ham yangisi ko'rinadi |
 | F36 | Markazning ish vaqti, manzili, aloqasi va banneri paneldan o'zgartiriladi | Must | Ish vaqtini o'zgartiramiz: dasturchisiz saytda ham, botda ham yangisi ko'rinadi |
 | F29 | Kontent-menejer aksiyani tasdiqlaydi, rad etadi, tahrirlaydi va tarjima qo'sha oladi. U yo'q bo'lsa, superadmin tasdiqlaydi | Must | Tasdiqlanmagan va rad etilgan aksiya xaridorga ko'rinmaydi; superadmin ham tasdiqlay oladi; tarjimasiz aksiya ikkala tildagi saytda yuborilgan tilida chiqadi |
+| F39 | Tasdiqlangan aksiyani ikkala rol ham to'xtatadi, adashsa qaytaradi, matni va sanalarini tuzatadi (dasturchi, 2026-12-25) | Must | To'xtatilgani saytdan darhol yo'qoladi, bazada va jurnalda qoladi; kutayotgan va rad etilgan aksiyaga bu tugmalar ta'sir qilmaydi |
 | F30 | O'zgarishlar jurnali: kim, qachon, nimani o'zgartirgan | Must | Do'kon va aksiyani o'zgartiramiz, ikkalasi ham jurnalda bor |
 
 ### Analitika
@@ -274,7 +278,7 @@ N17 demo uchun Should, lekin **haqiqiy do'konchilar ulanishidan oldin shart**.
 |---|---|---|
 | Xaritada "Siz shu yerdasiz" belgisi | TZ da ham 2-bosqich | 0.4 (QAROR) |
 | Do'kongacha yo'l chizib berish | TZ da ham 2-bosqich | 0.4 dan keyin |
-| Mahsulotlar katalogi va narxlar | Do'kon topish uchun nima sotilishi yetadi (savol 3) | 0.6, vaqt qolsa (dasturchi qarori, 2026-12-23) |
+| Mahsulotlar katalogi va narxlar | Do'kon topish uchun nima sotilishi yetadi (savol 3). TZ da ham 2-bosqich | Keyingi versiya (dasturchi qarori, 2026-12-25) |
 | Onlayn savdo, to'lov, yetkazib berish, bonus dasturi, promokod | TZ da 3-bosqich yoki ixtiyoriy | Rejada yo'q |
 | Do'konchi uchun alohida kabinet va hisobot | Do'konchi faqat bot orqali ishlaydi | Rejada yo'q |
 | Do'konchi telefon, ish vaqti kabi do'kon ma'lumotini o'zi yangilashi | Bu ma'lumot kam o'zgaradi, kontent-menejer yangilaydi (F28). TZ dan farq | Rejada yo'q |
@@ -314,7 +318,7 @@ N17 demo uchun Should, lekin **haqiqiy do'konchilar ulanishidan oldin shart**.
 |---|---|---|---|---|
 | E8 | Kirish | Panelga kirish | Ikkala rol | F27 |
 | E9 | Do'konlar | Ro'yxat, qo'shish, tahrirlash, yashirish, xaritadagi joyi | Ikkala rol | F28 |
-| E10 | Aksiyalar | Tasdiq kutayotganlar, faollar, tugaganlar | Ikkala rol; superadmin zaxira sifatida tasdiqlaydi | F20, F29 |
+| E10 | Aksiyalar | Tasdiq kutayotganlar, tasdiqlanganlar (to'xtatish, qaytarish, tuzatish), tugaganlar | Ikkala rol; superadmin zaxira sifatida tasdiqlaydi | F20, F29, F39 |
 | E11 | Hisobot | Umumiy sonlar, QR lar alohida, davr tanlash | Ikkala rol | F31–F34, F38 |
 | E12 | Kirish huquqlari | Xodimlar va do'konchilar, huquq berish va olish, do'konchi uchun bir martalik taklif havolasi | Faqat superadmin | F27 |
 | E13 | O'zgarishlar jurnali | Kim, qachon, nimani | Ikkala rol (**ASSUMPTION**) | F30 |

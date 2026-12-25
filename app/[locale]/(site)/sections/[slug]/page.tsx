@@ -5,6 +5,9 @@ import { ShopList } from "@/components/ShopList";
 import { getCatalog } from "@/lib/catalog";
 import { type Locale, pick } from "@/lib/format";
 
+// The first visitor waits for the finished page, as on the shop page: a wrong section is a 404 at once.
+export const ensureStatic = "navigation";
+
 // One page per section, built ahead of time (F2, F8, F9).
 export async function generateStaticParams() {
   const { categories } = await getCatalog();

@@ -1,7 +1,7 @@
 import * as rootParams from "next/root-params";
 import { hasLocale } from "next-intl";
 import { getRequestConfig } from "next-intl/server";
-import { notFound } from "next/navigation";
+import { redirect } from "next/navigation";
 import { routing } from "./routing";
 
 export default getRequestConfig(async ({ locale }) => {
@@ -11,7 +11,9 @@ export default getRequestConfig(async ({ locale }) => {
     if (hasLocale(routing.locales, paramValue)) {
       locale = paramValue;
     } else {
-      notFound();
+      // An address with a dot, such as /index.html, skips proxy.ts and arrives here without
+      // a language. Send it on like proxy.ts does, so our own "not found" page answers it.
+      redirect(`/${routing.defaultLocale}/${paramValue}`);
     }
   }
 

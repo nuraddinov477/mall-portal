@@ -203,6 +203,16 @@
       "title": "Aksiyalar",
       "pending": "Tekshiruvda",
       "none": "Hozircha yangi aksiya yo'q.",
+      "approvedTitle": "Tasdiqlangan aksiyalar",
+      "approvedNone": "Hozir tasdiqlangan aksiya yo'q.",
+      "edit": "Tuzatish",
+      "stop": "To'xtatish",
+      "restore": "Qaytarish",
+      "changed": {
+        "stop": "To'xtatildi: saytda ko'rinmaydi.",
+        "restore": "Qaytarildi.",
+        "save": "Saqlandi."
+      },
       "mall": "Butun markaz",
       "sentIn": "{lang} tilida yuborilgan",
       "termsUz": "Shart (o'zbekcha)",
@@ -220,14 +230,15 @@
         "pending": "tekshiruvda",
         "approved": "tasdiqlangan",
         "rejected": "rad etilgan",
-        "cancelled": "bekor qilingan"
+        "cancelled": "to'xtatilgan"
       },
       "errors": {
         "invalid": "Maydonlarni tekshiring.",
         "reasonNeeded": "Rad etish uchun sabab yozing.",
         "tooLong": "Matn juda uzun.",
         "dates": "Sanalar noto'g'ri.",
-        "failed": "Saqlab bo'lmadi: aksiya allaqachon ko'rib chiqilgan bo'lishi mumkin."
+        "failed": "Saqlab bo'lmadi: aksiya allaqachon ko'rib chiqilgan bo'lishi mumkin.",
+        "stale": "Saqlab bo'lmadi: aksiya holati o'zgargan bo'lishi mumkin. Ro'yxat yangilandi, qayta urinib ko'ring."
       },
       "missing": {
         "uz": "O'zbekcha matn yo'q: o'zbekcha saytda ruscha matn chiqadi. Shunday tasdiqlaysizmi?",

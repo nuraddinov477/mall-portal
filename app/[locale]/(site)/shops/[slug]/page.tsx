@@ -14,6 +14,10 @@ import { shopPhoto } from "@/lib/photos";
 import { getPromotions } from "@/lib/promotions";
 import { formatDateRange, formatHours, formatPhone, type Locale, pick } from "@/lib/format";
 
+// After a change in the panel the next visitor waits for the new page. Without this line
+// they get the one saved by the build, with a promotion that staff have already stopped.
+export const ensureStatic = "navigation";
+
 // One page per shop, built ahead of time.
 export async function generateStaticParams() {
   const { shops } = await getCatalog();

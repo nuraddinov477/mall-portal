@@ -1,22 +1,35 @@
 ## Now
-Phase 5 (Ship): 0.5.0 is live (tag v0.5.0, PR #22). M1 is partial: 3 of 3 people found the shop without help, but nobody was timed. Next: PORTFOLIO.md, written by the developer. Hand-in: Dec 25 evening.
+Phase 5 (Ship): stage 5.1 is on the live site (PR #25): staff stop a wrong promotion, a wrong address gets our own page. Next: PORTFOLIO.md, written by the developer, then stage 5.2. Hand-in: Dec 25 evening.
 Developer, still open: `vercel logout` (the CLI uses an old account).
 
 ## Open
-- [ ] Stage 5, only if time is left after the M1 test and the backup: 2FA for admins (N18), then products and prices if time is left, release 0.6.0
+- [ ] Stage 5.1 on a real phone: a wrong address and the promotion buttons in the panel (so far: the developer on a computer, and browser tests 360 px wide)
+- [ ] Stage 5.2, search: suggest a similar shop for a misspelled name (F11); a search of emoji only must not list every shop (site and bot)
+- [ ] Stage 5.2, map: show every shop of a section on the map (F37); let the arrow keys change the floor
+- [ ] Stage 5.3, site look: a picture and a description of its own for shared links; a main heading on the home page; no sideways scroll at 200% text size; our own message when a page breaks; a "skip to content" link and a clearer language button for screen readers
+- [ ] Stage 5.4, bot: find the shop in a whole sentence; tell the shopkeeper the decision, a stop included (F25); the shopkeeper cancels a promotion (F35)
+- [ ] Stage 5.5, photos in the panel: the banner (F36, Must) and the shop photo; delete the photos of rejected, stopped and ended promotions
+- [ ] Stage 5.6, protection: shorter panel sessions and a stricter password change, response headers, limits for the visit counter and `/api/health`, monitoring of errors and downtime (N4), then N5, W1, W2, P3 and L3 below
+- [ ] Stage 5.7, documents and release 0.6.0: a short guide for the staff (N11); the change log with plain names and more than 50 rows; CHANGELOG, VERSION, tag
+- [ ] Stage 5.8, last and only if time is left: 2FA for admins (N18)
+- [ ] Next version: products and prices (phase 2 in the TZ; developer, Dec 25). Question 3 comes first
+- [ ] N8 (Must): the developer goes through S1–S3 once on an iPhone; only Android is recorded so far
+- [ ] Low, panel: an expired invite still looks "invited"; the mall promotion and the correction form accept a last day years ahead (the bot refuses more than 366 days)
+- [ ] Developer, in the panel after the merge: add the Russian text to "Barcha atirlarga 15% chegirma". The last demo promotion ends on 2027-01-20, after that the home page has none
+- [ ] Developer: turn on Dependabot alerts in the GitHub settings
 - [ ] Low: the PR #13 preview said "TELEGRAM_BOT_USERNAME o'rnatilmagan" (the live site is fine): developer checks in Vercel that the Preview value covers all branches
 - [ ] Low: restore test of `auth.sql` (staff logins); only `data.sql` was restored on Dec 24 (docs/DEPLOY.md 3.3)
 - [ ] N5 asks for a DAILY backup: choose where it runs and is kept (personal data: not in GitHub artifacts of a public repository)
-- [ ] M1, what is left: time each person with a stopwatch (limit: 1 minute). 3 of 3 already found the shop without help (developer, Dec 25). Seen in the test: the first visit takes some getting used to; on one phone the first opening was slower (mobile internet or an older phone, cause not checked)
+- [ ] Next version: repeat the M1 test with more than 3 people and time each one (developer, Dec 25). Look again at two notes of the first test: the first visit takes some getting used to; on one phone the first opening was slower (measured on Dec 25 in an emulator: 1.4 s on 4G, 4.2 s on slow 3G with an old phone; the goal is 2.5 s)
 - [ ] From the 0.3.0 phone test: manual and e2e tests run against the live database; decide on a separate test project in Supabase before real mall data goes in
 - [ ] Legal check of the consent text shown by the bot (question 32, stakeholder)
 - [ ] Developer: upgrade local Node to 22 or 24 (CI uses 24; supabase-js needs 22+, on Node 20 scripts need --experimental-websocket)
-- [ ] After the first deploy of 0.2: check that a saved shop and an ended promotion change the live site (measured only on `next start` so far)
+- [ ] Check once that a shop saved in the panel changes the site on Vercel at once (measured only on `next start`; for a stopped promotion the developer saw it on the PR #25 preview, Dec 25)
 - [ ] Security review W1 (low): a bot update that takes over 10 s is retried by Telegram, so one promotion can be saved twice; store `update_id` with a unique constraint (`app/api/bot/route.ts`)
 - [ ] Security review W2 (low): two `/promo` messages at the same moment can pass the limit of 5 waiting; check it in the database with a trigger (`app/api/bot/route.ts`)
 - [ ] Security review P3 (low): visitors can read every promotions column (`reviewed_by`, `tenant_id`, `reject_reason`) through the API; grant `anon` only the columns the site needs
 - [ ] Security review L3 (low): if the rate-limit counter fails the request goes through; for login consider refusing instead (`lib/rate-limit.ts`)
-- [ ] Developer: confirm in the Supabase dashboard (Auth) that sign-ups are off and see the sign-in rate limit
+- [ ] Developer: see the sign-in rate limit in the Supabase dashboard (Auth); sign-ups are off (checked on Dec 25)
 - [ ] Turn on branch protection for main with the CI check required (developer, GitHub settings)
 
 ## Phases
@@ -24,6 +37,9 @@ Developer, still open: `vercel logout` (the CLI uses an old account).
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] Stage 5.1 code: staff of both roles stop, bring back and correct an approved promotion (F39); a stopped one leaves every page for the first visitor too; wrong addresses get our own page (F40); 229 tests and browser checks at 360 and 1280 px; the developer checked the preview on a computer, PR #25 (0.6.0, not released yet)
+- [x] Weak points of the site found on Dec 25 without changing anything; what is left is in Open and in docs/STAGES.md, Stage 5 (0.5.0)
+- [x] M1 test, accepted by the developer for the first version: 3 of 3 people found the shop without help, the teacher found the section needed in under 1 minute and called it easy; the others were not timed (0.5.0)
 - [x] After the rollback drill a merge reaches the live site by itself again: PR #23, 33 seconds (0.5.0)
 - [x] Rollback drill by the developer: 0.5.0 to 0.4.2 and back in Vercel, back in under a minute, 36 of 36 live checks after it (0.5.0)
 - [x] First database backup and restore test by the developer: `data.sql` restored into an empty local database, 12 shops, 8 promotions, 1 staff, 273 audit rows, same as in the backup; test database deleted (0.5.0)

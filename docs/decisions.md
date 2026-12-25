@@ -11,6 +11,31 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-25 — Stage 5 closes the weak points first; 2FA comes last, products and prices go to the next version
+Why: the developer set the order after the check of the site: the two fixes, map and search, site look, bot, photos in the panel, protection, documents and 0.6.0, then 2FA if time is left. The TZ puts the product catalogue in phase 2. Supersedes the order of 2026-12-23 ("2FA only if time is left") and its "then products and prices".
+Rejected: 2FA before the weak points that visitors and staff meet every day.
+Revisit when: real staff accounts are given out (then 2FA goes first), or the stakeholder answers question 3.
+
+## 2026-12-25 — A wrong promotion is stopped, not deleted, by either role (F39)
+Why: the developer: an approved promotion with a mistake stayed on the site until its last day. Stopping only sets the status `cancelled`, which the table already allowed, so there is no migration: the database stops giving the row to visitors, the row stays for bringing it back, and the audit log keeps who and when. There is no "are you sure": the button to bring it back appears in the same place. Approving a new promotion works as before: these buttons refuse waiting and rejected ones, and an ended one is history.
+Rejected: deleting the row (nothing to bring back; staff have no right to delete by design); letting only the superadmin stop it (a mistake would wait for one person); sending a corrected promotion back to review (the same people approve it).
+Revisit when: shopkeepers can cancel their own promotion (F35): it needs a mark of its own, or staff could bring back what the shop took down.
+
+## 2026-12-25 — Shop and section pages make the first visitor wait for the new page
+Why: a stopped promotion must be gone at once, but the first visitor of the shop page still got it, in 0.5.0 too (measured on `next start`). With `partialPrefetching` Next.js answers that visitor from a shell saved by the build, with the promotions of that moment inside. `ensureStatic = "navigation"` makes the visitor wait for the new page: about 0.1 s instead of 0.01 s, once after each change. A wrong shop name is now a 404 on its first visit too.
+Rejected: switching `partialPrefetching` off (changes how every link on the site loads); opening the pages ourselves after a change, as the cron does (a visitor can still come first).
+Revisit when: the wait on the live site is longer than 1 s, or a new Next.js version changes this.
+
+## 2026-12-25 — One page catches every wrong address (F40)
+Why: Next.js shows our `not-found.tsx` only when a page calls `notFound()`. An address that matches no page got the built-in English one, with no way back. `app/[locale]/[...rest]/page.tsx` now catches those. An address with a dot (`/index.html`) skips `proxy.ts`, so `i18n/request.ts` sends it to the Uzbek version first.
+Rejected: `global-not-found` (experimental in Next.js 16.5, and it does not know the page's language).
+Revisit when: Next.js makes it stable.
+
+## 2026-12-25 — M1 counts as passed for the first version
+Why: the developer: 3 of 3 people found the shop without help, and the teacher found the section needed in under 1 minute and called it easy. The first version is itself a trial. Known gap: M1 in `docs/PRD.md` asks for a shop within 1 minute for each of the 3 people, and the others were not timed.
+Rejected: keeping M1 as partial until every person is timed.
+Revisit when: the next version: the developer tests with more people, because 3 are too few.
+
 ## 2026-12-23 — The privacy page says what the code stores, also where no time limit is set
 Why: the developer: only data we really collect, why and for how long. The text was written from the tables and the code, not from a template. So it also names what is easy to forget: a bot user's Telegram ID and a staff login's IP and email stay about a day in `rate_limits`; the audit log, promotions and staff accounts have no time limit (question 43). A lawyer has not checked it (question 32).
 Rejected: a ready-made policy template (promises things we do not do); inventing retention periods that no code carries out.
