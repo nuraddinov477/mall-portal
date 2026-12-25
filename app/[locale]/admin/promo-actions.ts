@@ -4,13 +4,13 @@ import { createHash, randomBytes } from "node:crypto";
 import { hasLocale } from "next-intl";
 import { refresh, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
-import { parseMallPromo, parseReview } from "@/lib/admin/promotion-form";
+import { parseChange, parseMallPromo, parseReview } from "@/lib/admin/promotion-form";
 import { requireStaff, requireSuperadmin } from "@/lib/auth";
 import { routing } from "@/i18n/routing";
 import { tashkentToday } from "@/lib/promotions";
 import { createUserClient } from "@/lib/supabase-server";
 
-// Promotion review, whole-mall promotions and shopkeeper invites (F20, F24, F29).
+// Promotion review, changes after it, whole-mall promotions and shopkeeper invites (F20, F24, F29, F39).
 // Each action checks the caller first; RLS checks the role again and the audit
 // log trigger records who did it. Staff actions run as the signed-in user.
 
@@ -44,6 +44,41 @@ export async function reviewPromotion(form: FormData): Promise<void> {
   if (error || !data?.length) return back(locale, "error=failed");
   updateTag("promotions");
   return back(locale, "done=1");
+}
+
+export type ChangeState = {
+  error?: string;
+  done?: "stop" | "restore" | "save";
+  values?: Record<string, string>;
+} | undefined;
+
+// After the approval (F39): stop a promotion, bring it back, or correct its text and dates.
+// Stopping only changes the status, nothing is deleted: the site drops the promotion at once,
+// the row stays for bringing it back, and the audit log keeps who did it and when.
+export async function changePromotion(_prev: ChangeState, form: FormData): Promise<ChangeState> {
+  await requireStaff(localeOf(form));
+  const values: Record<string, string> = {};
+  for (const key of ["terms_uz", "terms_ru", "starts_on", "ends_on"]) {
+    const value = form.get(key);
+    if (typeof value === "string") values[key] = value;
+  }
+  const parsed = parseChange(form, tashkentToday(new Date()));
+  if (!parsed.ok) return { error: parsed.error, values };
+  const v = parsed.value;
+
+  const db = await createUserClient();
+  const update = db.from("promotions").update(
+    v.change === "save" ? v.fields : { status: v.change === "stop" ? "cancelled" : "approved" },
+  );
+  // Never a waiting or a rejected one: those are decided only in reviewPromotion.
+  const from = { stop: ["approved"], restore: ["cancelled"], save: ["approved", "cancelled"] }[v.change];
+  const { data, error } = await update.eq("id", v.id).in("status", from).select("id");
+  if (error || !data?.length) {
+    refresh(); // someone else may have changed it: show how it is now
+    return { error: "stale", values };
+  }
+  updateTag("promotions");
+  return { done: v.change };
 }
 
 export async function addMallPromotion(form: FormData): Promise<void> {

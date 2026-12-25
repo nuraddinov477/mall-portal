@@ -3,6 +3,7 @@ import Image from "next/image";
 import { addMallPromotion, reviewPromotion } from "@/app/[locale]/admin/promo-actions";
 import { ApproveButton } from "@/components/admin/ApproveButton";
 import { Field, TextArea } from "@/components/admin/fields";
+import { PromoChanges } from "@/components/admin/PromoChanges";
 import { requireStaff } from "@/lib/auth";
 import { formatDateRange } from "@/lib/format";
 import { tashkentToday } from "@/lib/promotions";
@@ -12,27 +13,32 @@ export const instant = false;
 
 type Row = {
   id: number; shop_id: number | null; image_path: string | null; terms_uz: string | null; terms_ru: string | null;
-  source_lang: "uz" | "ru"; starts_on: string; ends_on: string; status: string; reject_reason: string | null;
+  source_lang: "uz" | "ru"; starts_on: string; ends_on: string; status: string; reject_reason: string | null; updated_at: string;
 };
 const KNOWN_ERRORS = ["invalid", "reasonNeeded", "tooLong", "dates"];
 
-// E8: review promotions (F29), translate them and add whole-mall promotions (F20).
+// E10: review promotions (F29), change the approved ones (F39) and add whole-mall promotions (F20).
 export default async function PromotionsAdminPage({ searchParams }: { searchParams: Promise<{ error?: string; done?: string }> }) {
   const locale = await getLocale();
   await requireStaff(locale);
   const t = await getTranslations("Admin.promos");
   const { error, done } = await searchParams;
+  const today = tashkentToday(new Date());
   const db = await createUserClient();
-  const [{ data }, { data: shops }] = await Promise.all([
-    db.from("promotions").select("id, shop_id, image_path, terms_uz, terms_ru, source_lang, starts_on, ends_on, status, reject_reason")
+  const promotions = () =>
+    db.from("promotions").select("id, shop_id, image_path, terms_uz, terms_ru, source_lang, starts_on, ends_on, status, reject_reason, updated_at");
+  // Waiting and approved ones come without a limit: a promotion that is on the site must be here to be stopped.
+  const [waiting, current, past, { data: shops }] = await Promise.all([
+    promotions().eq("status", "pending").order("created_at", { ascending: false }).returns<Row[]>(),
+    promotions().in("status", ["approved", "cancelled"]).gte("ends_on", today).order("ends_on").order("id").returns<Row[]>(),
+    promotions().neq("status", "pending").or(`status.eq.rejected,ends_on.lt.${today}`)
       .order("created_at", { ascending: false }).limit(60).returns<Row[]>(),
     db.from("shops").select("id, name").returns<{ id: number; name: string }[]>(),
   ]);
   const shopName = new Map((shops ?? []).map((s) => [s.id, s.name]));
-  const rows = data ?? [];
-  const pending = rows.filter((r) => r.status === "pending");
-  const others = rows.filter((r) => r.status !== "pending");
-  const today = tashkentToday(new Date());
+  const pending = waiting.data ?? [];
+  const approved = current.data ?? [];
+  const others = past.data ?? [];
   const warnings = { uz: t("missing.uz"), ru: t("missing.ru") };
   const button = "rounded-lg px-3 py-2 text-sm font-medium";
 
@@ -68,6 +74,24 @@ export default async function PromotionsAdminPage({ searchParams }: { searchPara
               <button name="decision" value="reject" className={`${button} border border-red-300 text-red-700 hover:bg-red-50`}>{t("reject")}</button>
             </div>
           </form>
+        ))}
+      </section>
+
+      <section className="flex flex-col gap-3">
+        <h2 className="font-semibold">{t("approvedTitle")} ({approved.length})</h2>
+        {approved.length === 0 && <p className="text-stone-600">{t("approvedNone")}</p>}
+        {approved.map((p) => (
+          <article key={p.id} className={`flex flex-col gap-3 rounded-xl border border-stone-200 p-3 ${p.status === "cancelled" ? "bg-stone-100" : "bg-white"}`}>
+            <div className="flex gap-3">
+              {p.image_path && <Image src={p.image_path} alt="" width={80} height={80} unoptimized className="size-20 shrink-0 rounded-lg object-cover" />}
+              <div className="min-w-0 text-sm text-stone-600">
+                <p className="font-medium text-stone-900">{p.shop_id ? shopName.get(p.shop_id) : t("mall")}</p>
+                <p>{t(`status.${p.status}`)} · {formatDateRange(p.starts_on, p.ends_on)}</p>
+                <p className="break-words text-stone-900">{p.terms_uz ?? p.terms_ru}</p>
+              </div>
+            </div>
+            <PromoChanges promo={p} />
+          </article>
         ))}
       </section>
 
