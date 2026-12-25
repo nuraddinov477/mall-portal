@@ -25,7 +25,8 @@ const state = (page) => page.evaluate(() => {
     // Where the doors of the outside photo are: 86 % down, the point it comes closer to.
     doors: (() => { const i = box.querySelector('img[src*="outside"]'); if (!i) return null; const r = i.getBoundingClientRect(); return Math.round(r.top + r.height * 0.86 - box.getBoundingClientRect().top); })(),
     title: [...document.querySelectorAll("h1")].find((h) => h.offsetParent)?.innerText ?? null,
-    moving: document.getAnimations().filter((a) => a.playState === "running").map((a) => `${a.effect.target.closest("[data-banner]") ? "banner" : "OTHER"} ${a.effect.getTiming().duration}`),
+    // The section cards of the home page have movements of their own, checked below.
+    moving: document.getAnimations().filter((a) => a.playState === "running" && !a.effect.target.closest(".animate-rise")).map((a) => `${a.effect.target.closest("[data-banner]") ? "banner" : "OTHER"} ${a.effect.getTiming().duration}`),
   };
 });
 // The photo the visitor sees: the outermost one that has not melted away.
@@ -95,6 +96,17 @@ const seen = (s) => ["outside", "inside", "store"].find((n) => s[n].opacity > 0.
   await visible(page, 'a[href$="/sections/ayollar"]').click();
   await page.waitForURL("**/sections/ayollar");
   const after = await state(page);
+  const cards = (p) => p.evaluate(() => document.getAnimations().filter((x) => x.animationName === "rise").map((x) => x.effect.getComputedTiming().endTime));
+  const calm = await context.newPage();
+  await calm.goto(`${BASE}/uz`, { waitUntil: "commit" });
+  await calm.locator(".animate-rise").first().waitFor();
+  check("reduced motion: the section cards do not move", (await cards(calm)).length === 0);
+  const lively = await (await browser.newContext(phone)).newPage();
+  await lively.addInitScript(() => addEventListener("animationstart", (e) => { if (e.animationName === "rise") (window.rise ??= []).push(e.target.getAnimations()[0].effect.getComputedTiming().endTime); }));
+  await lively.goto(`${BASE}/uz`);
+  await lively.waitForTimeout(1200);
+  const ends = await lively.evaluate(() => window.rise ?? []);
+  check("the 6 section cards come up one after another within 1 s", new Set(ends).size === 6 && Math.max(...ends) <= 1000 && (await cards(lively)).length === 0, ends.join());
   check("reduced motion: the photo does not move", [before, after].every((s) => s.outside.scale === 1 && s.inside.scale === 1) && seen(after) === "inside" && after.moving.length === 0 && after.title === "Ayollar", JSON.stringify(after));
 }
 await browser.close();

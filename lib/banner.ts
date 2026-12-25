@@ -8,5 +8,5 @@ export function bannerStep(path: string): BannerStep {
 }
 
 // The photo sits in the layout and the text in the page, so both need the same height.
-export const HOME_BANNER = "h-55 lg:h-110";
+export const HOME_BANNER = "h-60 lg:h-125";
 export const PAGE_BANNER = "h-25 lg:h-60";

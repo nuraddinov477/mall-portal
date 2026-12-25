@@ -9,6 +9,9 @@ import { formatPhone, type Locale, pick } from "@/lib/format";
 import { BUILDING, sectionPhoto } from "@/lib/photos";
 import { getPromotions } from "@/lib/promotions";
 
+// A half circle on top of a 4:5 photo: half the width is 40% of the height.
+const ARCH = "rounded-[50%_50%_0.75rem_0.75rem/40%_40%_0.75rem_0.75rem]";
+
 // E1, the home page. Top to bottom (docs/design/home.html): search (F1) on a
 // banner (F5), the 6 sections (F2), the map button, promotions (F18),
 // address and contacts (F3).
@@ -31,8 +34,8 @@ export default async function HomePage() {
         className={`relative mx-auto flex w-full max-w-6xl flex-col justify-end gap-2 px-7 pb-3 text-white lg:justify-center lg:gap-5 lg:px-4 ${HOME_BANNER}`}
       >
         <div className="px-1 lg:px-0">
-          <p className="text-xl font-bold lg:text-5xl">{t("bannerTitle")}</p>
-          <p className="text-sm text-brand-50 lg:mt-3 lg:text-lg">
+          <p className="text-[1.75rem] leading-tight font-light tracking-tight text-balance text-shadow-lg/40 lg:max-w-2xl lg:text-7xl">{t("bannerTitle")}</p>
+          <p className="mt-1 text-sm text-brand-50 text-shadow-md/50 lg:mt-4 lg:text-xl">
             {t("bannerText", { shops: shops.length, floors: floors.length })}
           </p>
         </div>
@@ -62,23 +65,28 @@ export default async function HomePage() {
         <h2 id="sections-title" className="mb-2 text-lg font-bold lg:mb-3 lg:text-xl">
           {t("sectionsTitle")}
         </h2>
-        <ul className="grid grid-cols-3 gap-2 lg:grid-cols-6 lg:gap-4">
-          {categories.map((category) => {
+        <ul className="grid grid-cols-3 gap-x-2.5 gap-y-4 lg:grid-cols-6 lg:gap-x-5">
+          {categories.map((category, i) => {
             const photo = sectionPhoto(category.slug);
             const count = shops.filter((s) => s.category_ids.includes(category.id)).length;
             return (
-              <li key={category.id}>
+              <li key={category.id} className="animate-rise" style={{ animationDelay: `${i * 90}ms` }}>
                 <Link
                   href={`/sections/${category.slug}`}
-                  className="flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white text-center hover:border-brand-700"
+                  className="group flex h-full flex-col text-center"
                 >
                   {photo && (
-                    <Image src={photo} alt="" width={420} height={280} unoptimized className="h-18 w-full object-cover sm:h-32" />
+                    // An arch inside an arch, like the logo.
+                    <span className={`block border border-brand-300 p-1 group-hover:border-brand-700 lg:p-1.5 ${ARCH}`}>
+                      <span className={`block overflow-hidden ${ARCH}`}>
+                        <Image src={photo} alt="" width={320} height={400} unoptimized className="aspect-4/5 w-full object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none" />
+                      </span>
+                    </span>
                   )}
-                  <span className="px-1 pt-2 text-sm font-bold lg:text-base">
+                  <span className="px-1 pt-2 text-sm font-semibold group-hover:text-brand-700 lg:text-lg">
                     {pick(locale, category.name_uz, category.name_ru)}
                   </span>
-                  <span className="px-1 pt-0.5 pb-2.5 text-xs text-muted lg:text-sm">{t("shopsCount", { count })}</span>
+                  <span className="px-1 pt-0.5 text-xs text-muted lg:text-sm">{t("shopsCount", { count })}</span>
                 </Link>
               </li>
             );
