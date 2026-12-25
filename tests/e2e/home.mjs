@@ -96,7 +96,7 @@ async function walk(width, height, locale) {
   await page.locator('main:visible a[href*="/shops/"]').first().waitFor();
   await page.waitForFunction(() => !document.querySelector(".door-curtain"));
   check(`${label}: a door grows over the screen and opens the section`, (await page.evaluate(() => scrollY)) === 0);
-  const room = await page.evaluate(() => { const s = document.querySelector("[data-section-stage]"); const i = s.querySelector("img"); return { photo: i.currentSrc.split("/").pop(), ok: i.naturalWidth > 0, name: s.querySelector("h1").textContent, header: getComputedStyle(document.querySelector("header a")).color, side: document.documentElement.scrollWidth - innerWidth }; });
+  const room = await page.evaluate(() => { const s = document.querySelector("[data-page-top]"); const i = s.querySelector("img"); return { photo: i.currentSrc.split("/").pop(), ok: i.naturalWidth > 0, name: s.querySelector("h1").textContent, header: getComputedStyle(document.querySelector("header a")).color, side: document.documentElement.scrollWidth - innerWidth }; });
   check(`${label}: the section has its own photo in the arch and a light header`, room.photo === "oyoq-kiyim.webp" && room.ok && room.header === "rgb(250, 247, 242)" && room.side <= 0, JSON.stringify(room));
   if (SHOTS) { await page.waitForTimeout(400); await page.screenshot({ path: `${SHOTS}/section-${width}-${locale}.png`, fullPage: true }); }
   await page.goBack();

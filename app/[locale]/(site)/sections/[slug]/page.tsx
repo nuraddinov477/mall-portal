@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { PageTop } from "@/components/PageTop";
 import { ShopList } from "@/components/ShopList";
 import { Link } from "@/i18n/navigation";
 import { getCatalog } from "@/lib/catalog";
@@ -33,23 +34,11 @@ export default async function SectionPage({ params }: PageProps<"/[locale]/secti
   const t = await getTranslations("Shops");
   const shops = catalog.shops.filter((s) => s.category_ids.includes(category.id));
 
-  const photo = sectionArch(category.slug);
 
   return (
     <main className="flex w-full flex-1 flex-col">
       {/* The visitor has walked in through the section's door: the same photo, in the same arch. */}
-      <div className="stage" data-section-stage>
-        <div className="room">
-          <h1 className="room-name">{pick(locale, category.name_uz, category.name_ru)}</h1>
-          <div className="room-arch" aria-hidden>
-            <picture>
-              <source media="(min-width: 640px)" srcSet={photo.wide} />
-              <img src={photo.phone} alt="" fetchPriority="high" />
-            </picture>
-          </div>
-        </div>
-        <div className="stage-floor room-floor" />
-      </div>
+      <PageTop title={pick(locale, category.name_uz, category.name_ru)} photo={sectionArch(category.slug)} />
       <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-4 px-4 py-4 lg:py-8">
       <div className="flex items-center justify-between gap-3">
         <p className="text-sm text-muted">{t("found", { count: shops.length })}</p>

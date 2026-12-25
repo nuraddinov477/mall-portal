@@ -26,14 +26,21 @@
 .gate-lamps circle { fill: #ffe2a0; filter: drop-shadow(0 0 5px #f2b933); }
 .gate-light { position: absolute; z-index: 1; top: 100%; left: 0; width: 100%; height: 2.75rem; background: linear-gradient(rgb(255 217 138 / 0.85), rgb(242 185 51 / 0.2) 70%, transparent); clip-path: polygon(22% 0, 78% 0, 100% 100%, 0 100%); transform-origin: 50% 0; }
 
-/* The top of a section page: its name and its door, now wide open. The header has two rows on
-   a phone there, so the dark part goes up further than on the home page. */
-[data-section-stage] { margin-top: -6rem; padding-top: 6rem; }
+/* The top of an inner page: its name and an arch, on a section page the door just walked through.
+   The header has two rows on a phone there, so the dark part goes up further than on the home page. */
+[data-page-top] { margin-top: -6rem; padding-top: 6rem; }
 .room { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; max-width: 72rem; margin: 0 auto; padding: 0 1rem; }
-.room-name { min-width: 0; padding-bottom: 1.1rem; font-size: 1.75rem; line-height: 1.1; font-weight: 300; letter-spacing: -0.025em; }
+.room-text { min-width: 0; padding-bottom: 1.1rem; }
+.room-low { padding-top: 0.6rem; }
+.room-low .room-text { flex: 1; }
+.room-full .room-text { flex: 1; padding-bottom: 0.6rem; }
+.room-full .room-arch { width: 6.9rem; height: 6.1rem; margin-right: 0.35rem; }
+.room-full + .room-floor { height: 0.75rem; }
+.room-name { font-size: 1.75rem; line-height: 1.1; font-weight: 300; letter-spacing: -0.025em; }
 .room-arch { position: relative; flex: none; width: 9.5rem; height: 7.6rem; padding: 0.25rem 0.25rem 0; border-radius: 50% 50% 0 0 / 62% 62% 0 0; background: var(--background); box-shadow: 0 0 0 0.45rem #17775a, 0 0 0 0.95rem #0d5a44, 0 0 4rem 1rem rgb(255 217 138 / 0.25); }
 .room-arch picture { display: block; height: 100%; overflow: hidden; border-radius: inherit; }
 .room-arch img { width: 100%; height: 100%; object-fit: cover; }
+.room-logo { display: flex; height: 100%; align-items: center; justify-content: center; border-radius: inherit; background: var(--color-brand-100); color: var(--color-brand-700); }
 .room-arch::after { content: ""; position: absolute; z-index: 1; top: 100%; left: -0.9rem; right: -0.9rem; height: 1.25rem; background: linear-gradient(rgb(255 217 138 / 0.85), transparent); clip-path: polygon(14% 0, 86% 0, 100% 100%, 0 100%); }
 .room-floor { position: relative; height: 1.25rem; }
 
@@ -81,7 +88,14 @@
   .stage-text { flex: 1; align-self: center; }
   .stage-floor, .gate-light { height: 5rem; }
   .room { padding-top: 3.25rem; }
-  .room-name { padding-bottom: 2.75rem; font-size: 4.25rem; }
+  .room-low { padding-top: 1rem; }
+  .room-full .room-text { padding-bottom: 2.75rem; }
+  .room-full .room-arch { width: 23rem; height: 17.8rem; margin-right: 3.5rem; }
+  .room-full + .room-floor { height: 2.5rem; }
+  .room-text { padding-bottom: 2.75rem; }
+  .room-low .room-text { padding-bottom: 1.75rem; }
+  .room-name { font-size: 4.25rem; }
+  .room-low .room-name { font-size: 3.25rem; }
   .room-arch { width: 23rem; height: 17.8rem; margin-right: 3.5rem; padding: 0.4rem 0.4rem 0; box-shadow: 0 0 0 1rem #17775a, 0 0 0 2.2rem #0d5a44, 0 0 0 3.5rem #0a4837, 0 0 8rem 2rem rgb(255 217 138 / 0.25); }
   .room-arch::after { left: -3rem; right: -3rem; height: 2.5rem; }
   .room-floor { height: 2.5rem; }

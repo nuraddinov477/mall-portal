@@ -1,6 +1,17 @@
-// Pages with a dark first screen and an arch of their own, so without the low banner: the
-// home page and a section (not its map).
-export const hasArch = (path: string) => path === "/" || /^\/sections\/[^/]+$/.test(path);
+// Pages with a dark top of their own (components/PageTop.tsx, the home page), so without the
+// low banner. Each group stands apart, so one of them can be taken back on its own.
+const FIRST = [/^\/$/, /^\/sections\/[^/]+$/];
+
+// A shop.
+const SHOPS: RegExp[] = [];
+
+// The map, also of one section.
+const MAPS: RegExp[] = [];
+
+// Search, promotions, privacy.
+const LISTS: RegExp[] = [];
+
+export const hasArch = (path: string) => [...FIRST, ...SHOPS, ...MAPS, ...LISTS].some((page) => page.test(path));
 
 // Where the visitor is: 0 a page with an arch of its own (no banner), 1 lists and other pages
 // (inside the mall), 2 one shop (inside the shop).
