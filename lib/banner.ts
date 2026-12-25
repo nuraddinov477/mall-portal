@@ -9,7 +9,7 @@ const SHOPS: RegExp[] = [/^\/shops\/[^/]+$/];
 const MAPS: RegExp[] = [/^(\/sections\/[^/]+)?\/map$/];
 
 // Search, promotions, privacy.
-const LISTS: RegExp[] = [];
+const LISTS: RegExp[] = [/^\/(shops|promotions|privacy)$/];
 
 export const hasArch = (path: string) => [...FIRST, ...SHOPS, ...MAPS, ...LISTS].some((page) => page.test(path));
 

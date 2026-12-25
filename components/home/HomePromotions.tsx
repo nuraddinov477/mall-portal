@@ -1,22 +1,14 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import Image from "next/image";
+import { Gift } from "@/components/Gift";
 import { Reveal } from "@/components/home/Reveal";
 import { Link } from "@/i18n/navigation";
 import type { Shop } from "@/lib/catalog";
 import { type Locale, pick } from "@/lib/format";
 import { promotionPhoto } from "@/lib/photos";
-import { discountBadge, type Promotion } from "@/lib/promotions";
+import { type Promotion, promotionMark } from "@/lib/promotions";
 
 const LISTED = 4;
-
-// Instead of a percent when the terms name none ("the second coffee free"). As tall as the digits' line.
-function Gift({ label }: { label: string }) {
-  return (
-    <svg viewBox="0 0 24 24" role="img" aria-label={label} className="h-[1em] w-[1em]" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" strokeLinecap="round">
-      <path d="M3.5 8.5h17v4h-17zM5 12.5h14v8H5zM12 8.5v12M12 8.5c-2.2 0-5-.6-5-2.9C7 4.2 8 3.5 9 3.5c1.9 0 3 2.5 3 5zM12 8.5c2.2 0 5-.6 5-2.9 0-1.4-1-2.1-2-2.1-1.9 0-3 2.5-3 5z" />
-    </svg>
-  );
-}
 
 // Promotions on the home page (F18): the one that ends first is big, the next ones are a list.
 export async function HomePromotions({ promotions, shops, mallName }: { promotions: Promotion[]; shops: Shop[]; mallName: string }) {
@@ -29,8 +21,7 @@ export async function HomePromotions({ promotions, shops, mallName }: { promotio
     return {
       id: p.id, terms, shop,
       name: shop?.name ?? words("wholeMall", { name: mallName }),
-      // "-20%" or "1+1"; a gift when the terms name neither.
-      mark: discountBadge(terms) ?? terms?.match(/(?<!\d)\d\s?\+\s?\d(?!\d)/)?.[0].replace(/\s/g, "") ?? null,
+      mark: promotionMark(terms), // null: a gift
       until: t("until", { date: p.ends_on.split("-").reverse().join(".") }),
       photo: promotionPhoto(p.image_path, shop?.image_path, true),
       small: promotionPhoto(p.image_path, shop?.image_path),

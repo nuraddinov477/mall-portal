@@ -4,6 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { SectionLinks } from "@/components/SectionLinks";
+import { PageTop } from "@/components/PageTop";
 import { ShopCard } from "@/components/ShopCard";
 import { ShopList } from "@/components/ShopList";
 import { track } from "@/components/Track";
@@ -56,8 +57,9 @@ export function ShopSearch({
   }
 
   return (
-    <div className="flex flex-col gap-4">
-      <form role="search" onSubmit={(e) => e.preventDefault()}>
+    <>
+      <PageTop title={t("searchTitle")}>
+      <form role="search" onSubmit={(e) => e.preventDefault()} className="mt-3 lg:mt-5">
         <label htmlFor="shop-search" className="sr-only">
           {t("searchLabel")}
         </label>
@@ -69,12 +71,14 @@ export function ShopSearch({
           value={query}
           onChange={(e) => change(e.target.value)}
           placeholder={t("searchLabel")}
-          className="w-full rounded-xl border border-stone-300 bg-white px-4 py-3 text-base shadow-sm outline-none focus:border-brand-700 focus:ring-2 focus:ring-brand-700/20"
+          className="w-full rounded-full bg-white px-5 py-3 text-base text-foreground outline-none placeholder:text-muted focus:ring-2 focus:ring-promo lg:max-w-xl"
         />
       </form>
+      </PageTop>
+      <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-4 px-4 py-4 lg:py-8">
       {results.length > 0 ? (
         <>
-          <p className="text-sm text-stone-500" aria-live="polite">
+          <p className="text-sm text-muted" aria-live="polite">
             {t("found", { count: results.length })}
           </p>
           <ShopList shops={results} floors={floors} />
@@ -94,6 +98,7 @@ export function ShopSearch({
           <SectionLinks categories={categories} locale={locale} />
         </div>
       )}
-    </div>
+      </div>
+    </>
   );
 }
