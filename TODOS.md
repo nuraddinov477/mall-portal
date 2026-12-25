@@ -1,5 +1,5 @@
 ## Now
-Phase 5 (Ship): the new logo, home page banner and section cards wait in a PR for the developer's look on a phone. Next: merge, release 0.6.0 with new README screenshots, last corrections of PORTFOLIO.md by the developer. The developer still tries the photo upload. Hand-in: Dec 25 evening.
+Phase 5 (Ship): PR #28 has the new logo and the new home page (arch gate, doors, way on the map), not merged: the developer looks at it and names what to correct. Next: corrections, merge, release 0.6.0 with new README screenshots, last corrections of PORTFOLIO.md by the developer. The developer still tries the photo upload. Hand-in: Dec 25 evening.
 Developer, still open: `vercel logout` (the CLI uses an old account).
 
 ## Open

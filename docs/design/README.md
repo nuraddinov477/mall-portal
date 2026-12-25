@@ -1,7 +1,7 @@
 # Dizayn: Storeway
 
 **Holat (2026-12-23):** dasturchi logotip, Onest shrifti va hamma maketni tasdiqladi.
-**2026-12-25:** logotip, bosh sahifa banneri va bo'lim kartalari yangilandi. `home.html` va `home-desktop.html` maketlarida ular hali eski ko'rinishda.
+**2026-12-25:** logotip yangilandi, bosh sahifa dasturchi tanlagan "ravoq" namunasi bo'yicha qayta qurildi. `home.html` va `home-desktop.html` maketlarida ular hali eski ko'rinishda.
 
 **Ko'rish:** `index.html` ni brauzerda oching.
 
@@ -11,6 +11,7 @@
 | `logo-16px.svg` | Shu belgining juda kichik joy uchun soddasi: brauzer belgisi |
 | `logo-yozuv.svg` | STOREWAY yozuvi, Marcellus shriftidan (bepul, OFL) chizmaga aylantirilgan: saytga shrift fayli qo'shilmaydi |
 | `logo-telegram.png` | Bot rasmi uchun, BotFather'da qo'yiladi |
+| `bosh-sahifa-2026-12-25.png` | Yangi bosh sahifa: 360 va 1280 px, o'zbekcha va ruscha |
 | `logo-tanlov.png` | Eski logotip va 3 ta variant yonma-yon |
 | `home.html` | Bosh sahifa, telefon. Bo'limlarda do'kon soni bor |
 | `shop.html` | Do'kon sahifasi, telefon. Xaritada do'kon nomlari |
@@ -28,7 +29,7 @@
 | Rang | Kod | Qayerda | Kontrast |
 |---|---|---|---|
 | To'q zumrad | `#0B4F3C` | Tugmalar, havolalar, logotip | oq bilan 9.5 |
-| Sariq | `#F2B933` | Faqat aksiyalar | to'q yozuv bilan 9.4 |
+| Sariq | `#F2B933` | Aksiyalar; bosh sahifada chiroqlar, xaritadagi yo'l va kechki derazalar (2026-12-25) | to'q yozuv bilan 9.4 |
 | Qizil | `#C8321F` | Xaridor sahifalarida faqat xaritadagi belgi; panelda xato xabari | oq bilan 5.3 |
 | Iliq oqish | `#FAF7F2` | Fon | to'q yozuv bilan 15.7 |
 | To'q yozuv / xira yozuv | `#1F1D1A` / `#6B645A` | Matn | fon bilan 15.7 / 5.5 |

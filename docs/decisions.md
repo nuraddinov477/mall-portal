@@ -16,6 +16,12 @@ Why: the developer: in the old logo the way is unclear and the door looks heavy;
 Rejected: 2 (open door: blurred at 16 px); 3 (a way shaped like an S: people see only the letter). All are in `docs/design/variantlar/`.
 Revisit when: the stakeholder gives the real name, logo or brand book (question 10).
 
+## 2026-12-25 — The home page becomes a walk into the mall (supersedes the taller banner below)
+Why: the developer chose a sample of their own: the arch fits the logo and the words "the way to your shop", and no other mall site looks like it. Only the look was taken; the code is ours, without a library or a video. Arches open in 0.98 s, then lamps, then light on the floor. The way on the map is worked out from the real floor plans (`lib/route.ts`) for both floors, from the entrance or the escalator. The door says until when the mall is open only while it is open. Without JavaScript or with motion switched off everything is visible and still.
+Price: the block with the address and the photo of a building is gone (address and contacts are in the footer of every page); yellow is no longer only for promotions; a banner uploaded in the panel is now shown inside the arch, so its middle part is what visitors see.
+Rejected: scroll animations in pure CSS (missing in Firefox and older iPhones); hiding things on the server until JavaScript lights them (nothing would show without it).
+Revisit when: visitors get lost on the way to the search or the map.
+
 ## 2026-12-25 — Home page: a taller, lighter banner and larger section cards shaped like the logo
 Why: the developer found the design lifeless. The banner is taller (240 px on a phone, 500 px on a computer), its veil is lighter and the title is larger and thinner. The cards are arches that come up one after another within 0.95 s; nothing moves for people who switched motion off. Price: the map button and promotions are lower on the page than in the choice of 2026-12-23. A banner uploaded in the panel gets a stronger veil, because on a white photo the title could not be read (contrast 1.6; now at least 4.8).
 Rejected: a new font for titles (more to load; Marcellus has no Cyrillic).

@@ -510,3 +510,11 @@
 - **Muqobil:** Faqat jonli saytni o'lchash. Haqiqiy odam ko'radigan natijaga yaqin, lekin buning uchun avval merge kerak.
 - **Tekshiruv savoli:** Kecha 1.1, bugun 2.8 chiqsa, kodni tuzatishdan oldin nimani tekshirasiz?
 - **Holat:** needs review
+
+## 2026-12-25 — JavaScript'siz ham ishlaydigan sahifa (progressive enhancement)
+- **Faza / stage:** 5 (dizayn)
+- **Qaror / vaziyat:** Server hamma narsani tayyor holda beradi: yoqilgan chiroqlar, chizilgan yo'l, ikkala qavat. JavaScript faqat pastda hali ko'rinmagan joyni "o'chirib", odam yetib kelganda "yoqadi".
+- **Nega:** Skript yuklanmasa yoki xato bersa ham xaridor do'konni topadi. Teskarisi bo'lsa (server yashiradi, skript ochadi), xatoda sahifa bo'sh qoladi.
+- **Muqobil:** Hammasini JavaScript bilan chizish. O'yin yoki murakkab ilova uchun shu qulayroq.
+- **Tekshiruv savoli:** Bo'lim eshiklari oddiy havola bo'lgani JavaScript o'chiq telefonda nimani o'zgartiradi?
+- **Holat:** needs review
