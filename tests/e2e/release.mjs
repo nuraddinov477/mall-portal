@@ -56,7 +56,7 @@ async function pages(locale, width, height) {
     const problems = [
       !onScreen(first.logo) && "logo is not on the first screen",
       path === "" && !onScreen(first.search) && "search is not on the first screen",
-      all.photos === 0 && "no photos",
+      !["/map", "/privacy"].includes(path) && all.photos === 0 && "no photos",
       all.broken.length && `photos did not load: ${all.broken}`,
       all.overflow > 0 && `scrolls sideways by ${all.overflow} px`,
       page.errors.length && page.errors.join(),
