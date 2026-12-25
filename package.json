@@ -23,6 +23,7 @@
     "e2e:photos": "node --experimental-websocket tests/e2e/photos.mjs",
     "e2e:mapsearch": "node tests/e2e/map-search.mjs",
     "e2e:home": "node tests/e2e/home.mjs",
+    "e2e:shift": "node tests/e2e/shift.mjs",
     "e2e:notfound": "node tests/e2e/not-found.mjs"
   },
   "dependencies": {

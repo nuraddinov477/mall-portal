@@ -52,7 +52,9 @@ export default async function HomePage() {
       <section aria-label={mallName} className="stage" data-stage>
         <div className="stage-inner">
           <div className="stage-text">
-            <h1 className="text-[2.1rem] leading-[1.08] font-light tracking-tight text-balance lg:text-[clamp(3rem,5.4vw,4.75rem)]">{t("bannerTitle")}</h1>
+            {/* The Russian title takes two lines on a phone, but one while its font is still coming:
+                the place is kept, so the gate under it does not jump. */}
+            <h1 className={`text-[2.1rem] leading-[1.08] font-light tracking-tight text-balance lg:text-[clamp(3rem,5.4vw,4.75rem)] ${locale === "ru" ? "max-sm:min-h-[2lh]" : ""}`}>{t("bannerTitle")}</h1>
             <p className="mt-2 text-sm text-brand-100 lg:mt-5 lg:text-lg">
               {t("bannerText", { shops: shops.length, floors: floors.length })}
               {hours && <span className="block lg:mt-1">{t("today", { hours })}<OpenBadge opensAt={mall!.opens_at} closesAt={mall!.closes_at} /></span>}
