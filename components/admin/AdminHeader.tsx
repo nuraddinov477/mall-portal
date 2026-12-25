@@ -1,6 +1,7 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { signOut } from "@/app/[locale]/admin/actions";
 import { LanguageSwitch } from "@/components/LanguageSwitch";
+import { Logo } from "@/components/Logo";
 import { Link } from "@/i18n/navigation";
 import { getStaff } from "@/lib/auth";
 
@@ -17,6 +18,7 @@ export async function AdminHeader() {
     <header className="border-b border-stone-200 bg-white">
       <div className="mx-auto flex w-full max-w-3xl flex-wrap items-center justify-between gap-2 px-4 py-3">
         <div className="flex min-w-0 items-center gap-2">
+          <Logo className="size-7 shrink-0 text-brand-700" />
           <span className="font-semibold">{t("brand")}</span>
           <span className="truncate text-sm text-stone-500">{t(`roles.${staff.role}`)}</span>
         </div>

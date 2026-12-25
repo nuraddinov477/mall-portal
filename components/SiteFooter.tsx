@@ -1,5 +1,5 @@
 import { getLocale, getTranslations } from "next-intl/server";
-import { BRAND, Logo } from "@/components/Logo";
+import { Logo, Wordmark } from "@/components/Logo";
 import { ContactLink } from "@/components/Track";
 import { Link } from "@/i18n/navigation";
 import { getCatalog } from "@/lib/catalog";
@@ -22,11 +22,11 @@ export async function SiteFooter() {
     <footer className="mt-auto bg-brand-900 text-white">
       <div className="mx-auto grid w-full max-w-6xl grid-cols-2 gap-x-4 gap-y-5 px-4 py-7 text-sm lg:grid-cols-[1.4fr_1.4fr_1fr_1fr_1fr] lg:py-10">
         <div className="max-lg:col-span-2">
-          <p className="flex items-center gap-2 text-lg font-bold">
-            <Logo className="size-8" />
-            {BRAND}
+          <p className="flex items-center gap-3 text-background">
+            <Logo className="size-11" />
+            <Wordmark className="h-4 w-auto" />
           </p>
-          <p className="mt-2 text-brand-100">{t("demoProject")}</p>
+          <p className="mt-3 text-brand-100">{t("demoProject")}</p>
           <Link href="/privacy" className={`${link} mt-1 underline`}>{t("privacy")}</Link>
         </div>
         {address && (
