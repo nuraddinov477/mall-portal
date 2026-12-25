@@ -27,7 +27,7 @@ async function wayMap({ floors, shops }: Catalog, locale: Locale) {
         longest = route?.length ?? 0;
         initial[floor.id] = shop.slug;
       }
-      return { ...shape, shop: { slug: shop.slug, name: shop.name, lines: wrapLabel(shop.name, shape.width), route } };
+      return { ...shape, shop: { slug: shop.slug, name: shop.name, lines: wrapLabel(shop.name, shape.width, 8.2, 2), route } };
     });
     return { id: floor.id, name: pick(locale, floor.name_uz, floor.name_ru), viewBox: plan.viewBox, start: plan.start, places };
   }));

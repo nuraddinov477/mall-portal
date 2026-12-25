@@ -10,8 +10,8 @@ const VEIL = ["opacity-5", "opacity-0"];
 const TARGET = ["origin-[52%_45%]", "origin-[45%_55%]"];
 const SMOOTH = "duration-500 ease-in-out motion-reduce:transition-none motion-reduce:scale-100";
 
-// The low photo at the top of every visitor page but the home page (which has a gate of its
-// own, components/home/Gate.tsx): inside the mall, then inside a shop. Going into a shop, the
+// The low photo at the top of every visitor page but the home page and the sections (which have
+// an arch of their own): inside the mall, then inside a shop. Going into a shop, the
 // photo comes closer and melts into the next one; going back is the reverse. It is part of the
 // layout, so no photo loads twice. The page puts its own text over it and never waits for it.
 export function SiteBanner() {

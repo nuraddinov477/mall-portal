@@ -39,8 +39,7 @@
     "wayFromEntrance": "Yo'l asosiy kirishdan boshlanadi.",
     "wayFromEscalator": "Yo'l eskalatordan chiqqan joydan boshlanadi.",
     "until": "{date} gacha",
-    "today": "Bugun {hours}",
-    "wayIn": "Kirish"
+    "today": "Bugun {hours}"
   },
   "Shops": {
     "allFloors": "Hamma qavatlar",

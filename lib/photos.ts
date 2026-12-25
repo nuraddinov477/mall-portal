@@ -29,7 +29,15 @@ export function promotionPhoto(path: string | null, shopImage: string | null | u
 const SECTIONS = new Set(["erkaklar", "ayollar", "bolalar", "oyoq-kiyim", "kosmetika", "boshqalar"]);
 export const sectionPhoto = (slug: string) => (SECTIONS.has(slug) ? `/sections/${slug}.webp` : null);
 
-// The low banner of the inner pages: inside the mall (sections and lists), then inside a
+// The mall inside, with people and warm lights: the gate of the home page.
+const GATE = { phone: "/banner/gate-phone.webp", wide: "/banner/gate-wide.webp" };
+
+// The arch at the top of a section page: the photo of its door, larger for a computer.
+export function sectionArch(slug: string) {
+  return SECTIONS.has(slug) ? { phone: `/sections/${slug}.webp`, wide: `/sections/large/${slug}.webp` } : GATE;
+}
+
+// The low banner of the other pages: inside the mall (lists, map, promotions), then inside a
 // shop. A phone gets its own smaller files.
 export const BANNER = ["inside", "store"].map((name) => ({
   phone: `/banner/${name}-phone.webp`,
@@ -37,7 +45,6 @@ export const BANNER = ["inside", "store"].map((name) => ({
 }));
 
 // The photo in the gate of the home page: the one uploaded in the panel, if there is one (F36).
-const GATE = { phone: "/banner/gate-phone.webp", wide: "/banner/gate-wide.webp" };
 export function homeBanner(path: string | null | undefined) {
   return path ? { phone: path.replace(UPLOADED, "$1-small.jpg"), wide: path } : GATE;
 }

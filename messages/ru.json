@@ -39,8 +39,7 @@
     "wayFromEntrance": "Путь начинается от главного входа.",
     "wayFromEscalator": "Путь начинается от эскалатора.",
     "until": "до {date}",
-    "today": "Сегодня {hours}",
-    "wayIn": "Вход"
+    "today": "Сегодня {hours}"
   },
   "Shops": {
     "allFloors": "Все этажи",

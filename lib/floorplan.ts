@@ -65,8 +65,8 @@ export async function loadFloorPlan(svgPath: string): Promise<FloorPlan> {
 export const LABEL_FONT = 12;
 
 // Up to two lines that fit the shape; a rough width per letter is enough here.
-export function wrapLabel(name: string, width: number): string[] {
-  const max = Math.max(3, Math.floor((width - 8) / (LABEL_FONT * 0.6)));
+export function wrapLabel(name: string, width: number, letter = LABEL_FONT * 0.6, margin = 8): string[] {
+  const max = Math.max(3, Math.floor((width - margin) / letter));
   if (name.length <= max) return [name];
   const words = name.split(" ");
   const lines = [""];

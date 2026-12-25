@@ -64,6 +64,12 @@ async function walk(width, height, locale) {
     }
   }
   check(`${label}: a press on each of the 12 shops draws a way of its own and names it`, ok && ways.size === 12, `${ways.size} ways`);
+  const letters = await map.locator(".way-shop text:visible").evaluateAll((all) => Math.min(...all.map((e) => parseFloat(getComputedStyle(e).fontSize) * e.getScreenCTM().a)));
+  const inside = await map.locator("a.way-shop:visible").evaluateAll((all) => all.every((a) => { const r = a.querySelector("rect").getBoundingClientRect(); return [...a.querySelectorAll("text")].every((t) => { const b = t.getBoundingClientRect(); return b.left > r.left && b.right < r.right && !t.textContent.includes("…"); }); }));
+  check(`${label}: shop names on the map are at least 12 px and fit their places`, letters >= 12 && inside, `${letters.toFixed(1)} px`);
+  // In the list every mark, a percent or the gift, has one size and one colour.
+  const marks = await page.locator('section[aria-labelledby="promotions-title"] li a > span:first-child').evaluateAll((all) => all.map((e) => ({ look: getComputedStyle(e).fontSize + getComputedStyle(e).color, gift: e.querySelector("svg")?.getBoundingClientRect().height ?? null, text: e.textContent })));
+  check(`${label}: a promotion without a percent has a gift, as large and green as the percents`, new Set(marks.map((m) => m.look)).size === 1 && marks.every((m) => (m.gift ? Math.round(m.gift) === 30 : /^(−\d+%|\d\+\d)$/.test(m.text))), marks.map((m) => m.text || "gift").join(" "));
   check(`${label}: the page stays while choosing`, new URL(page.url()).pathname === `/${locale}`);
   check(`${label}: nothing scrolls sideways`, (await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)) <= 0);
   if (SHOTS) {
@@ -83,6 +89,9 @@ async function walk(width, height, locale) {
   await page.locator('main:visible a[href*="/shops/"]').first().waitFor();
   await page.waitForFunction(() => !document.querySelector(".door-curtain"));
   check(`${label}: a door grows over the screen and opens the section`, (await page.evaluate(() => scrollY)) === 0);
+  const room = await page.evaluate(() => { const s = document.querySelector("[data-section-stage]"); const i = s.querySelector("img"); return { photo: i.currentSrc.split("/").pop(), ok: i.naturalWidth > 0, name: s.querySelector("h1").textContent, header: getComputedStyle(document.querySelector("header a")).color, side: document.documentElement.scrollWidth - innerWidth }; });
+  check(`${label}: the section has its own photo in the arch and a light header`, room.photo === "oyoq-kiyim.webp" && room.ok && room.header === "rgb(250, 247, 242)" && room.side <= 0, JSON.stringify(room));
+  if (SHOTS) { await page.waitForTimeout(400); await page.screenshot({ path: `${SHOTS}/section-${width}-${locale}.png`, fullPage: true }); }
   await page.goBack();
   await page.locator("[data-gate]:visible").waitFor();
   check(`${label}: Back returns to the home page with a light header`, (await page.locator(".door-curtain").count()) === 0

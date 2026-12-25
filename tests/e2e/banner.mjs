@@ -1,4 +1,4 @@
-// Browser check of the banner that goes from inside the mall into a shop and back; the home page has no banner (home.mjs) (components/SiteBanner.tsx). Reads only.
+// Browser check of the banner that goes from inside the mall into a shop and back; the home page and the sections have an arch instead (home.mjs) (components/SiteBanner.tsx). Reads only.
 //   npm run build && npx next start -p 3100   then   npm run e2e:banner
 import { chromium } from "playwright-core";
 
@@ -39,8 +39,10 @@ const seen = (s) => ["inside", "store"].find((n) => s[n]?.opacity > 0.5);
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("request", (r) => { const name = r.url().match(/banner\/(inside|store)/)?.[1]; if (name) photos[name] = (photos[name] ?? 0) + 1; });
   await page.goto(`${BASE}/uz`);
-  check("the home page has no banner", (await state(page)) === null);
+  const home = await state(page);
   await page.goto(`${BASE}/uz/sections/oyoq-kiyim`);
+  check("the home page and a section have no banner", home === null && (await state(page)) === null);
+  await page.goto(`${BASE}/uz/shops`);
   await page.waitForTimeout(700);
   for (const name of Object.keys(photos)) delete photos[name];
   const steps = [await state(page)];
@@ -54,8 +56,8 @@ const seen = (s) => ["inside", "store"].find((n) => s[n]?.opacity > 0.5);
     steps.push(end);
     check(name, seen(end) === photo && during.title === title && during.moving > 0 && end.moving === 0, JSON.stringify({ photo: seen(end), during: during.title, moving: during.moving }));
   };
-  await go("section -> shop: inside the shop", () => visible(page, 'main a[href$="/shops/qadam"]').click(), "2", "Qadam", "store");
-  await go("Back: shop -> section", () => page.goBack(), "1", "Oyoq kiyim", "inside");
+  await go("list -> shop: inside the shop", () => visible(page, 'main a[href$="/shops/qadam"]').click(), "2", "Qadam", "store");
+  await go("Back: shop -> list", () => page.goBack(), "1", "Do'kon qidirish", "inside");
   check("a photo comes closer as it is left behind, and moves away on the way back",
     steps[1].inside.scale > 1.5 && steps[2].inside.scale < steps[1].inside.scale);
   check("the veil gets lighter on the way in", steps[0].veil > steps[1].veil);
@@ -83,7 +85,7 @@ const seen = (s) => ["inside", "store"].find((n) => s[n]?.opacity > 0.5);
 {
   const context = await browser.newContext({ ...phone, reducedMotion: "reduce" });
   const page = await context.newPage();
-  await page.goto(`${BASE}/uz/sections/oyoq-kiyim`);
+  await page.goto(`${BASE}/uz/shops`);
   await page.waitForTimeout(500);
   await visible(page, 'main a[href$="/shops/qadam"]').click();
   await page.waitForURL("**/shops/qadam");

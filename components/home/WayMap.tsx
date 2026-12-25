@@ -75,8 +75,8 @@ export function WayMap({ floors, initial }: { floors: WayFloor[]; initial: Recor
                 {f.start && (
                   <g aria-hidden className="way-start">
                     {f.start.kind === "escalator"
-                      ? <><rect x={f.start.x - 22} y={f.start.top} width="44" height={f.start.bottom - f.start.top} rx="3" /><text x={f.start.x} y={(f.start.top + f.start.bottom) / 2 + 4} className="font-symbol">⇅</text></>
-                      : <text x={f.start.x + 6} y={f.start.bottom - 8} style={{ textAnchor: "start" }}>{t("wayIn")}</text>}
+                      ? <><rect x={f.start.x - 22} y={f.start.top} width="44" height={f.start.bottom - f.start.top} rx="3" /><text x={f.start.x} y={(f.start.top + f.start.bottom) / 2 + 5} className="font-symbol">⇅</text></>
+                      : <path d={`M${f.start.x - 16} ${f.start.bottom + 1}l16 -14l16 14z`} />}
                   </g>
                 )}
                 {f.places.map((p, i) => {
@@ -96,7 +96,7 @@ export function WayMap({ floors, initial }: { floors: WayFloor[]; initial: Recor
                     >
                       {box}
                       {lines.map((line, k) => (
-                        <text key={k} x={p.x + p.width / 2} y={p.y + p.height / 2 + 4 + (k - (lines.length - 1) / 2) * 15}>{line}</text>
+                        <text key={k} x={p.x + p.width / 2} y={p.y + p.height / 2 + 4 + (k - (lines.length - 1) / 2) * 17}>{line}</text>
                       ))}
                     </Link>
                   );
