@@ -12,7 +12,7 @@ Storeway savdo markaziga kelgan xaridorga kerakli do'konni tez topishga va aksiy
 - Telegram bot: https://t.me/mall_savdo_markazi_bot
 - Repo: https://github.com/nuraddinov477/mall-portal
 - Dizayn: [`docs/design/`](docs/design/)
-- Demo video: <HAVOLA, 25-dekabr>
+- Demo video: https://youtu.be/t_UWjaM4t1w
 
 *Do'konlar sinov uchun o'ylab topilgan, fotolar Unsplash'dan. Ishga tushirishda haqiqiy ma'lumotlar buyurtmachidan olinadi.*
 
@@ -20,7 +20,7 @@ Storeway savdo markaziga kelgan xaridorga kerakli do'konni tez topishga va aksiy
 1. **Brainstorm.** Buyurtmachining 3 ta ovozli xabari va TZ'dan asosiy foydalanuvchini aniqladim.
 2. **PRD.** TZ'dagi 8 ta MVP modulning hammasini oldim va versiyalarga bo'ldim.
 3. **Research.** Savdo markazlari saytlarini solishtirdik. Ikki ustunlik tanlandi: xatoni kechiradigan qidiruv va tezlik.
-4. **Qurish.** Har o'zgarish: branch → PR → avtomatik tekshiruv (CI) → merge. Versiyalar 0.1.0 dan 0.6.0 gacha, 35 ta PR.
+4. **Qurish.** Har o'zgarish: branch → PR → avtomatik tekshiruv (CI) → merge. Versiyalar 0.1.0 dan 0.6.0 gacha, 37 ta PR.
 
 **Mening qarorlarim**
 - **Storeway nomi:** savdo markazi sohasiga mos.
@@ -52,15 +52,15 @@ Batafsil: [`docs/decisions.md`](docs/decisions.md)
 Bu bandlar tekshiruv savollariga bergan javoblarimdan olingan ([`ai-log/LEARNING.md`](ai-log/LEARNING.md)).
 
 1. **Tugmani yashirish himoya emas.** Oldin huquqni menyuda tekshirish yetadi deb o'ylardim. Endi bilaman: menyuni chetlab o'tib, so'rovga boshqa do'konning raqamini yozsa bo'ladi. Shuning uchun huquq so'rovni qabul qiladigan joyda tekshiriladi. Loyihada: [`lib/auth.ts`](lib/auth.ts).
-2. **Bazaning o'z qulfi bor (RLS).** Begona odam ma'lumotni o'qiydi, lekin o'zgartira olmaydi. Yozish uchun maxfiy kalit kerak, u faqat serverda turadi. Loyihada: [`supabase/migrations/`](supabase/migrations/).
+2. **Bazaning o'z qulfi bor (RLS).** Begona odam faqat ochiq ma'lumotni o'qiydi. Yozishdan oldin baza odamning xodim ekanini o'zi tekshiradi. Loyihada: [`supabase/migrations/`](supabase/migrations/).
 3. **Bot xabar Telegram'dan kelganini tekshirishi kerak.** Maxsus belgi bo'lmasa, begona odam do'konchi nomidan so'rov yuborishi mumkin. Token ochiq repoga tushib qolsa, uni o'chirish yetmaydi: bekor qilib, yangisini olish kerak. Loyihada: [`app/api/bot/`](app/api/bot/).
 4. **Bitta o'lchovga ishonib bo'lmaydi.** U tasodifiy chiqishi mumkin. Shuning uchun tezlikni bir necha marta o'lchab, o'rtadagisini olamiz.
 5. **Eski versiyaga qaytish bazani qaytarmaydi.** U faqat sayt kodini qaytaradi, shuning uchun baza nusxasi alohida kerak. Loyihada: [`docs/DEPLOY.md`](docs/DEPLOY.md).
 
 ## 6. AI bilan qanday ishladim
 - **Kim nima qildi.** Qarorlar meniki. Kodning katta qismini Claude yozdi, men natijani tekshirdim. 
-- **Narxi:** ~65 soat, ~2.6 mln chiqish tokeni, ~$179 ([`ai-log/COSTS.md`](ai-log/COSTS.md))
-- **Promptlar:** 159 ta baholangan, o'rtacha 4.4/5: birinchi kuni 4.0, 24-dekabrda 4.9 ([`ai-log/PROGRESS.md`](ai-log/PROGRESS.md)).
+- **Narxi:** ~71 soat, ~2.9 mln chiqish tokeni, ~$200 ([`ai-log/COSTS.md`](ai-log/COSTS.md))
+- **Promptlar:** 169 ta baholangan, o'rtacha 4.4/5: birinchi kuni 4.0, 24-dekabrda 4.9 ([`ai-log/PROGRESS.md`](ai-log/PROGRESS.md)).
 - **Eng yaxshi promptim:** 0.3.0 dan oldin so'ragan xavfsizlik ko'rigi. 4 ta aniq joyni sanadim, "kodni o'zgartirma, faqat ro'yxat qil" deb chegara qo'ydim va javob shaklini aytdim. 11 ta kamchilik chiqdi, 5 tasi tuzatildi.
 - **AI xatosini topganim:** hisobotni tekshirayotganimda Claude oddiy foydalanuvchi bo'lib kirishni aytdi. Kirib ko'rdim, u sahifada bunday joy yo'q edi. Hisobot admin panelida bo'lishi kerakligini aytdim va shunday chiqdi.
 
