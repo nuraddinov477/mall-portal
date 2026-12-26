@@ -1,5 +1,5 @@
 ## Now
-Phase 5 (Ship): the inner pages in the new look (stage 5.3a) wait in a PR for the developer's morning look, not merged. Next: merge, release 0.6.0 with new README screenshots, last corrections of PORTFOLIO.md by the developer. The developer still tries the photo upload. Hand-in: Dec 26.
+Phase 5 (Ship): PR #29 (inner pages in the new look, stage 5.3a) is ready, CI green, not merged: the developer looks at the preview in the morning. Then, in a new session: merge, live check, release 0.6.0 (CHANGELOG for stages 5.1, 5.2, 5.3a, 5.5 and the new design, VERSION, tag, new README screenshots), last corrections of PORTFOLIO.md by the developer. Hand-in: Dec 26.
 Developer, still open: `vercel logout` (the CLI uses an old account).
 
 ## Open
