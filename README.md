@@ -2,14 +2,14 @@
 
 <p align="center">
   Xaridorga savdo markazi ichida kerakli do'konni tez topishga, markazga esa aksiyalarni bitta joyda e'lon qilishga yordam beradigan sayt va Telegram bot.<br>
-  <sub>Versiya 0.6.0 · sayt, admin panel va Telegram bot · Next.js · Supabase · Vercel</sub>
+  <sub>Versiya 0.7.0 · sayt, admin panel va Telegram bot · Next.js · Supabase · Vercel</sub>
 </p>
 
 <p align="center"><a href="https://mall-portal-sigma.vercel.app"><b>Saytni ochish</b></a> · <a href="https://t.me/mall_savdo_markazi_bot"><b>Telegram bot</b></a> · <a href="#2-qism-dasturchilar-uchun">Dasturchilar uchun</a></p>
 
 <p align="center"><img src="docs/readme/desktop.webp" alt="Storeway bosh sahifasi kompyuterda: to'q yashil fonda qidiruv, yonida chiroqli ravoq ichida savdo markazi binosi" width="100%"></p>
 
-> **Holat (2026-12-26):** 0.6.0 tayyor: xaridor do'konni o'zbek yoki rus tilida topadi, xaritada ko'radi, aksiyalarni va "hozir ochiq/yopiq" belgisini ko'radi. Do'konchi aksiyani Telegram botdan yuboradi, xodim uni admin panelda tasdiqlaydi, xato bo'lsa to'xtatadi yoki tuzatadi. Panelda tashriflar, qidiruvlar va har bir QR kod bo'yicha hisobot bor, xaridor haqida shaxsiy ma'lumot yig'ilmaydi. Ma'lumot demo: o'ylab topilgan markaz, 2 qavat, 12 do'kon, 6 ta aksiya.
+> **Holat (2026-12-26):** 0.7.0 tayyor: xaridor do'konni o'zbek yoki rus tilida topadi, xaritada ko'radi, aksiyalarni va "hozir ochiq/yopiq" belgisini ko'radi. Do'konchi aksiyani Telegram botdan yuboradi, xodim uni admin panelda tasdiqlaydi, xato bo'lsa to'xtatadi yoki tuzatadi, natija do'konchiga botda boradi. Xodim panelga kirishda ikki bosqichli himoyani (2FA) yoqa oladi. Panelda tashriflar, qidiruvlar va har bir QR kod bo'yicha hisobot bor, xaridor haqida shaxsiy ma'lumot yig'ilmaydi. Ma'lumot demo: o'ylab topilgan markaz, 2 qavat, 12 do'kon, 6 ta aksiya.
 > Storeway o'ylab topilgan nom, fotolar Unsplash'dan ([manbalar](docs/design/fotolar/MANBALAR.md)).
 > Reja: [docs/STAGES.md](docs/STAGES.md).
 
@@ -68,6 +68,7 @@ Jonli sayt, Lighthouse 13.9 mobil rejimi (sekin telefon va internetni taqlid qil
 | 0.4 | Markaz tashriflar, qidiruvlar va qaysi QR kod ishlayotganini ko'radi |
 | 0.5 | Yangi ko'rinish (nom, logotip, fotolar), aksiyalar bosh sahifada, ulashish tugmasi, do'kon sahifasida qavat tanlash, maxfiylik sahifasi |
 | 0.6 | Yangi logotip va hamma sahifada bitta ko'rinish; xato yozilgan nomga taklif; bo'lim xaritada. Xodim aksiyani to'xtatadi va tuzatadi, banner va do'kon rasmini almashtiradi |
+| 0.7 | Xodim panelga parol va telefondagi kod bilan kiradi (2FA, ixtiyoriy). Bot butun gapni tushunadi, do'konchiga aksiya natijasini yozadi. Ulashilgan havolada rasm chiqadi, xato yozilgan mahsulotga ham taklif bor |
 
 Muddat: 2026-12-26. Talablar: [docs/PRD.md](docs/PRD.md).
 
@@ -104,7 +105,7 @@ npm run dev
 
 Keyin brauzerda http://localhost:3000 ni oching, sayt o'zi `/uz` ga o'tadi.
 
-Testlar: `npm test` (281 ta). Ular baza himoyasini (RLS, rollar, rate limit), demo ma'lumotni, qidiruvni, botni va qavat rejalarini tekshiradi: migration va seed kompyuter xotirasidagi Postgres'da (PGlite) ishga tushadi, internet va kalit kerak emas.
+Testlar: `npm test` (295 ta). Ular baza himoyasini (RLS, rollar, 2FA, rate limit), demo ma'lumotni, qidiruvni, botni va qavat rejalarini tekshiradi: migration va seed kompyuter xotirasidagi Postgres'da (PGlite) ishga tushadi, internet va kalit kerak emas.
 Har pull request va `main` ga har push'da GitHub Actions (`.github/workflows/ci.yml`) lint, test va build'ni ishga tushiradi.
 `.env.example` ni `.env.local` ga ko'chirib, Supabase URL va publishable key'ni yozing: sahifalar build paytida ma'lumotni bazadan oladi. Admin panel va bot uchun `SUPABASE_SECRET_KEY` va `TELEGRAM_*` ham kerak (izohlar `.env.example` da).
 

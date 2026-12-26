@@ -174,6 +174,7 @@ Har kun oxirida shu jadval bilan solishtiramiz.
 - [ ] 5.2–5.7: har vazifa test bilan, 360 va 1280 px da tekshirilgan
 - [x] 2FA: ulangan admin kodsiz panelga kira olmaydi va ma'lumotni o'zgartira olmaydi; telefon yo'qolganda tiklash yo'li yozilgan va lokal bazada sinalgan. Jonli saytda dasturchi parol va kod bilan kirdi (2026-12-26, PR #35)
 - [x] VERSION = 0.6.0, CHANGELOG yozildi, `git tag -a v0.6.0` (2026-12-26). 5.3 ning qolgani, 5.4, 5.6, 5.7 (qo'llanma) va 5.8 bu relizga kirmadi, `TODOS.md` da
+- [x] VERSION = 0.7.0, CHANGELOG yozildi, `git tag -a v0.7.0` (2026-12-26): 5.3 (asosiy qismi), 5.4, 5.7 (qo'llanma) va 5.8. Qolgani, jumladan 5.6, `TODOS.md` da
 
 ## Yakun · 2026-12-25 kechqurun
 | Vazifa | Soat |
