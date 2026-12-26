@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-26 — 2FA ships with the known risk of guessing codes at Supabase directly (question 44)
+Why: the developer accepted it after the review. Today a stolen password alone opens the panel; with 2FA the thief must also guess a code, and only someone who already has the password can try. A stolen password is changed at once.
+Rejected: checking the codes ourselves instead of Supabase (every try would be counted, but we would keep the secrets, and it needs a new review); the Team plan (cost).
+Revisit when: real staff accounts are given out, or the project moves to a paid plan.
+
 ## 2026-12-26 — 2FA is optional, and the panel and the database check it separately (N18)
 Why: the developer: a stolen password must not open the panel, also when the thief skips the site and asks the database directly. The panel asks Supabase Auth for the person's second factors on every request; the database reads the same from `auth.mfa_factors` inside `is_staff()` and `is_superadmin()`, the only two functions all staff rights go through. The panel does not use a database function for it, so the code works before the migration and after its rollback. If the Auth server or the counter of tries does not answer, the panel refuses.
 The way out came first: `scripts/reset-2fa.mjs`, plus a button for a superadmin, written to the change log. No second superadmin for now (developer).

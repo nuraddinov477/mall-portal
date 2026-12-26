@@ -1,6 +1,6 @@
 ## Now
 Phase 5 (Ship): 0.6.0 is out, PR #31–#34 are live. Stage 5.8 (2FA) is built and tested on a local database in `feat/2fa`; not merged, and its migration is NOT on the live database.
-Next, developer: decide question 44 (guessing codes past the panel, found by the security review), read the SQL and the undo SQL, then the live migration, the merge, and only after both connect 2FA on the own account. The developer also finishes PORTFOLIO.md and hands the project in (hand-in: Dec 26).
+Next, developer: look at the PR, read the SQL and the undo SQL, then the live migration, the merge, and only after both connect 2FA on the own account. The developer also finishes PORTFOLIO.md and hands the project in (hand-in: Dec 26).
 Developer, still open: `vercel logout` (the CLI uses an old account).
 
 ## Open
