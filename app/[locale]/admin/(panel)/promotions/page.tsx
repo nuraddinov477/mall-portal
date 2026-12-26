@@ -13,7 +13,7 @@ export const instant = false;
 
 type Row = {
   id: number; shop_id: number | null; image_path: string | null; terms_uz: string | null; terms_ru: string | null;
-  source_lang: "uz" | "ru"; starts_on: string; ends_on: string; status: string; reject_reason: string | null; updated_at: string;
+  source_lang: "uz" | "ru"; starts_on: string; ends_on: string; status: string; reject_reason: string | null; reviewed_at: string | null; updated_at: string;
 };
 const KNOWN_ERRORS = ["invalid", "reasonNeeded", "tooLong", "dates"];
 
@@ -26,12 +26,12 @@ export default async function PromotionsAdminPage({ searchParams }: { searchPara
   const today = tashkentToday(new Date());
   const db = await createUserClient();
   const promotions = () =>
-    db.from("promotions").select("id, shop_id, image_path, terms_uz, terms_ru, source_lang, starts_on, ends_on, status, reject_reason, updated_at");
+    db.from("promotions").select("id, shop_id, image_path, terms_uz, terms_ru, source_lang, starts_on, ends_on, status, reject_reason, reviewed_at, updated_at");
   // Waiting and approved ones come without a limit: a promotion that is on the site must be here to be stopped.
   const [waiting, current, past, { data: shops }] = await Promise.all([
     promotions().eq("status", "pending").order("created_at", { ascending: false }).returns<Row[]>(),
-    promotions().in("status", ["approved", "cancelled"]).gte("ends_on", today).order("ends_on").order("id").returns<Row[]>(),
-    promotions().neq("status", "pending").or(`status.eq.rejected,ends_on.lt.${today}`)
+    promotions().or("status.eq.approved,and(status.eq.cancelled,reviewed_at.not.is.null)").gte("ends_on", today).order("ends_on").order("id").returns<Row[]>(),
+    promotions().neq("status", "pending").or(`status.eq.rejected,ends_on.lt.${today},and(status.eq.cancelled,reviewed_at.is.null)`)
       .order("created_at", { ascending: false }).limit(60).returns<Row[]>(),
     db.from("shops").select("id, name").returns<{ id: number; name: string }[]>(),
   ]);
@@ -112,7 +112,7 @@ export default async function PromotionsAdminPage({ searchParams }: { searchPara
         <ul className="divide-y divide-stone-200 rounded-xl border border-stone-200 bg-white text-sm">
           {others.map((p) => (
             <li key={p.id} className="p-3">
-              <p className="font-medium">{p.shop_id ? shopName.get(p.shop_id) : t("mall")} · {t(`status.${p.status}`)} · {formatDateRange(p.starts_on, p.ends_on)}</p>
+              <p className="font-medium">{p.shop_id ? shopName.get(p.shop_id) : t("mall")} · {t(`status.${p.status === "cancelled" && !p.reviewed_at ? "withdrawn" : p.status}`)} · {formatDateRange(p.starts_on, p.ends_on)}</p>
               <p className="text-stone-600">{p.terms_uz ?? p.terms_ru}</p>
               {p.reject_reason && <p className="text-red-700">{p.reject_reason}</p>}
             </li>

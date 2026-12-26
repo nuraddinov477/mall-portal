@@ -109,6 +109,62 @@ export function similarShops(index: SearchIndex, query: string): Shop[] {
     .map((entry) => entry.shop);
 }
 
+// Words of a question that say nothing about what is looked for. The words for shop, mall and
+// floor are here too, or "is there a book in this mall" would find "Telefon Markaz".
+const FILLER = new Set(fold(`
+  qayerda qayer qayerdan qayerga qayerdaligi qani qaysi qanday qanaqa qancha necha nechta nechanchi nechinchi nima nimalar kim
+  sotiladi sotiladigan sotadi sotadigan sotasiz sotasizlar sotishadi sotuvda sotib olish olsa olsam olaman olamiz olmoqchi olmoqchiman
+  bor bormi bormikan yoq yoqmi kerak kerakmi edi ekan men menga meni mening siz sizda sizga sizlarda biz bizga bizda
+  topish topsam topaman topiladi topib topa boladi boladimi bolsa mumkin mumkinmi iltimos salom assalomu alaykum rahmat
+  va yoki ham bilan uchun katta kattaroq kichik eng yaxshi zor arzon qimmat yangi dokon dokoni dokonlar dokonlari dokonda dokondan dokoningiz
+  magazin magazini magazinlar magazinda markaz markazi markazda markazingizda savdo bolim bolimi bolimda qavat qavati qavatda
+  shu bu osha yerda joy joyi joyda joylashgan korsat korsating aytib ayting yordam bering bervoring xohlayman istayman
+  izlayapman izlayman qidiryapman qidirayapman qidirayotgan ishlaydi ishlaydimi ochiq ochiqmi hozir bugun narx narxi narxlari
+  где купить куплю можно ли есть у вас нас мне меня нужен нужна нужны нужно найти продается продаётся продаются продают продаете
+  магазин магазины магазина магазине магазинах отдел какой какая какие каком какого в на и или для с по за из хочу хотел хотела
+  ищу подскажите скажите пожалуйста здравствуйте привет добрый день вечер как пройти попасть находится находятся расположен
+  этаж этаже торговый торговом центр центре тц сколько стоит стоят цена дешево там тут здесь что это сейчас работает новый
+`).split(" "));
+
+// Endings that Uzbek and Russian add to a word: "krossovka-ni", "kiyim-lar-i", "кроссов-ок", "книг-у".
+const ENDING = /^(lar)?(im|ing|i|si|imiz|ingiz)?(ni|ning|ga|da|dan|ka)?(mi|chi)?$|^(a|u|e|o|ya|yu|ye|ey|oy|oe|om|em|am|ami|yam|yami|ah|yah|ov|ev|ok|ek|ka|ki|ku|ke|koy|kami|kah|iy|ie|aya|uyu|ih)$/;
+
+// The same word with another ending. Four letters in common at least, so "dorixona" is not "dorilar"
+// of something else and "market" is not "markaz".
+function sameWord(typed: string, known: string): boolean {
+  if (typed === known) return true;
+  if (typed.length < 4 || known.length < 4) return false;
+  if (known.startsWith(typed)) return true;
+  let same = 0;
+  while (same < typed.length && typed[same] === known[same]) same++;
+  return same >= 4 && ENDING.test(typed.slice(same)) && ENDING.test(known.slice(same));
+}
+
+// A whole sentence, as people write to the bot: "krossovka qayerda sotiladi" (F21). An ordinary
+// search comes first. Then the words that some shop is found by are kept and the rest of the
+// sentence is left out; the shops with the most of these words win. guesses: only when nothing was found
+// (F11), for a misspelled word of the sentence.
+export function searchSentence(index: SearchIndex, query: string): { hits: Shop[]; guesses: Shop[] } {
+  const found = searchShops(index, query);
+  if (found.length > 0) return { hits: found, guesses: [] };
+  const words = [...new Set(fold(query).split(" "))].filter((w) => w.length >= 3 && !FILLER.has(w));
+  const scored = index.map(({ shop, name, text }) => {
+    const known = text.split(" ").filter((k) => !FILLER.has(k));
+    const names = name.split(" ");
+    const count = (list: string[]) => words.filter((w) => list.some((k) => sameWord(w, k))).length;
+    return { shop, matched: count(known), named: count(names) };
+  });
+  const most = Math.max(0, ...scored.map((s) => s.matched));
+  if (most > 0) {
+    const hits = scored.filter((s) => s.matched === most)
+      .sort((a, b) => b.named - a.named || a.shop.name.localeCompare(b.shop.name));
+    return { hits: hits.map((s) => s.shop), guesses: [] };
+  }
+  const whole = similarShops(index, query);
+  const guesses = whole.length > 0 ? whole : words.filter((w) => w.length >= 5).flatMap((w) => similarShops(index, w));
+  return { hits: [], guesses: [...new Set(guesses)].slice(0, MAX_SIMILAR) };
+}
+
 // The floor filter (F8): null keeps every floor.
 export function onFloor(shops: Shop[], floorId: number | null): Shop[] {
   return floorId === null ? shops : shops.filter((s) => s.floor_id === floorId);

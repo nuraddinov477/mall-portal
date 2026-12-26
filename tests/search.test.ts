@@ -3,7 +3,7 @@
 import { readFileSync } from "node:fs";
 import { beforeAll, describe, expect, it } from "vitest";
 import type { Category, Shop } from "@/lib/catalog";
-import { buildIndex, editDistance, fold, onFloor, type SearchIndex, searchShops, similarShops } from "@/lib/search";
+import { buildIndex, editDistance, fold, onFloor, type SearchIndex, searchSentence, searchShops, similarShops } from "@/lib/search";
 import { createTestDb } from "./db/test-db";
 
 let shops: Shop[];
@@ -117,6 +117,37 @@ describe("similarShops (F11)", () => {
   it("a search with no letters finds no shop instead of all of them", () => {
     expect(searchShops(index, "😀")).toEqual([]);
     expect(searchShops(index, "...")).toEqual([]);
+  });
+});
+
+describe("searchSentence (F21)", () => {
+  const hits = (sentence: string) => searchSentence(index, sentence).hits.map((s) => s.slug).sort();
+  const guesses = (sentence: string) => searchSentence(index, sentence).guesses.map((s) => s.slug).sort();
+  const shoes = ["kids-step", "qadam", "sport-pro"];
+
+  it("finds the product in a question, with Uzbek and Russian endings", () => {
+    for (const asked of ["krossovka qayerda sotiladi", "Salom! Menga qizil krossovkani qayerdan olsam bo'ladi?", "кроссовка қаерда сотилади", "где купить кроссовок", "хочу купить кроссовки"])
+      expect(hits(asked), asked).toEqual(shoes);
+    expect(hits("bolalarga kitoblar bormi")).toEqual(["kitob-uyi"]);
+    expect(hits("подскажите, где продают книгу")).toEqual(["kitob-uyi"]);
+    expect(hits("telefonga chexol kerak edi")).toEqual(["telefon-markaz"]);
+  });
+  it("finds a shop by its name in a question", () => {
+    expect(hits("Qadam do'koni nechanchi qavatda?")).toEqual(["qadam"]);
+    expect(hits("Как пройти в Джентльмен")).toEqual(["gentleman"]);
+    expect(hits("Telefon Markaz qayerda")).toEqual(["telefon-markaz"]);
+  });
+  it("the shop that has more of the words wins", () => {
+    expect(hits("bolalar uchun o'yinchoq qayerda bor")).toEqual(["kichkintoy"]);
+  });
+  it("finds nothing for goods the mall does not have, and for talk", () => {
+    for (const asked of ["muzlatgich qayerda sotiladi", "dorixona bormi bu yerda", "где купить мебель", "марказда банкомат борми", "bu marketda gilam sotiladimi",
+      "salom qandaysiz", "rahmat katta", "спасибо большое", "сколько стоит парковка", "ish vaqtingiz qanday", "soat nechagacha ishlaysizlar", "hojatxona qayerda", "где туалет", "avtoturargoh bormi"])
+      expect(searchSentence(index, asked), asked).toEqual({ hits: [], guesses: [] });
+  });
+  it("guesses only for a misspelled word, and only when nothing was found", () => {
+    expect(guesses("krasofka qayerda sotiladi")).toEqual(shoes);
+    expect(guesses("krossovka qayerda sotiladi")).toEqual([]);
   });
 });
 

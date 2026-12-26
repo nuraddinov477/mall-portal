@@ -8,6 +8,7 @@ that prevents it next time. Newest first.
   e.g. 2026-12-20 — Deploy failed because .env was missing on the server → Rule: every new env var goes into .env.example in the same commit.
 -->
 
+- 2026-12-26 — The privacy text was changed, but the date "last changed" on the same page stayed at Dec 23; the developer noticed it → Rule: a change in `Privacy` (messages/uz.json, ru.json) always changes its `updated` line too.
 - 2026-12-26 — After a new build every page lost its styles and the browser checks failed: an older `next start` of the same folder was still running, and it wrote its old pages into the new `.next` → Rule: before `npm run build` stop your own `next start` of this folder; another port is not enough.
 - 2026-12-26 — `next/og` left a WebP photo out of the picture without any error: the answer was 200 and the picture had an empty arch → Rule: give it JPEG or PNG only, look at the picture itself, and let the check fail when the file is suspiciously small (`npm run e2e:share`).
 - 2026-12-26 — Lighthouse's `--blocked-url-patterns` does not stop `navigator.sendBeacon`: on a local test page the counting request still arrived, so measuring the live site would have added visits to the statistics → Rule: measure the live site in a Chrome with a small blocking extension (`declarativeNetRequest`, resource type `ping`), and prove a block on a local page before trusting it.

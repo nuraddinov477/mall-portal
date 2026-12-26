@@ -3,9 +3,11 @@ import { createBot, type BotDeps } from "@/bot";
 import { isTelegramRequest } from "@/bot/secret";
 import { getCatalog } from "@/lib/catalog";
 import { createHash, randomUUID } from "node:crypto";
+import { refreshPromotionPages } from "@/lib/promotion-pages";
 import { tashkentToday } from "@/lib/promotions";
 import { allow } from "@/lib/rate-limit";
 import { createAdminClient } from "@/lib/supabase-server";
+import { cancelOwnPromotion, ownPromotions } from "@/lib/tenant-promotions";
 
 // POST /api/bot: Telegram sends every message here (webhook). Telegram adds the
 // header X-Telegram-Bot-Api-Secret-Token with the value we gave setWebhook;
@@ -97,6 +99,13 @@ const deps: BotDeps = {
     });
     if (error) throw new Error("promotions insert failed");
     return "ok";
+  },
+  ownPromotions: (tenantId) => ownPromotions(createAdminClient(), tenantId, tashkentToday(new Date())),
+  cancelPromotion: async ({ tenantId, shopId, id }) => {
+    if (!(await cancelOwnPromotion(createAdminClient(), tenantId, id))) return false;
+    const shop = (await getCatalog()).shops.find((s) => s.id === shopId);
+    refreshPromotionPages(deps.site, shop ? [`/shops/${shop.slug}`] : []);
+    return true;
   },
   deleteTenantData: async (telegramId) => {
     const { data, error } = await createAdminClient().from("tenants").delete().eq("telegram_id", telegramId).select("id");

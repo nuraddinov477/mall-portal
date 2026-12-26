@@ -23,6 +23,24 @@ Side effect: the text "what it sells" is searched directly too, because "kiyim" 
 Rejected: a search library (more script, the developer asked for none); a hand-written list of common mistakes (never complete, somebody must keep it).
 Revisit when: the statistics show many searches with no result, or the mall has hundreds of shops.
 
+## 2026-12-26 — The shopkeeper hears the decision after it is saved, and a lost message is not repeated (F25)
+Why: the developer: approving must work even when the message cannot be sent. So the message goes out in `after()`, when the panel already has its answer, waits 5 seconds at most and never throws. Its log has neither the token nor the Telegram ID. It is sent when staff approve, reject, stop or bring back; bringing back was added by the AI, because a shopkeeper told "stopped" would otherwise believe it is still off the site. A corrected text or date sends nothing. The privacy page and the consent text now name this second use of the Telegram ID.
+ASSUMPTION: shopkeepers who agreed to the older text are not asked again (the live database has none with a promotion today); question 32 covers the legal check.
+Rejected: sending before the answer (a slow Telegram would hold up the panel); a queue with repeats (a new table, for a message that can be read in /mypromos anyway).
+Revisit when: shopkeepers say that messages do not arrive.
+
+## 2026-12-26 — A promotion cancelled by the shopkeeper cannot be brought back by staff (F35)
+Why: the status "cancelled" already meant "stopped by staff", and the panel offers to bring those back. A waiting promotion cancelled in the bot would then reach the site without a review. The database stays as it is: when the shopkeeper cancels, the review (who and when) is emptied, and staff can only bring back a stopped promotion that has a review. In the panel it stands in the history as "do'konchi bekor qilgan". The audit log keeps the earlier review.
+Only the shopkeeper who sent it can cancel it, not a colleague from the same shop (developer: only their own).
+Rejected: a new status (a migration on the live database for one word).
+Revisit when: two shopkeepers of one shop need to manage each other's promotions.
+
+## 2026-12-26 — The bot reads a whole sentence by keeping the words it knows (F21)
+Why: people write "krossovka qayerda sotiladi", and a search for all the words finds nothing. The bot leaves out about 200 question words, compares the rest with the words shops are found by, also with other endings ("krossovkani", "книгу"), and shows the shops with the most matches. 60 sentences were tried; goods the mall does not have give no answer.
+Known limit: it looks at words, not at meaning. "Telefon raqamingiz nechchi" (what is your number) still offers the phone shop.
+Rejected: an AI model (cost, delay, and the visitor's text would go to another company).
+Revisit when: many questions in the bot end with "not found".
+
 ## 2026-12-26 — Structured data calls our shops pages, not shops
 Why: the TZ asks for structured data, but the shops, addresses and phone numbers are invented. `Store` or `LocalBusiness` would tell Google that they are real businesses. So only `WebSite`, `WebPage` and `BreadcrumbList` are used, and every shared title, description and picture says "demo" (developer: demo shops must not look real).
 Rejected: `Store` with "demo" in its name (Google may still show the phone and hours); no structured data at all.

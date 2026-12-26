@@ -245,7 +245,8 @@
         "pending": "tekshiruvda",
         "approved": "tasdiqlangan",
         "rejected": "rad etilgan",
-        "cancelled": "to'xtatilgan"
+        "cancelled": "to'xtatilgan",
+        "withdrawn": "do'konchi bekor qilgan"
       },
       "errors": {
         "invalid": "Maydonlarni tekshiring.",
@@ -381,7 +382,7 @@
         "items": [
           {
             "what": "Telegram ID raqamingiz, rozilik bergan vaqtingiz, do'koningiz va markaz xodimi yozgan ismingiz. Telefon raqamingiz so'ralmaydi.",
-            "why": "Aksiyani haqiqatan do'kon vakili yuborganini bilish uchun.",
+            "why": "Aksiyani haqiqatan do'kon vakili yuborganini bilish va natijasini sizga yozish uchun.",
             "keep": "Huquqingiz olib tashlanguncha yoki botga /delete yuborguningizcha."
           },
           {
@@ -433,7 +434,7 @@
         ]
       }
     ],
-    "updated": "Oxirgi o'zgarish: 23.12.2026"
+    "updated": "Oxirgi o'zgarish: 26.12.2026"
   },
   "Share": {
     "title": "{title} · Storeway (demo)",

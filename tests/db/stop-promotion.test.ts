@@ -7,6 +7,7 @@ import { updateTag } from "next/cache";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { changePromotion } from "@/app/[locale]/admin/promo-actions";
 import { tashkentToday } from "@/lib/promotions";
+import { fakeSupabase } from "./fake-supabase";
 import { asOwner, asRole, createTestDb } from "./test-db";
 
 const SUPER = "00000000-0000-4000-8000-000000000001";
@@ -21,34 +22,17 @@ let signedIn = "";
 vi.mock("next/cache", () => ({ updateTag: vi.fn(), refresh: vi.fn(), cacheLife: vi.fn(), cacheTag: vi.fn() }));
 // The page's own check lets everybody through here, so a refusal below comes from the database.
 vi.mock("@/lib/auth", () => ({ requireStaff: async () => ({ userId: signedIn }), requireSuperadmin: vi.fn() }));
-vi.mock("@/lib/supabase-server", () => ({ createUserClient: async () => ({ from: update }) }));
+vi.mock("@/lib/supabase-server", () => ({ createUserClient: async () => asSignedIn() }));
+// The message to the shopkeeper has its own test (shopkeeper.test.ts).
+vi.mock("next/server", () => ({ after: vi.fn() }));
+vi.mock("@/lib/promotion-notice", () => ({ notifyShopkeeper: vi.fn() }));
 
-// The part of the Supabase client that the action uses: from().update().eq().in().select().
-function update(table: string) {
-  return {
-    update: (values: Record<string, string | null>) => ({
-      eq: (key: string, id: number) => ({
-        in: (column: string, allowed: string[]) => ({
-          select: async () => {
-            const names = Object.keys(values);
-            const sql = `update public.${table} set ${names.map((name, i) => `${name} = $${i + 3}`).join(", ")}
-                         where ${key} = $1 and ${column} = any($2) returning id`;
-            try {
-              const { rows } = await db.transaction(async (tx) => {
-                await tx.query("select set_config('request.jwt.claims', $1, true)", [JSON.stringify({ sub: signedIn })]);
-                await tx.exec("set local role authenticated");
-                return tx.query(sql, [id, allowed, ...Object.values(values)]);
-              });
-              return { data: rows, error: null };
-            } catch (error) {
-              return { data: null, error };
-            }
-          },
-        }),
-      }),
-    }),
-  };
-}
+// The action's own query, sent to the test database as the signed-in person.
+const asSignedIn = () => fakeSupabase(db, (fn) => db.transaction(async (tx) => {
+  await tx.query("select set_config('request.jwt.claims', $1, true)", [JSON.stringify({ sub: signedIn })]);
+  await tx.exec("set local role authenticated");
+  return fn(tx);
+}) as never);
 
 const press = (change: string, id: number, fields: Record<string, string> = {}) => {
   const form = new FormData();
