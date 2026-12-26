@@ -10,8 +10,8 @@ const supabaseDir = fileURLToPath(new URL("../../supabase/", import.meta.url));
 // We copy that risky default on purpose, so the tests prove that our
 // migrations close it again.
 // The auth schema is a small stand-in for Supabase Auth: a users table and
-// auth.uid(), which reads the user id from the request's JWT claims the way
-// Supabase's own function does.
+// auth.uid() and auth.jwt(), which read the request's JWT claims the way
+// Supabase's own functions do. mfa_factors has only the columns our functions read.
 const SUPABASE_DEFAULTS = `
   create role anon nologin noinherit;
   create role authenticated nologin noinherit;
@@ -24,6 +24,10 @@ const SUPABASE_DEFAULTS = `
       (nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'sub')
     )::uuid
   $$;
+  create function auth.jwt() returns jsonb language sql stable as $$
+    select nullif(current_setting('request.jwt.claims', true), '')::jsonb
+  $$;
+  create table auth.mfa_factors (id uuid primary key default gen_random_uuid(), user_id uuid not null references auth.users (id) on delete cascade, status text not null);
   grant usage on schema auth to anon, authenticated, service_role;
   grant usage on schema public to anon, authenticated, service_role;
   alter default privileges in schema public
@@ -69,10 +73,11 @@ export async function asUser<T>(
   db: PGlite,
   userId: string,
   fn: (tx: Transaction) => Promise<T>,
+  aal: "aal1" | "aal2" = "aal1", // aal2 = signed in with the password and the 6-digit code
 ): Promise<T> {
   return asOwner(db, async (tx) => {
     await tx.query("select set_config('request.jwt.claims', $1, true)", [
-      JSON.stringify({ sub: userId, role: "authenticated" }),
+      JSON.stringify({ sub: userId, role: "authenticated", aal }),
     ]);
     await tx.exec("set local role authenticated");
     return fn(tx);
