@@ -16,7 +16,7 @@ export function SiteNav() {
           key={href}
           href={href}
           aria-current={pathname === href ? "page" : undefined}
-          className="border-b-2 border-transparent py-1 hover:text-brand-700 group-data-dark/site:hover:border-background group-data-dark/site:hover:text-background aria-[current=page]:border-brand-700 aria-[current=page]:text-brand-700"
+          className="border-b-2 border-transparent py-1 hover:text-brand-700 group-data-dark/site:hover:border-background group-data-dark/site:hover:text-background group-data-dark/site:aria-[current=page]:border-background group-data-dark/site:aria-[current=page]:text-background aria-[current=page]:border-brand-700 aria-[current=page]:text-brand-700"
         >
           {t(key)}
         </Link>

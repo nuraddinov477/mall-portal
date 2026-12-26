@@ -1,8 +1,10 @@
 import Image from "next/image";
+import { Logo } from "@/components/Logo";
 import { Link } from "@/i18n/navigation";
 import type { Floor, Shop } from "@/lib/catalog";
 import { type Locale, pick } from "@/lib/format";
 import { shopPhoto } from "@/lib/photos";
+import "./cards.css";
 
 // One row of a shop list (F8): image, name, floor and where it is.
 export function ShopCard({ shop, floor, locale }: { shop: Shop; floor?: Floor; locale: Locale }) {
@@ -11,28 +13,20 @@ export function ShopCard({ shop, floor, locale }: { shop: Shop; floor?: Floor; l
   return (
     <Link
       href={`/shops/${shop.slug}`}
-      className="flex items-center gap-3 rounded-2xl border border-stone-200 bg-white p-3 shadow-sm hover:border-brand-700"
+      className="flex h-full items-end gap-3 rounded-2xl border border-line bg-white pt-2.5 pr-3 pl-3 hover:border-brand-700"
     >
-      {photo ? (
-        <Image
-          src={photo}
-          alt=""
-          width={56}
-          height={56}
-          unoptimized
-          className="size-14 shrink-0 rounded-xl object-cover"
-        />
-      ) : (
-        <span className="size-14 shrink-0 rounded-xl bg-stone-100" aria-hidden />
-      )}
-      <span className="min-w-0">
+      {/* Never an empty arch: without a photo the logo stands in it. */}
+      <span className="card-arch">
+        {photo ? <Image src={photo} alt="" width={288} height={288} unoptimized /> : <Logo className="size-1/2" />}
+      </span>
+      <span className="min-w-0 self-center pb-2.5">
         <span className="block truncate text-base font-semibold">{shop.name}</span>
         {floor && (
           <span className="block text-sm font-medium text-brand-800">
             {pick(locale, floor.name_uz, floor.name_ru)}
           </span>
         )}
-        {location && <span className="block truncate text-sm text-stone-500">{location}</span>}
+        {location && <span className="block truncate text-sm text-muted">{location}</span>}
       </span>
     </Link>
   );

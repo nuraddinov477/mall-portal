@@ -139,6 +139,20 @@ Har kun oxirida shu jadval bilan solishtiramiz.
 
 5.2–5.8 vaqti 5.1 ga qarab taxmin qilindi, dasturchining telefonda tekshirishi kirmaydi.
 
+### 5.3a — Ichki sahifalar yangi ko'rinishda (reja tasdiqlandi 2026-12-25, kod PR da 2026-12-26)
+**Maqsad:** bosh sahifadan o'tgan odam boshqa saytga tushib qolgandek bo'lmasin.
+
+| Qadam | Sahifa | Nima o'zgaradi |
+|---|---|---|
+| 0 | Ruscha bosh sahifa | Kirill shrifti kech kelganda ravoq siljimasin (CLS 0.112, me'yor 0.1 gacha) |
+| 1 | Do'kon | Tepasi to'q zumrad, ravoqda do'konning o'z fotosi, yonida nomi, joyi va ish vaqti. Alohida kichik foto olib tashlanadi, joyi shu bilan tejaladi |
+| 2 | Xarita va bo'lim xaritasi | Tepasi to'q va past, fotosiz: xarita birinchi ekranda qoladi. Chizma och fonda qoladi, qavat tugmalari yangi uslubda, telefonda nomlar kamida 12 px |
+| 3 | Qidiruv, aksiyalar, bo'lim ro'yxati | Qidiruv maydoni to'q tepada; kartalarda kichik ravoqli foto; foizi yo'q aksiyada sovg'a belgisi. Maxfiylik sahifasida faqat tepasi |
+
+**Tegilmaydi:** qidiruv mantig'i, xaritani kattalashtirish va bosish, qizil belgi, qo'ng'iroq, Telegram va ulashish tugmalari, manzillar (URL), matnlar, statistika, panel, bot, baza.
+**Tayyor:** 360x640 da 12 ta do'konning hammasida xarita birinchi ekranga sig'adi (hozirgi talab); 360 va 1280 px, ikkala til; kontrast kamida 4.5; JavaScript'siz ishlaydi; eski brauzer tekshiruvlari o'tadi; tezlik 3 ta o'lchov medianasi: kamida 90 va 2.5 soniyagacha.
+**Qaror (dasturchi):** xarita chizmasi och fonda qoladi: nomlar yaxshi o'qiladi, qizil belgi aniq ko'rinadi.
+
 **Tayyor deb hisoblanadi (Definition of Done):**
 - [x] 5.1: testlar o'tdi (229 ta va brauzerda 360 va 1280 px), dasturchi preview'ni kompyuterda tekshirdi (2026-12-25, PR #25). Haqiqiy telefonda hali ko'rilmagan, `TODOS.md` da
 - [ ] 5.2–5.7: har vazifa test bilan, 360 va 1280 px da tekshirilgan

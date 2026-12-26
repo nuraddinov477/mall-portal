@@ -1,5 +1,5 @@
 import { getTranslations } from "next-intl/server";
-import { BannerTitle } from "@/components/BannerTitle";
+import { PageTop } from "@/components/PageTop";
 
 // Texts: "Privacy" in messages/*.json. They must match what the code really stores:
 // lib/track.ts, app/api/track, lib/rate-limit.ts, app/api/bot, the tenants, staff and
@@ -19,8 +19,9 @@ export default async function PrivacyPage() {
   const notes = t.raw("notes") as { title: string; text: string[] }[];
 
   return (
-    <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-4 px-4 pb-6">
-      <BannerTitle title={t("title")} />
+    <main className="flex w-full flex-1 flex-col">
+      <PageTop title={t("title")} />
+      <div className="mx-auto w-full max-w-6xl px-4 pt-4 pb-6 lg:py-8">
       <div className="flex max-w-3xl flex-col gap-6">
         <p>{t("intro")}</p>
         {groups.map((group) => (
@@ -48,6 +49,7 @@ export default async function PrivacyPage() {
           </section>
         ))}
         <p className="text-sm text-muted">{t("updated")}</p>
+      </div>
       </div>
     </main>
   );

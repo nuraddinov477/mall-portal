@@ -1,9 +1,9 @@
 ## Now
-Phase 5 (Ship): PR #28 (new logo, new home page, section pages with their own door) waits for the developer's last look, not merged. Next: merge, release 0.6.0 with new README screenshots, last corrections of PORTFOLIO.md by the developer. The developer still tries the photo upload. Hand-in: Dec 25 evening or Dec 26 (developer).
+Phase 5 (Ship): PR #29 (inner pages in the new look, stage 5.3a) is ready, CI green, not merged: the developer looks at the preview in the morning. Then, in a new session: merge, live check, release 0.6.0 (CHANGELOG for stages 5.1, 5.2, 5.3a, 5.5 and the new design, VERSION, tag, new README screenshots), last corrections of PORTFOLIO.md by the developer. Hand-in: Dec 26.
 Developer, still open: `vercel logout` (the CLI uses an old account).
 
 ## Open
-- [ ] Design, later: shop, map and list pages in the new look; a shorter home page on a phone
+- [ ] Stage 5.3a: after the developer accepts it, remove the old banner code and photos; later: a shorter home page on a phone
 - [ ] Developer: set the new picture of the Telegram bot in BotFather (`docs/design/logo-telegram.png`)
 - [ ] Stage 5.1 on a real phone: a wrong address and the promotion buttons in the panel (so far: the developer on a computer, and browser tests 360 px wide)
 - [ ] Low, map: let the arrow keys change the floor
@@ -41,6 +41,7 @@ Developer, still open: `vercel logout` (the CLI uses an old account).
 
 ## Done
 - [x] Stage 5.1 code: staff of both roles stop, bring back and correct an approved promotion (F39); a stopped one leaves every page for the first visitor too; wrong addresses get our own page (F40); 229 tests and browser checks at 360 and 1280 px; the developer checked the preview on a computer, PR #25 (0.6.0, not released yet)
+- [x] New logo, home page and section pages, PR #28: 244 tests, 156 of 156 read-only checks on the live site (0.6.0, not released yet)
 - [x] Stage 5.2 code: a misspelled name suggests the shop (F11), a section on the map (F37); the developer checked the preview on a computer, PR #27, read-only checks on the live site (0.6.0, not released yet)
 - [x] Weak points of the site found on Dec 25 without changing anything; what is left is in Open and in docs/STAGES.md, Stage 5 (0.5.0)
 - [x] M1 test, accepted by the developer for the first version: 3 of 3 people found the shop without help, the teacher found the section needed in under 1 minute and called it easy; the others were not timed (0.5.0)

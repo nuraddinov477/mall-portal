@@ -1,8 +1,7 @@
 import { getTranslations } from "next-intl/server";
-import Image from "next/image";
 import { notFound } from "next/navigation";
-import { BannerTitle } from "@/components/BannerTitle";
 import { FloorPlanSvg } from "@/components/FloorPlanSvg";
+import { PageTop } from "@/components/PageTop";
 import { PromoBadge } from "@/components/PromoCard";
 import { ShareButton } from "@/components/ShareButton";
 import { ShopFloorMap } from "@/components/ShopFloorMap";
@@ -10,7 +9,7 @@ import { ContactLink, TrackView } from "@/components/Track";
 import { Link } from "@/i18n/navigation";
 import { getCatalog } from "@/lib/catalog";
 import { OpenBadge } from "@/components/OpenBadge";
-import { shopPhoto } from "@/lib/photos";
+import { shopArch } from "@/lib/photos";
 import { getPromotions } from "@/lib/promotions";
 import { formatDateRange, formatHours, formatPhone, type Locale, pick } from "@/lib/format";
 
@@ -38,7 +37,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/shops/[s
 }
 
 // E3, the shop page (F13, F16, F17), top to bottom as in docs/design/shop.html:
-// name and share on the banner; picture, place in words and hours; phone and Telegram; map (kept high on a phone); its promotions; what it sells.
+// name, place in words, hours and share next to the photo in the arch; phone and Telegram; map (kept high on a phone); its promotions; what it sells.
 export default async function ShopPage({ params }: PageProps<"/[locale]/shops/[slug]">) {
   const { locale, shop, catalog } = await load(params);
   const t = await getTranslations("Shop");
@@ -47,38 +46,29 @@ export default async function ShopPage({ params }: PageProps<"/[locale]/shops/[s
   const location = pick(locale, shop.location_uz, shop.location_ru);
   const description = pick(locale, shop.description_uz, shop.description_ru);
   const hours = formatHours(shop.opens_at, shop.closes_at);
-  const photo = shopPhoto(shop.image_path);
   const sections = catalog.categories.filter((c) => shop.category_ids.includes(c.id));
   const button = "flex-1 rounded-xl px-3 py-2 text-center text-base font-medium flex flex-col justify-center";
 
   return (
-    <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-3 px-4 pb-4 lg:grid lg:flex-none lg:grid-cols-[400px_1fr] lg:grid-rows-[auto_auto_auto_auto_1fr] lg:gap-x-8 lg:gap-y-4">
+    <main className="flex w-full flex-1 flex-col">
       <TrackView metric="shop" trackKey={shop.slug} />
-      <div className="lg:col-span-2">
-        <BannerTitle title={shop.name}>
-          <ShareButton
-            title={shop.name}
-            className="flex shrink-0 items-center gap-2 rounded-full bg-white px-3 py-2 text-sm font-semibold text-brand-800 hover:bg-brand-50"
-          />
-        </BannerTitle>
-      </div>
-      <div className="flex items-center gap-3 lg:gap-4">
-        {photo && (
-          // On the first screen, so not lazy; the banner photo is larger and goes first.
-          <Image src={photo} alt="" width={96} height={96} unoptimized loading="eager" className="size-16 shrink-0 rounded-2xl object-cover lg:size-24" />
+      <PageTop title={shop.name} photo={shopArch(shop.image_path, sections.map((c) => c.slug))}>
+        {location && <p className="mt-1 text-sm leading-snug font-semibold text-brand-100 lg:mt-4 lg:text-xl">{location}</p>}
+        {hours && (
+          // In Russian "closed now" takes a line of its own on a phone; it comes with JavaScript, so its place is kept.
+          <p className={`mt-0.5 text-sm text-brand-100 lg:mt-2 lg:text-lg ${locale === "ru" ? "max-sm:min-h-[2lh]" : ""}`}>
+            <span className="sr-only">{t("hours")}: </span>
+            {hours}
+            <span className="inline-block whitespace-nowrap"><OpenBadge opensAt={shop.opens_at} closesAt={shop.closes_at} /></span>
+          </p>
         )}
-        <div className="min-w-0">
-          {location && <p className="leading-snug font-semibold text-brand-700">{location}</p>}
-          {hours && (
-            <p className="text-sm text-muted">
-              <span className="sr-only">{t("hours")}: </span>
-              {hours}
-              <OpenBadge opensAt={shop.opens_at} closesAt={shop.closes_at} />
-            </p>
-          )}
-        </div>
-      </div>
+        <ShareButton
+          title={shop.name}
+          className="mt-2 inline-flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-sm font-semibold text-brand-800 hover:bg-brand-50 lg:mt-5 lg:px-5 lg:py-2.5"
+        />
+      </PageTop>
 
+      <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-3 px-4 py-3 lg:grid lg:flex-none lg:grid-cols-[400px_1fr] lg:grid-rows-[auto_auto_auto_1fr] lg:gap-x-8 lg:gap-y-4 lg:py-8">
       <div className="flex flex-wrap gap-2">
           {shop.phone && (
             <ContactLink shop={shop.slug} href={`tel:${shop.phone}`} className={`${button} bg-brand-700 text-white hover:bg-brand-800`}>
@@ -98,7 +88,7 @@ export default async function ShopPage({ params }: PageProps<"/[locale]/shops/[s
       </div>
 
       {floor && (
-        <section aria-labelledby="map-title" className="flex flex-col gap-2 lg:col-start-2 lg:row-span-4 lg:row-start-2">
+        <section aria-labelledby="map-title" className="flex flex-col gap-2 lg:col-start-2 lg:row-span-4 lg:row-start-1">
           <h2 id="map-title" className="sr-only">
             {t("onMap")}
           </h2>
@@ -156,6 +146,7 @@ export default async function ShopPage({ params }: PageProps<"/[locale]/shops/[s
           )}
         </dl>
       )}
+      </div>
     </main>
   );
 }

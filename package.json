@@ -14,15 +14,16 @@
     "e2e:approve": "node --experimental-websocket tests/e2e/approve-warning.mjs",
     "e2e:stats": "node --experimental-websocket tests/e2e/stats.mjs",
     "e2e:track": "node tests/e2e/track.mjs",
-    "e2e:banner": "node tests/e2e/banner.mjs",
     "e2e:floors": "node tests/e2e/floor-switch.mjs",
     "e2e:privacy": "node tests/e2e/privacy.mjs",
+    "e2e:inner": "node tests/e2e/inner.mjs",
     "e2e:release": "node tests/e2e/release.mjs",
     "e2e:promotions": "node --experimental-websocket tests/e2e/promotions.mjs",
     "e2e:stop": "node --experimental-websocket tests/e2e/stop-promotion.mjs",
     "e2e:photos": "node --experimental-websocket tests/e2e/photos.mjs",
     "e2e:mapsearch": "node tests/e2e/map-search.mjs",
     "e2e:home": "node tests/e2e/home.mjs",
+    "e2e:shift": "node tests/e2e/shift.mjs",
     "e2e:notfound": "node tests/e2e/not-found.mjs"
   },
   "dependencies": {

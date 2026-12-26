@@ -19,6 +19,12 @@ export function discountBadge(terms: string | null): string | null {
   return found.size === 1 && percent > 0 ? `−${percent}%` : null;
 }
 
+// The large mark of a promotion in a list: "−20%" or "1+1". Null when the terms name neither;
+// a gift stands there then (components/Gift.tsx).
+export function promotionMark(terms: string | null): string | null {
+  return discountBadge(terms) ?? terms?.match(/(?<!\d)\d\s?\+\s?\d(?!\d)/)?.[0].replace(/\s/g, "") ?? null;
+}
+
 // Today's date in Tashkent (UTC+5, no daylight saving), as Postgres writes it.
 export function tashkentToday(now: Date): string {
   return new Date(now.getTime() + 5 * 60 * 60 * 1000).toISOString().slice(0, 10);
