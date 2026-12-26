@@ -153,7 +153,7 @@ Har kun oxirida shu jadval bilan solishtiramiz.
 **Tayyor:** 360x640 da 12 ta do'konning hammasida xarita birinchi ekranga sig'adi (hozirgi talab); 360 va 1280 px, ikkala til; kontrast kamida 4.5; JavaScript'siz ishlaydi; eski brauzer tekshiruvlari o'tadi; tezlik 3 ta o'lchov medianasi: kamida 90 va 2.5 soniyagacha.
 **Qaror (dasturchi):** xarita chizmasi och fonda qoladi: nomlar yaxshi o'qiladi, qizil belgi aniq ko'rinadi.
 
-### 5.8 — 2FA (reja 2026-12-26, kod tayyor `feat/2fa` da; merge va jonli migratsiya dasturchini kutmoqda)
+### 5.8 — 2FA (tayyor va jonli 2026-12-26, PR #35)
 **Maqsad:** parol o'g'irlansa ham begona odam panelga kira olmasin, lekin admin o'zi qulflanib qolmasin.
 **Qanday ishlaydi:** paroldan keyin telefondagi ilova (Google Authenticator kabi) ko'rsatgan 6 xonali kod so'raladi. Supabase TOTP, bepul ([manba](https://supabase.com/docs/guides/auth/auth-mfa), 2026-12-26).
 
@@ -172,7 +172,7 @@ Har kun oxirida shu jadval bilan solishtiramiz.
 **Tayyor deb hisoblanadi (Definition of Done):**
 - [x] 5.1: testlar o'tdi (229 ta va brauzerda 360 va 1280 px), dasturchi preview'ni kompyuterda tekshirdi (2026-12-25, PR #25). Haqiqiy telefonda hali ko'rilmagan, `TODOS.md` da
 - [ ] 5.2–5.7: har vazifa test bilan, 360 va 1280 px da tekshirilgan
-- [ ] 2FA qilinsa: ulangan admin kodsiz panelga kira olmaydi va ma'lumotni o'zgartira olmaydi; telefon yo'qolganda tiklash yo'li yozilgan va sinalgan
+- [x] 2FA: ulangan admin kodsiz panelga kira olmaydi va ma'lumotni o'zgartira olmaydi; telefon yo'qolganda tiklash yo'li yozilgan va lokal bazada sinalgan. Jonli saytda dasturchi parol va kod bilan kirdi (2026-12-26, PR #35)
 - [x] VERSION = 0.6.0, CHANGELOG yozildi, `git tag -a v0.6.0` (2026-12-26). 5.3 ning qolgani, 5.4, 5.6, 5.7 (qo'llanma) va 5.8 bu relizga kirmadi, `TODOS.md` da
 
 ## Yakun · 2026-12-25 kechqurun
