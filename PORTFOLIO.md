@@ -20,7 +20,7 @@ Storeway savdo markaziga kelgan xaridorga kerakli do'konni tez topishga va aksiy
 1. **Brainstorm.** Buyurtmachining 3 ta ovozli xabari va TZ'dan asosiy foydalanuvchini aniqladim.
 2. **PRD.** TZ'dagi 8 ta MVP modulning hammasini oldim va versiyalarga bo'ldim.
 3. **Research.** Savdo markazlari saytlarini solishtirdik. Ikki ustunlik tanlandi: xatoni kechiradigan qidiruv va tezlik.
-4. **Qurish.** Har o'zgarish: branch → PR → avtomatik tekshiruv (CI) → merge. Versiyalar 0.1.0 dan 0.7.0 gacha, 37 ta PR.
+4. **Qurish.** Har o'zgarish: branch → PR → avtomatik tekshiruv (CI) → merge. Versiyalar 0.1.0 dan 0.7.0 gacha, 35 dan ortiq PR.
 
 **Mening qarorlarim**
 - **Storeway nomi:** savdo markazi sohasiga mos.
@@ -65,10 +65,12 @@ Bu bandlar tekshiruv savollariga bergan javoblarimdan olingan ([`ai-log/LEARNING
 - **AI xatosini topganim:** hisobotni tekshirayotganimda Claude oddiy foydalanuvchi bo'lib kirishni aytdi. Kirib ko'rdim, u sahifada bunday joy yo'q edi. Hisobot admin panelida bo'lishi kerakligini aytdim va shunday chiqdi.
 
 ## 7. Qiyinchiliklar
-**1. Dizaynni tanlash.** Eng ko'p o'ylagan joyim shu bo'ldi. Ko'p sayt va dizaynlarni ko'rib, solishtirib chiqdim va o'zimga eng yoqqan yo'nalishni tanladim. Buni ishning bir qismi deb bilaman: shuni ham qila olmasam, dasturchi bo'la olmasdim. Hozirgisi birinchi ko'rinish, keyingi versiyalarda uni yanada premium qilmoqchiman.
+**1. Dizaynni tanlash.** Eng ko'p o'ylagan joyim shu bo'ldi. Ko'p sayt va dizaynlarni ko'rib, solishtirib chiqdim va o'zimga eng yoqqan yo'nalishni tanladim. Buni ishning bir qismi deb bilaman: shuni ham qila olmasam, dasturchi bo'la olmasdim. Birinchi dizayn menga oddiy ko'rindi, logotip va nom ham biroz oddiy edi. Keyin o'zim premiumroq va yaxshiroq narsa o'ylab topishga harakat qildim, Claude'dan maslahat ham oldim. Natijada Storeway nomi, yangi logo va bosh sahifadagi ravoq chiqdi, eng yoqqani shu bo'ldi.
 
 **2. AI'ga noto'g'ri tushuntirganim.** Bo'limga kirganda tepadagi rasm yaqinlashishini, orqaga qaytganda uzoqlashishini xohlagandim. Ko'rsatmani noaniq berganim uchun Claude butun sahifani yaqinlashtirdi. Telefonda ko'rib, aynan qaysi rasm va qachon harakat qilishini qayta tushuntirdim.
 *Xulosa:* AI'ga "nima bo'lsin" deyish yetmaydi, aynan qayerda va qachon ekanini ham aytish kerak.
+
+**3. Tekshiruv statistikaga tushib qolgani.** Saytda kirishlarni hisoblaydigan hisoblagich bor. 23-dekabrda Claude jonli saytni test uchun kirib tekshirganda, hisoblagich uni ham foydalanuvchi deb yozib yuborgan. Bu noto'g'ri edi, chunki hisoblagich jonli foydalanuvchilar uchun. Yozilgan sonlarni o'chirmadik: qaysi biri odam, qaysi biri Claude ekanini bilib bo'lmaydi, o'chirsak, haqiqiy odamlar ham o'chib ketardi. Endi Claude saytni tekshirishdan oldin hisoblagichni to'sib qo'yadi, shunda u sanalmaydi.
 
 ## 8. Keyingi qadam
 **Python.** Uni universitetda va darslarda o'rganganman, bir nechta loyiha ham qurganman. Lekin o'zimga hali past baho beraman, shuning uchun birinchi navbatda shuni chuqurlashtiraman. U universal: backend ham yoziladi, AI sohasiga ham yaqin.
