@@ -1,5 +1,5 @@
 ## Now
-Phase 5 (Ship): release 0.6.0 is out (new look on every page, PR #29 merged, live site checked). In a PR, not merged: pictures and texts of shared links, structured data, a guide for the staff. Next: the developer finishes PORTFOLIO.md in their own words and hands the project in. Hand-in: Dec 26.
+Phase 5 (Ship): release 0.6.0 is out (new look on every page, PR #29 merged, live site checked). Pictures and texts of shared links are live (PR #31, checked on the live site). In a PR, not merged: suggestions for misspelled goods (site and bot), the new look of the "not found" page, small look fixes. Next: the developer finishes PORTFOLIO.md in their own words and hands the project in. Hand-in: Dec 26.
 Developer, still open: `vercel logout` (the CLI uses an old account).
 
 ## Open
@@ -15,7 +15,7 @@ Developer, still open: `vercel logout` (the CLI uses an old account).
 - [ ] Stage 5.7: the change log with plain names and more than 50 rows
 - [ ] Stage 5.8: 2FA for admins (N18); the plan against a lock-out is in docs/STAGES.md, the developer decides who the second superadmin is
 - [ ] When real shops replace the demo: "demo" out of the shared titles and pictures (`Share` in messages, `lib/share.ts`), and structured data of a real shop (Store: address, phone, hours)
-- [ ] Developer, after the merge: send the home page, a shop and the promotions link to a Telegram chat; add the site to Google Search Console and give it `/sitemap.xml`
+- [ ] Developer: send the home page, a shop and the promotions link to a Telegram chat; add the site to Google Search Console and give it `/sitemap.xml`
 - [ ] Next version: products and prices (phase 2 in the TZ; developer, Dec 25). Question 3 comes first
 - [ ] N8 (Must): the developer goes through S1–S3 once on an iPhone; only Android is recorded so far
 - [ ] Low, panel: an expired invite still looks "invited"; the mall promotion and the correction form accept a last day years ahead (the bot refuses more than 366 days)

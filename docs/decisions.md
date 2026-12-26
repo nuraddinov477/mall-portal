@@ -11,6 +11,12 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-26 — A misspelled product or section also gets a suggestion (supersedes "names only" of 2026-12-25, F11)
+Why: visitors type goods more often than shop names (developer). The typed word is now compared with every word a shop is found by: name, keywords, sections and "what it sells". "krasofka" is 3 letters away from "krossovka", so words are also compared by sound (a = o, v = f, double letters = one). Allowing 3 mistakes for everybody would have been simpler, but gives wrong guesses. A guess appears only when nothing was found, and only the closest shops are shown (at most 5). Tested with goods the mall does not sell (fridge, pharmacy, furniture, bread and others): no guess. The bot uses the same code. Statistics still count such a search as not found.
+Side effect: the text "what it sells" is searched directly too, because "kiyim" (clothes) found only the shoe shops.
+Rejected: a search library (more script, the developer asked for none); a hand-written list of common mistakes (never complete, somebody must keep it).
+Revisit when: the statistics show many searches with no result, or the mall has hundreds of shops.
+
 ## 2026-12-26 — Structured data calls our shops pages, not shops
 Why: the TZ asks for structured data, but the shops, addresses and phone numbers are invented. `Store` or `LocalBusiness` would tell Google that they are real businesses. So only `WebSite`, `WebPage` and `BreadcrumbList` are used, and every shared title, description and picture says "demo" (developer: demo shops must not look real).
 Rejected: `Store` with "demo" in its name (Google may still show the phone and hours); no structured data at all.
