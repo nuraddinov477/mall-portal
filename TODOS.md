@@ -8,7 +8,7 @@ Developer, still open: `vercel logout` (the CLI uses an old account).
 - [ ] Stage 5.1 on a real phone: a wrong address and the promotion buttons in the panel (so far: the developer on a computer, and browser tests 360 px wide)
 - [ ] Low, map: let the arrow keys change the floor
 - [ ] Stage 5.3, what is left: a main heading on the home page for screen readers, a "skip to content" link and a clearer language button; sideways scroll at 200% text on the panel's sign-in page
-- [ ] Stage 5.4, bot: find the shop in a whole sentence; tell the shopkeeper the decision, a stop included (F25); the shopkeeper cancels a promotion (F35)
+- [ ] Stage 5.4, bot: in a PR of its own; the developer reads the texts and merges, then tries it in a real Telegram chat (send, approve, stop, cancel) and runs `npm run e2e:stop` with Docker on
 - [ ] Stage 5.5, last look by the developer: change the banner and a shop's photo with a real phone photo. The preview uses the live database, so a photo saved there is also the live site's photo
 - [ ] Photos of rejected, stopped and ended promotions, and replaced photos of the panel, stay in the storage; delete them once no cached page can still show them
 - [ ] Stage 5.6, protection: shorter panel sessions and a stricter password change, response headers, limits for the visit counter and `/api/health`, monitoring of errors and downtime (N4), then N5, W1, W2, P3 and L3 below
