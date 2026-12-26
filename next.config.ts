@@ -8,8 +8,9 @@ const appVersion = readFileSync(new URL("./VERSION", import.meta.url), "utf8").t
 const nextConfig: NextConfig = {
   env: { APP_VERSION: appVersion },
   cacheComponents: true,
-  // Floor plans are read from disk when a page is rebuilt on the server (lib/floorplan.ts).
-  outputFileTracingIncludes: { "/**": ["./public/maps/*.svg"] },
+  // Read from disk on the server: floor plans when a page is rebuilt (lib/floorplan.ts), the font
+  // and photos for the pictures of shared links (lib/share-image.tsx).
+  outputFileTracingIncludes: { "/**": ["./public/maps/*.svg", "./assets/og/**/*"] },
   partialPrefetching: true,
   // A panel photo arrives as two files of at most 0.9 MB each (lib/photo-file.ts).
   experimental: { serverActions: { bodySizeLimit: "2mb" } },

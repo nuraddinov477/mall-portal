@@ -11,6 +11,16 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-26 — Structured data calls our shops pages, not shops
+Why: the TZ asks for structured data, but the shops, addresses and phone numbers are invented. `Store` or `LocalBusiness` would tell Google that they are real businesses. So only `WebSite`, `WebPage` and `BreadcrumbList` are used, and every shared title, description and picture says "demo" (developer: demo shops must not look real).
+Rejected: `Store` with "demo" in its name (Google may still show the phone and hours); no structured data at all.
+Revisit when: real shops are entered (then `Store` with address, phone and hours).
+
+## 2026-12-26 — Pictures of shared links are drawn on the server by Next.js
+Why: a shop added or a photo changed in the panel gets its picture without a developer, in both languages. `next/og` comes with Next.js, so there is no new library. It cannot draw WebP, so the demo photos have JPEG copies in `assets/og` (about 0.8 MB with the font, only on the server). The promotions picture names no percent or date: messengers keep a picture after a promotion has ended.
+Rejected: ready-made pictures in `public/` (a new shop would have none).
+Revisit when: the demo photos are replaced (then the copies go too).
+
 ## 2026-12-26 — Every inner page gets the dark top; the maps stay light
 Why: the developer: after the new home page the other pages looked like another site. One component (`components/PageTop.tsx`) makes the top; the map drawing stays light because names are easier to read and the red mark is clear. An arch is never empty: the shop's photo, else its section's, else the logo. Each step is a commit of its own and was undone alone in a trial copy without errors.
 Safe choices made while the developer was away: the yellow "Aksiya" mark on a shop page stays as it was (the plan names only the lists); the code of the old banner stays until the developer accepts the new look, because a step taken back needs it.
