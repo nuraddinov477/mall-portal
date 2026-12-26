@@ -17,13 +17,13 @@ export function PageTop({ title, photo, children }: {
         </div>
         {photo !== undefined && (
           <div className="room-arch" aria-hidden>
-            {photo ? (
+            {/* Behind the photo too: until it has loaded the arch shows the logo, not an empty hole. */}
+            <span className="room-logo"><Logo className="size-1/2" /></span>
+            {photo && (
               <picture>
                 <source media="(min-width: 640px)" srcSet={photo.wide} />
                 <img src={photo.phone} alt="" fetchPriority="high" />
               </picture>
-            ) : (
-              <span className="room-logo"><Logo className="size-1/2" /></span>
             )}
           </div>
         )}
