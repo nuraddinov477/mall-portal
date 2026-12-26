@@ -2,14 +2,14 @@
 
 <p align="center">
   Xaridorga savdo markazi ichida kerakli do'konni tez topishga, markazga esa aksiyalarni bitta joyda e'lon qilishga yordam beradigan sayt va Telegram bot.<br>
-  <sub>Versiya 0.5.0 · sayt, admin panel va Telegram bot · Next.js · Supabase · Vercel</sub>
+  <sub>Versiya 0.6.0 · sayt, admin panel va Telegram bot · Next.js · Supabase · Vercel</sub>
 </p>
 
 <p align="center"><a href="https://mall-portal-sigma.vercel.app"><b>Saytni ochish</b></a> · <a href="https://t.me/mall_savdo_markazi_bot"><b>Telegram bot</b></a> · <a href="#2-qism-dasturchilar-uchun">Dasturchilar uchun</a></p>
 
-<p align="center"><img src="docs/readme/desktop.webp" alt="Storeway bosh sahifasi kompyuterda: bino fotosi ustida qidiruv, pastda fotoli 6 ta bo'lim" width="100%"></p>
+<p align="center"><img src="docs/readme/desktop.webp" alt="Storeway bosh sahifasi kompyuterda: to'q yashil fonda qidiruv, yonida chiroqli ravoq ichida savdo markazi binosi" width="100%"></p>
 
-> **Holat (2026-12-24):** 0.5.0 tayyor: xaridor do'konni o'zbek yoki rus tilida topadi, xaritada ko'radi, aksiyalarni va "hozir ochiq/yopiq" belgisini ko'radi. Do'konchi aksiyani Telegram botdan yuboradi, xodim uni admin panelda tasdiqlaydi. Panelda tashriflar, qidiruvlar va har bir QR kod bo'yicha hisobot bor, xaridor haqida shaxsiy ma'lumot yig'ilmaydi. Ma'lumot demo: o'ylab topilgan markaz, 2 qavat, 12 do'kon, 5 ta aksiya.
+> **Holat (2026-12-26):** 0.6.0 tayyor: xaridor do'konni o'zbek yoki rus tilida topadi, xaritada ko'radi, aksiyalarni va "hozir ochiq/yopiq" belgisini ko'radi. Do'konchi aksiyani Telegram botdan yuboradi, xodim uni admin panelda tasdiqlaydi, xato bo'lsa to'xtatadi yoki tuzatadi. Panelda tashriflar, qidiruvlar va har bir QR kod bo'yicha hisobot bor, xaridor haqida shaxsiy ma'lumot yig'ilmaydi. Ma'lumot demo: o'ylab topilgan markaz, 2 qavat, 12 do'kon, 6 ta aksiya.
 > Storeway o'ylab topilgan nom, fotolar Unsplash'dan ([manbalar](docs/design/fotolar/MANBALAR.md)).
 > Reja: [docs/STAGES.md](docs/STAGES.md).
 
@@ -27,35 +27,36 @@ Kirishdagi yoki liftdagi QR kod yengil saytni ochadi. Xaridor do'konni nomi yoki
 ## Do'konni nomi yoki bo'limi bo'yicha toping
 
 <table><tr>
-<td><img src="docs/readme/home.webp" alt="Bosh sahifa telefonda: foto ustida qidiruv, fotoli 6 ta bo'lim, xarita tugmasi, aksiyalar" width="260"></td>
+<td><img src="docs/readme/home.webp" alt="Bosh sahifa telefonda: tepada qidiruv, ravoq ichida markaz binosi, pastda bo'lim eshiklari" width="260"></td>
 <td><img src="docs/readme/search.webp" alt="Ruscha &quot;обувь&quot; qidiruvi 3 ta oyoq kiyim do'konini topgan" width="260"></td>
 </tr></table>
 
-Bosh sahifada qidiruv, 6 ta bo'lim va bugungi ish vaqti telefonni surmasdan ko'rinadi. Qidiruv lotin, kirill va rus yozuvini bir xil tushunadi: "oyoq kiyim", "оёқ кийим" va "обувь" bir xil 3 ta do'konni topadi. Ro'yxatni qavat bo'yicha qisqartirsa bo'ladi.
+Bosh sahifada qidiruv va bugungi ish vaqti telefonni surmasdan ko'rinadi, pastda 6 ta bo'lim eshigi, aksiyalar va xarita bor. Qidiruv lotin, kirill va rus yozuvini bir xil tushunadi: "oyoq kiyim", "оёқ кийим" va "обувь" bir xil 3 ta do'konni topadi. Nom xato yozilsa ("Qaddam"), o'xshash do'konni taklif qiladi. Ro'yxatni qavat bo'yicha qisqartirsa bo'ladi.
 
 ## Do'konni xaritada ko'ring
 
 <table><tr>
-<td><img src="docs/readme/shop.webp" alt="Do'kon sahifasi: ulashish tugmasi, joyi so'z bilan va xaritada qizil belgi bilan, aksiyasi" width="260"></td>
+<td><img src="docs/readme/shop.webp" alt="Do'kon sahifasi: ravoqda do'kon fotosi, ulashish tugmasi, joyi so'z bilan va xaritada qizil belgi bilan, aksiyasi" width="260"></td>
 <td><img src="docs/readme/map.webp" alt="Qavatlar xaritasi: qavat tugmalari, bosiladigan do'konlar, kattalashtirish" width="260"></td>
 </tr></table>
 
-Do'kon sahifasida joyi so'z bilan ("2-qavat, eskalatordan chiqishda") va xaritada qizil rang hamda nuqta bilan ko'rsatiladi. Qavatni shu sahifaning o'zida almashtirsa, sahifa havolasini esa "Ulashish" tugmasi bilan yuborsa bo'ladi. Xaritada do'kon bosilsa uning sahifasi ochiladi, xarita ikki barmoq yoki tugmalar bilan kattalashadi.
+Do'kon sahifasida joyi so'z bilan ("2-qavat, eskalatordan chiqishda") va xaritada qizil rang hamda nuqta bilan ko'rsatiladi. Qavatni shu sahifaning o'zida almashtirsa, sahifa havolasini esa "Ulashish" tugmasi bilan yuborsa bo'ladi. Bo'limning hamma do'konini ham xaritada ko'rsa bo'ladi. Xaritada do'kon bosilsa uning sahifasi ochiladi, xarita ikki barmoq yoki tugmalar bilan kattalashadi.
 
 ## Aksiyalarni bitta joyda ko'ring
 
-<img src="docs/readme/promotions.webp" alt="Aksiyalar sahifasi: 5 ta do'kon aksiyasi, chegirma foizi va muddati bilan" width="260">
+<img src="docs/readme/promotions.webp" alt="Aksiyalar sahifasi: do'kon fotosi, chegirma foizi yoki sovg'a belgisi va muddati bilan" width="260">
 
 Faol aksiyalar bosh sahifada, aksiyalar sahifasida va do'konning o'z sahifasida chiqadi. Muddati tugagan aksiya saytdan o'zi yo'qoladi. Do'konchi aksiyani Telegram botdan yuboradi, xodim uni panelda tasdiqlaydi.
 
 ## Sekin internetda ham tez ochiladi
 
-Jonli sayt, Lighthouse 13.9 mobil rejimi (sekin telefon va internetni taqlid qiladi), 2026-12-24, 3 ta o'lchov medianasi:
+Jonli sayt, Lighthouse 13.9 mobil rejimi (sekin telefon va internetni taqlid qiladi), 2026-12-26, 5 ta o'lchov medianasi:
 
 | Sahifa | Performance (maqsad: kamida 80) | LCP, asosiy qism chiqishi (maqsad: 2.5 s gacha) |
 |---|---|---|
-| Bosh sahifa | 96 | 1.21 s |
-| Do'kon sahifasi | 95 | 1.11 s |
+| Bosh sahifa, o'zbekcha | 97 | 1.50 s |
+| Bosh sahifa, ruscha | 97 | 1.42 s |
+| Do'kon sahifasi | 96 | 1.18 s |
 
 ## Versiyalar
 
@@ -66,8 +67,9 @@ Jonli sayt, Lighthouse 13.9 mobil rejimi (sekin telefon va internetni taqlid qil
 | 0.3 | Do'konchi aksiyani botdan yuboradi, xodim panelda tasdiqlaydi; "hozir ochiq/yopiq" belgisi |
 | 0.4 | Markaz tashriflar, qidiruvlar va qaysi QR kod ishlayotganini ko'radi |
 | 0.5 | Yangi ko'rinish (nom, logotip, fotolar), aksiyalar bosh sahifada, ulashish tugmasi, do'kon sahifasida qavat tanlash, maxfiylik sahifasi |
+| 0.6 | Yangi logotip va hamma sahifada bitta ko'rinish; xato yozilgan nomga taklif; bo'lim xaritada. Xodim aksiyani to'xtatadi va tuzatadi, banner va do'kon rasmini almashtiradi |
 
-Muddat: 2026-12-25. Talablar: [docs/PRD.md](docs/PRD.md).
+Muddat: 2026-12-26. Talablar: [docs/PRD.md](docs/PRD.md).
 
 ---
 
@@ -102,7 +104,7 @@ npm run dev
 
 Keyin brauzerda http://localhost:3000 ni oching, sayt o'zi `/uz` ga o'tadi.
 
-Testlar: `npm test` (229 ta). Ular baza himoyasini (RLS, rollar, rate limit), demo ma'lumotni, qidiruvni, botni va qavat rejalarini tekshiradi: migration va seed kompyuter xotirasidagi Postgres'da (PGlite) ishga tushadi, internet va kalit kerak emas.
+Testlar: `npm test` (245 ta). Ular baza himoyasini (RLS, rollar, rate limit), demo ma'lumotni, qidiruvni, botni va qavat rejalarini tekshiradi: migration va seed kompyuter xotirasidagi Postgres'da (PGlite) ishga tushadi, internet va kalit kerak emas.
 Har pull request va `main` ga har push'da GitHub Actions (`.github/workflows/ci.yml`) lint, test va build'ni ishga tushiradi.
 `.env.example` ni `.env.local` ga ko'chirib, Supabase URL va publishable key'ni yozing: sahifalar build paytida ma'lumotni bazadan oladi. Admin panel va bot uchun `SUPABASE_SECRET_KEY` va `TELEGRAM_*` ham kerak (izohlar `.env.example` da).
 

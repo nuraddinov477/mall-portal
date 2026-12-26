@@ -518,3 +518,11 @@
 - **Muqobil:** Hammasini JavaScript bilan chizish. O'yin yoki murakkab ilova uchun shu qulayroq.
 - **Tekshiruv savoli:** Bo'lim eshiklari oddiy havola bo'lgani JavaScript o'chiq telefonda nimani o'zgartiradi?
 - **Holat:** needs review
+
+## 2026-12-26 — O'lchov asbobi o'lchanayotgan narsani o'zgartirmasin
+- **Faza / stage:** 5 (Ship), reliz 0.6.0
+- **Qaror / vaziyat:** Jonli saytni Lighthouse bilan 15 marta ochish kerak edi, lekin har ochilish statistikada "tashrif" bo'lib sanaladi. Lighthouse'ning bloklash sozlamasi lokal sinovda sanash so'rovini to'xtatmadi, shuning uchun uni Chrome kengaytmasi bilan to'sdik.
+- **Nega:** `sendBeacon` sahifa yopilganda ham ketadigan alohida turdagi so'rov, oddiy bloklash unga ta'sir qilmasligi mumkin. To'siq ishlashini avval lokal sahifada sinab, keyin jonli saytga o'tdik.
+- **Muqobil:** Serverda tekshiruvni belgilab, sanamaslik (masalan, maxsus header). Tez-tez o'lchansa qulayroq, lekin kodga yangi narsa qo'shadi, relizda esa yangi funksiya qo'shilmasligi kerak edi.
+- **Tekshiruv savoli:** Nega to'siqni avval jonli saytda emas, lokal sahifada sinadik?
+- **Holat:** needs review
