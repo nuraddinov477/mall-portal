@@ -9,7 +9,7 @@ function Controls({ start }: { start?: ReactNode }) {
   const { zoomIn, zoomOut, resetTransform } = useControls();
   const button = "size-10 rounded-full border border-stone-300 bg-white text-lg font-semibold shadow-sm hover:bg-stone-100";
   return (
-    <div className="flex items-center justify-between gap-2 max-[360px]:gap-1">
+    <div className="flex items-center justify-between gap-2 max-[360px]:gap-1 big-text:flex-wrap">
       {start}
       <div className={`ml-auto flex shrink-0 gap-2 ${start ? "max-[360px]:gap-1" : ""}`}>
         <button type="button" className={button} onClick={() => zoomOut()} aria-label={t("zoomOut")}>

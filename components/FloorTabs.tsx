@@ -15,7 +15,7 @@ export function FloorTabs({
   const [active, setActive] = useState(initial);
   return (
     <div className="flex flex-col gap-3">
-      <div role="tablist" aria-label={t("floorsLabel")} className="flex gap-2">
+      <div role="tablist" aria-label={t("floorsLabel")} className="flex gap-2 big-text:flex-wrap">
         {tabs.map((tab, i) => (
           <button
             key={tab.key}

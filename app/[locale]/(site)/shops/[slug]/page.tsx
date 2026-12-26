@@ -96,7 +96,7 @@ export default async function ShopPage({ params }: PageProps<"/[locale]/shops/[s
       </PageTop>
 
       <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-3 px-4 py-3 lg:grid lg:flex-none lg:grid-cols-[400px_1fr] lg:grid-rows-[auto_auto_auto_1fr] lg:gap-x-8 lg:gap-y-4 lg:py-8">
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-2 big-text:flex-col">
           {shop.phone && (
             <ContactLink shop={shop.slug} href={`tel:${shop.phone}`} className={`${button} bg-brand-700 text-white hover:bg-brand-800`}>
               {t("call")}
@@ -139,7 +139,7 @@ export default async function ShopPage({ params }: PageProps<"/[locale]/shops/[s
           {promotions.map((p) => {
             const terms = pick(locale, p.terms_uz, p.terms_ru);
             return (
-              <li key={p.id} className="flex items-center gap-3 rounded-2xl border border-promo bg-promo-soft p-3">
+              <li key={p.id} className="flex items-center gap-3 big-text:flex-wrap rounded-2xl border border-promo bg-promo-soft p-3">
                 <PromoBadge terms={terms} className="shrink-0 text-lg" />
                 <div className="min-w-0">
                   {terms && <p className="font-semibold whitespace-pre-line">{terms}</p>}
