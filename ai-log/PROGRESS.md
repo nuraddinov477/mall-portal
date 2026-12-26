@@ -1,7 +1,7 @@
 # O'sish hisoboti (Progress)
 
 > `osish` buyrug'i bilan AI yangilaydi (`python3 scripts/prompt_stats.py` natijasi asosida).
-> Oxirgi yangilanish: 2026-12-26, 12:45.
+> Oxirgi yangilanish: 2026-12-26, 19:30.
 
 ## Prompt baholari
 
@@ -16,23 +16,32 @@
 | 2026-12-23 | 25 | 4.9 | 4.8 | 4.6 | 4.8 | 4.7 |
 | 2026-12-24 | 7 | 4.9 | 4.9 | 4.7 | 4.9 | 4.6 |
 | 2026-12-25 | 17 | 4.5 | 4.4 | 4.4 | 4.4 | 4.4 |
-| 2026-12-26 | 8 | 4.6 | 4.2 | 4.6 | 4.6 | 4.4 |
+| 2026-12-26 | 24 | 4.8 | 4.5 | 4.8 | 4.8 | 4.5 |
 
-- Jami: 159 ta prompt · umumiy o'rtacha **4.4/5** (23-dekabrdagi hisobotda 126 ta va 4.3 edi).
+- Jami: 175 ta prompt · umumiy o'rtacha **4.4/5**.
 - Aniqlik: ayrim mentor buyruqlari va `/cost` natijalari ham jadvalga tushgan (21–23-dekabrda 8 ta, 24–25-dekabrda yana bir nechtasi). 26-dekabrdan ularga ball qo'yilmaydi.
 - O'lchovlar bo'yicha (hamma kunlar): Clarity 4.3 · Context 4.4 · Goal 4.3 · Constraints 4.2.
-- Trend: 16–20-dekabr o'rtachasi 3.9 (60 ta), 21–26-dekabr 4.7 (99 ta).
-- Kuchli tomon: katta vazifalarda sabab, "Chegara" va o'lchanadigan "Tayyor" yoziladi (masalan, "bosh sahifa balli ≥90, demo do'konlar haqiqiydek ko'rsatilmasin"). 26-dekabrda tushib qolgan sonni o'zi topib tuzatdi.
-- Kamchilik: qisqa tekshiruv so'rovlari. Eng past ball 25-dekabrda, "kamchilik va zaifliklarni topish" (3/5: qaysi sahifa va qaysi mezon aytilmagan). Ovozdan yozilganda so'z va sonlar buziladi.
+- Trend: 16–20-dekabr o'rtachasi 3.9 (60 ta), 21–26-dekabr 4.7 (115 ta).
+- Kuchli tomon: vazifada sabab, "Chegara" va tekshirsa bo'ladigan "Tayyor" yoziladi (masalan, 0.7.0 relizi: "/api/health 0.7.0 ni ko'rsatadi, PRD'da draft yo'q"). Xavfli ishda qadamlar orasida to'xtash joyi qo'yildi: avval zaxira nusxa, keyin migratsiya, dasturchi tekshirgach merge.
+- Kamchilik: qisqa so'rovlarda chegara va "shular" nimani anglatishi yozilmaydi; ovozdan yozilganda so'z va sonlar buziladi. 26-dekabrdagi to'rtta 4/5 ballning ko'pi shundan.
 
 ## O'rganilgan mavzular
-- Jami: 66 · understood: 42 · needs review: 24 (23-dekabrdagi hisobotda 52 · 27 · 25).
-- Faza bo'yicha: Brainstorm 11 · Research 5 · Build 25 · Ship 25.
-- 2026-12-26 `savol`: 5 ta savolga 5 ta to'g'ri javob, 5 ta mavzu understood bo'ldi.
-- Diqqat: 24 tadan 10 tasi 16–20-dekabrdan beri kutyapti, 8 tasi 23-dekabrdagi dizayn va rasm mavzulari.
+- Jami: 69 · understood: 51 · needs review: 18.
+- Faza bo'yicha: Brainstorm 11 · Research 5 · Build 25 · Ship 28.
+- 2026-12-26 `savol`, ikkinchi marta: 9 ta mavzu understood bo'ldi, 5 tasi birinchi, 3 tasi ikkinchi, 1 tasi uchinchi urinishda.
+- Diqqat: 18 tadan 6 tasi 16–20-dekabrdan beri kutyapti, 8 tasi 23-dekabrdagi dizayn va rasm mavzulari.
+
+## Hisobotlar tarixi
+| Hisobot | Promptlar | O'rtacha | Mavzular | understood | needs review | Versiya |
+|---|---|---|---|---|---|---|
+| 2026-12-21, 12:36 | 61 | 3.9 | 27 | 13 | 14 | 0.1.0 |
+| 2026-12-22, 22:52 | 102 | 4.2 | 42 | 22 | 20 | 0.4.2 |
+| 2026-12-23, 22:07 | 126 | 4.3 | 52 | 27 | 25 | 0.4.2 |
+| 2026-12-26, 12:45 | 159 | 4.4 | 66 | 42 | 24 | 0.6.0 |
+| 2026-12-26, 19:30 | 175 | 4.4 | 69 | 51 | 18 | 0.7.0 |
 
 ## Bosqichlar
-- Fazalar: 1–4 tugagan; 5 Ship tugashiga yaqin (sayt jonli; zaxiradan tiklash va rollback 24-dekabrda sinaldi). 6 Reflect boshlangan: `PORTFOLIO.md` ni dasturchi yozyapti.
-- Stage'lar: 1–4 tugagan. Stage 5 qisman: 5.1, 5.2, 5.3a va 5.5 jonli; ulashilgan havola (5.3) va qo'llanma (5.7) ham jonli (PR #31); 5.4, 5.6 va 5.8 (2FA, faqat reja) qoldi.
-- Oxirgi versiya 0.6.0, jami 8 ta `v` tegi. PR'lar: 31 ta merge qilingan, 1 ta ochiq.
-- Keyingisi: PR #32 ni merge qilib jonli tekshirish, `PORTFOLIO.md`, topshirish (26-dekabr).
+- Fazalar: 1–4 tugagan; 5 Ship: sayt jonli, 5.6 qoldi. 6 Reflect: `PORTFOLIO.md` dasturchi so'zlari bilan tayyor, demo video bor, loyiha 26-dekabrda topshirildi.
+- Stage'lar: 1–4 tugagan. Stage 5: 5.1, 5.2, 5.3a, 5.4, 5.5 va 5.8 (2FA) jonli, 5.3 ning asosiy qismi va qo'llanma (5.7) ham. Qolgani: 5.6 (himoya) va `TODOS.md` dagi mayda ishlar.
+- Oxirgi versiya 0.7.0, jami 9 ta `v` tegi. PR'lar: 41 ta, hammasi merge qilingan.
+- Keyingisi: muddatdan keyin 5.6; qolgan 18 ta mavzu uchun `savol`.
