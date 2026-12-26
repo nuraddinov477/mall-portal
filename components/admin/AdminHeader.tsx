@@ -51,6 +51,9 @@ export async function AdminHeader() {
         <Link href="/admin/password" className={link}>
           {t("nav.password")}
         </Link>
+        <Link href="/admin/two-factor" className={link}>
+          {t("nav.twoFactor")}
+        </Link>
         <Link href="/" className={link}>
           {t("nav.site")}
         </Link>

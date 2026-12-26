@@ -7,3 +7,10 @@ export function loginLimitKeys(email: string, ip: string): { byEmailAndIp: strin
   const address = ip.slice(0, 45); // the longest IPv6 text
   return { byEmailAndIp: `login-email:${address}:${email}`, byIp: `login-ip:${address}` };
 }
+
+// Keys of the two counters of 6-digit codes (Stage 5.8). Only someone who knows the password gets
+// this far. The counter with the IP is the stricter one, so a thief locks out their own address
+// first; the one without it stops guessing from many addresses at once.
+export function codeLimitKeys(userId: string, ip: string): { byUserAndIp: string; byUser: string } {
+  return { byUserAndIp: `code-ip:${ip.slice(0, 45)}:${userId}`, byUser: `code-user:${userId}` };
+}
