@@ -1,6 +1,6 @@
 ## Now
 Phase 5 (Ship): 0.7.0 is out with PR #31–#35 (2FA, bot sentences and results, shared links). The project was handed in on Dec 26, with PORTFOLIO.md and the demo video.
-Next: Stage 5.6 (protection) in a new session.
+Next: Stage 5.6 (protection), only after the deadline (developer, Dec 26).
 Developer, still open: `vercel logout` (the CLI uses an old account).
 
 ## Open

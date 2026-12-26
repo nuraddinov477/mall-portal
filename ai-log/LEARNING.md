@@ -77,7 +77,7 @@
 - **Muqobil:** Talablarni 1 dan 34 gacha tartiblash. Aniqroq, lekin ko'p vaqt oladi va tez o'zgaradi.
 - **Tekshiruv savoli:** Banner TZ da majburiy bo'lsa ham, nega uni Should qildik va qisqartirsak nima yozishimiz kerak?
 - **Yangilandi (2026-12-17):** dasturchi bannerni Must qildi, chunki u TZ da majburiy va oson. Savol endi kun/hafta/oy hisoboti (F33) haqida.
-- **Holat:** needs review
+- **Holat:** understood (2026-12-26: hammasi Must bo'lsa nimani kesish noma'lum; umumiy sonlarsiz rahbar hech narsa bilmaydi, davr hisoboti esa qo'shimcha qulaylik)
 
 ## 2026-12-17 — Huquqni har amalda tekshirish: tugmani yashirish himoya emas
 - **Faza / stage:** 1 (PRD, 3-qism)
@@ -93,7 +93,7 @@
 - **Nega:** Yig'ilmagan ma'lumot o'g'irlanmaydi, uni himoya qilish va o'chirish ham shart emas. TZ ham telefon va Telegram ID ni faqat zarurda yig'ishni aytgan.
 - **Muqobil:** Xaridorni ro'yxatdan o'tkazish. Shaxsiy takliflar uchun foydali, lekin rozilik, himoya va qonun talablari qo'shiladi, QR dan kirgan odam esa ketib qoladi.
 - **Tekshiruv savoli:** Qaysi QR ko'p ishlashini bilish uchun nega xaridorning ismi kerak emas?
-- **Holat:** needs review
+- **Holat:** understood (2026-12-26: har QR alohida belgilanadi va faqat kirishlar soni sanaladi; shaxsiy ma'lumotni saqlash va himoya qilish ortiqcha yuk)
 
 ## 2026-12-17 — Har qadam alohida versiya (incremental release)
 - **Faza / stage:** 1 (PRD)
@@ -101,7 +101,7 @@
 - **Nega:** Bitta katta versiyada oxirgi ish tugamaguncha hech narsa chiqmaydi. Kichik versiyalarda muddat kelganda oxirgi tayyor versiya ishlab turadi, xato chiqsa, oldingisiga qaytish ham oson.
 - **Muqobil:** Hammasini bitta 0.1 da chiqarish. Qismlari bir-birisiz foydasiz bo'lgan mahsulot uchun to'g'ri.
 - **Tekshiruv savoli:** Nega analitika emas, sayt va qidiruv birinchi versiyada?
-- **Holat:** needs review
+- **Holat:** understood (2026-12-26: analitika ishlab turgan saytdagi harakatni sanaydi, saytsiz sanaydigan narsa yo'q; xato chiqsa faqat oldingi kichik versiyaga qaytiladi)
 
 ## 2026-12-17 — Kuzatuv va o'lchov farqi
 - **Faza / stage:** 2 (Research)
@@ -125,7 +125,7 @@
 - **Nega:** Odamlar kun bo'yi kirsa, baza hech qachon uxlamaydi. 24 soat uyg'oq tursa, oyiga 180 CU-soat ketadi va baza 17-kuni oy oxirigacha to'xtaydi. Kesh bilan sahifa bir marta tayyorlanadi va hammaga shu beriladi. Baza faqat admin biror narsani o'zgartirganda ishlaydi.
 - **Muqobil:** Har sahifani har safar bazadan yasash. Bu sodda, lekin limitni tez tugatadi. Pullik tarifda, kam foydalanuvchi bo'lsa, bu yo'l ham ishlaydi.
 - **Tekshiruv savoli:** Dars jadvali loyihangizda talabalar jadvalni kuniga 1 000 marta ochgan bo'lsa, kesh bo'lganida baza necha marta ishlardi?
-- **Holat:** needs review
+- **Holat:** understood (2026-12-26: ikkinchi urinishda; har 3 daqiqada so'rov kelsa baza uxlamaydi va limit tugaydi, kesh bilan faqat admin o'zgartirganda uyg'onadi)
 
 ## 2026-12-18 — Ma'lumot qayerda saqlanishi: lokalizatsiya va "adekvat" davlatlar
 - **Faza / stage:** 2 (Research)
@@ -501,7 +501,7 @@
 - **Nega:** Dastur bir so'zni ikkinchisiga aylantirish uchun nechta harfni qo'shish, o'chirish yoki almashtirish kerakligini sanaydi. "Qaddam" → "Qadam" uchun 1 ta. Uzun so'zda 2 tagacha, qisqasida 1 ta xatoga ruxsat bor, 3 harfgacha umuman yo'q: qisqa so'zlar bir-biriga juda o'xshash.
 - **Muqobil:** Tayyor kutubxona (Fuse.js). Minglab do'kon yoki mahsulot bo'lsa, shu yaxshiroq.
 - **Tekshiruv savoli:** Nega 3 harfli so'zda bitta xatoga ham ruxsat bermadik?
-- **Holat:** needs review
+- **Holat:** understood (2026-12-26: 3 harfli so'zda bitta harf butunlay boshqa so'z beradi, uzun so'zda 2 ta xato bilan ham ma'no saqlanadi)
 
 ## 2026-12-25 — O'lchov natijasini solishtirishdan oldin sharoit bir xilligini tekshirish
 - **Faza / stage:** 5 (dizayn)
@@ -517,7 +517,7 @@
 - **Nega:** Skript yuklanmasa yoki xato bersa ham xaridor do'konni topadi. Teskarisi bo'lsa (server yashiradi, skript ochadi), xatoda sahifa bo'sh qoladi.
 - **Muqobil:** Hammasini JavaScript bilan chizish. O'yin yoki murakkab ilova uchun shu qulayroq.
 - **Tekshiruv savoli:** Bo'lim eshiklari oddiy havola bo'lgani JavaScript o'chiq telefonda nimani o'zgartiradi?
-- **Holat:** needs review
+- **Holat:** understood (2026-12-26: JavaScript kelmasa ham havola ochiladi, faqat harakatlar yo'qoladi; faqat JavaScript bilan ishlaydigan eshik ochilmasdi)
 
 ## 2026-12-26 — O'lchov asbobi o'lchanayotgan narsani o'zgartirmasin
 - **Faza / stage:** 5 (Ship), reliz 0.6.0
@@ -541,7 +541,7 @@
 - **Nega:** Avval qaror bazaga yoziladi va xodimga javob qaytadi, xabar shundan keyin yuboriladi (`after()`). Xabardagi xato ushlanadi va faqat jurnalga yoziladi, qarorga ta'sir qilmaydi.
 - **Muqobil:** Xabarni navbatga yozib, ketmaguncha qayta urinish. Ishonchliroq, lekin yangi jadval va yangi jarayon kerak.
 - **Tekshiruv savoli:** Xabarni bazaga yozishdan oldin yuborsak, qanday xato bo'lishi mumkin?
-- **Holat:** needs review
+- **Holat:** understood (2026-12-26: ikkinchi urinishda; avval baza bo'lsa aksiya darrov chiqadi va xodim kutmaydi, xabar orqada ketadi. Xabar yo'qolishi mumkinligini AI qo'shib aytdi)
 
 ## 2026-12-26 — Xato yozilgan so'zni topish: harflar soni va eshitilishi
 - **Faza / stage:** 5 (Ship), qidiruv (F11)
@@ -557,7 +557,7 @@
 - **Nega:** React'da `error.tsx` o'zining ichidagi xatoni ushlaydi, lekin yonidagi `layout.tsx` xatosini ushlamaydi. Shuning uchun bir qavat yetmaydi: shapka buzilsa, undan yuqoridagi `error.tsx` kerak. Oxirgi zaxira tarjima va bazaga umuman tayanmaydi, chunki aynan ular buzilgan bo'lishi mumkin.
 - **Muqobil:** Bitta umumiy xato sahifasi. Kod kamroq, lekin kichik xatoda ham menyu va aloqa yo'qolardi.
 - **Tekshiruv savoli:** Nega eng oxirgi xato sahifasi matnni ikkala tilda birdan ko'rsatadi?
-- **Holat:** needs review
+- **Holat:** understood (2026-12-26: uchinchi urinishda; til aniqlanmagani uchun matn ikki tilda, bazaga tayansa zaxira sahifaning o'zi ham ochilmay qolardi)
 
 ## 2026-12-26 — aal1 va aal2: 2FA'ni sayt ham, baza ham tekshiradi
 - **Faza / stage:** 5 (Ship), 5.8
@@ -565,4 +565,4 @@
 - **Nega:** Baza manzili va ochiq kaliti brauzerda ko'rinadi, shuning uchun parolni bilgan odam saytni chetlab, bazaga o'zi so'rov yuborishi mumkin. Xodimda 2FA borligini cookie'dan emas, Auth serveridan so'raymiz: cookie foydalanuvchining kompyuterida turadi va uni o'zgartirsa bo'ladi.
 - **Muqobil:** Faqat saytda tekshirish. Baza tashqaridan yopiq bo'lsa (faqat server ulansa), shu yetardi.
 - **Tekshiruv savoli:** O'g'ri parolni bilsa va saytga umuman kirmasa, uni nima to'xtatadi?
-- **Holat:** needs review
+- **Holat:** understood (2026-12-26: ikkinchi urinishda; 2FA ulagan, lekin kod kiritmagan xodimga baza bermaydi, ulamaganga beradi)
