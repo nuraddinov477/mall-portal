@@ -59,8 +59,8 @@ Bu bandlar tekshiruv savollariga bergan javoblarimdan olingan ([`ai-log/LEARNING
 
 ## 6. AI bilan qanday ishladim
 - **Kim nima qildi.** Qarorlar meniki. Kodning katta qismini Claude yozdi, men natijani tekshirdim. 
-- **Narxi:** ~71 soat, ~2.9 mln chiqish tokeni, ~$200 ([`ai-log/COSTS.md`](ai-log/COSTS.md))
-- **Promptlar:** 169 ta baholangan, o'rtacha 4.4/5: birinchi kuni 4.0, 24-dekabrda 4.9 ([`ai-log/PROGRESS.md`](ai-log/PROGRESS.md)).
+- **Narxi:** ~73 soat, ~2.9 mln chiqish tokeni, ~$206 ([`ai-log/COSTS.md`](ai-log/COSTS.md))
+- **Promptlar:** 175 ta baholangan, o'rtacha 4.4/5: birinchi kuni 4.0, 24-dekabrda 4.9 ([`ai-log/PROGRESS.md`](ai-log/PROGRESS.md)).
 - **Eng yaxshi promptim:** 0.3.0 dan oldin so'ragan xavfsizlik ko'rigi. 4 ta aniq joyni sanadim, "kodni o'zgartirma, faqat ro'yxat qil" deb chegara qo'ydim va javob shaklini aytdim. 11 ta kamchilik chiqdi, 5 tasi tuzatildi.
 - **AI xatosini topganim:** hisobotni tekshirayotganimda Claude oddiy foydalanuvchi bo'lib kirishni aytdi. Kirib ko'rdim, u sahifada bunday joy yo'q edi. Hisobot admin panelida bo'lishi kerakligini aytdim va shunday chiqdi.
 

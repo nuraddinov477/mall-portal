@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-26 — The "You are here" marker on the map moves to the next version (supersedes its 0.4 date of 2026-12-17)
+Why: 0.4 to 0.7 came out without it, so the PRD promised something that is not there. The TZ also puts it in stage 2 (developer's decision).
+Rejected: keeping 0.4 in the PRD (that version is already out).
+Revisit when: work on the next version starts.
+
 ## 2026-12-26 — Shop import from CSV/Excel waits for the mall's real shop list (supersedes "moves to 0.4" of 2026-12-18)
 Why: the developer: there are 12 shops, and they are entered by hand. 0.4 to 0.7 came out without the import, so the PRD still promised something that is not there. The TZ lists the import in sections 7–8, not in the MVP table, so it is postponed, not dropped.
 Rejected: building it now (file checks and error messages for a list nobody has, and we would guess its columns).

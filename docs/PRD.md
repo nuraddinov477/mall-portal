@@ -68,10 +68,10 @@ Saytga kirish markazga kelish degani emas, ularni alohida hisoblaymiz (TZ, 10-bo
 | 0.1 | Sayt: bosh sahifa, qidiruv, xarita, do'kon sahifasi (aksiyalarsiz). 18–21-dekabr | F1–F17, F37 | M1–M4 |
 | 0.2 | Admin panel, bot, aksiyalar, 2FA (N18). 22–24-dekabr | F18–F30, F35, F36 | M5 |
 | 0.3 | Analitika. 25-dekabr | F31–F34, F38 | — |
-| 0.4 | Avval qolib ketgan ishlar, keyin xaritada "Siz shu yerdasiz" belgisi | — | — |
+| 0.4 | Avval qolib ketgan ishlar | — | — |
 | 0.5 | Brend va logotip, fotolar, bosh sahifada aksiyalar, ulashish tugmasi, sitemap, maxfiylik sahifasi. 23-dekabr | F3, F5, N10, N17 | — |
 | 0.6 | Topilgan kamchiliklar, tartibi `STAGES.md` Stage 5 da; 2FA oxirida, vaqt qolsa (dasturchi qarori, 2026-12-25) | F39, F40, F11, F37, F25, F35, F36, N4, N5, N8, N11, N18 | — |
-| Keyingi versiya | Mahsulot va narx: TZ da ham 2-bosqich (dasturchi qarori, 2026-12-25). CSV/Excel import: haqiqiy do'konlar ro'yxati kelganda (dasturchi qarori, 2026-12-26) | — | — |
+| Keyingi versiya | Mahsulot va narx: TZ da ham 2-bosqich (dasturchi qarori, 2026-12-25). CSV/Excel import: haqiqiy do'konlar ro'yxati kelganda (dasturchi qarori, 2026-12-26). Xaritada "Siz shu yerdasiz" belgisi (dasturchi qarori, 2026-12-26) | — | — |
 
 **Eslatma (2026-12-23):** 0.2–0.4 qatorlari dastlabki reja. Amalda bot orqali aksiya yuborish 0.3.0 da, analitika 0.4.0 da chiqdi. Amaldagi reja: `STAGES.md`.
 
@@ -276,7 +276,7 @@ N17 demo uchun Should, lekin **haqiqiy do'konchilar ulanishidan oldin shart**.
 
 | Nima | Nega | Qachon |
 |---|---|---|
-| Xaritada "Siz shu yerdasiz" belgisi | TZ da ham 2-bosqich | 0.4 (QAROR) |
+| Xaritada "Siz shu yerdasiz" belgisi | TZ da ham 2-bosqich | Keyingi versiyada (QAROR, 2026-12-26) |
 | Do'kongacha yo'l chizib berish | TZ da ham 2-bosqich | 0.4 dan keyin |
 | Mahsulotlar katalogi va narxlar | Do'kon topish uchun nima sotilishi yetadi (savol 3). TZ da ham 2-bosqich | Keyingi versiya (dasturchi qarori, 2026-12-25) |
 | Onlayn savdo, to'lov, yetkazib berish, bonus dasturi, promokod | TZ da 3-bosqich yoki ixtiyoriy | Rejada yo'q |
