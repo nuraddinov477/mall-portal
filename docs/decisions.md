@@ -11,6 +11,12 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-26 — Large letters get their own layout only when the letters are large
+Why: at 200% text every visitor page scrolled sideways on a phone (up to 206 px) and the header stood in white on a light background. A rem in a media query follows the visitor's letter size, so one rule, "narrower than 19.9rem" (`big-text`), is true only then; an ordinary phone of 320 px is 20rem and never gets it. 72 page pictures before and after are the same at the normal size. A broken page has three levels: the page (header and footer stay), the site's frame (logo only, no database), and the last one, in both languages without any of our texts.
+Not included: the panel's sign-in page still moves 12-62 px sideways at 200% (developer: visitor pages first).
+Rejected: hiding the overflow (text would be cut off); smaller fonts everywhere (a change of the design).
+Revisit when: a design change moves the smallest supported phone below 320 px.
+
 ## 2026-12-26 — A misspelled product or section also gets a suggestion (supersedes "names only" of 2026-12-25, F11)
 Why: visitors type goods more often than shop names (developer). The typed word is now compared with every word a shop is found by: name, keywords, sections and "what it sells". "krasofka" is 3 letters away from "krossovka", so words are also compared by sound (a = o, v = f, double letters = one). Allowing 3 mistakes for everybody would have been simpler, but gives wrong guesses. A guess appears only when nothing was found, and only the closest shops are shown (at most 5). Tested with goods the mall does not sell (fridge, pharmacy, furniture, bread and others): no guess. The bot uses the same code. Statistics still count such a search as not found.
 Side effect: the text "what it sells" is searched directly too, because "kiyim" (clothes) found only the shoe shops.

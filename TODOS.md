@@ -1,5 +1,5 @@
 ## Now
-Phase 5 (Ship): release 0.6.0 is out (new look on every page, PR #29 merged, live site checked). Pictures and texts of shared links are live (PR #31, checked on the live site). In a PR, not merged: suggestions for misspelled goods (site and bot), the new look of the "not found" page, small look fixes. Next: the developer finishes PORTFOLIO.md in their own words and hands the project in. Hand-in: Dec 26.
+Phase 5 (Ship): release 0.6.0 is out (new look on every page, PR #29 merged, live site checked). Pictures and texts of shared links are live (PR #31, checked on the live site). Live too (PR #32): suggestions for misspelled goods (site and bot), the new look of the "not found" page, small look fixes. In PRs, not merged: Stage 5.3 (our own page when a page breaks, 200% text without sideways scroll) and Stage 5.4 (bot). After them 5.6, then 5.8. Next: the developer finishes PORTFOLIO.md in their own words and hands the project in. Hand-in: Dec 26.
 Developer, still open: `vercel logout` (the CLI uses an old account).
 
 ## Open
@@ -7,7 +7,7 @@ Developer, still open: `vercel logout` (the CLI uses an old account).
 - [ ] Developer: set the new picture of the Telegram bot in BotFather (`docs/design/logo-telegram.png`)
 - [ ] Stage 5.1 on a real phone: a wrong address and the promotion buttons in the panel (so far: the developer on a computer, and browser tests 360 px wide)
 - [ ] Low, map: let the arrow keys change the floor
-- [ ] Stage 5.3, site look: a main heading on the home page; no sideways scroll at 200% text size; our own message when a page breaks; a "skip to content" link and a clearer language button for screen readers
+- [ ] Stage 5.3, what is left: a main heading on the home page for screen readers, a "skip to content" link and a clearer language button; sideways scroll at 200% text on the panel's sign-in page
 - [ ] Stage 5.4, bot: find the shop in a whole sentence; tell the shopkeeper the decision, a stop included (F25); the shopkeeper cancels a promotion (F35)
 - [ ] Stage 5.5, last look by the developer: change the banner and a shop's photo with a real phone photo. The preview uses the live database, so a photo saved there is also the live site's photo
 - [ ] Photos of rejected, stopped and ended promotions, and replaced photos of the panel, stay in the storage; delete them once no cached page can still show them
