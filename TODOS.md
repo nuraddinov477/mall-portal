@@ -1,10 +1,9 @@
 ## Now
-Phase 5 (Ship): 0.6.0 is out, and PR #31–#35 are merged and live since then. 2FA (Stage 5.8) works on the live site: the developer connected it and signed in with the code (Dec 26).
-Next: release 0.7.0 when the developer says so, then Stage 5.6. PORTFOLIO.md is in place; the hand-in (Dec 26) is with the developer.
+Phase 5 (Ship): 0.7.0 is out with PR #31–#35 (2FA, bot sentences and results, shared links). The project was handed in on Dec 26, with PORTFOLIO.md and the demo video.
+Next: Stage 5.6 (protection) in a new session.
 Developer, still open: `vercel logout` (the CLI uses an old account).
 
 ## Open
-- [ ] Release 0.7.0 for PR #31–#35: VERSION, CHANGELOG, README and the tag (the developer decides when; the live site still says 0.6.0)
 - [ ] Remove the old banner code and photos: the look is accepted, but the developer keeps them for now (Dec 26); later: a shorter home page on a phone
 - [ ] Developer: set the new picture of the Telegram bot in BotFather (`docs/design/logo-telegram.png`)
 - [ ] Stage 5.1 on a real phone: a wrong address and the promotion buttons in the panel (so far: the developer on a computer, and browser tests 360 px wide)
@@ -16,7 +15,6 @@ Developer, still open: `vercel logout` (the CLI uses an old account).
 - [ ] Stage 5.6, protection: shorter panel sessions and a stricter password change, response headers, limits for the visit counter and `/api/health`, monitoring of errors and downtime (N4), then N5, W1, W2, P3 and L3 below
 - [ ] Stage 5.7: the change log with plain names and more than 50 rows
 - [ ] 2FA, emergency script: tried only on a local database; run it once on the live one without `--confirm` (it only shows, changes nothing), so the way out is known to work (docs/DEPLOY.md 3.5)
-- [ ] Staff guide (docs/QOLLANMA.md): a short part about 2FA, together with the release
 - [ ] When real shops replace the demo: "demo" out of the shared titles and pictures (`Share` in messages, `lib/share.ts`), and structured data of a real shop (Store: address, phone, hours)
 - [ ] Developer: send the home page, a shop and the promotions link to a Telegram chat; add the site to Google Search Console and give it `/sitemap.xml`
 - [ ] Next version: products and prices (phase 2 in the TZ; developer, Dec 25). Question 3 comes first
@@ -45,6 +43,8 @@ Developer, still open: `vercel logout` (the CLI uses an old account).
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] Release 0.7.0: PR #31–#35, CHANGELOG, README, a 2FA part in the staff guide; PRD read and approved by the developer (0.7.0)
+- [x] Project handed in by the developer on Dec 26: PORTFOLIO.md with the demo video, PR #36 and #37 (0.6.0)
 - [x] Stage 5.8, 2FA for panel staff (N18), PR #35: optional, checked in the panel and in the database; 295 tests, 38 browser and API checks on a local database; the developer connected it on the live site and signed in with password and code. Known risk accepted: question 44 (0.7.0)
 - [x] Release 0.6.0: PR #29 merged after the developer accepted the look; 333 of 333 read-only checks on the live site, Lighthouse of the home page measured 5 times in each language, README screenshots renewed (0.6.0)
 - [x] Stage 5.3a: shop, map, search, promotions and privacy pages in the new look, PR #29 (0.6.0)

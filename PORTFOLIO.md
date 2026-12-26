@@ -20,7 +20,7 @@ Storeway savdo markaziga kelgan xaridorga kerakli do'konni tez topishga va aksiy
 1. **Brainstorm.** Buyurtmachining 3 ta ovozli xabari va TZ'dan asosiy foydalanuvchini aniqladim.
 2. **PRD.** TZ'dagi 8 ta MVP modulning hammasini oldim va versiyalarga bo'ldim.
 3. **Research.** Savdo markazlari saytlarini solishtirdik. Ikki ustunlik tanlandi: xatoni kechiradigan qidiruv va tezlik.
-4. **Qurish.** Har o'zgarish: branch → PR → avtomatik tekshiruv (CI) → merge. Versiyalar 0.1.0 dan 0.6.0 gacha, 37 ta PR.
+4. **Qurish.** Har o'zgarish: branch → PR → avtomatik tekshiruv (CI) → merge. Versiyalar 0.1.0 dan 0.7.0 gacha, 37 ta PR.
 
 **Mening qarorlarim**
 - **Storeway nomi:** savdo markazi sohasiga mos.

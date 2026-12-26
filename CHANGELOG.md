@@ -17,6 +17,29 @@ Source: <who asked>, <date> (<their words or the reason>)
 Then: git tag -a vX.Y.Z -m "Short description" && git push --tags
 -->
 
+## 2026-12-26 — Two-step sign-in for the panel, the bot reads sentences, pictures for shared links (0.7.0)
+Source: developer, 2026-12-26 (section 7 of the TZ asks for 2FA for admins: a stolen password must not open the panel)
+
+### Added
+- Panel: two-step sign-in (2FA) with an authenticator app. It is optional: only people who connected it are asked for the 6-digit code, and the database checks it too (N18).
+  Known limit: someone who already has the password can still guess codes at Supabase directly, where only its own limit applies (`docs/decisions.md`, question 44).
+- Panel: a superadmin takes 2FA off for a colleague who lost the phone, and the change log shows it; `scripts/reset-2fa.mjs` does the same in an emergency.
+- Bot: understands a whole sentence, for example "krossovka qayerda sotiladi".
+- Bot: the shopkeeper gets a message when a promotion is approved, rejected, stopped or brought back (F25), and can see and cancel their own promotions with `/mypromos` (F35).
+- Search on the site and in the bot: a misspelled product or section also gets a suggestion, "krasofka" finds the shoe shops (F11).
+- A shared link shows a picture, a name and a text in Telegram; structured data for search engines (N10).
+- Our own page in both languages when a page breaks, with "try again".
+- A one-page guide for the mall staff: `docs/QOLLANMA.md` (N11).
+
+### Changed
+- The "page not found" page has the new look, and the browser bar on a phone is dark green.
+- The privacy page and the bot's consent text name the messages about the shopkeeper's promotions.
+
+### Fixed
+- Letters at 200%: the visitor pages no longer scroll sideways.
+- Shop page: the arch shows the logo until the photo has loaded, it is not empty.
+- The Russian title of the home page takes at most two lines.
+
 ## 2026-12-26 — New logo and look, wrong promotions can be stopped, photos from the panel (0.6.0)
 Source: developer, 2026-12-25/26 (went through the weak points of 0.5.0 and chose the new look: after the home page the other pages must not feel like another site)
 

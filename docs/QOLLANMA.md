@@ -35,8 +35,14 @@ Tasdiqlasangiz, rad etsangiz, to'xtatsangiz yoki qaytarsangiz, bot do'konchiga o
 
 Do'kon hali tayyor bo'lmasa yoki yopilsa, **Saytda yashirish** ni belgilang.
 
+## 5. Ikki bosqichli kirish (ixtiyoriy)
+1. Telefonga Google Authenticator yoki shunga o'xshash ilovani o'rnating.
+2. Panelda **Ikki bosqichli kirish** → **Ulashni boshlash**. QR kodni ilovada skanerlang, iloji bo'lsa, ikkinchi qurilmada ham: u qayta ko'rsatilmaydi.
+3. Ilovadagi 6 xonali kodni yozib, **Tasdiqlash va ulash** ni bosing. Keyingi kirishda paroldan keyin kod so'raladi.
+
 ## Nimadir noto'g'ri bo'lsa
 - **Sayt eskisini ko'rsatyapti:** sahifani yangilang. Telegram'dagi havola rasmi esa keyinroq almashadi, chunki Telegram uni o'zida saqlaydi.
 - **"Juda ko'p urinish":** 15 daqiqa kuting.
+- **Telefon yo'qoldi, kod yo'q:** superadminga ayting, u ikki bosqichli kirishni o'chiradi.
 - **Parol esdan chiqdi yoki panel ochilmayapti:** superadminga ayting.
 - **Kim nimani o'zgartirgani:** **Jurnal** sahifasida.
