@@ -1,10 +1,11 @@
 import { Bot, InlineKeyboard, type BotConfig, type Context } from "grammy";
 import type { Catalog } from "@/lib/catalog";
 import type { Locale } from "@/lib/format";
+import type { OwnPromotion } from "@/lib/tenant-promotions";
 import { INVITE_CODE, parsePromo, type PromoError } from "./promo";
 import {
-  consentReply, deleteAskReply, findPrompt, localeFromTelegram, mallReply, menu, privacyReply,
-  searchReply, shopById, simple, type Reply,
+  cancelAskReply, consentReply, deleteAskReply, findPrompt, localeFromTelegram, mallReply, menu, myPromosReply, privacyReply,
+  promoSentReply, searchReply, shopById, simple, type Reply,
 } from "./replies";
 
 // What the bot needs from the outside, so tests can swap it (no database, no Telegram).
@@ -33,6 +34,10 @@ export type BotDeps = {
   createPromotion: (p: {
     tenantId: number; shopId: number; lang: Locale; terms: string; endsOn: string; imagePath: string | null;
   }) => Promise<"ok" | "limit">;
+  // The shopkeeper's own waiting and approved promotions that have not ended (F35).
+  ownPromotions: (tenantId: number) => Promise<OwnPromotion[]>;
+  // Cancels one of them; false when it is not theirs or no longer open. The site drops it at once.
+  cancelPromotion: (p: { tenantId: number; shopId: number; id: number }) => Promise<boolean>;
   allow: (telegramId: number) => Promise<boolean>; // rate limit (N14)
   today: () => string; // Tashkent date, "2026-12-21"
 };
@@ -113,7 +118,7 @@ export function createBot(token: string, deps: BotDeps, botInfo?: BotConfig<Cont
       throw error;
     }
     if (result !== "ok") await dropPhoto(imagePath);
-    return send(ctx, simple(result === "ok" ? "promoSent" : "promoLimit", lang));
+    return send(ctx, result === "ok" ? promoSentReply(lang) : simple("promoLimit", lang));
   }
   bot.command("promo", (ctx) => promo(ctx, ctx.match));
   bot.on("message:photo", (ctx) => {
@@ -122,6 +127,24 @@ export function createBot(token: string, deps: BotDeps, botInfo?: BotConfig<Cont
     const best = ctx.message.photo[ctx.message.photo.length - 1];
     return promo(ctx, caption.replace(/^\/promo(@\w+)?/, ""), { fileId: best.file_id, size: best.file_size });
   });
+
+  // /mypromos and its buttons (F35). Every step asks again who is writing: a button of an old
+  // message, or one made up, works only for the shopkeeper whose promotion it is.
+  async function myPromos(ctx: Parameters<typeof send>[0] & { from?: { id: number } }, lang: Locale, action: string, id: number) {
+    const tenant = ctx.from && (await deps.findTenant(ctx.from.id));
+    if (!tenant) return send(ctx, simple("notTenant", lang));
+    if (action === "no") return send(ctx, simple("cancelKept", lang));
+    if (action === "yes") {
+      const done = Number.isSafeInteger(id) && (await deps.cancelPromotion({ tenantId: tenant.id, shopId: tenant.shopId, id }));
+      return send(ctx, simple(done ? "cancelDone" : "cancelGone", lang));
+    }
+    const list = await deps.ownPromotions(tenant.id);
+    if (action === "list") return send(ctx, myPromosReply(list, lang));
+    const promo = list.find((p) => p.id === id);
+    return send(ctx, promo ? cancelAskReply(promo, lang) : simple("cancelGone", lang));
+  }
+  bot.command("mypromos", (ctx) => myPromos(ctx, langOf(ctx), "list", 0));
+
   bot.command("privacy", (ctx) => send(ctx, privacyReply(langOf(ctx))));
   bot.command("delete", async (ctx) => {
     const lang = langOf(ctx);
@@ -150,6 +173,9 @@ export function createBot(token: string, deps: BotDeps, botInfo?: BotConfig<Cont
       const ok = await deps.acceptInvite(b, ctx.from.id);
       return send(ctx, simple(ok ? "consentOk" : "inviteBad", lang));
     }
+    if (action === "mine") return myPromos(ctx, asLang(a), "list", 0);
+    // pc:<ask|yes|no>:<promotion>:<lang>
+    if (action === "pc") return myPromos(ctx, asLang(c), a, Number(b));
     if (action === "del") {
       const lang = asLang(b);
       if (a === "yes") await deps.deleteTenantData(ctx.from.id);
@@ -157,7 +183,7 @@ export function createBot(token: string, deps: BotDeps, botInfo?: BotConfig<Cont
     }
   });
 
-  // Any other text is a shop name or section to look for (F21).
+  // Any other text is a shop, a section, a product or a question about them (F21).
   bot.on("message:text", async (ctx) => {
     const query = ctx.message.text.slice(0, 100);
     return send(ctx, searchReply(query, await deps.getCatalog(), langOf(ctx), deps.site));

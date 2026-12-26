@@ -4,9 +4,11 @@ import { createHash, randomBytes } from "node:crypto";
 import { hasLocale } from "next-intl";
 import { refresh, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
+import { after } from "next/server";
 import { parseChange, parseMallPromo, parseReview } from "@/lib/admin/promotion-form";
 import { requireStaff, requireSuperadmin } from "@/lib/auth";
 import { routing } from "@/i18n/routing";
+import { notifyShopkeeper } from "@/lib/promotion-notice";
 import { tashkentToday } from "@/lib/promotions";
 import { createUserClient } from "@/lib/supabase-server";
 
@@ -43,6 +45,8 @@ export async function reviewPromotion(form: FormData): Promise<void> {
   const { data, error } = await db.from("promotions").update(change).eq("id", v.id).eq("status", "pending").select("id");
   if (error || !data?.length) return back(locale, "error=failed");
   updateTag("promotions");
+  // F25: after the answer, so a slow or broken Telegram never holds up the decision.
+  after(() => notifyShopkeeper(v.id, v.decision === "reject" ? "rejected" : "approved"));
   return back(locale, "done=1");
 }
 
@@ -56,7 +60,7 @@ export type ChangeState = {
 // Stopping only changes the status, nothing is deleted: the site drops the promotion at once,
 // the row stays for bringing it back, and the audit log keeps who did it and when.
 export async function changePromotion(_prev: ChangeState, form: FormData): Promise<ChangeState> {
-  await requireStaff(localeOf(form));
+  const staff = await requireStaff(localeOf(form));
   const values: Record<string, string> = {};
   for (const key of ["terms_uz", "terms_ru", "starts_on", "ends_on"]) {
     const value = form.get(key);
@@ -68,17 +72,23 @@ export async function changePromotion(_prev: ChangeState, form: FormData): Promi
 
   const db = await createUserClient();
   const update = db.from("promotions").update(
-    v.change === "save" ? v.fields : { status: v.change === "stop" ? "cancelled" : "approved" },
+    v.change === "save"
+      ? v.fields
+      : { status: v.change === "stop" ? "cancelled" : "approved", reviewed_by: staff.userId, reviewed_at: new Date().toISOString() },
   );
   // Never a waiting or a rejected one: those are decided only in reviewPromotion.
   const from = { stop: ["approved"], restore: ["cancelled"], save: ["approved", "cancelled"] }[v.change];
-  const { data, error } = await update.eq("id", v.id).in("status", from).select("id");
+  const { data, error } = await update.eq("id", v.id).in("status", from)
+    // A stopped one without a review was cancelled by the shopkeeper (lib/tenant-promotions.ts): staff leave it so.
+    .or("status.eq.approved,reviewed_at.not.is.null").select("id");
   if (error || !data?.length) {
     refresh(); // someone else may have changed it: show how it is now
     return { error: "stale", values };
   }
   updateTag("promotions");
-  return { done: v.change };
+  const change = v.change;
+  if (change !== "save") after(() => notifyShopkeeper(v.id, change === "stop" ? "stopped" : "restored"));
+  return { done: change };
 }
 
 export async function addMallPromotion(form: FormData): Promise<void> {

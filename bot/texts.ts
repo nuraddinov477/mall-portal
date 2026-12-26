@@ -7,7 +7,7 @@ import type { Locale } from "@/lib/format";
 export const texts = {
   uz: {
     welcome: "Savdo markazi botiga xush kelibsiz! Do'kon nomini yozing yoki tugmani tanlang.",
-    findPrompt: "Do'kon nomini yoki bo'limini yozing, masalan: «poyabzal».",
+    findPrompt: "Do'kon nomini yoki bo'limini yozing, masalan: «poyabzal» yoki «krossovka qayerda sotiladi».",
     notFound: "Bunday do'kon topilmadi. Boshqacha yozib ko'ring yoki saytda qidiring.",
     similarFound: "Bunday do'kon topilmadi. Balki shuni qidirgandirsiz:",
     manyFound: "Bir nechta do'kon topildi. Keraklisini tanlang:",
@@ -40,7 +40,7 @@ export const texts = {
       "Qancha saqlanadi: 1 kun. Shundan keyingi birinchi so'rovda o'chiriladi.\n\n" +
       "Do'kon vakili\n" +
       "• Telegram ID raqamingiz, rozilik bergan vaqtingiz, do'koningiz va markaz xodimi yozgan ismingiz. Telefon raqamingiz so'ralmaydi.\n" +
-      "Nega: Aksiyani haqiqatan do'kon vakili yuborganini bilish uchun.\n" +
+      "Nega: Aksiyani haqiqatan do'kon vakili yuborganini bilish va natijasini sizga yozish uchun.\n" +
       "Qancha saqlanadi: Huquqingiz olib tashlanguncha yoki botga /delete yuborguningizcha.\n\n" +
       "• Yuborgan aksiyangiz: matni, rasmi va muddati. Tasdiqlansa, saytda hammaga ko'rinadi.\n" +
       "Nega: Aksiyani saytda ko'rsatish uchun.\n" +
@@ -62,7 +62,7 @@ export const texts = {
     consentAsk:
       "Do'kon vakili sifatida aksiya yuborish uchun roziligingiz kerak. Nima saqlanadi:\n\n" +
       "• Telegram ID raqamingiz, rozilik bergan vaqtingiz, do'koningiz va markaz xodimi yozgan ismingiz. Telefon raqamingiz so'ralmaydi.\n" +
-      "Nega: Aksiyani haqiqatan do'kon vakili yuborganini bilish uchun.\n" +
+      "Nega: Aksiyani haqiqatan do'kon vakili yuborganini bilish va natijasini sizga yozish uchun.\n" +
       "Qancha saqlanadi: Huquqingiz olib tashlanguncha yoki botga /delete yuborguningizcha.\n\n" +
       "• Yuborgan aksiyangiz: matni, rasmi va muddati. Tasdiqlansa, saytda hammaga ko'rinadi.\n" +
       "Nega: Aksiyani saytda ko'rsatish uchun.\n" +
@@ -80,25 +80,45 @@ export const texts = {
       "Rozimisiz?",
     consentYes: "Roziman",
     consentNo: "Rad etaman",
-    consentOk: "Rahmat! Endi aksiya yuborishingiz mumkin: /promo",
+    consentOk: "Rahmat! Endi aksiya yuborishingiz mumkin: /promo\nYuborgan aksiyalaringiz: /mypromos",
     consentRefused: "Tushunarli. Siz do'kon vakili sifatida ulanmadingiz.",
     inviteBad: "Taklif havolasi yaroqsiz: u ishlatilgan yoki muddati o'tgan. Markaz ma'muriyatidan yangisini so'rang.",
     alreadyTenant: "Siz allaqachon do'kon vakili sifatida ulangansiz, taklif havolasi endi kerak emas. Aksiya yuborish: /promo",
     notTenant: "Aksiya yuborish faqat do'kon vakillari uchun. Taklif havolasi kerak.",
     promoHelp:
       "Aksiya yuborish: /promo yozing, keyingi qatordan shartini, OXIRGI qatorga tugash sanasini (KK.OO.YYYY). Rasm qo'shsangiz, shu matnni rasm izohiga yozing.\n\n" +
-      "Masalan:\n/promo\nBarcha poyabzalga 20% chegirma\n31.12.2026",
+      "Masalan:\n/promo\nBarcha poyabzalga 20% chegirma\n31.12.2026\n\nYuborgan aksiyalaringizni ko'rish yoki bekor qilish: /mypromos",
     promoDate: "Oxirgi qatorda sana KK.OO.YYYY ko'rinishida bo'lishi kerak, masalan 31.12.2026.",
     promoPast: "Tugash sanasi o'tib ketgan.",
     promoFar: "Muddat bir yildan oshmasligi kerak.",
     promoLong: "Shart juda uzun (ko'pi bilan 1000 belgi).",
     promoPhotoBad: "Rasm yuklanmadi yoki 5 MB dan katta. Boshqa rasm yuboring.",
-    promoLimit: "Tekshiruvda 5 ta aksiyangiz bor. Biri ko'rib chiqilgach yangisini yuboring.",
-    promoSent: "Aksiya qabul qilindi. Kontent-menejer tasdiqlagach saytda chiqadi.",
+    promoLimit: "Tekshiruvda 5 ta aksiyangiz bor. Biri ko'rib chiqilgach yangisini yuboring yoki birini bekor qiling: /mypromos",
+    promoSent: "Aksiya qabul qilindi. Kontent-menejer tasdiqlagach saytda chiqadi. Natijasini shu yerga yozamiz.",
+    btnMyPromos: "📋 Aksiyalarim",
+    btnSeeOnSite: "🌐 Saytda ko'rish",
+    noticeApproved: "✅ Aksiyangiz tasdiqlandi. {date} gacha saytda ko'rinadi.",
+    noticeEnded: "✅ Aksiyangiz tasdiqlandi, lekin muddati {date} da tugagan, shuning uchun saytda ko'rinmaydi. Yangi sana bilan qayta yuboring: /promo",
+    noticeRejected: "❌ Aksiyangiz rad etildi.",
+    reason: "Sababi",
+    noticeResend: "Tuzatib, qayta yuborishingiz mumkin: /promo",
+    noticeStopped: "⏸ Aksiyangiz to'xtatildi, u endi saytda ko'rinmaydi. Sababini markaz ma'muriyatidan so'rang.",
+    noticeRestored: "▶️ Aksiyangiz yana saytda. {date} gacha ko'rinadi.",
+    myPromos: "Aksiyalaringiz. Bekor qilish uchun tugmasini bosing:",
+    myPromosNone: "Hozir tekshiruvda yoki saytda aksiyangiz yo'q. Yangisini yuborish: /promo",
+    waiting: "tekshiruvda",
+    onSite: "tasdiqlangan",
+    until: "{date} gacha",
+    cancelAsk: "Bu aksiya bekor qilinsinmi? Saytda bo'lsa, darrov yo'qoladi. Uni qaytarib bo'lmaydi, faqat yangidan yuborasiz.",
+    cancelYes: "Ha, bekor qilish",
+    cancelNo: "Yo'q, qolsin",
+    cancelDone: "Aksiya bekor qilindi. Tuzatilganini yuborish: /promo",
+    cancelKept: "Aksiya o'z holicha qoldi.",
+    cancelGone: "Bu aksiyani bekor qilib bo'lmaydi: u allaqachon yopilgan yoki sizniki emas. Aksiyalaringiz: /mypromos",
   },
   ru: {
     welcome: "Добро пожаловать в бот торгового центра! Напишите название магазина или выберите кнопку.",
-    findPrompt: "Напишите название магазина или раздела, например: «обувь».",
+    findPrompt: "Напишите название магазина или раздела, например: «обувь» или «где купить кроссовки».",
     notFound: "Такой магазин не найден. Попробуйте написать иначе или поищите на сайте.",
     similarFound: "Такой магазин не найден. Возможно, вы искали:",
     manyFound: "Найдено несколько магазинов. Выберите нужный:",
@@ -131,7 +151,7 @@ export const texts = {
       "Сколько хранится: 1 день. Удаляется при первом запросе после этого срока.\n\n" +
       "Представитель магазина\n" +
       "• Ваш Telegram ID, время согласия, ваш магазин и имя, которое записал сотрудник центра. Номер телефона мы не спрашиваем.\n" +
-      "Зачем: Чтобы знать, что акцию действительно отправил представитель магазина.\n" +
+      "Зачем: Чтобы знать, что акцию действительно отправил представитель магазина, и сообщить вам результат.\n" +
       "Сколько хранится: Пока у вас не заберут доступ или пока вы не отправите боту /delete.\n\n" +
       "• Отправленная вами акция: текст, фото и срок. После одобрения её видят все посетители сайта.\n" +
       "Зачем: Чтобы показать акцию на сайте.\n" +
@@ -153,7 +173,7 @@ export const texts = {
     consentAsk:
       "Чтобы отправлять акции как представитель магазина, нужно ваше согласие. Что сохраняется:\n\n" +
       "• Ваш Telegram ID, время согласия, ваш магазин и имя, которое записал сотрудник центра. Номер телефона мы не спрашиваем.\n" +
-      "Зачем: Чтобы знать, что акцию действительно отправил представитель магазина.\n" +
+      "Зачем: Чтобы знать, что акцию действительно отправил представитель магазина, и сообщить вам результат.\n" +
       "Сколько хранится: Пока у вас не заберут доступ или пока вы не отправите боту /delete.\n\n" +
       "• Отправленная вами акция: текст, фото и срок. После одобрения её видят все посетители сайта.\n" +
       "Зачем: Чтобы показать акцию на сайте.\n" +
@@ -171,21 +191,41 @@ export const texts = {
       "Согласны?",
     consentYes: "Согласен",
     consentNo: "Отказываюсь",
-    consentOk: "Спасибо! Теперь можно отправлять акции: /promo",
+    consentOk: "Спасибо! Теперь можно отправлять акции: /promo\nВаши акции: /mypromos",
     consentRefused: "Понятно. Вы не подключены как представитель магазина.",
     inviteBad: "Ссылка-приглашение недействительна: она уже использована или истекла. Попросите новую у администрации центра.",
     alreadyTenant: "Вы уже подключены как представитель магазина, ссылка-приглашение больше не нужна. Отправить акцию: /promo",
     notTenant: "Отправлять акции могут только представители магазинов. Нужна ссылка-приглашение.",
     promoHelp:
       "Чтобы отправить акцию, напишите /promo, со следующей строки условия, в ПОСЛЕДНЕЙ строке дату окончания (ДД.ММ.ГГГГ). Если есть фото, напишите этот текст в подписи к фото.\n\n" +
-      "Пример:\n/promo\nСкидка 20% на всю обувь\n31.12.2026",
+      "Пример:\n/promo\nСкидка 20% на всю обувь\n31.12.2026\n\nПосмотреть или отменить свои акции: /mypromos",
     promoDate: "В последней строке нужна дата в виде ДД.ММ.ГГГГ, например 31.12.2026.",
     promoPast: "Дата окончания уже прошла.",
     promoFar: "Срок не должен превышать одного года.",
     promoLong: "Условия слишком длинные (не более 1000 символов).",
     promoPhotoBad: "Фото не загрузилось или больше 5 МБ. Отправьте другое.",
-    promoLimit: "У вас уже 5 акций на проверке. Отправьте новую, когда одну рассмотрят.",
-    promoSent: "Акция принята. Появится на сайте после подтверждения контент-менеджером.",
+    promoLimit: "У вас уже 5 акций на проверке. Отправьте новую, когда одну рассмотрят, или отмените одну: /mypromos",
+    promoSent: "Акция принята. Появится на сайте после подтверждения контент-менеджером. Результат напишем сюда.",
+    btnMyPromos: "📋 Мои акции",
+    btnSeeOnSite: "🌐 Посмотреть на сайте",
+    noticeApproved: "✅ Ваша акция подтверждена. Она видна на сайте до {date}.",
+    noticeEnded: "✅ Ваша акция подтверждена, но её срок закончился {date}, поэтому на сайте её нет. Отправьте заново с новой датой: /promo",
+    noticeRejected: "❌ Ваша акция отклонена.",
+    reason: "Причина",
+    noticeResend: "Исправьте и отправьте заново: /promo",
+    noticeStopped: "⏸ Ваша акция остановлена, на сайте её больше нет. Причину спросите у администрации центра.",
+    noticeRestored: "▶️ Ваша акция снова на сайте. Она видна до {date}.",
+    myPromos: "Ваши акции. Чтобы отменить, нажмите кнопку:",
+    myPromosNone: "Сейчас у вас нет акций на проверке или на сайте. Отправить новую: /promo",
+    waiting: "на проверке",
+    onSite: "подтверждена",
+    until: "до {date}",
+    cancelAsk: "Отменить эту акцию? Если она на сайте, то сразу исчезнет. Вернуть её нельзя, только отправить заново.",
+    cancelYes: "Да, отменить",
+    cancelNo: "Нет, оставить",
+    cancelDone: "Акция отменена. Отправить исправленную: /promo",
+    cancelKept: "Акция осталась без изменений.",
+    cancelGone: "Эту акцию нельзя отменить: она уже закрыта или не ваша. Ваши акции: /mypromos",
   },
 } satisfies Record<Locale, Record<string, string>>;
 

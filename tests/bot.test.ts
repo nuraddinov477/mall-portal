@@ -5,8 +5,9 @@
 // that opens the right page, and that /delete removes only the caller's data.
 import { beforeEach, describe, expect, it } from "vitest";
 import type { Catalog } from "@/lib/catalog";
+import type { OwnPromotion } from "@/lib/tenant-promotions";
 import { createBot, type BotDeps } from "@/bot";
-import { esc, localeFromTelegram } from "@/bot/replies";
+import { esc, localeFromTelegram, type Notice, noticeReply } from "@/bot/replies";
 import { parsePromo } from "@/bot/promo";
 import { isTelegramRequest } from "@/bot/secret";
 
@@ -34,6 +35,8 @@ let saved: Parameters<BotDeps["createPromotion"]>[0][];
 let photosSaved: number;
 let photosDeleted: string[];
 let hasRoom: boolean;
+let own: OwnPromotion[];
+let cancelled: Parameters<BotDeps["cancelPromotion"]>[0][];
 let deps: BotDeps;
 
 function makeBot() {
@@ -74,6 +77,8 @@ beforeEach(() => {
   photosSaved = 0;
   photosDeleted = [];
   hasRoom = true;
+  own = [];
+  cancelled = [];
   deps = {
     site: "https://mall.example",
     getCatalog: async () => catalog,
@@ -86,6 +91,8 @@ beforeEach(() => {
     findTenant: async (id) => (tenants.has(id) ? { id: 7, shopId: 1 } : null),
     savePhoto: async (_f, size) => { if ((size ?? 0) > 5_000_000) return null; photosSaved++; return "x.jpg"; },
     deletePhoto: async (path) => { photosDeleted.push(path); },
+    ownPromotions: async (tenantId) => (tenantId === 7 ? own : []),
+    cancelPromotion: async (p) => { cancelled.push(p); return own.some((o) => o.id === p.id); },
     canAddPromotion: async () => hasRoom,
     createPromotion: async (p) => { saved.push(p); return saved.length > 5 ? "limit" : "ok"; },
   };
@@ -122,6 +129,17 @@ describe("shop search (F21)", () => {
     await makeBot().handleUpdate(message("ayakabi"));
     expect(sent()[0].payload.text).toContain("Balki");
     expect(buttons(sent()[0])[0].callback_data).toBe("shop:1:uz");
+  });
+
+  it("finds the shop in a whole sentence, in both languages", async () => {
+    const bot = makeBot();
+    await bot.handleUpdate(message("Ayakkabi do'koni qayerda joylashgan?"));
+    expect(sent()[0].payload.text).toContain("<b>Ayakkabi</b>");
+    await bot.handleUpdate(message("Где можно купить обувь?", "ru"));
+    expect(buttons(sent()[1])).toHaveLength(2);
+    await bot.handleUpdate(message("muzlatgich qayerda sotiladi"));
+    expect(sent()[2].payload.text).toContain("topilmadi");
+    expect(buttons(sent()[2]).some((b) => b.callback_data)).toBe(false);
   });
 
   it("offers shops for a misspelled product, and no guess when something is found (F11)", async () => {
@@ -347,5 +365,75 @@ describe("webhook secret", () => {
     expect(isTelegramRequest("short", "short")).toBe(false);
     expect(isTelegramRequest("", "")).toBe(false);
     expect(isTelegramRequest("a", undefined)).toBe(false);
+  });
+});
+
+describe("the shopkeeper's own promotions (F35)", () => {
+  const open: OwnPromotion[] = [
+    { id: 12, terms: "Barcha <b>poyabzalga</b> 20% chegirma", endsOn: "2026-12-31", status: "approved" },
+    { id: 15, terms: "👟".repeat(200), endsOn: "2027-01-10", status: "pending" },
+  ];
+
+  it("/mypromos lists them with a button to cancel each, and shows typed code as text", async () => {
+    tenants.add(42);
+    own = open;
+    await makeBot().handleUpdate(message("/mypromos"));
+    const [reply] = sent();
+    expect(reply.payload.text).toContain("tasdiqlangan, 31.12.2026 gacha");
+    expect(reply.payload.text).toContain("&lt;b&gt;");
+    expect(reply.payload.text.isWellFormed()).toBe(true); // no emoji cut in half
+    expect(buttons(reply).map((b) => b.callback_data)).toEqual(["pc:ask:12:uz", "pc:ask:15:uz"]);
+  });
+
+  it("asks first, cancels only after 'yes', as this shopkeeper and nobody else", async () => {
+    tenants.add(42);
+    own = open;
+    const bot = makeBot();
+    await bot.handleUpdate(click("pc:ask:12:uz"));
+    expect(buttons(sent()[0]).map((b) => b.callback_data)).toEqual(["pc:yes:12:uz", "pc:no:12:uz"]);
+    await bot.handleUpdate(click("pc:no:12:uz"));
+    expect(cancelled).toEqual([]);
+    await bot.handleUpdate(click("pc:yes:12:uz"));
+    expect(cancelled).toEqual([{ tenantId: 7, shopId: 1, id: 12 }]);
+    expect(sent()[2].payload.text).toContain("bekor qilindi");
+  });
+
+  it("refuses somebody who is not a shopkeeper, a promotion that is not theirs and a made-up number", async () => {
+    own = open;
+    const bot = makeBot();
+    for (const data of ["pc:yes:12:uz", "pc:ask:12:uz", "mine:uz"]) await bot.handleUpdate(click(data));
+    await bot.handleUpdate(message("/mypromos"));
+    for (const call of sent()) expect(call.payload.text).toContain("faqat do'kon vakillari");
+    expect(cancelled).toEqual([]);
+    tenants.add(42);
+    for (const data of ["pc:yes:99:uz", "pc:ask:99:uz", "pc:yes:abc:uz"]) await bot.handleUpdate(click(data));
+    for (const call of sent().slice(4)) expect(call.payload.text).toContain("sizniki emas");
+    expect(cancelled.map((c) => c.id)).toEqual([99]);
+  });
+
+  it("says that the answer will come here, with a button to the list", async () => {
+    tenants.add(42);
+    await makeBot().handleUpdate(message("/promo\nChegirma\n31.12.2026"));
+    expect(sent()[0].payload.text).toContain("Natijasini shu yerga yozamiz");
+    expect(buttons(sent()[0])[0].callback_data).toBe("mine:uz");
+  });
+});
+
+describe("what staff decided, for the shopkeeper (F25)", () => {
+  const promo = { terms: "20% <chegirma>", endsOn: "2026-12-31", reason: "Rasm & sana xato" };
+  const say = (notice: Notice, lang: "uz" | "ru" = "uz", endsOn = promo.endsOn) =>
+    noticeReply(notice, { ...promo, endsOn }, lang, "https://mall.example", "2026-12-26");
+
+  it("says the decision, which promotion, and the reason of a refusal", () => {
+    expect(say("approved").text).toContain("tasdiqlandi. 31.12.2026 gacha");
+    expect(say("rejected").text).toContain("Sababi: Rasm &amp; sana xato");
+    expect(say("rejected", "ru").text).toContain("отклонена");
+    expect(say("stopped").text).toContain("to'xtatildi");
+    expect(say("restored", "ru").text).toContain("снова на сайте");
+    for (const notice of ["approved", "rejected", "stopped", "restored"] as const) expect(say(notice).text).toContain("20% &lt;chegirma&gt;");
+  });
+  it("does not promise the site when the promotion has already ended", () => {
+    expect(say("approved", "uz", "2026-12-25").text).toContain("saytda ko'rinmaydi");
+    expect(say("approved", "uz", "2026-12-25").rows).toEqual([]);
   });
 });
