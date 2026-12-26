@@ -21,6 +21,10 @@
   --color-muted: #6b645a;
 }
 
+/* A phone on which the visitor made the letters about twice as large (browser settings or zoom).
+   A rem in a media query follows that setting, so an ordinary phone (320 px = 20rem) never gets here. */
+@custom-variant big-text (@media (max-width: 19.9rem));
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);

@@ -13,20 +13,20 @@ export function ShopCard({ shop, floor, locale }: { shop: Shop; floor?: Floor; l
   return (
     <Link
       href={`/shops/${shop.slug}`}
-      className="flex h-full items-end gap-3 rounded-2xl border border-line bg-white pt-2.5 pr-3 pl-3 hover:border-brand-700"
+      className="flex h-full items-end gap-3 rounded-2xl border border-line bg-white pt-2.5 pr-3 pl-3 big-text:flex-col-reverse big-text:items-center hover:border-brand-700"
     >
       {/* Never an empty arch: without a photo the logo stands in it. */}
       <span className="card-arch">
         {photo ? <Image src={photo} alt="" width={288} height={288} unoptimized /> : <Logo className="size-1/2" />}
       </span>
-      <span className="min-w-0 self-center pb-2.5">
-        <span className="block truncate text-base font-semibold">{shop.name}</span>
+      <span className="min-w-0 self-center pb-2.5 big-text:self-stretch">
+        <span className="block truncate big-text:whitespace-normal text-base font-semibold">{shop.name}</span>
         {floor && (
           <span className="block text-sm font-medium text-brand-800">
             {pick(locale, floor.name_uz, floor.name_ru)}
           </span>
         )}
-        {location && <span className="block truncate text-sm text-muted">{location}</span>}
+        {location && <span className="block truncate big-text:whitespace-normal text-sm text-muted">{location}</span>}
       </span>
     </Link>
   );

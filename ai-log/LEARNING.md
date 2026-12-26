@@ -542,3 +542,11 @@
 - **Muqobil:** Ko'p uchraydigan xatolar ro'yxatini qo'lda yozish. Oson, lekin hech qachon to'liq bo'lmaydi.
 - **Tekshiruv savoli:** Nega taklif faqat hech narsa topilmaganda chiqadi?
 - **Holat:** needs review
+
+## 2026-12-26 — Error boundary: buzilgan qism butun sahifani yiqitmasin
+- **Faza / stage:** 5 (Ship), 5.3
+- **Qaror / vaziyat:** Sahifada xato chiqsa, xaridor Next.js ning inglizcha sahifasini ko'rardi. Endi uch qavatli himoya bor: sahifa, sayt ramkasi va eng oxirgi zaxira.
+- **Nega:** React'da `error.tsx` o'zining ichidagi xatoni ushlaydi, lekin yonidagi `layout.tsx` xatosini ushlamaydi. Shuning uchun bir qavat yetmaydi: shapka buzilsa, undan yuqoridagi `error.tsx` kerak. Oxirgi zaxira tarjima va bazaga umuman tayanmaydi, chunki aynan ular buzilgan bo'lishi mumkin.
+- **Muqobil:** Bitta umumiy xato sahifasi. Kod kamroq, lekin kichik xatoda ham menyu va aloqa yo'qolardi.
+- **Tekshiruv savoli:** Nega eng oxirgi xato sahifasi matnni ikkala tilda birdan ko'rsatadi?
+- **Holat:** needs review

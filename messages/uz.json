@@ -90,6 +90,12 @@
     "text": "Bunday sahifa yo'q yoki o'chirilgan.",
     "home": "Bosh sahifaga qaytish"
   },
+  "Error": {
+    "title": "Sahifa ochilmadi",
+    "text": "Bizda xatolik yuz berdi. Birozdan keyin qayta urinib ko'ring.",
+    "retry": "Qayta urinish",
+    "home": "Bosh sahifa"
+  },
   "Admin": {
     "title": "Admin panel",
     "brand": "Admin panel",

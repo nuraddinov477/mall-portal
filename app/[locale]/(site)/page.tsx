@@ -66,13 +66,13 @@ export default async function HomePage() {
             {/* The Russian title takes two lines on a phone, but one while its font is still coming:
                 the place is kept, so the gate under it does not jump. On a wide screen it is a
                 little smaller than the Uzbek one, to stay on two lines. */}
-            <h1 className={`text-[2.1rem] leading-[1.08] font-light tracking-tight text-balance ${locale === "ru" ? "max-sm:min-h-[2lh] lg:text-[clamp(3rem,5.4vw,4.4rem)]" : "lg:text-[clamp(3rem,5.4vw,4.75rem)]"}`}>{t("bannerTitle")}</h1>
+            <h1 className={`text-[2.1rem] big-text:text-xl leading-[1.08] font-light tracking-tight text-balance ${locale === "ru" ? "max-sm:min-h-[2lh] lg:text-[clamp(3rem,5.4vw,4.4rem)]" : "lg:text-[clamp(3rem,5.4vw,4.75rem)]"}`}>{t("bannerTitle")}</h1>
             <p className="mt-2 text-sm text-brand-100 lg:mt-5 lg:text-lg">
               {t("bannerText", { shops: shops.length, floors: floors.length })}
               {hours && <span className="block lg:mt-1">{t("today", { hours })}<OpenBadge opensAt={mall!.opens_at} closesAt={mall!.closes_at} /></span>}
             </p>
             {/* A plain GET form works before JavaScript loads. */}
-            <form action={`/${locale}/shops`} method="get" role="search" className="mt-3 flex rounded-full bg-white p-1 lg:mt-7 lg:max-w-lg lg:p-1.5">
+            <form action={`/${locale}/shops`} method="get" role="search" className="mt-3 flex rounded-full bg-white p-1 big-text:flex-col big-text:rounded-3xl lg:mt-7 lg:max-w-lg lg:p-1.5">
               <label htmlFor="q" className="sr-only">{t("searchLabel")}</label>
               <input
                 id="q"

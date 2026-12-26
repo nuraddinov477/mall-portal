@@ -24,13 +24,13 @@ export async function PromoCard({ promotion, shop, mallName }: { promotion: Prom
   const locale = (await getLocale()) as Locale;
   const t = await getTranslations("Promotions");
   const terms = pick(locale, promotion.terms_uz, promotion.terms_ru);
-  const box = "flex h-full items-end gap-4 overflow-hidden rounded-2xl border border-line bg-white pt-3 pr-3 pl-4";
+  const box = "flex h-full items-end gap-4 overflow-hidden rounded-2xl border border-line bg-white pt-3 pr-3 pl-4 big-text:flex-col-reverse big-text:items-center";
   const content = (
     <>
       <span className="card-arch card-arch-large">
         <Image src={promotionPhoto(promotion.image_path, shop?.image_path)} alt="" width={288} height={288} unoptimized />
       </span>
-      <div className="min-w-0 self-center pb-3">
+      <div className="min-w-0 self-center pb-3 big-text:max-w-full big-text:self-stretch">
         <p className="text-3xl leading-tight font-light tracking-tight text-brand-700">{promotionMark(terms) ?? <Gift label={t("badge")} />}</p>
         <p className="font-semibold">{shop ? shop.name : t("wholeMall", { name: mallName })}</p>
         {terms && <p className="text-sm whitespace-pre-line">{terms}</p>}

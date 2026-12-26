@@ -25,6 +25,7 @@
     "e2e:home": "node tests/e2e/home.mjs",
     "e2e:share": "node tests/e2e/share.mjs",
     "e2e:shift": "node tests/e2e/shift.mjs",
+    "e2e:largetext": "node tests/e2e/large-text.mjs",
     "e2e:notfound": "node tests/e2e/not-found.mjs"
   },
   "dependencies": {

@@ -14,7 +14,7 @@ export async function MapLegend() {
       <h2 id="legend-title" className="mb-2 font-medium text-stone-500">
         {t("legendTitle")}
       </h2>
-      <ul className="grid grid-cols-2 gap-2">
+      <ul className="grid grid-cols-2 gap-2 big-text:grid-cols-1">
         {items.map(([symbol, label]) => (
           <li key={label} className="flex items-center gap-2">
             <span className="inline-flex h-6 min-w-8 items-center justify-center rounded bg-sky-100 px-1 font-symbol text-xs text-sky-700">

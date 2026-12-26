@@ -82,6 +82,17 @@
 .window { position: relative; flex: 1; overflow: hidden; border-radius: 100vw 100vw 0 0; background: #0d4335; }
 .window > i { position: absolute; inset: 0.4rem 0.4rem 0; border-radius: inherit; background: linear-gradient(#f2b933, #ffe9b8); }
 
+/* Large letters on a phone (big-text in globals.css): one thing under another. The header takes
+   more rows than the dark top reaches up, so it is dark itself. */
+@media (max-width: 19.9rem) {
+  [data-dark] { overflow-wrap: anywhere; }
+  [data-dark] > header { background: #052a20; }
+  .room { flex-direction: column; align-items: stretch; }
+  .room .room-text { padding-bottom: 0; }
+  .room-low .room-text { padding-bottom: 0.6rem; }
+  .room .room-arch { align-self: center; max-width: calc(100% - 2rem); margin: 1rem 0 0; }
+}
+
 @media (min-width: 64rem) {
   .stage { margin-top: -5rem; padding-top: 5rem; }
   .stage-inner { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 2.5rem; padding-top: 1.5rem; }

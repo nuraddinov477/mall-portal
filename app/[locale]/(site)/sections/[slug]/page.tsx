@@ -40,7 +40,7 @@ export default async function SectionPage({ params }: PageProps<"/[locale]/secti
       {/* The visitor has walked in through the section's door: the same photo, in the same arch. */}
       <PageTop title={pick(locale, category.name_uz, category.name_ru)} photo={sectionArch(category.slug)} />
       <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-4 px-4 py-4 lg:py-8">
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex items-center justify-between gap-3 big-text:flex-wrap">
         <p className="text-sm text-muted">{t("found", { count: shops.length })}</p>
         {shops.some((s) => s.map_shape_id) && (
           <Link
