@@ -139,7 +139,7 @@ Har kun oxirida shu jadval bilan solishtiramiz.
 
 5.2–5.8 vaqti 5.1 ga qarab taxmin qilindi, dasturchining telefonda tekshirishi kirmaydi.
 
-### 5.3a — Ichki sahifalar yangi ko'rinishda (reja tasdiqlandi 2026-12-25, kod PR da 2026-12-26)
+### 5.3a — Ichki sahifalar yangi ko'rinishda (reja tasdiqlandi 2026-12-25, jonli 2026-12-26, PR #29)
 **Maqsad:** bosh sahifadan o'tgan odam boshqa saytga tushib qolgandek bo'lmasin.
 
 | Qadam | Sahifa | Nima o'zgaradi |
@@ -157,7 +157,7 @@ Har kun oxirida shu jadval bilan solishtiramiz.
 - [x] 5.1: testlar o'tdi (229 ta va brauzerda 360 va 1280 px), dasturchi preview'ni kompyuterda tekshirdi (2026-12-25, PR #25). Haqiqiy telefonda hali ko'rilmagan, `TODOS.md` da
 - [ ] 5.2–5.7: har vazifa test bilan, 360 va 1280 px da tekshirilgan
 - [ ] 2FA qilinsa: ulangan admin kodsiz panelga kira olmaydi va ma'lumotni o'zgartira olmaydi; telefon yo'qolganda tiklash yo'li yozilgan va sinalgan
-- [ ] VERSION = 0.6.0, CHANGELOG yozildi, `git tag -a v0.6.0`
+- [x] VERSION = 0.6.0, CHANGELOG yozildi, `git tag -a v0.6.0` (2026-12-26). 5.3 ning qolgani, 5.4, 5.6, 5.7 (qo'llanma) va 5.8 bu relizga kirmadi, `TODOS.md` da
 
 ## Yakun · 2026-12-25 kechqurun
 | Vazifa | Soat |

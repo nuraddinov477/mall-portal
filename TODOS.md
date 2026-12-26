@@ -1,9 +1,9 @@
 ## Now
-Phase 5 (Ship): PR #29 (inner pages in the new look, stage 5.3a) is ready, CI green, not merged: the developer looks at the preview in the morning. Then, in a new session: merge, live check, release 0.6.0 (CHANGELOG for stages 5.1, 5.2, 5.3a, 5.5 and the new design, VERSION, tag, new README screenshots), last corrections of PORTFOLIO.md by the developer. Hand-in: Dec 26.
+Phase 5 (Ship): release 0.6.0 is out (new look on every page, PR #29 merged, live site checked). Next: the developer finishes PORTFOLIO.md in their own words and hands the project in. Hand-in: Dec 26.
 Developer, still open: `vercel logout` (the CLI uses an old account).
 
 ## Open
-- [ ] Stage 5.3a: after the developer accepts it, remove the old banner code and photos; later: a shorter home page on a phone
+- [ ] Remove the old banner code and photos: the look is accepted, but the developer keeps them for now (Dec 26); later: a shorter home page on a phone
 - [ ] Developer: set the new picture of the Telegram bot in BotFather (`docs/design/logo-telegram.png`)
 - [ ] Stage 5.1 on a real phone: a wrong address and the promotion buttons in the panel (so far: the developer on a computer, and browser tests 360 px wide)
 - [ ] Low, map: let the arrow keys change the floor
@@ -12,7 +12,7 @@ Developer, still open: `vercel logout` (the CLI uses an old account).
 - [ ] Stage 5.5, last look by the developer: change the banner and a shop's photo with a real phone photo. The preview uses the live database, so a photo saved there is also the live site's photo
 - [ ] Photos of rejected, stopped and ended promotions, and replaced photos of the panel, stay in the storage; delete them once no cached page can still show them
 - [ ] Stage 5.6, protection: shorter panel sessions and a stricter password change, response headers, limits for the visit counter and `/api/health`, monitoring of errors and downtime (N4), then N5, W1, W2, P3 and L3 below
-- [ ] Stage 5.7, documents and release 0.6.0: a short guide for the staff (N11); the change log with plain names and more than 50 rows; CHANGELOG, VERSION, tag
+- [ ] Stage 5.7, documents: a short guide for the staff (N11); the change log with plain names and more than 50 rows
 - [ ] Stage 5.8, last and only if time is left: 2FA for admins (N18)
 - [ ] Next version: products and prices (phase 2 in the TZ; developer, Dec 25). Question 3 comes first
 - [ ] N8 (Must): the developer goes through S1–S3 once on an iPhone; only Android is recorded so far
@@ -40,9 +40,11 @@ Developer, still open: `vercel logout` (the CLI uses an old account).
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
-- [x] Stage 5.1 code: staff of both roles stop, bring back and correct an approved promotion (F39); a stopped one leaves every page for the first visitor too; wrong addresses get our own page (F40); 229 tests and browser checks at 360 and 1280 px; the developer checked the preview on a computer, PR #25 (0.6.0, not released yet)
-- [x] New logo, home page and section pages, PR #28: 244 tests, 156 of 156 read-only checks on the live site (0.6.0, not released yet)
-- [x] Stage 5.2 code: a misspelled name suggests the shop (F11), a section on the map (F37); the developer checked the preview on a computer, PR #27, read-only checks on the live site (0.6.0, not released yet)
+- [x] Release 0.6.0: PR #29 merged after the developer accepted the look; 333 of 333 read-only checks on the live site, Lighthouse of the home page measured 5 times in each language, README screenshots renewed (0.6.0)
+- [x] Stage 5.3a: shop, map, search, promotions and privacy pages in the new look, PR #29 (0.6.0)
+- [x] Stage 5.1 code: staff of both roles stop, bring back and correct an approved promotion (F39); a stopped one leaves every page for the first visitor too; wrong addresses get our own page (F40); 229 tests and browser checks at 360 and 1280 px; the developer checked the preview on a computer, PR #25 (0.6.0)
+- [x] New logo, home page and section pages, PR #28: 244 tests, 156 of 156 read-only checks on the live site (0.6.0)
+- [x] Stage 5.2 code: a misspelled name suggests the shop (F11), a section on the map (F37); the developer checked the preview on a computer, PR #27, read-only checks on the live site (0.6.0)
 - [x] Weak points of the site found on Dec 25 without changing anything; what is left is in Open and in docs/STAGES.md, Stage 5 (0.5.0)
 - [x] M1 test, accepted by the developer for the first version: 3 of 3 people found the shop without help, the teacher found the section needed in under 1 minute and called it easy; the others were not timed (0.5.0)
 - [x] After the rollback drill a merge reaches the live site by itself again: PR #23, 33 seconds (0.5.0)

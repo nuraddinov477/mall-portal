@@ -17,6 +17,30 @@ Source: <who asked>, <date> (<their words or the reason>)
 Then: git tag -a vX.Y.Z -m "Short description" && git push --tags
 -->
 
+## 2026-12-26 — New logo and look, wrong promotions can be stopped, photos from the panel (0.6.0)
+Source: developer, 2026-12-25/26 (went through the weak points of 0.5.0 and chose the new look: after the home page the other pages must not feel like another site)
+
+### Added
+- Panel: staff of both roles stop an approved promotion, bring it back and correct its text and dates; a stopped one leaves the site at once (F39).
+- Panel: staff change the home page banner and a shop's photo; the browser makes the photo smaller before sending it (F36).
+- Search on the site and in the bot: a misspelled name suggests the shop, "Qaddam" finds Qadam (F11).
+- A section on the map: all its shops are marked, and each floor button says how many are there (F37).
+- Home page: pressing a shop on the map draws the way to it from the entrance or the escalator.
+
+### Changed
+- New logo on the site, in the panel and in the browser tab.
+- New home page: an arch that opens to the mall, six wide section doors, one large promotion with the others in a list, an evening footer on every page.
+- Section, shop, map, search, promotions and privacy pages have the same dark green top; the shop page shows the shop's own photo in the arch.
+- Promotions list: small shop photos, and a gift where the terms name no percent.
+- Shop names on the maps are at least 12 px on a phone.
+- README: new screenshots and speed numbers.
+
+### Fixed
+- A wrong address shows our own page in Uzbek or Russian, not the English one of Next.js (F40).
+- The first visitor after a change gets the new shop or section page, not the one saved by the build.
+- A search of only an emoji no longer lists all the shops (site and bot).
+- The Russian home page and the search page no longer jump while the fonts load.
+
 ## 2026-12-24 — Storeway brand with photos, promotions on the home page, privacy page (0.5.0)
 Source: developer, 2026-12-22/23 (looked at the site and named what was missing: a name, a logo, photos, promotions on the home page)
 
