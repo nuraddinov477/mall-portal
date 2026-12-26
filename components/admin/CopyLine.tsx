@@ -3,8 +3,8 @@
 import { useState } from "react";
 
 // A line of text with a copy button. If the browser refuses the clipboard, the text can
-// still be selected with one tap (select-all).
-export function CopyLine({ text, label, copiedLabel }: { text: string; label: string; copiedLabel: string }) {
+// still be selected with one tap (select-all). `shown` is the same text made easier to read.
+export function CopyLine({ text, shown = text, label, copiedLabel }: { text: string; shown?: string; label: string; copiedLabel: string }) {
   const [copied, setCopied] = useState(false);
 
   async function copy() {
@@ -19,7 +19,7 @@ export function CopyLine({ text, label, copiedLabel }: { text: string; label: st
 
   return (
     <div className="my-2 flex items-center gap-2">
-      <p className="min-w-0 flex-1 font-mono break-all select-all">{text}</p>
+      <p className="min-w-0 flex-1 font-mono wrap-anywhere select-all">{shown}</p>
       <button
         type="button"
         onClick={copy}

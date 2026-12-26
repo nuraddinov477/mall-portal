@@ -558,3 +558,11 @@
 - **Muqobil:** Bitta umumiy xato sahifasi. Kod kamroq, lekin kichik xatoda ham menyu va aloqa yo'qolardi.
 - **Tekshiruv savoli:** Nega eng oxirgi xato sahifasi matnni ikkala tilda birdan ko'rsatadi?
 - **Holat:** needs review
+
+## 2026-12-26 — aal1 va aal2: 2FA'ni sayt ham, baza ham tekshiradi
+- **Faza / stage:** 5 (Ship), 5.8
+- **Qaror / vaziyat:** Kirgan odamga Supabase imzolangan "ruxsatnoma" (token) beradi. Unda `aal1` (faqat parol) yoki `aal2` (parol va kod) yoziladi. 2FA ulagan xodimda `aal2` bo'lmasa, panel ham, baza ham rad etadi.
+- **Nega:** Baza manzili va ochiq kaliti brauzerda ko'rinadi, shuning uchun parolni bilgan odam saytni chetlab, bazaga o'zi so'rov yuborishi mumkin. Xodimda 2FA borligini cookie'dan emas, Auth serveridan so'raymiz: cookie foydalanuvchining kompyuterida turadi va uni o'zgartirsa bo'ladi.
+- **Muqobil:** Faqat saytda tekshirish. Baza tashqaridan yopiq bo'lsa (faqat server ulansa), shu yetardi.
+- **Tekshiruv savoli:** O'g'ri parolni bilsa va saytga umuman kirmasa, uni nima to'xtatadi?
+- **Holat:** needs review

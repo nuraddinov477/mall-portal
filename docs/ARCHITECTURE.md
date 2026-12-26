@@ -71,8 +71,8 @@ Matnli maydonlar ikki tilda: `_uz` va `_ru` (masalan, `description_uz`). Ruschas
 
 **C. Admin kiradi (0.2)**
 1. `/uz/admin` yoki `/ru/admin` (panel ikki tilda). Kirmagan odamni `proxy.ts` login sahifasiga yuboradi.
-2. Email va parol Server Action orqali Supabase Auth'ga boradi. Parol to'g'ri bo'lsa ham, faol `staff` qatori bo'lmasa, kirish rad etiladi. 2FA (telefondagi ilova kodi) "vaqt qolsa" ishi (N18).
-3. Har sahifa va har Server Action `lib/auth.ts` ni chaqiradi: sessiya `getClaims()` bilan tekshiriladi, keyin `staff` qatori o'qiladi. Har amalda baza rolni yana tekshiradi (RLS, 5-bo'lim). Har o'zgarish `audit_log` ga yoziladi.
+2. Email va parol Server Action orqali Supabase Auth'ga boradi. Parol to'g'ri bo'lsa ham, faol `staff` qatori bo'lmasa, kirish rad etiladi. 2FA (Supabase TOTP, N18) ixtiyoriy: uni ulagan xodim paroldan keyin `/admin/login/code` da ilovadagi kodni kiritadi, shunda sessiya `aal1` dan `aal2` ga ko'tariladi. Kod urinishlari 15 daqiqada bir manzildan 10 ta, bir hisobga hammasi bo'lib 20 ta.
+3. Har sahifa va har Server Action `lib/auth.ts` ni chaqiradi: sessiya `getClaims()` bilan tekshiriladi, keyin `staff` qatori o'qiladi va Auth serveridan xodimda 2FA bor-yo'qligi so'raladi (cookie'dagi nusxaga ishonilmaydi, uni egasi o'zgartira oladi). Har amalda baza rolni va 2FA'ni o'zi yana tekshiradi (RLS: `is_staff()`, `is_superadmin()`, 5-bo'lim). Har o'zgarish `audit_log` ga yoziladi.
 4. Yangi xodimni superadmin qo'shadi: server secret key bilan login yaratadi, vaqtinchalik parolni bir marta ko'rsatadi. Xodim birinchi kirishda parolini o'zgartirmaguncha boshqa sahifani ocholmaydi. Email yuborilmaydi: Supabase'ning o'z email xizmati faqat loyiha jamoasiga, soatiga 2 ta xat yuboradi.
 
 ## 5. Xavfsizlik

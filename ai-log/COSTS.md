@@ -23,8 +23,9 @@
 | 2026-12-25 | Claude Code / Opus 5.6 $22.86 (+ Haiku 5.5 $0.0001) | 5 | 3.4 | 41.3k (+ 26.2m cache read, 1.1m cache write) / 416.0k | 22.86 | 10:39–14:03 (wall 3h 27m, API 57m 54s). M1 natijasi, sayt kamchiliklarini topish, PR #24 va #25 merge (aksiyani to'xtatish, noto'g'ri manzil), jonli tekshiruv, /saqla |
 | 2026-12-25 (2-sessiya) | Claude Code / Opus 5.6 $1.54 (+ Haiku 5.5 $0.0003) | 5 | 0.7 (1-sessiya bilan bir vaqtda) | 3.7k (+ 2.5m cache read, 90.3k cache write) / 15.7k | 1.54 | 12:35–13:19. /holat, /savol 4/4, /saqla |
 | 2026-12-25 (3-sessiya, 26-dekabr 00:30 gacha) | Claude Code / Opus 5.6 $23.81 (+ Haiku 5.5 $0.0001) | 5 | 5.2 | 3.2k (+ 55.3m cache read, 872.0k cache write) / 288.4k | 23.81 | 14:06–15:26 va 21:11–00:25, tanaffuslar bilan (jurnaldagi oxirgi `cost-state`: wall 5h 17m, API 50m 48s). Panelda rasm (PR #26), xato yozilgan nom va bo'lim xaritada (#27), yangi logotip va bosh sahifa (#28), ichki sahifalar (#29) |
+| 2026-12-26 | Claude Code / Opus 5.6 $16.91 (+ Haiku 5.5 $0.0002) | 5 | 4.9 | 11.7k (+ 31.9m cache read, 783.9k cache write) / 211.4k | 16.91 | 10:25–15:17, tanaffuslar bilan (`/cost` wall 4h 52m, API 32m 54s). 0.6.0 jonli; ulashish rasmlari (PR #31), xato yozilgan mahsulot nomi (#32), xato sahifasi va 200% shrift (#33), bot: gapdan qidirish, natija xabari, `/mypromos` (#34); hammasi merge va jonli tekshirilgan |
 
-**Jami:** 64.5 soat (21-dekabr 2- va 4-sessiya vaqti unknown, 25-dekabr 2-sessiya vaqti qo'shilmagan) · token: 2569.6k out · narx: $174.91. Jurnal bo'yicha hamma sessiya: $177.63. 25-dekabr 3-sessiya 26-dekabrda oxirgi yozuv bo'yicha to'ldirildi (+$1.22). Farq (25-dekabrda hisoblangan, $3.94): 2 ta qisqa sessiya (22-dekabr 11:43, 23-dekabr 22:07) jadvalda yo'q, ayrim qatorlarga esa `/cost` dan keyingi ish kirmagan.
+**Jami:** 69.4 soat (21-dekabr 2- va 4-sessiya vaqti unknown, 25-dekabr 2-sessiya vaqti qo'shilmagan) · token: 2781.0k out · narx: $191.82 (26-dekabr 15:17 gacha). Jurnal bo'yicha hamma sessiya, 26-dekabr 00:33 gacha: $178.84, 2620.4k out. 25-dekabr 3-sessiya 26-dekabrda oxirgi yozuv bo'yicha to'ldirildi (+$1.22). Farq (25-dekabrda hisoblangan, $3.94): 2 ta qisqa sessiya (22-dekabr 11:43, 23-dekabr 22:07) jadvalda yo'q, ayrim qatorlarga esa `/cost` dan keyingi ish kirmagan.
 
 **Manba (2026-12-25):** 16–18-dekabr, 21-dekabr 2–4-sessiyalar va 24-dekabr token va narxi Claude Code jurnalidan olindi: `~/.claude/projects/` dagi har sessiyaning oxirgi `cost-state` yozuvi. Bu `/cost` ning saqlangan hisobi, narx ham undagi "Estimated cost". Tekshirish uchun xabarlar alohida sanaldi, takror yozuv bir marta. 25-dekabr: 1- va 2-sessiya `cost-state` dan, 3-sessiya dasturchi yuborgan `/cost` dan (jurnaldagi 280.2k chiqish tokeni bilan mos).
 
@@ -83,3 +84,9 @@
 - Haftalik limit: 28% ishlatilgan (haftaning 3-kuni), 31-dekabr 00:00 da yangilanadi. 3-yanvargacha 2 baravar limit.
 - Sarf manbai (oxirgi 24 soat, shu kompyuterdagi hamma loyiha, ustma-ust tushadi): vazifa almashganda `/clear` qilinmagani 85%; `max` effort 43%; `AGENTS.md` 12%.
 - Chora: reliz yangi sessiyada boshlanadi (`/clear`), holat `TODOS.md` da.
+
+**Limit holati (2026-12-26 15:17, Claude Code `/cost`, hamma loyihalar birga):**
+- 5 soatlik oyna: 2% ishlatilgan, 20:10 da (Toshkent) yangilanadi.
+- Haftalik limit: 38% ishlatilgan (haftaning 3-kuni), 31-dekabr 00:00 da yangilanadi. 3-yanvargacha 2 baravar limit. Usage credits tugagan.
+- Sarf manbai (oxirgi 24 soat, shu kompyuterdagi hamma loyiha, ustma-ust tushadi): vazifa almashganda `/clear` qilinmagani 90%; `AGENTS.md` har so'rovga ~6k token, 12%.
+- Chora: 2FA yangi sessiyada boshlanadi (`/clear`), holat `TODOS.md` da.

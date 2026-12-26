@@ -29,7 +29,9 @@ export default async function LogPage() {
         {(data ?? []).map((e) => (
           <li key={e.id} className="p-3">
             <p className="font-medium">
-              {e.table_name} #{e.row_key} · {e.action}
+              {e.table_name === "staff_2fa"
+                ? t(e.action === "insert" ? "twoFactorOn" : "twoFactorReset", { email: email.get(e.row_key ?? "") ?? e.row_key ?? "" })
+                : `${e.table_name} #${e.row_key} · ${e.action}`}
               {e.table_name === "promotions" && e.was && e.now && e.was !== e.now && ` · ${status(e.was)} → ${status(e.now)}`}
             </p>
             <p className="text-stone-600">

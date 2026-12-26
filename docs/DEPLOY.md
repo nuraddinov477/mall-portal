@@ -98,6 +98,8 @@ Bilib qo'ying ([Vercel](https://vercel.com/docs/instant-rollback), 2026-12-22 te
 - O'zgaruvchilar: qaytarilgan deploy o'zi build qilingan paytdagi qiymatlar bilan ishlaydi. Keyin almashtirilgan kalit unda eski holicha qoladi.
 - Rollback'dan oldin ikki versiya orasida migration bor-yo'qligini qarang: `git diff --stat <eski> <yangi> -- supabase`. Bo'lsa, eski kod yangi baza bilan ishlashini avval tekshiring.
 
+- ⚠️ 0.6.0 va undan eski versiya 2FA kodini so'ramaydi, baza esa talab qiladi. Shunday versiyaga qaytsangiz, 2FA ulagan xodim panelda bo'sh sahifa ko'radi. Avval uning 2FA'sini 3.5 dagi skript bilan o'chiring yoki 3.6 dagi SQL'ni ishga tushiring.
+
 ### 3.2. Eskiroq versiyaga qaytish: git revert
 ```bash
 git checkout -b fix/revert-pr main
@@ -139,6 +141,23 @@ npx supabase stop --no-backup
 2. Vercel'da yangi qiymatni yozing va qayta deploy qiling. Bot tokeni yoki webhook secret bo'lsa, 2.5 ni takrorlang.
 3. Git tarixidan o'chirish yetarli emas, eski kalitni albatta bekor qiling.
 
+### 3.5. Xodim 2FA telefonini yo'qotdi
+**Superadmin bor bo'lsa:** panel → Kirish huquqlari → xodim qatori → "Telefonini yo'qotdimi?" → o'chirish. Avval xodimning o'zi so'rayotganini qo'ng'iroq qilib aniqlang.
+
+**Superadminning o'zi qulflanib qolsa** (yagona superadmin), favqulodda skript. U `.env.local` dagi maxfiy kalit bilan ishlaydi, `npm install` ham shart emas:
+```bash
+node --env-file=.env.local scripts/reset-2fa.mjs xodim@example.com             # faqat ko'rsatadi
+node --env-file=.env.local scripts/reset-2fa.mjs xodim@example.com --confirm   # 2FA'ni o'chiradi
+```
+1. Birinchi buyruq qaysi baza va nechta 2FA borligini ko'rsatadi, hech narsani o'zgartirmaydi. `Database:` qatori jonli loyihaniki ekanini tekshiring.
+2. Ikkinchisi `Done` deb yozsin. Parol o'zgarmaydi, jurnalga "tizim" nomidan yoziladi.
+3. Parol bilan kiring va yangi telefonni panelda ulang ("Ikki bosqichli kirish").
+
+Yo'qolgan telefonda panel ochiq qolgan yoki parol ham begona qo'lga tushgan bo'lishi mumkin: parolni darrov almashtiring va yangi telefonni shu zahoti ulang, ulash boshqa qurilmalardagi kodsiz sessiyalarni yopadi. Ungacha eski sessiya ko'pi bilan 1 soat ishlashi mumkin; xavf katta bo'lsa, "Huquqni olish" tugmasi hammasini darrov to'xtatadi. Kod so'ralganda "Juda ko'p urinish" qayta-qayta chiqsa, demak parolni kimdir biladi: uni almashtiring. Maxfiy kalit ham yo'q bo'lsa, oxirgi yo'l Supabase hisobi: uning paroli va o'z 2FA'sini alohida joyda saqlang.
+
+### 3.6. Bazadagi 2FA tekshiruvini qaytarish
+Migration'dan keyin xodimlar panelda ma'lumotni ko'rmay qolsa: Supabase → SQL Editor'da `supabase/rollback/20261226160000_second_factor.sql` ni to'liq ishga tushiring. U faqat ikki funksiyani 0.6.0 holiga qaytaradi, ma'lumotga tegmaydi. Panel kodni baribir so'raydi, chunki uning tekshiruvi alohida. Keyin shu SQL'ni yangi migration qilib ham qo'shing, aks holda fayllar va baza farq qilib qoladi.
+
 ## 4. Nima sinalgan, nima yo'q
 | Qadam | Holat |
 |---|---|
@@ -147,6 +166,8 @@ npx supabase stop --no-backup
 | 3.1: Instant Rollback va qaytarish | Sinalgan, 2026-12-24: 0.5.0 → 0.4.2 → 0.5.0. Qaytarish Confirm'dan keyin 1 daqiqadan kam oldi (ko'pi bilan 37 soniya); rollback'ning o'zi qancha olgani o'lchanmadi. Eski versiya ~5 daqiqa jonli turdi, baza bilan ishladi |
 | 3.1: qaytargandan keyin merge'lar yana o'zi chiqishi | Sinalgan, 2026-12-24: PR #23 merge'idan (`63826ff`) 33 soniya keyin jonli sayt yangi build'ga o'zi o'tdi |
 | 3.3: nusxa olish va `data.sql` ni tiklash | Sinalgan, 2026-12-24: lokal bazada shops 12, promotions 8, staff 1, audit_log 273, nusxadagi bilan bir xil |
+| 3.5: panel tugmasi va favqulodda skript | Sinalgan, 2026-12-26, **faqat lokal bazada**: qulflangan hisob parol bilan ochildi |
+| 3.6: 2FA tekshiruvini qaytaradigan SQL | Sinalgan, 2026-12-26, test bazasida: funksiyalar 0.6.0 dagi bilan bir xil bo'ldi |
 | 3.3: `auth.sql` (xodimlar login'i) ni tiklash | **Hali sinalmagan**, faqat nusxasi olingan |
 
 ## 5. Haqiqiy markazga topshirishdan oldin

@@ -130,11 +130,11 @@ Har kun oxirida shu jadval bilan solishtiramiz.
 |---|---|---|---|
 | 5.1 | Ikki tuzatish: xato aksiyani to'xtatish, qaytarish va tuzatish; noto'g'ri manzilda o'zimizning sahifa | F39, F40 | ~1 soat (haqiqiy) |
 | 5.2 | Xarita va qidiruv: xato yozilgan nomga o'xshash do'kon taklifi; bo'limning hamma do'koni xaritada | F11, F37 | tayyor, PR da |
-| 5.3 | Sayt ko'rinishi: ulashilgan havolada rasm va tavsif, structured data (tayyor, PR da, 2026-12-26); katta shriftda yon tomonga surilmaslik; sahifa buzilganda o'zimizning xabar (tayyor, PR da, 2026-12-26) | N7, N9, N10 | ~40 daqiqa |
-| 5.4 | Bot: butun gapdan do'kon topish; do'konchiga natija xabari; do'konchi o'z aksiyasini bekor qilishi (tayyor, alohida PR da, 2026-12-26) | F25, F35 | ~40 daqiqa |
-| 5.5 | Panelda rasm yuklash: banner va do'kon rasmi. 5.2 dan oldin qilindi, chunki F36 Must (dasturchi, 2026-12-25) | F36 | tayyor, PR da |
+| 5.3 | Sayt ko'rinishi: ulashilgan havolada rasm va tavsif, structured data (jonli, PR #31, 2026-12-26); katta shriftda yon tomonga surilmaslik; sahifa buzilganda o'zimizning xabar (jonli, PR #33, 2026-12-26) | N7, N9, N10 | ~40 daqiqa |
+| 5.4 | Bot: butun gapdan do'kon topish; do'konchiga natija xabari; do'konchi o'z aksiyasini bekor qilishi (jonli, PR #34, 2026-12-26) | F25, F35 | ~40 daqiqa |
+| 5.5 | Panelda rasm yuklash: banner va do'kon rasmi. 5.2 dan oldin qilindi, chunki F36 Must (dasturchi, 2026-12-25) | F36 | jonli, PR #26 |
 | 5.6 | Himoya: panel sessiyasi va parol almashtirish, cheklovlar, xatolarni kuzatish, kunlik nusxa, oxirida mustaqil ko'rik | N4, N5, N13, N14 | ~1 soat |
-| 5.7 | Hujjatlar va release 0.6.0: admin uchun qo'llanma ([QOLLANMA.md](QOLLANMA.md), PR da, 2026-12-26), iPhone sinovi (dasturchi) | N8, N11 | ~30 daqiqa |
+| 5.7 | Hujjatlar va release 0.6.0: admin uchun qo'llanma ([QOLLANMA.md](QOLLANMA.md), tayyor, PR #31, 2026-12-26), iPhone sinovi (dasturchi) | N8, N11 | ~30 daqiqa |
 | 5.8 | Vaqt qolsa: 2FA, telefondagi ilova kodi (Supabase TOTP), telefon yo'qolganda tiklash yo'li | N18 | ~40 daqiqa |
 
 5.2–5.8 vaqti 5.1 ga qarab taxmin qilindi, dasturchining telefonda tekshirishi kirmaydi.
@@ -153,7 +153,7 @@ Har kun oxirida shu jadval bilan solishtiramiz.
 **Tayyor:** 360x640 da 12 ta do'konning hammasida xarita birinchi ekranga sig'adi (hozirgi talab); 360 va 1280 px, ikkala til; kontrast kamida 4.5; JavaScript'siz ishlaydi; eski brauzer tekshiruvlari o'tadi; tezlik 3 ta o'lchov medianasi: kamida 90 va 2.5 soniyagacha.
 **Qaror (dasturchi):** xarita chizmasi och fonda qoladi: nomlar yaxshi o'qiladi, qizil belgi aniq ko'rinadi.
 
-### 5.8 — 2FA rejasi (2026-12-26, faqat reja, kod boshlanmagan)
+### 5.8 — 2FA (reja 2026-12-26, kod tayyor `feat/2fa` da; merge va jonli migratsiya dasturchini kutmoqda)
 **Maqsad:** parol o'g'irlansa ham begona odam panelga kira olmasin, lekin admin o'zi qulflanib qolmasin.
 **Qanday ishlaydi:** paroldan keyin telefondagi ilova (Google Authenticator kabi) ko'rsatgan 6 xonali kod so'raladi. Supabase TOTP, bepul ([manba](https://supabase.com/docs/guides/auth/auth-mfa), 2026-12-26).
 
@@ -166,7 +166,8 @@ Har kun oxirida shu jadval bilan solishtiramiz.
 
 **Qadamlar (har biri alohida commit):** skript va sinovi → ulash sahifasi → kirishda kod so'rash va urinishlar cheklovi → tekshiruv `lib/auth.ts` da va bazada (`is_staff`, `is_superadmin`: 2FA ulangan bo'lsa, faqat kod kiritilgan sessiya, `aal2`) → mustaqil xavfsizlik ko'rigi → `DEPLOY.md` ga tiklash yo'li.
 **Xavfli joyi:** bazadagi qoida. Xato bo'lsa hamma xodim qulflanadi, shuning uchun u avval lokal bazada sinaladi va orqaga qaytaruvchi SQL oldindan tayyorlanadi.
-**Dasturchi hal qiladi:** ikkinchi superadmin kim bo'ladi; superadmin uchun 2FA keyin majburiy bo'ladimi.
+**Dasturchi hal qildi (2026-12-26):** 2FA majburiy emas; ikkinchi superadmin hozircha yo'q, favqulodda skript yetadi.
+**Rejadan farqi (3-band):** ikkinchi qurilma alohida ulanmaydi, o'sha QR kod ikkala qurilmada skanerlanadi. Shuning uchun panel "zaxira yo'q" deb eslata olmaydi, faqat ulash paytida aytadi.
 
 **Tayyor deb hisoblanadi (Definition of Done):**
 - [x] 5.1: testlar o'tdi (229 ta va brauzerda 360 va 1280 px), dasturchi preview'ni kompyuterda tekshirdi (2026-12-25, PR #25). Haqiqiy telefonda hali ko'rilmagan, `TODOS.md` da

@@ -20,6 +20,7 @@
     "e2e:release": "node tests/e2e/release.mjs",
     "e2e:promotions": "node --experimental-websocket tests/e2e/promotions.mjs",
     "e2e:stop": "node --experimental-websocket tests/e2e/stop-promotion.mjs",
+    "e2e:2fa": "node tests/e2e/two-factor.mjs",
     "e2e:photos": "node --experimental-websocket tests/e2e/photos.mjs",
     "e2e:mapsearch": "node tests/e2e/map-search.mjs",
     "e2e:home": "node tests/e2e/home.mjs",

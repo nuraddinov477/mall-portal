@@ -113,7 +113,8 @@
       "mall": "Markaz ma'lumoti",
       "promotions": "Aksiyalar",
       "log": "Jurnal",
-      "stats": "Hisobot"
+      "stats": "Hisobot",
+      "twoFactor": "Ikki bosqichli kirish"
     },
     "login": {
       "title": "Panelga kirish",
@@ -164,7 +165,13 @@
         "invalidRole": "Rolni tanlang.",
         "emailTaken": "Bu email bilan foydalanuvchi allaqachon bor.",
         "failed": "Xodimni qo'shib bo'lmadi. Qaytadan urinib ko'ring."
-      }
+      },
+      "hasTwoFactor": "ikki bosqichli kirish ulangan",
+      "lostPhone": "Telefonini yo'qotdimi?",
+      "lostPhoneHint": "Avval bu odamning o'zi so'rayotganini aniqlang: qo'ng'iroq qiling yoki yuzma-yuz so'rang. O'chirilgach, u faqat parol bilan kiradi va yangi telefonini o'zi ulaydi. Bu jurnalga yoziladi.",
+      "resetTwoFactor": "Ikki bosqichli kirishni o'chirish",
+      "resetDone": "Ikki bosqichli kirish o'chirildi. Xodim endi faqat parol bilan kiradi.",
+      "resetFailed": "Ikki bosqichli kirishni o'chirib bo'lmadi. Qaytadan urinib ko'ring."
     },
     "fieldErrors": {
       "required": "To'ldiring.",
@@ -264,7 +271,9 @@
     "log": {
       "title": "O'zgarishlar jurnali",
       "none": "Hozircha yozuv yo'q.",
-      "system": "tizim (bot yoki migration)"
+      "system": "tizim (bot yoki migration)",
+      "twoFactorReset": "Ikki bosqichli kirish o'chirildi: {email}",
+      "twoFactorOn": "Ikki bosqichli kirish ulandi: {email}"
     },
     "tenants": {
       "title": "Do'konchilar (bot orqali aksiya yuboradi)",
@@ -327,6 +336,36 @@
       "errors": {
         "notPhoto": "Bu faylni rasm sifatida ochib bo'lmadi. JPG, PNG yoki WebP rasm tanlang. Eski rasm joyida.",
         "failed": "Rasmni yuklab bo'lmadi, eski rasm joyida. Internetni tekshirib, qayta urinib ko'ring."
+      }
+    },
+    "twoFactor": {
+      "title": "Ikki bosqichli kirish",
+      "isOff": "Hozir o'chiq: panelga faqat parol bilan kirasiz. Ulasangiz, paroldan keyin telefondagi ilova ko'rsatgan 6 xonali kod ham so'raladi. Shunda parolingizni bilgan begona odam ham kira olmaydi.",
+      "isOn": "Ulangan: paroldan keyin telefondagi ilova ko'rsatgan kod so'raladi.",
+      "turnedOn": "Ulandi. Keyingi kirishda paroldan keyin kod so'raladi. Boshqa qurilmalarda ochiq turgan panel yopildi.",
+      "turnedOff": "O'chirildi. Endi faqat parol bilan kirasiz.",
+      "start": "Ulashni boshlash",
+      "pending": "Tekshirilmoqda…",
+      "scan": "Telefoningizda Google Authenticator yoki shunga o'xshash ilovani oching va shu QR kodni skanerlang.",
+      "qrAlt": "Ilovaga ulash uchun QR kod",
+      "byHand": "Skaner ishlamasa, ilovada kalitni qo'lda kiritishni tanlab, shuni yozing:",
+      "copy": "Nusxalash",
+      "copied": "Nusxalandi",
+      "secondPhone": "Telefon yo'qolishi mumkin: shu QR kodni hozir ikkinchi qurilmada ham skanerlab qo'ying. U keyin boshqa ko'rsatilmaydi.",
+      "code": "Ilovadagi 6 xonali kod",
+      "finish": "Tasdiqlash va ulash",
+      "removeTitle": "O'chirish",
+      "removeHint": "Telefoningizni almashtirsangiz, avval o'chiring, keyin yangisini ulang.",
+      "remove": "O'chirish",
+      "loginTitle": "Kodni kiriting",
+      "loginHint": "Telefoningizdagi ilovani oching va hozir ko'rsatayotgan kodni yozing. Telefoningiz yo'qolgan bo'lsa, superadminga ayting.",
+      "loginSubmit": "Kirish",
+      "otherAccount": "Boshqa hisob bilan kirish",
+      "errors": {
+        "invalid": "Kod noto'g'ri yoki eskirgan. Ilova hozir ko'rsatayotgan kodni yozing.",
+        "tooMany": "Juda ko'p urinish. 15 daqiqadan keyin qayta urinib ko'ring.",
+        "failed": "Bajarib bo'lmadi. Qaytadan urinib ko'ring.",
+        "expired": "Bu QR kod eskirgan. Sahifani yangilab, qaytadan boshlang."
       }
     }
   },

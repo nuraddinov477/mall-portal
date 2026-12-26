@@ -2,7 +2,10 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { removeTenant } from "@/app/[locale]/admin/promo-actions";
 import { InviteForm } from "@/components/admin/InviteForm";
 import { setStaffActive } from "@/app/[locale]/admin/actions";
+import { resetSecondFactor } from "@/app/[locale]/admin/second-factor-actions";
 import { AddStaffForm } from "@/components/admin/AddStaffForm";
+import { FormError, Saved } from "@/components/admin/fields";
+import { verifiedFactors } from "@/lib/admin/second-factor";
 import type { Role } from "@/lib/admin/validation";
 import { requireSuperadmin } from "@/lib/auth";
 import { createAdminClient, createUserClient } from "@/lib/supabase-server";
@@ -13,7 +16,7 @@ type StaffRow = { user_id: string; role: Role; is_active: boolean };
 
 // E12: staff and their access (F27, N13). Superadmin only: a content manager
 // who types this address is sent to the panel's home page.
-export default async function AccessPage() {
+export default async function AccessPage({ searchParams }: PageProps<"/[locale]/admin/access">) {
   const locale = await getLocale();
   const me = await requireSuperadmin(locale);
   const t = await getTranslations("Admin");
@@ -26,8 +29,16 @@ export default async function AccessPage() {
     .select("user_id, role, is_active")
     .order("created_at")
     .returns<StaffRow[]>();
-  const { data: users } = await createAdminClient().auth.admin.listUsers({ perPage: 1000 });
+  const { auth } = createAdminClient();
+  const { data: users } = await auth.admin.listUsers({ perPage: 1000 });
   const emailById = new Map((users?.users ?? []).map((u) => [u.id, u.email ?? ""]));
+  // Who has a second factor: the list of users does not say it, so ask for each person.
+  const withSecondFactor = new Set<string>();
+  await Promise.all((rows ?? []).map(async ({ user_id }) => {
+    const { data } = await auth.admin.mfa.listFactors({ userId: user_id });
+    if (verifiedFactors(data?.factors ?? []).length > 0) withSecondFactor.add(user_id);
+  }));
+  const { reset } = await searchParams;
 
   const tt = await getTranslations("Admin.tenants");
   const { data: tenants } = await supabase
@@ -44,6 +55,8 @@ export default async function AccessPage() {
 
       <section className="flex flex-col gap-3">
         <h2 className="font-semibold">{t("access.staffTitle")}</h2>
+        <Saved show={reset === "done"} message={t("access.resetDone")} />
+        <FormError message={reset === "failed" ? t("access.resetFailed") : undefined} />
         <ul className="divide-y divide-stone-200 rounded-xl border border-stone-200 bg-white">
           {(rows ?? []).map((row) => (
             <li key={row.user_id} className="flex flex-wrap items-center justify-between gap-3 p-3">
@@ -54,6 +67,7 @@ export default async function AccessPage() {
                 </p>
                 <p className="text-sm text-stone-600">
                   {t(`roles.${row.role}`)} · {row.is_active ? t("access.active") : t("access.revoked")}
+                  {withSecondFactor.has(row.user_id) && ` · ${t("access.hasTwoFactor")}`}
                 </p>
               </div>
               {row.user_id !== me.userId && (
@@ -72,6 +86,20 @@ export default async function AccessPage() {
                     {row.is_active ? t("access.revoke") : t("access.restore")}
                   </button>
                 </form>
+              )}
+              {row.user_id !== me.userId && withSecondFactor.has(row.user_id) && (
+                // Two taps on purpose: this takes a protection away.
+                <details className="w-full text-sm text-stone-700">
+                  <summary className="cursor-pointer font-medium">{t("access.lostPhone")}</summary>
+                  <form action={resetSecondFactor} className="mt-2 flex flex-col items-start gap-2">
+                    <input type="hidden" name="locale" value={locale} />
+                    <input type="hidden" name="userId" value={row.user_id} />
+                    <p>{t("access.lostPhoneHint")}</p>
+                    <button type="submit" className="rounded-lg border border-red-300 px-3 py-2 font-medium text-red-700 hover:bg-red-50">
+                      {t("access.resetTwoFactor")}
+                    </button>
+                  </form>
+                </details>
               )}
             </li>
           ))}
