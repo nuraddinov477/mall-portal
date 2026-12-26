@@ -18,7 +18,7 @@
 | 2026-12-25 | 17 | 4.5 | 4.4 | 4.4 | 4.4 | 4.4 |
 | 2026-12-26 | 24 | 4.8 | 4.5 | 4.8 | 4.8 | 4.5 |
 
-- Jami: 175 ta prompt · umumiy o'rtacha **4.4/5** (26-dekabr tushdagi hisobotda 159 ta va 4.4 edi).
+- Jami: 175 ta prompt · umumiy o'rtacha **4.4/5**.
 - Aniqlik: ayrim mentor buyruqlari va `/cost` natijalari ham jadvalga tushgan (21–23-dekabrda 8 ta, 24–25-dekabrda yana bir nechtasi). 26-dekabrdan ularga ball qo'yilmaydi.
 - O'lchovlar bo'yicha (hamma kunlar): Clarity 4.3 · Context 4.4 · Goal 4.3 · Constraints 4.2.
 - Trend: 16–20-dekabr o'rtachasi 3.9 (60 ta), 21–26-dekabr 4.7 (115 ta).
@@ -26,10 +26,19 @@
 - Kamchilik: qisqa so'rovlarda chegara va "shular" nimani anglatishi yozilmaydi; ovozdan yozilganda so'z va sonlar buziladi. 26-dekabrdagi to'rtta 4/5 ballning ko'pi shundan.
 
 ## O'rganilgan mavzular
-- Jami: 69 · understood: 51 · needs review: 18 (tushdagi hisobotda 66 · 42 · 24).
+- Jami: 69 · understood: 51 · needs review: 18.
 - Faza bo'yicha: Brainstorm 11 · Research 5 · Build 25 · Ship 28.
 - 2026-12-26 `savol`, ikkinchi marta: 9 ta mavzu understood bo'ldi, 5 tasi birinchi, 3 tasi ikkinchi, 1 tasi uchinchi urinishda.
 - Diqqat: 18 tadan 6 tasi 16–20-dekabrdan beri kutyapti, 8 tasi 23-dekabrdagi dizayn va rasm mavzulari.
+
+## Hisobotlar tarixi
+| Hisobot | Promptlar | O'rtacha | Mavzular | understood | needs review | Versiya |
+|---|---|---|---|---|---|---|
+| 2026-12-21, 12:36 | 61 | 3.9 | 27 | 13 | 14 | 0.1.0 |
+| 2026-12-22, 22:52 | 102 | 4.2 | 42 | 22 | 20 | 0.4.2 |
+| 2026-12-23, 22:07 | 126 | 4.3 | 52 | 27 | 25 | 0.4.2 |
+| 2026-12-26, 12:45 | 159 | 4.4 | 66 | 42 | 24 | 0.6.0 |
+| 2026-12-26, 19:30 | 175 | 4.4 | 69 | 51 | 18 | 0.7.0 |
 
 ## Bosqichlar
 - Fazalar: 1–4 tugagan; 5 Ship: sayt jonli, 5.6 qoldi. 6 Reflect: `PORTFOLIO.md` dasturchi so'zlari bilan tayyor, demo video bor, loyiha 26-dekabrda topshirildi.
