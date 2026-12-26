@@ -59,7 +59,7 @@ export function shopReply(shop: Shop, catalog: Catalog, lang: Locale, site: stri
   return { text: lines.join("\n"), rows: [[{ text: t.openOnMap, url: `${site}/${lang}/shops/${shop.slug}` }]] };
 }
 
-// A typed name (F21): nothing found (with shops of a similar name to choose from, F11), one shop (its card), or a short list to choose from.
+// A typed name (F21): nothing found (with shops to choose from when a name, product or section is misspelled, F11), one shop (its card), or a short list to choose from.
 export function searchReply(query: string, catalog: Catalog, lang: Locale, site: string): Reply {
   const t = texts[lang];
   const index = buildIndex(catalog.shops, catalog.categories);

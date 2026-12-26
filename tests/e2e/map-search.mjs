@@ -32,6 +32,15 @@ async function scenario(width, height, locale) {
     await links.first().waitFor();
     check(`${label}: "${typed}" suggests ${slug}`, (await links.count()) === 1 && (await links.first().getAttribute("href")).endsWith(`/shops/${slug}`) && (await page.getByText(t.maybe).isVisible()));
   }
+  for (const typed of ["krasofka", "krosovka", "poyafzal", "kiyimm", "красовки"]) {
+    await box.fill(typed);
+    await page.locator("[data-similar] a:visible").first().waitFor();
+    const count = await page.locator("[data-similar] a:visible").count();
+    check(`${label}: "${typed}" suggests shops that sell it`, count >= 1 && count <= 5, `${count}`);
+  }
+  await box.fill("krossovka");
+  await page.locator('main li a[href*="/shops/"]:visible').first().waitFor();
+  check(`${label}: no guess when something is found`, (await page.locator("[data-similar]").count()) === 0 && !(await page.getByText(t.maybe).isVisible()));
   check(`${label}: search does not scroll sideways`, (await side()) <= 0);
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/similar-${width}-${locale}.png` });
   await box.fill("😀");

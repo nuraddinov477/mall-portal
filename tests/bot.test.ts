@@ -124,6 +124,15 @@ describe("shop search (F21)", () => {
     expect(buttons(sent()[0])[0].callback_data).toBe("shop:1:uz");
   });
 
+  it("offers shops for a misspelled product, and no guess when something is found (F11)", async () => {
+    const bot = makeBot();
+    await bot.handleUpdate(message("poyafzal"));
+    expect(sent()[0].payload.text).toContain("Balki");
+    expect(buttons(sent()[0]).filter((b) => b.callback_data?.startsWith("shop:"))).toHaveLength(2);
+    await bot.handleUpdate(message("poyabzal"));
+    expect(sent()[1].payload.text).not.toContain("Balki");
+  });
+
   it("does not list every shop for an emoji", async () => {
     await makeBot().handleUpdate(message("👍"));
     expect(buttons(sent()[0]).filter((b) => b.callback_data?.startsWith("shop:"))).toEqual([]);

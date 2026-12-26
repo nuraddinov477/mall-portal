@@ -141,7 +141,7 @@
 - **Nega:** SVG oddiy matn ko'rinishidagi chizma. Ichidagi har do'kon `id` si bor alohida shakl, shuning uchun uni React kodi bilan bo'yash va bosish oson. SVG sahifa bilan birga serverdan keladi va JS ni kutmaydi, bu 2.5 soniyaga yordam beradi. Leaflet serverda ishlamaydi, shuning uchun xarita JS yuklangandan keyin chiqadi.
 - **Muqobil:** Leaflet (~42 KB): barmoq bilan kattalashtirish tayyor. Telefonda bizning usul noqulay chiqsa, shunga o'tamiz. MapLibre (~200 KB dan ko'p) 3D xaritalar uchun kerak.
 - **Tekshiruv savoli:** Admin do'konni xaritadagi boshqa joyga ko'chirsa, SVG faylni o'zgartirish kerakmi yoki faqat bazadagi bitta qiymatni?
-- **Holat:** needs review
+- **Holat:** understood (2026-12-26, `savol`: chizma o'zgarmaydi, faqat qaysi do'kon qaysi joyda turgani o'zgaradi, to'g'ri. AI qo'shimchasi: bu bazadagi `map_shape_id`, boshqa qavatga ko'chsa `floor_id` ham)
 
 ## 2026-12-18 — /uz va /ru manzillari: proxy va oldindan tayyorlangan sahifalar
 - **Faza / stage:** 4 (Stage 1.1)
@@ -189,7 +189,7 @@
 - **Nega:** Migration bazaning tuzilishi (jadvallar), bir marta ishlaydi. Demo do'konlar esa kontent: ular o'zgaradi va keyin haqiqiy ma'lumot bilan almashadi. Nom SVG ichida bo'lsa, do'kon nomini o'zgartirish uchun chizmani ham tahrirlash kerak bo'lardi va ikkalasi bir-biriga zid bo'lib qolishi mumkin edi.
 - **Muqobil:** Demo do'konlarni migration'ga yozish yoki Supabase sahifasida qo'lda kiritish (tarix yo'q, qayta qurib bo'lmaydi).
 - **Tekshiruv savoli:** `seed.sql` ni ikki marta ishlatsak, nega bazada 24 ta emas, yana 12 ta do'kon bo'ladi?
-- **Holat:** needs review
+- **Holat:** understood (2026-12-26, `savol`: "bor bo'lsa yangilaydi, yo'q bo'lsa qo'shadi", to'g'ri. AI qo'shimchasi: borligini takrorlanmas `slug` orqali biladi)
 
 ## 2026-12-20 — Bosh sahifa: ma'lumot build paytida o'qiladi va soatiga bir yangilanadi
 - **Faza / stage:** 4 (Stage 1.4)
@@ -285,7 +285,7 @@
 - **Nega:** Vercel funksiyasi xabarlar orasida hech narsani eslamaydi. Bosqichma-bosqich suhbat uchun holat jadvali kerak bo'lardi.
 - **Muqobil:** holat jadvali bilan dialog (qulayroq, lekin ko'proq kod).
 - **Tekshiruv savoli:** Nega "Rad etaman" bosilganda bazaga umuman murojaat qilmaymiz?
-- **status:** understood (2026-12-22, /savol: "rad etganini yozish uchun ID kerak; yo'q degan odamni yozib qo'ysak, xohishiga qarshi ish qilamiz; havola 24 soat ishlaydi, qayta kirishi mumkin" — to'g'ri. AI tuzatishi: ID botga har bosishda keladi, biz uni roziliksiz saqlamaymiz)
+- **Holat:** understood (2026-12-22, /savol: "rad etganini yozish uchun ID kerak; yo'q degan odamni yozib qo'ysak, xohishiga qarshi ish qilamiz; havola 24 soat ishlaydi, qayta kirishi mumkin" — to'g'ri. AI tuzatishi: ID botga har bosishda keladi, biz uni roziliksiz saqlamaymiz)
 
 ## 2026-12-22 — Rate limit on serverless: why the counter lives in Postgres (Stage 2.8)
 - **Faza / stage:** 4 / 2.8
@@ -293,7 +293,7 @@
 - **Nega:** Vercel funksiyalari xotirani bo'lishmaydi: har nusxaning o'z hisobi bo'lardi va limit ishlamasdi.
 - **Muqobil:** Redis (Upstash): tezroq, lekin yangi servis va kalit kerak.
 - **Tekshiruv savoli:** Hisoblagich buzilsa nega so'rovni o'tkazib yuboramiz, to'sib qo'ymaymiz?
-- **status:** understood (2026-12-22, /savol: "to'sib qo'ysa, halol do'konchi ham so'rov yubora olmaydi; o'tkazsa, juda ko'p so'rov yuborgan odamni to'xtatmaymiz; hisoblagich yordamchi, asosiy ish aksiya yuborish" — to'g'ri, ikkala tomoni ham aytilgan)
+- **Holat:** understood (2026-12-22, /savol: "to'sib qo'ysa, halol do'konchi ham so'rov yubora olmaydi; o'tkazsa, juda ko'p so'rov yuborgan odamni to'xtatmaymiz; hisoblagich yordamchi, asosiy ish aksiya yuborish" — to'g'ri, ikkala tomoni ham aytilgan)
 
 ## 2026-12-22 — "Hozir ochiq" belgisi nega brauzerda hisoblanadi
 - **Faza / stage:** 4 / 2.7
@@ -301,7 +301,7 @@
 - **Nega:** sahifa bir soatga keshlanadi; serverda yozilgan "ochiq" yarim kun xato bo'lardi.
 - **Muqobil:** har so'rovda serverda hisoblash (kesh o'chadi).
 - **Tekshiruv savoli:** Kesh nima va u bu yerda nimani buzardi?
-- **status:** understood (2026-12-22, /savol: "kesh bu tayyor nusxa; 21:50 dagi nusxada ochiq deb yozilgan, 22:10 da kirgan ham shuni ko'radi, aslida markaz yopiq; brauzer hozirgi vaqtga qaraydi" — to'g'ri, eski nusxani birinchi kirgan odam ko'rishini ham o'zi aytdi)
+- **Holat:** understood (2026-12-22, /savol: "kesh bu tayyor nusxa; 21:50 dagi nusxada ochiq deb yozilgan, 22:10 da kirgan ham shuni ko'radi, aslida markaz yopiq; brauzer hozirgi vaqtga qaraydi" — to'g'ri, eski nusxani birinchi kirgan odam ko'rishini ham o'zi aytdi)
 
 ## 2026-12-22 — Serverdagi limitni chetlab o'tish: to'g'ridan-to'g'ri API
 - **Faza / stage:** 4 / 2.8 (xavfsizlik tekshiruvi)
@@ -309,7 +309,7 @@
 - **Nega:** Limit faqat so'rov o'tadigan yo'lda ishlaydi. Hujumchi saytni chetlab o'tsa, bizning hisoblagich hech narsani ko'rmaydi; faqat Supabase'ning IP bo'yicha limiti qoladi.
 - **Muqobil:** Supabase Auth'da CAPTCHA (Turnstile/hCaptcha): token'siz to'g'ridan-to'g'ri so'rov rad etiladi; xodimlarga MFA.
 - **Tekshiruv savoli:** Bizning `allow()` nega `curl` bilan Supabase'ga yuborilgan login so'rovini to'xtata olmaydi?
-- **status:** understood (2026-12-22, /savol: "to'xtatmaydi; bizning kod faqat sahifa orqali kelgan xatolarni sanaydi, hujumchi esa sahifani ochmay, parolni to'g'ridan-to'g'ri o'sha yerga yuboradi" — to'g'ri)
+- **Holat:** understood (2026-12-22, /savol: "to'xtatmaydi; bizning kod faqat sahifa orqali kelgan xatolarni sanaydi, hujumchi esa sahifani ochmay, parolni to'g'ridan-to'g'ri o'sha yerga yuboradi" — to'g'ri)
 
 ## 2026-12-22 — Limit kaliti: nega email'ning o'zi emas, email + IP
 - **Faza / stage:** 4 / 2.8 (xavfsizlik tekshiruvi, L2)
@@ -317,7 +317,7 @@
 - **Nega:** Faqat email bo'yicha sanasak, begona odam admin emailiga 10 ta xato parol yuborib, adminni o'z panelidan 15 daqiqaga chiqarib qo'yadi. Kalitga IP qo'shilsa, u faqat o'z manzilini to'sadi.
 - **Muqobil:** Faqat muvaffaqiyatsiz urinishlarni sanash (lekin to'sib qo'yish baribir mumkin). Qarshi tomoni: ko'p IP'dan bir emailga hujum endi email bo'yicha to'xtamaydi.
 - **Tekshiruv savoli:** Kalitda IP bo'lmasa, begona odam adminga qanday zarar yetkazadi?
-- **status:** understood (2026-12-22, /savol: "begona odam email'ni biladi, 10 marta xato parol kiritadi, email 15 daqiqa bloklanadi, shu paytda admin kira olmaydi" — to'g'ri)
+- **Holat:** understood (2026-12-22, /savol: "begona odam email'ni biladi, 10 marta xato parol kiritadi, email 15 daqiqa bloklanadi, shu paytda admin kira olmaydi" — to'g'ri)
 
 ## 2026-12-22 — Avval tekshir, keyin saqla: rasm va limit tartibi (P1)
 - **Faza / stage:** 4 / 2.8 (xavfsizlik tekshiruvi, P1)
@@ -325,7 +325,7 @@
 - **Nega:** Rad etiladigan so'rov hech narsa qoldirmasligi kerak. Aks holda bitta do'konchi (yoki havolani o'g'irlagan odam) yuzlab rasm yuborib bepul storage hajmini to'ldiradi.
 - **Muqobil:** Rasmni avval yuklab, kechasi egasiz fayllarni tozalash (cron). Ishlaydi, lekin storage baribir vaqtincha to'ladi va yana bitta ish qo'shiladi.
 - **Tekshiruv savoli:** Bot nega rasmni limit tekshiruvidan keyin yuklaydi?
-- **status:** understood (2026-12-22: "oldin rasm saqlanib, keyin limit tekshirilardi; 100 dan ko'p yuborib Supabase limitini to'ldirish mumkin edi; hozir avval limit, to'lgan bo'lsa rasm yuklanmaydi, aksiya saqlanmasa rasm o'chiriladi" — to'liq to'g'ri. AI qo'shimchasi: o'chirish qadami ikki xabar bir vaqtda kelganda kerak (W2); daqiqasiga 30 xabar limiti hujumni faqat sekinlashtirar edi)
+- **Holat:** understood (2026-12-22: "oldin rasm saqlanib, keyin limit tekshirilardi; 100 dan ko'p yuborib Supabase limitini to'ldirish mumkin edi; hozir avval limit, to'lgan bo'lsa rasm yuklanmaydi, aksiya saqlanmasa rasm o'chiriladi" — to'liq to'g'ri. AI qo'shimchasi: o'chirish qadami ikki xabar bir vaqtda kelganda kerak (W2); daqiqasiga 30 xabar limiti hujumni faqat sekinlashtirar edi)
 
 ## 2026-12-22 — Shaxsiy ma'lumotsiz analitika: kunlik son va ochiq manzil
 - **Faza / stage:** 4 / 3.1
@@ -333,7 +333,7 @@
 - **Nega:** Yig'ilmagan ma'lumot sizib chiqmaydi. `/api/track` hammaga ochiq, shuning uchun baza faqat haqiqiy do'kon, bo'lim va QR nomini qabul qiladi, aks holda begona odam jadvalni soxta qatorlar bilan to'ldirardi.
 - **Muqobil:** Google Analytics: tayyor hisobotlar bor, lekin ma'lumot uchinchi tomonga ketadi va sahifa og'irlashadi.
 - **Tekshiruv savoli:** Odam qidiruvga telefon raqamini yozsa, bizning bazaga nima yoziladi va nega?
-- **status:** understood (2026-12-22: "hech narsa topilmaydi, bazaga faqat none yoziladi, raqamning o'zi yozilmaydi", sababi: shaxsiy ma'lumot — to'g'ri. AI qo'shimchasi: raqam telefondan umuman chiqmaydi, server ham uni ko'rmaydi)
+- **Holat:** understood (2026-12-22: "hech narsa topilmaydi, bazaga faqat none yoziladi, raqamning o'zi yozilmaydi", sababi: shaxsiy ma'lumot — to'g'ri. AI qo'shimchasi: raqam telefondan umuman chiqmaydi, server ham uni ko'rmaydi)
 
 ## 2026-12-22 — Deploy tartibi: avval migration, keyin kod
 - **Faza / stage:** 4 / 3.3
@@ -341,7 +341,7 @@
 - **Nega:** Yangi kod yangi jadvalga murojaat qiladi. Jadval yo'q bo'lsa, xato beradi.
 - **Muqobil:** Jadval yoki ustun O'CHIRILADIGAN bo'lsa, tartib teskari: avval undan foydalanmaydigan kod chiqadi, keyin migration.
 - **Tekshiruv savoli:** Nega migration'ni kodni merge qilishdan oldin push qildik?
-- **status:** understood (2026-12-22: "kod avval chiqsa, mavjud bo'lmagan jadvalga murojaat qilib, sanash va hisobot buzilardi; migration faqat yangi jadval qo'shadi, eski kod unga tegmaydi" — to'liq to'g'ri)
+- **Holat:** understood (2026-12-22: "kod avval chiqsa, mavjud bo'lmagan jadvalga murojaat qilib, sanash va hisobot buzilardi; migration faqat yangi jadval qo'shadi, eski kod unga tegmaydi" — to'liq to'g'ri)
 
 ## 2026-12-22 — Rollback: kod qaytadi, baza qaytmaydi
 - **Faza / stage:** 5
@@ -349,7 +349,7 @@
 - **Nega:** Rollback tayyor eski build'ni qaytaradi, shuning uchun tez. Lekin baza yangi holatda qoladi, eski kod u bilan ham ishlashi kerak.
 - **Muqobil:** `git revert` va yangi deploy: istalgan versiyaga qaytaradi, lekin CI va build'ni kutish kerak.
 - **Tekshiruv savoli:** Rollback'dan keyin tuzatilgan kodni merge qildingiz, lekin sayt o'zgarmadi. Nega?
-- **status:** understood (2026-12-22: "rollback'dan keyin yangi merge saytga o'zi chiqmaydi, uni qo'lda yoqish kerak" — to'g'ri. AI qo'shimchasi: yangi deploy Vercel'da qo'lda chiqarilgach, avtomatik chiqish yana yoqiladi)
+- **Holat:** understood (2026-12-22: "rollback'dan keyin yangi merge saytga o'zi chiqmaydi, uni qo'lda yoqish kerak" — to'g'ri. AI qo'shimchasi: yangi deploy Vercel'da qo'lda chiqarilgach, avtomatik chiqish yana yoqiladi)
 
 ## 2026-12-23 — Rang kontrasti
 - **Faza / stage:** 5 (Stage 4.1)
@@ -493,7 +493,7 @@
 - **Nega:** Vercel 4.5 MB dan katta so'rovni qabul qilmaydi. Kichik rasm xaridorda ham tez ochiladi. Qayta chizilganda rasm ichidagi yashirin ma'lumot (qayerda olingani) ham yo'qoladi. Lekin brauzerdan kelganga ishonib bo'lmaydi: server rol, hajm va fayl ichini o'zi yana tekshiradi.
 - **Muqobil:** Asl rasmni to'g'ridan-to'g'ri omborga yuklash. Asl sifat kerak bo'lsa (masalan, chop etish uchun) shu yaxshiroq.
 - **Tekshiruv savoli:** Brauzer allaqachon faqat rasm yuborayotgan bo'lsa, server nega fayl ichini yana tekshiradi?
-- **Holat:** needs review
+- **Holat:** understood (2026-12-26, `savol`: yuborayotgan odam xodimligi va JPEG nomi ostida boshqa narsa yo'qligi tekshirilishi kerakligini o'zi aytdi. AI qo'shimchasi: so'rovni brauzersiz ham yuborsa bo'ladi)
 
 ## 2026-12-25 — Xato yozilgan so'zni topish: harflar farqini sanash (edit distance)
 - **Faza / stage:** 5 (Stage 5.2)
@@ -509,7 +509,7 @@
 - **Nega:** Farq koddan emas, o'lchov dasturining boshqa versiyasi va kompyuter bandligidan edi. Ikki natijani faqat bir xil sharoitda solishtirsa bo'ladi.
 - **Muqobil:** Faqat jonli saytni o'lchash. Haqiqiy odam ko'radigan natijaga yaqin, lekin buning uchun avval merge kerak.
 - **Tekshiruv savoli:** Kecha 1.1, bugun 2.8 chiqsa, kodni tuzatishdan oldin nimani tekshirasiz?
-- **Holat:** needs review
+- **Holat:** understood (2026-12-26, `savol`: necha marta o'lchangani, internet, qurilma, birinchi yoki takroriy ochilish bir xilligini, keyin kechadan beri nima o'zgarganini tekshirishni o'zi aytdi)
 
 ## 2026-12-25 — JavaScript'siz ham ishlaydigan sahifa (progressive enhancement)
 - **Faza / stage:** 5 (dizayn)
@@ -525,7 +525,7 @@
 - **Nega:** `sendBeacon` sahifa yopilganda ham ketadigan alohida turdagi so'rov, oddiy bloklash unga ta'sir qilmasligi mumkin. To'siq ishlashini avval lokal sahifada sinab, keyin jonli saytga o'tdik.
 - **Muqobil:** Serverda tekshiruvni belgilab, sanamaslik (masalan, maxsus header). Tez-tez o'lchansa qulayroq, lekin kodga yangi narsa qo'shadi, relizda esa yangi funksiya qo'shilmasligi kerak edi.
 - **Tekshiruv savoli:** Nega to'siqni avval jonli saytda emas, lokal sahifada sinadik?
-- **Holat:** needs review
+- **Holat:** understood (2026-12-26, `savol`: to'siq ishlamasa, statistikaga xato ma'lumot tushishini va keyin xaridor tashrifini tekshiruvnikidan ajratib bo'lmasligini o'zi aytdi)
 
 ## 2026-12-26 — Open Graph va structured data: bir sahifa, ikki xil o'quvchi
 - **Faza / stage:** 5 (Ship), 5.3
@@ -533,4 +533,12 @@
 - **Nega:** Telegram sahifani odamdek ko'rmaydi, faqat `<meta property="og:...">` yozuvlarini o'qiydi. Google uchun esa `application/ld+json` ichida alohida ro'yxat bor. Do'konlar o'ylab topilgani uchun ularni Google'ga "do'kon" deb emas, "sahifa" deb aytdik.
 - **Muqobil:** Hamma sahifaga bitta tayyor rasm. Oson, lekin do'kon havolasi qaysi do'konniki ekani bilinmasdi.
 - **Tekshiruv savoli:** Aksiyalar rasmiga nega "−20%" deb yozmadik?
+- **Holat:** needs review
+
+## 2026-12-26 — Xato yozilgan so'zni topish: harflar soni va eshitilishi
+- **Faza / stage:** 5 (Ship), qidiruv (F11)
+- **Qaror / vaziyat:** "krasofka" yozgan xaridorga krossovka sotadigan do'konlarni taklif qilish kerak edi. Bu so'z to'g'risidan 3 ta harf bilan farq qiladi, bizning chegara esa 2 ta.
+- **Nega:** Chegarani 3 ga ko'tarsak, boshqa so'zlarga noto'g'ri takliflar chiqardi. Buning o'rniga so'zlarni eshitilishi bo'yicha ham solishtirdik: a va o, v va f bir xil, qo'sh harf bitta deb olinadi.
+- **Muqobil:** Ko'p uchraydigan xatolar ro'yxatini qo'lda yozish. Oson, lekin hech qachon to'liq bo'lmaydi.
+- **Tekshiruv savoli:** Nega taklif faqat hech narsa topilmaganda chiqadi?
 - **Holat:** needs review
