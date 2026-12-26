@@ -1,5 +1,5 @@
 ## Now
-Phase 5 (Ship): release 0.6.0 is out (new look on every page, PR #29 merged, live site checked). Next: the developer finishes PORTFOLIO.md in their own words and hands the project in. Hand-in: Dec 26.
+Phase 5 (Ship): release 0.6.0 is out (new look on every page, PR #29 merged, live site checked). In a PR, not merged: pictures and texts of shared links, structured data, a guide for the staff. Next: the developer finishes PORTFOLIO.md in their own words and hands the project in. Hand-in: Dec 26.
 Developer, still open: `vercel logout` (the CLI uses an old account).
 
 ## Open
@@ -7,13 +7,15 @@ Developer, still open: `vercel logout` (the CLI uses an old account).
 - [ ] Developer: set the new picture of the Telegram bot in BotFather (`docs/design/logo-telegram.png`)
 - [ ] Stage 5.1 on a real phone: a wrong address and the promotion buttons in the panel (so far: the developer on a computer, and browser tests 360 px wide)
 - [ ] Low, map: let the arrow keys change the floor
-- [ ] Stage 5.3, site look: a picture and a description of its own for shared links; a main heading on the home page; no sideways scroll at 200% text size; our own message when a page breaks; a "skip to content" link and a clearer language button for screen readers
+- [ ] Stage 5.3, site look: a main heading on the home page; no sideways scroll at 200% text size; our own message when a page breaks; a "skip to content" link and a clearer language button for screen readers
 - [ ] Stage 5.4, bot: find the shop in a whole sentence; tell the shopkeeper the decision, a stop included (F25); the shopkeeper cancels a promotion (F35)
 - [ ] Stage 5.5, last look by the developer: change the banner and a shop's photo with a real phone photo. The preview uses the live database, so a photo saved there is also the live site's photo
 - [ ] Photos of rejected, stopped and ended promotions, and replaced photos of the panel, stay in the storage; delete them once no cached page can still show them
 - [ ] Stage 5.6, protection: shorter panel sessions and a stricter password change, response headers, limits for the visit counter and `/api/health`, monitoring of errors and downtime (N4), then N5, W1, W2, P3 and L3 below
-- [ ] Stage 5.7, documents: a short guide for the staff (N11); the change log with plain names and more than 50 rows
-- [ ] Stage 5.8, last and only if time is left: 2FA for admins (N18)
+- [ ] Stage 5.7: the change log with plain names and more than 50 rows
+- [ ] Stage 5.8: 2FA for admins (N18); the plan against a lock-out is in docs/STAGES.md, the developer decides who the second superadmin is
+- [ ] When real shops replace the demo: "demo" out of the shared titles and pictures (`Share` in messages, `lib/share.ts`), and structured data of a real shop (Store: address, phone, hours)
+- [ ] Developer, after the merge: send the home page, a shop and the promotions link to a Telegram chat; add the site to Google Search Console and give it `/sitemap.xml`
 - [ ] Next version: products and prices (phase 2 in the TZ; developer, Dec 25). Question 3 comes first
 - [ ] N8 (Must): the developer goes through S1–S3 once on an iPhone; only Android is recorded so far
 - [ ] Low, panel: an expired invite still looks "invited"; the mall promotion and the correction form accept a last day years ahead (the bot refuses more than 366 days)

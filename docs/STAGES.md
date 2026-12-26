@@ -130,11 +130,11 @@ Har kun oxirida shu jadval bilan solishtiramiz.
 |---|---|---|---|
 | 5.1 | Ikki tuzatish: xato aksiyani to'xtatish, qaytarish va tuzatish; noto'g'ri manzilda o'zimizning sahifa | F39, F40 | ~1 soat (haqiqiy) |
 | 5.2 | Xarita va qidiruv: xato yozilgan nomga o'xshash do'kon taklifi; bo'limning hamma do'koni xaritada | F11, F37 | tayyor, PR da |
-| 5.3 | Sayt ko'rinishi: ulashilgan havolada rasm va tavsif; katta shriftda yon tomonga surilmaslik; sahifa buzilganda o'zimizning xabar | N7, N9, N10 | ~40 daqiqa |
+| 5.3 | Sayt ko'rinishi: ulashilgan havolada rasm va tavsif, structured data (tayyor, PR da, 2026-12-26); katta shriftda yon tomonga surilmaslik; sahifa buzilganda o'zimizning xabar | N7, N9, N10 | ~40 daqiqa |
 | 5.4 | Bot: butun gapdan do'kon topish; do'konchiga natija xabari; do'konchi o'z aksiyasini bekor qilishi | F25, F35 | ~40 daqiqa |
 | 5.5 | Panelda rasm yuklash: banner va do'kon rasmi. 5.2 dan oldin qilindi, chunki F36 Must (dasturchi, 2026-12-25) | F36 | tayyor, PR da |
 | 5.6 | Himoya: panel sessiyasi va parol almashtirish, cheklovlar, xatolarni kuzatish, kunlik nusxa, oxirida mustaqil ko'rik | N4, N5, N13, N14 | ~1 soat |
-| 5.7 | Hujjatlar va release 0.6.0: admin uchun qo'llanma, iPhone sinovi (dasturchi) | N8, N11 | ~30 daqiqa |
+| 5.7 | Hujjatlar va release 0.6.0: admin uchun qo'llanma ([QOLLANMA.md](QOLLANMA.md), PR da, 2026-12-26), iPhone sinovi (dasturchi) | N8, N11 | ~30 daqiqa |
 | 5.8 | Vaqt qolsa: 2FA, telefondagi ilova kodi (Supabase TOTP), telefon yo'qolganda tiklash yo'li | N18 | ~40 daqiqa |
 
 5.2–5.8 vaqti 5.1 ga qarab taxmin qilindi, dasturchining telefonda tekshirishi kirmaydi.
@@ -152,6 +152,21 @@ Har kun oxirida shu jadval bilan solishtiramiz.
 **Tegilmaydi:** qidiruv mantig'i, xaritani kattalashtirish va bosish, qizil belgi, qo'ng'iroq, Telegram va ulashish tugmalari, manzillar (URL), matnlar, statistika, panel, bot, baza.
 **Tayyor:** 360x640 da 12 ta do'konning hammasida xarita birinchi ekranga sig'adi (hozirgi talab); 360 va 1280 px, ikkala til; kontrast kamida 4.5; JavaScript'siz ishlaydi; eski brauzer tekshiruvlari o'tadi; tezlik 3 ta o'lchov medianasi: kamida 90 va 2.5 soniyagacha.
 **Qaror (dasturchi):** xarita chizmasi och fonda qoladi: nomlar yaxshi o'qiladi, qizil belgi aniq ko'rinadi.
+
+### 5.8 — 2FA rejasi (2026-12-26, faqat reja, kod boshlanmagan)
+**Maqsad:** parol o'g'irlansa ham begona odam panelga kira olmasin, lekin admin o'zi qulflanib qolmasin.
+**Qanday ishlaydi:** paroldan keyin telefondagi ilova (Google Authenticator kabi) ko'rsatgan 6 xonali kod so'raladi. Supabase TOTP, bepul ([manba](https://supabase.com/docs/guides/auth/auth-mfa), 2026-12-26).
+
+**Admin qulflanib qolmasligi uchun:**
+1. **Avval chiqish yo'li, keyin qulf.** Birinchi bo'lib favqulodda skript yoziladi: `scripts/reset-2fa.mjs`. U dasturchi kompyuteridan, `.env.local` dagi maxfiy kalit bilan bitta xodimning 2FA'sini o'chiradi (`auth.admin.mfa.deleteFactor`). Sinov xodimida sinalmaguncha 2FA yoqilmaydi.
+2. **Majburiy emas, asta-sekin.** Kod faqat 2FA'ni o'zi ulagan xodimdan so'raladi, qolganlar avvalgidek kiradi. Ulash birinchi to'g'ri kod kiritilgandan keyingina kuchga kiradi.
+3. **Ikkita qurilma.** Superadmin kodni ikki joyga ulaydi (telefon va zaxira qurilma), panel ikkinchisi yo'qligini eslatib turadi. Sababi: hujjatda Supabase'ning tayyor zaxira kodlari topilmadi.
+4. **Ikkinchi superadmin.** Biri telefonini yo'qotsa, ikkinchisi uning 2FA'sini "Kirish huquqlari" sahifasidan o'chiradi. O'zinikini o'chira olmaydi, bu jurnalga yoziladi.
+5. **Oxirgi yo'l:** Supabase hisobi. U yo'qolsa, skript ham yordam bermaydi, shuning uchun uning o'z paroli va 2FA'si alohida saqlanadi.
+
+**Qadamlar (har biri alohida commit):** skript va sinovi → ulash sahifasi → kirishda kod so'rash va urinishlar cheklovi → tekshiruv `lib/auth.ts` da va bazada (`is_staff`, `is_superadmin`: 2FA ulangan bo'lsa, faqat kod kiritilgan sessiya, `aal2`) → mustaqil xavfsizlik ko'rigi → `DEPLOY.md` ga tiklash yo'li.
+**Xavfli joyi:** bazadagi qoida. Xato bo'lsa hamma xodim qulflanadi, shuning uchun u avval lokal bazada sinaladi va orqaga qaytaruvchi SQL oldindan tayyorlanadi.
+**Dasturchi hal qiladi:** ikkinchi superadmin kim bo'ladi; superadmin uchun 2FA keyin majburiy bo'ladimi.
 
 **Tayyor deb hisoblanadi (Definition of Done):**
 - [x] 5.1: testlar o'tdi (229 ta va brauzerda 360 va 1280 px), dasturchi preview'ni kompyuterda tekshirdi (2026-12-25, PR #25). Haqiqiy telefonda hali ko'rilmagan, `TODOS.md` da

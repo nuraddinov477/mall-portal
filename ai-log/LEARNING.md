@@ -526,3 +526,11 @@
 - **Muqobil:** Serverda tekshiruvni belgilab, sanamaslik (masalan, maxsus header). Tez-tez o'lchansa qulayroq, lekin kodga yangi narsa qo'shadi, relizda esa yangi funksiya qo'shilmasligi kerak edi.
 - **Tekshiruv savoli:** Nega to'siqni avval jonli saytda emas, lokal sahifada sinadik?
 - **Holat:** needs review
+
+## 2026-12-26 — Open Graph va structured data: bir sahifa, ikki xil o'quvchi
+- **Faza / stage:** 5 (Ship), 5.3
+- **Qaror / vaziyat:** Havola Telegram'da ulashilganda rasm, nom va tavsif chiqishi, Google esa sahifa nima haqida ekanini bilishi kerak edi.
+- **Nega:** Telegram sahifani odamdek ko'rmaydi, faqat `<meta property="og:...">` yozuvlarini o'qiydi. Google uchun esa `application/ld+json` ichida alohida ro'yxat bor. Do'konlar o'ylab topilgani uchun ularni Google'ga "do'kon" deb emas, "sahifa" deb aytdik.
+- **Muqobil:** Hamma sahifaga bitta tayyor rasm. Oson, lekin do'kon havolasi qaysi do'konniki ekani bilinmasdi.
+- **Tekshiruv savoli:** Aksiyalar rasmiga nega "−20%" deb yozmadik?
+- **Holat:** needs review
