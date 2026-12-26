@@ -136,6 +136,8 @@ const parts = {
     check("the right code takes it off", (await asAdmin("GET", `/auth/v1/admin/users/${u.id}/factors`)).json.length === 0);
     await page.goto(`${BASE}/uz/admin/shops`);
     check("and the panel stays open after it", path(page) === "/uz/admin/shops");
+    const { json: log } = await asAdmin("GET", `/rest/v1/audit_log?table_name=eq.staff_2fa&row_key=eq.${u.id}&select=action,actor_id&order=id`);
+    check("the log has both changes", log.map((e) => e.action).join() === "insert,delete" && log.every((e) => e.actor_id === u.id));
   },
 
   // Knows the password of a superadmin, does not have the phone.

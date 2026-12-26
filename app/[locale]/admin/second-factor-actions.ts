@@ -45,6 +45,14 @@ async function tryCode(userId: string, factors: Factor[], form: FormData): Promi
   return result;
 }
 
+// The change log also gets people's own changes: if a thief with the password connects their own
+// phone, there is a trace. Written after the change, so a failure is only reported to the server log.
+async function logOwnChange(userId: string, action: "insert" | "delete") {
+  const { error } = await createAdminClient()
+    .from("audit_log").insert({ actor_id: userId, table_name: "staff_2fa", row_key: userId, action });
+  if (error) console.error("2FA change not logged", error.code);
+}
+
 // Sign-in, second step.
 export async function confirmSignIn(_prev: CodeState, form: FormData): Promise<CodeState> {
   const locale = localeOf(form);
@@ -84,6 +92,7 @@ export async function finishSecondFactor(_prev: CodeState, form: FormData): Prom
     if (factors.length === 0) return { error: "expired" };
     const failed = await tryCode(staff.userId, factors, form);
     if (failed) return failed;
+    await logOwnChange(staff.userId, "insert");
   }
   revalidatePath(`/${locale}/admin`, "layout");
   redirect(`/${locale}/admin/two-factor?done=on`);
@@ -102,6 +111,7 @@ export async function removeSecondFactor(_prev: CodeState, form: FormData): Prom
       const { error } = await mfa.unenroll({ factorId: factor.id });
       if (error) return { error: "failed" };
     }
+    await logOwnChange(staff.userId, "delete");
   }
   revalidatePath(`/${locale}/admin`, "layout");
   redirect(`/${locale}/admin/two-factor?done=off`);

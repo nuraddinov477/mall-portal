@@ -272,7 +272,8 @@
       "title": "O'zgarishlar jurnali",
       "none": "Hozircha yozuv yo'q.",
       "system": "tizim (bot yoki migration)",
-      "twoFactorReset": "Ikki bosqichli kirish o'chirildi: {email}"
+      "twoFactorReset": "Ikki bosqichli kirish o'chirildi: {email}",
+      "twoFactorOn": "Ikki bosqichli kirish ulandi: {email}"
     },
     "tenants": {
       "title": "Do'konchilar (bot orqali aksiya yuboradi)",

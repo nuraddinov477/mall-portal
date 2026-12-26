@@ -7,10 +7,12 @@
 -- To undo: supabase/rollback/20261226160000_second_factor.sql
 
 -- If the functions below could not read this table, every request of every staff member would
--- fail. Better to stop here: the migration then changes nothing.
+-- fail; if RLS hid its rows, nobody would be asked for the code. Better to stop here: the
+-- migration then changes nothing.
 do $$
 begin
-  if not has_table_privilege(current_user, 'auth.mfa_factors', 'select') then
+  if not has_table_privilege(current_user, 'auth.mfa_factors', 'select')
+    or not (select rolbypassrls or rolsuper from pg_catalog.pg_roles where rolname = current_user) then
     raise exception 'cannot read auth.mfa_factors, 2FA migration stopped';
   end if;
 end;
