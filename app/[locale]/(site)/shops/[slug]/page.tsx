@@ -5,12 +5,14 @@ import { PageTop } from "@/components/PageTop";
 import { PromoBadge } from "@/components/PromoCard";
 import { ShareButton } from "@/components/ShareButton";
 import { ShopFloorMap } from "@/components/ShopFloorMap";
+import { StructuredData } from "@/components/StructuredData";
 import { ContactLink, TrackView } from "@/components/Track";
 import { Link } from "@/i18n/navigation";
-import { getCatalog } from "@/lib/catalog";
+import { getCatalog, type Shop } from "@/lib/catalog";
 import { OpenBadge } from "@/components/OpenBadge";
 import { shopArch } from "@/lib/photos";
 import { getPromotions } from "@/lib/promotions";
+import { sentences, shareMetadata, SITE_NAME } from "@/lib/share";
 import { formatDateRange, formatHours, formatPhone, type Locale, pick } from "@/lib/format";
 
 // After a change in the panel the next visitor waits for the new page. Without this line
@@ -31,9 +33,26 @@ async function load(params: PageProps<"/[locale]/shops/[slug]">["params"]) {
   return { locale: locale as Locale, shop, catalog };
 }
 
+// "Demo" comes first: messengers cut a long description at the end.
+async function about(locale: Locale, shop: Shop) {
+  const t = await getTranslations("Share");
+  const hours = formatHours(shop.opens_at, shop.closes_at);
+  return {
+    locale,
+    path: `/shops/${shop.slug}`,
+    title: t("title", { title: shop.name }),
+    description: sentences([
+      t("shopDescription"),
+      pick(locale, shop.location_uz, shop.location_ru),
+      hours && t("shopHours", { hours }),
+      pick(locale, shop.description_uz, shop.description_ru),
+    ]),
+  };
+}
+
 export async function generateMetadata({ params }: PageProps<"/[locale]/shops/[slug]">) {
   const { locale, shop } = await load(params);
-  return { title: shop.name, description: pick(locale, shop.description_uz, shop.description_ru) };
+  return shareMetadata(await about(locale, shop));
 }
 
 // E3, the shop page (F13, F16, F17), top to bottom as in docs/design/shop.html:
@@ -52,6 +71,14 @@ export default async function ShopPage({ params }: PageProps<"/[locale]/shops/[s
   return (
     <main className="flex w-full flex-1 flex-col">
       <TrackView metric="shop" trackKey={shop.slug} />
+      <StructuredData
+        {...await about(locale, shop)}
+        crumbs={[
+          { name: SITE_NAME, path: "" },
+          ...sections.slice(0, 1).map((c) => ({ name: pick(locale, c.name_uz, c.name_ru), path: `/sections/${c.slug}` })),
+          { name: shop.name, path: `/shops/${shop.slug}` },
+        ]}
+      />
       <PageTop title={shop.name} photo={shopArch(shop.image_path, sections.map((c) => c.slug))}>
         {location && <p className="mt-1 text-sm leading-snug font-semibold text-brand-100 lg:mt-4 lg:text-xl">{location}</p>}
         {hours && (

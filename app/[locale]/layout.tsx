@@ -23,9 +23,9 @@ export function generateStaticParams() {
 export default async function RootLayout({ children }: LayoutProps<"/[locale]">) {
   const locale = await getLocale();
   // The admin texts go only to admin pages (app/[locale]/admin/layout.tsx),
-  // so the visitor pages stay as light as in 0.1.0. The privacy text is only read on the server.
+  // so the visitor pages stay as light as in 0.1.0. The privacy and share texts are only read on the server.
   const siteMessages = Object.fromEntries(
-    Object.entries(await getMessages()).filter(([namespace]) => namespace !== "Admin" && namespace !== "Privacy"),
+    Object.entries(await getMessages()).filter(([namespace]) => !["Admin", "Privacy", "Share"].includes(namespace)),
   );
 
   return (

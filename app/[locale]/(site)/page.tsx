@@ -5,12 +5,14 @@ import { HomePromotions } from "@/components/home/HomePromotions";
 import { Reveal } from "@/components/home/Reveal";
 import { type WayFloor, WayMap } from "@/components/home/WayMap";
 import { OpenBadge } from "@/components/OpenBadge";
+import { StructuredData } from "@/components/StructuredData";
 import { type Catalog, getCatalog } from "@/lib/catalog";
 import { loadFloorPlan, wrapLabel } from "@/lib/floorplan";
 import { formatHours, type Locale, pick } from "@/lib/format";
 import { homeBanner, sectionArch, sectionPhoto } from "@/lib/photos";
 import { getPromotions } from "@/lib/promotions";
 import { routeTo } from "@/lib/route";
+import { shareMetadata } from "@/lib/share";
 
 // Every floor with its shops and the way to each of them. The first way shown is the longest.
 async function wayMap({ floors, shops }: Catalog, locale: Locale) {
@@ -33,6 +35,14 @@ async function wayMap({ floors, shops }: Catalog, locale: Locale) {
   return { floors: list, initial };
 }
 
+async function about() {
+  const locale = await getLocale();
+  const t = await getTranslations("Share");
+  return { locale, path: "", title: t("homeTitle"), description: t("homeDescription") };
+}
+
+export const generateMetadata = async () => shareMetadata(await about());
+
 // E1, the home page: a walk into the mall. The gate with the search (F1, F5) and today's hours
 // (F3), the 6 sections as doors (F2), promotions (F18), the way to a shop on the
 // map; address and contacts are in the footer. Movement and light are in home.css.
@@ -49,6 +59,7 @@ export default async function HomePage() {
 
   return (
     <main className="flex w-full flex-1 flex-col">
+      <StructuredData {...await about()} />
       <section aria-label={mallName} className="stage" data-stage>
         <div className="stage-inner">
           <div className="stage-text">
