@@ -8,6 +8,8 @@ that prevents it next time. Newest first.
   e.g. 2026-12-20 — Deploy failed because .env was missing on the server → Rule: every new env var goes into .env.example in the same commit.
 -->
 
+- 2026-12-26 — A browser check reported that all 11 panel pages open without the 2FA code; they did not: a streamed page first answers 200 and sends the browser on a moment later, and the check read the address too early → Rule: wait for the expected address (`waitForURL`), and look at the raw answer before calling something a leak or a false alarm.
+- 2026-12-26 — `kill` of `npx next start` left the real server running, so the next build was served by the old process → Rule: start it with `node node_modules/next/dist/bin/next start`, and after stopping check the port with `ss -ltnp`.
 - 2026-12-26 — The privacy text was changed, but the date "last changed" on the same page stayed at Dec 23; the developer noticed it → Rule: a change in `Privacy` (messages/uz.json, ru.json) always changes its `updated` line too.
 - 2026-12-26 — After a new build every page lost its styles and the browser checks failed: an older `next start` of the same folder was still running, and it wrote its old pages into the new `.next` → Rule: before `npm run build` stop your own `next start` of this folder; another port is not enough.
 - 2026-12-26 — `next/og` left a WebP photo out of the picture without any error: the answer was 200 and the picture had an empty arch → Rule: give it JPEG or PNG only, look at the picture itself, and let the check fail when the file is suspiciously small (`npm run e2e:share`).

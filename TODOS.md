@@ -1,6 +1,6 @@
 ## Now
-Phase 5 (Ship): 0.6.0 is out, and PR #31–#34 are merged and live since then (shared links, misspelled goods, error pages, 200% text, the bot's sentences, decisions and `/mypromos`; live site checked on Dec 26).
-Next: 2FA for admins (Stage 5.8, plan in docs/STAGES.md) in a new session; the developer gives the prompt, 5.6 waits. The developer also finishes PORTFOLIO.md in their own words and hands the project in (hand-in: Dec 26).
+Phase 5 (Ship): 0.6.0 is out, PR #31–#34 are live. Stage 5.8 (2FA) is built and tested on a local database in `feat/2fa`; not merged, and its migration is NOT on the live database.
+Next, developer: decide question 44 (guessing codes past the panel, found by the security review), read the SQL and the undo SQL, then the live migration, the merge, and only after both connect 2FA on the own account. The developer also finishes PORTFOLIO.md and hands the project in (hand-in: Dec 26).
 Developer, still open: `vercel logout` (the CLI uses an old account).
 
 ## Open
@@ -15,7 +15,8 @@ Developer, still open: `vercel logout` (the CLI uses an old account).
 - [ ] Photos of rejected, stopped and ended promotions, and replaced photos of the panel, stay in the storage; delete them once no cached page can still show them
 - [ ] Stage 5.6, protection: shorter panel sessions and a stricter password change, response headers, limits for the visit counter and `/api/health`, monitoring of errors and downtime (N4), then N5, W1, W2, P3 and L3 below
 - [ ] Stage 5.7: the change log with plain names and more than 50 rows
-- [ ] Stage 5.8: 2FA for admins (N18); the plan against a lock-out is in docs/STAGES.md, the developer decides who the second superadmin is
+- [ ] Stage 5.8, 2FA (N18): developer approves the SQL, live migration (docs/DEPLOY.md, section 1), merge, then a check on the live site with a test person and the emergency script once
+- [ ] Staff guide (docs/QOLLANMA.md): a short part about 2FA, together with the release
 - [ ] When real shops replace the demo: "demo" out of the shared titles and pictures (`Share` in messages, `lib/share.ts`), and structured data of a real shop (Store: address, phone, hours)
 - [ ] Developer: send the home page, a shop and the promotions link to a Telegram chat; add the site to Google Search Console and give it `/sitemap.xml`
 - [ ] Next version: products and prices (phase 2 in the TZ; developer, Dec 25). Question 3 comes first

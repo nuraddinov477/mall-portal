@@ -248,7 +248,7 @@ N3 ni 26-dekabrgacha isbotlab bo'lmaydi: buning uchun bir oy kuzatish kerak.
 | N15 | Odam yozgan matn va yuborgan fayl tekshiriladi | Must | Qidiruvga va aksiyaga kod yozamiz, u oddiy matn bo'lib ko'rinadi; rasm o'rniga boshqa fayl qabul qilinmaydi |
 | N16 | Xaridordan ism, telefon yoki ro'yxatdan o'tish so'ralmaydi, hisobotda faqat sonlar bor | Must | S1–S7 yo'lida hech narsa so'ralmaydi; saqlangan hisobotda shaxsiy ma'lumot yo'q |
 | N17 | Maxfiylik sahifasi, do'konchi roziligi va ma'lumot saqlash muddati bor (savol 32) | Should* | Do'konchi taklif havolasini ochganda bot avval "Roziman" tugmasini ko'rsatadi va bosilgan vaqtni saqlaydi. Telefon so'ralmaydi, faqat Telegram ID saqlanadi (`decisions.md`, 2026-12-21). Huquq olinsa, ma'lumot o'chiriladi. Maxfiylik sahifasida ma'lumot Germaniyada saqlanishi yozilgan (`RESEARCH.md` 2.1) |
-| N18 | Adminlar parol va telefondagi ilova kodi bilan kiradi (2FA), 0.2 da (savol 21) | Should* | |
+| N18 | Adminlar parol va telefondagi ilova kodi bilan kiradi (2FA), 0.2 da (savol 21). Ixtiyoriy: kod faqat uni ulagan xodimdan so'raladi (dasturchi, 2026-12-26) | Should* | Kodsiz sessiya panelning hech bir sahifasini ocholmaydi va bazadan ma'lumot ololmaydi |
 
 N17 demo uchun Should, lekin **haqiqiy do'konchilar ulanishidan oldin shart**.
 
