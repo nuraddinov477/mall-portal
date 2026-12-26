@@ -130,11 +130,11 @@ Har kun oxirida shu jadval bilan solishtiramiz.
 |---|---|---|---|
 | 5.1 | Ikki tuzatish: xato aksiyani to'xtatish, qaytarish va tuzatish; noto'g'ri manzilda o'zimizning sahifa | F39, F40 | ~1 soat (haqiqiy) |
 | 5.2 | Xarita va qidiruv: xato yozilgan nomga o'xshash do'kon taklifi; bo'limning hamma do'koni xaritada | F11, F37 | tayyor, PR da |
-| 5.3 | Sayt ko'rinishi: ulashilgan havolada rasm va tavsif, structured data (tayyor, PR da, 2026-12-26); katta shriftda yon tomonga surilmaslik; sahifa buzilganda o'zimizning xabar (tayyor, PR da, 2026-12-26) | N7, N9, N10 | ~40 daqiqa |
-| 5.4 | Bot: butun gapdan do'kon topish; do'konchiga natija xabari; do'konchi o'z aksiyasini bekor qilishi (tayyor, alohida PR da, 2026-12-26) | F25, F35 | ~40 daqiqa |
-| 5.5 | Panelda rasm yuklash: banner va do'kon rasmi. 5.2 dan oldin qilindi, chunki F36 Must (dasturchi, 2026-12-25) | F36 | tayyor, PR da |
+| 5.3 | Sayt ko'rinishi: ulashilgan havolada rasm va tavsif, structured data (jonli, PR #31, 2026-12-26); katta shriftda yon tomonga surilmaslik; sahifa buzilganda o'zimizning xabar (jonli, PR #33, 2026-12-26) | N7, N9, N10 | ~40 daqiqa |
+| 5.4 | Bot: butun gapdan do'kon topish; do'konchiga natija xabari; do'konchi o'z aksiyasini bekor qilishi (jonli, PR #34, 2026-12-26) | F25, F35 | ~40 daqiqa |
+| 5.5 | Panelda rasm yuklash: banner va do'kon rasmi. 5.2 dan oldin qilindi, chunki F36 Must (dasturchi, 2026-12-25) | F36 | jonli, PR #26 |
 | 5.6 | Himoya: panel sessiyasi va parol almashtirish, cheklovlar, xatolarni kuzatish, kunlik nusxa, oxirida mustaqil ko'rik | N4, N5, N13, N14 | ~1 soat |
-| 5.7 | Hujjatlar va release 0.6.0: admin uchun qo'llanma ([QOLLANMA.md](QOLLANMA.md), PR da, 2026-12-26), iPhone sinovi (dasturchi) | N8, N11 | ~30 daqiqa |
+| 5.7 | Hujjatlar va release 0.6.0: admin uchun qo'llanma ([QOLLANMA.md](QOLLANMA.md), tayyor, PR #31, 2026-12-26), iPhone sinovi (dasturchi) | N8, N11 | ~30 daqiqa |
 | 5.8 | Vaqt qolsa: 2FA, telefondagi ilova kodi (Supabase TOTP), telefon yo'qolganda tiklash yo'li | N18 | ~40 daqiqa |
 
 5.2–5.8 vaqti 5.1 ga qarab taxmin qilindi, dasturchining telefonda tekshirishi kirmaydi.

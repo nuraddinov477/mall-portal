@@ -1,14 +1,16 @@
 ## Now
-Phase 5 (Ship): release 0.6.0 is out (new look on every page, PR #29 merged, live site checked). Pictures and texts of shared links are live (PR #31, checked on the live site). Live too (PR #32): suggestions for misspelled goods (site and bot), the new look of the "not found" page, small look fixes. In PRs, not merged: Stage 5.3 (our own page when a page breaks, 200% text without sideways scroll) and Stage 5.4 (bot). After them 5.6, then 5.8. Next: the developer finishes PORTFOLIO.md in their own words and hands the project in. Hand-in: Dec 26.
+Phase 5 (Ship): 0.6.0 is out, and PR #31–#34 are merged and live since then (shared links, misspelled goods, error pages, 200% text, the bot's sentences, decisions and `/mypromos`; live site checked on Dec 26).
+Next: 2FA for admins (Stage 5.8, plan in docs/STAGES.md) in a new session; the developer gives the prompt, 5.6 waits. The developer also finishes PORTFOLIO.md in their own words and hands the project in (hand-in: Dec 26).
 Developer, still open: `vercel logout` (the CLI uses an old account).
 
 ## Open
+- [ ] Release 0.7.0 for PR #31–#34: VERSION, CHANGELOG, README and the tag (the developer decides when; the live site still says 0.6.0)
 - [ ] Remove the old banner code and photos: the look is accepted, but the developer keeps them for now (Dec 26); later: a shorter home page on a phone
 - [ ] Developer: set the new picture of the Telegram bot in BotFather (`docs/design/logo-telegram.png`)
 - [ ] Stage 5.1 on a real phone: a wrong address and the promotion buttons in the panel (so far: the developer on a computer, and browser tests 360 px wide)
 - [ ] Low, map: let the arrow keys change the floor
 - [ ] Stage 5.3, what is left: a main heading on the home page for screen readers, a "skip to content" link and a clearer language button; sideways scroll at 200% text on the panel's sign-in page
-- [ ] Stage 5.4, bot: in a PR of its own; the developer reads the texts and merges, then tries it in a real Telegram chat (send, approve, stop, cancel) and runs `npm run e2e:stop` with Docker on
+- [ ] Stage 5.4, bot (live, PR #34): the developer tries it in a real Telegram chat (send, approve, stop, cancel) and runs `npm run e2e:stop` with Docker on
 - [ ] Stage 5.5, last look by the developer: change the banner and a shop's photo with a real phone photo. The preview uses the live database, so a photo saved there is also the live site's photo
 - [ ] Photos of rejected, stopped and ended promotions, and replaced photos of the panel, stay in the storage; delete them once no cached page can still show them
 - [ ] Stage 5.6, protection: shorter panel sessions and a stricter password change, response headers, limits for the visit counter and `/api/health`, monitoring of errors and downtime (N4), then N5, W1, W2, P3 and L3 below

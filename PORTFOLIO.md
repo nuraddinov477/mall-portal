@@ -1,44 +1,75 @@
-# Portfolio: <loyiha nomi>
-
-> Bu faylni **o'zingiz** yozasiz. AI faqat savol beradi va matnni silliqlashga yordam beradi.
-> Ish beruvchi "nima qurdingiz?" emas, "**nimani o'rgandingiz va qanday fikrlaysiz?**" deb qiziqadi.
+# Portfolio: Storeway
 
 ## 1. Bir jumlada
-<Kim uchun, qanday muammoni hal qiladi.>
+Storeway savdo markaziga kelgan xaridorga kerakli do'konni tez topishga va aksiyalarni bitta joyda ko'rishga yordam beradigan sayt va Telegram bot.
+
+**Muammo.** Xaridor do'kon qaysi qavatda ekanini bilmaydi, aylanib yuradi yoki qorovuldan so'raydi. Tashkent City Mall saytini sinab ko'rdik: qidiruvi do'konni faqat aniq yozilgan nomi bilan topdi, "зара" deb yozilsa, ZARA chiqmadi.
+
+**Nega xaridor birinchi o'rinda.** Xaridor bo'lmasa, bu ishlar befoyda. Loyiha markaz va do'konlarga xaridor chaqirish uchun qilinyapti, shuning uchun avval xaridorga qulay bo'lishi kerak. Do'konchi aksiyasini bot orqali yuboradi, markaz xodimi uni panelda tasdiqlaydi.
 
 ## 2. Havolalar
-- Jonli sayt: <URL>
-- Repo: <URL>
-- Dizayn (Figma va h.k.): <URL>
-- Demo video (1–2 daqiqa): <URL>
+- Jonli sayt: https://mall-portal-sigma.vercel.app
+- Telegram bot: https://t.me/mall_savdo_markazi_bot
+- Repo: https://github.com/nuraddinov477/mall-portal
+- Dizayn: [`docs/design/`](docs/design/)
+- Demo video: <HAVOLA, 25-dekabr>
 
+*Do'konlar o'ylab topilgan, 
 ## 3. Mening rolim va jarayon
-<Brainstormdan deploygacha nimalar qildingiz. PRD, rejalashtirish, bosqichlar.>
+1. **Brainstorm.** Buyurtmachining 3 ta ovozli xabari va TZ'dan asosiy foydalanuvchini aniqladim.
+2. **PRD.** TZ'dagi 8 ta MVP modulning hammasini oldim va versiyalarga bo'ldim.
+3. **Research.** Savdo markazlari saytlarini solishtirdik. Ikki ustunlik tanlandi: xatoni kechiradigan qidiruv va tezlik.
+4. **Qurish.** Har o'zgarish: branch → PR → avtomatik tekshiruv (CI) → merge. Versiyalar 0.1.0 dan 0.5.0 gacha, 23 ta PR.
+
+**Mening qarorlarim**
+- **Storeway nomi:** savdo markazi sohasiga mos.
+- **Yashil rang:** premiumga yaqin va ko'zga yengil.
+- **Do'konchidan telefon raqami so'ralmaydi:** faqat Telegram ID va rozilik.
+- **Ulgurmasak, avval hisobot soddalashadi, qidiruv va xaritaga tegilmaydi:** saytning asosiy vazifasi do'konni topish.
+
+**Natija**
+- **Eng faxrlanadigan joyim:** sayt ham, bot ham tez ochiladi, xaridorni kuttirmaydi.
+- 209 ta avtomatik test.
+- Telefon rejimida tezlik: Lighthouse 96, asosiy qism 1.21 soniyada chiqadi 
+- **3 kishi bilan sinov:** kerakli do'konni yordamsiz topishdi, vaqti soniyalab o'lchanmadi. Ikki kuzatuv: birinchi kirishda saytga biroz ko'nikish kerak bo'ldi, bitta telefonda birinchi ochilish sekinroq edi (ehtimol, mobil internet va bo'sh kesh sabab).
+
+**Hali yo'q:** adminlar uchun ikki bosqichli kirish, mahsulot va narxlar, kunlik avtomatik zaxira nusxa.
 
 ## 4. Texnik qarorlar
 | Qaror | Nima tanladim | Nega | Muqobil |
 |---|---|---|---|
-| Stack | | | |
-| Ma'lumotlar bazasi | | | |
-| Hosting | | | |
+| Stack | Next.js | Tez ochiladi; sayt, panel va bot bitta loyihada | Python (Django): menga tanishroq |
+| Ma'lumotlar bazasi | Supabase (PostgreSQL) | Baza huquqni o'zi tekshiradi, login va rasm saqlash tayyor | O'z serverimda Postgres |
+| Hosting | Vercel | Render sekin ochilishini ko'rganman, QR koddan kirgan xaridor esa kutmasligi kerak | Render (bepul tarifda uxlaydi) |
+| Qidiruv | Lotin, kirill va ruscha bir xil tushuniladi | "оёқ кийим" va "обувь" ham do'konni topadi | Faqat aniq nom bo'yicha qidirish |
 
-Batafsil: `docs/decisions.md`
+Batafsil: [`docs/decisions.md`](docs/decisions.md)
 
 ## 5. Nimani o'rgandim (eng muhim bo'lim)
-> `ai-log/LEARNING.md` dan eng muhim 3–5 tasini tanlang va o'z so'zlaringiz bilan yozing.
+Bu bandlar tekshiruv savollariga bergan javoblarimdan olingan ([`ai-log/LEARNING.md`](ai-log/LEARNING.md)).
 
-1. **<Mavzu>** — oldin bilmasdim ... endi tushunaman ... loyihada bu yerda ishlatdim: <fayl/havola>
-2.
-3.
+1. **Tugmani yashirish himoya emas.** Oldin huquqni menyuda tekshirish yetadi deb o'ylardim. Endi bilaman: menyuni chetlab o'tib, so'rovga boshqa do'konning raqamini yozsa bo'ladi. Shuning uchun huquq so'rovni qabul qiladigan joyda tekshiriladi. Loyihada: [`lib/auth.ts`](lib/auth.ts).
+2. **Bazaning o'z qulfi bor (RLS).** Begona odam ma'lumotni o'qiydi, lekin o'zgartira olmaydi. Yozish uchun maxfiy kalit kerak, u faqat serverda turadi. Loyihada: [`supabase/migrations/`](supabase/migrations/).
+3. **Bot xabar Telegram'dan kelganini tekshirishi kerak.** Maxsus belgi bo'lmasa, begona odam do'konchi nomidan so'rov yuborishi mumkin. Token ochiq repoga tushib qolsa, uni o'chirish yetmaydi: bekor qilib, yangisini olish kerak. Loyihada: [`app/api/bot/`](app/api/bot/).
+4. **Bitta o'lchovga ishonib bo'lmaydi.** U tasodifiy chiqishi mumkin. Shuning uchun tezlikni 3 marta o'lchab, o'rtadagisini olamiz.
+5. **Eski versiyaga qaytish bazani qaytarmaydi.** U faqat sayt kodini qaytaradi, shuning uchun baza nusxasi alohida kerak. Loyihada: [`docs/DEPLOY.md`](docs/DEPLOY.md).
 
 ## 6. AI bilan qanday ishladim
-- Loyiha qanchaga tushdi: <soat>, <token>, <$> (`ai-log/COSTS.md`)
-- Promptlar soni: <N>, o'rtacha baho: <birinchi hafta> → <oxirgi hafta> (`ai-log/PROGRESS.md`)
-- Eng yaxshi promptim va nega:
-- AI xato qilgan joy va men uni qanday topdim:
+- **Kim nima qildi.** Qarorlar meniki. Kodning katta qismini Claude yozdi, men natijani tekshirdim. 
+- **Narxi:** <SOAT, TOKEN, $> ([`ai-log/COSTS.md`](ai-log/COSTS.md))
+- **Promptlar:** <SONI>, o'rtacha 4.3/5: birinchi kuni 4.0, 24-dekabrda 4.9 ([`ai-log/PROGRESS.md`](ai-log/PROGRESS.md)).
+- **Eng yaxshi promptim:** 0.3.0 dan oldin so'ragan xavfsizlik ko'rigi. 4 ta aniq joyni sanadim, "kodni o'zgartirma, faqat ro'yxat qil" deb chegara qo'ydim va javob shaklini aytdim. 9 ta kamchilik chiqdi, 5 tasi tuzatildi.
+- **AI xatosini topganim:** hisobotni tekshirayotganimda Claude oddiy foydalanuvchi bo'lib kirishni aytdi. Kirib ko'rdim, u sahifada bunday joy yo'q edi. Hisobot admin panelida bo'lishi kerakligini aytdim va shunday chiqdi.
 
 ## 7. Qiyinchiliklar
-<Nima qiyin bo'ldi, qanday hal qildingiz.>
+**1. Dizaynni tanlash.** Eng ko'p o'ylagan joyim shu bo'ldi. Ko'p sayt va dizaynlarni ko'rib, solishtirib chiqdim va o'zimga eng yoqqan yo'nalishni tanladim. Buni ishning bir qismi deb bilaman: shuni ham qila olmasam, dasturchi bo'la olmasdim. Hozirgisi birinchi ko'rinish, keyingi versiyalarda uni yanada premium qilmoqchiman.
+
+**2. AI'ga noto'g'ri tushuntirganim.** Bo'limga kirganda tepadagi rasm yaqinlashishini, orqaga qaytganda uzoqlashishini xohlagandim. Ko'rsatmani noaniq berganim uchun Claude butun sahifani yaqinlashtirdi. Telefonda ko'rib, aynan qaysi rasm va qachon harakat qilishini qayta tushuntirdim.
+*Xulosa:* AI'ga "nima bo'lsin" deyish yetmaydi, aynan qayerda va qachon ekanini ham aytish kerak.
 
 ## 8. Keyingi qadam
-<Qaysi bilim bo'shlig'ini keyingi loyihada to'ldirmoqchisiz.>
+**Python.** Uni universitetda va darslarda o'rganganman, bir nechta loyiha ham qurganman. Lekin o'zimga hali past baho beraman, shuning uchun birinchi navbatda shuni chuqurlashtiraman. U universal: backend ham yoziladi, AI sohasiga ham yaqin.
+
+**Next.js.** Shu loyihada ishlatdim, endi chuqurroq o'rganmoqchiman.
+
+**Storeway.** Keyingi versiyalar uchun dizayn rejalarim bor.
