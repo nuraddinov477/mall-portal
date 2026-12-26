@@ -10,7 +10,8 @@ import "./(site)/home.css";
 export default async function NotFound() {
   const t = await getTranslations("NotFound");
   return (
-    <div data-dark="" className="group/site relative flex flex-1 flex-col">
+    // The footer's colour: on a screen taller than this short page no light strip shows above the footer.
+    <div data-dark="" className="group/site relative flex flex-1 flex-col bg-brand-900">
       {/* The same colour as in (site)/layout.tsx; this file cannot export a viewport. */}
       <meta name="theme-color" content="#052a20" />
       <SiteHeader />

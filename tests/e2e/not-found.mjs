@@ -43,10 +43,11 @@ await Promise.all([[360, 640], [1280, 800]].map(async ([width, height]) => {
         button: visible(document.querySelector("main a")),
         side: document.documentElement.scrollWidth - innerWidth,
         look: Boolean(document.querySelector("[data-page-top] .room-arch svg") && document.querySelector("footer")) && getComputedStyle(document.querySelector("header a")).color === "rgb(250, 247, 242)",
+        strip: getComputedStyle(document.querySelector("header").parentElement).backgroundColor !== getComputedStyle(document.querySelector("footer") ?? document.body).backgroundColor,
         bar: document.querySelector('meta[name="theme-color"]')?.content,
       };
     });
-    const ok = response.status() === 404 && seen.lang === locale && seen.title === TITLE[locale] && seen.logo && seen.button && seen.side <= 0 && seen.look && seen.bar === "#052a20";
+    const ok = response.status() === 404 && seen.lang === locale && seen.title === TITLE[locale] && seen.logo && seen.button && seen.side <= 0 && seen.look && !seen.strip && seen.bar === "#052a20";
     check(`${width} px ${path}: our page in "${locale}"`, ok, ok ? "" : JSON.stringify({ status: response.status(), ...seen }));
     if (SHOTS) await page.screenshot({ path: `${SHOTS}/not-found-${width}${path.replaceAll("/", "-")}.png` });
   }
