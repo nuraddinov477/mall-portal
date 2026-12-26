@@ -1,6 +1,6 @@
 ## Now
 Phase 5 (Ship): 0.6.0 is out, and PR #31–#35 are merged and live since then. 2FA (Stage 5.8) works on the live site: the developer connected it and signed in with the code (Dec 26).
-Next: release 0.7.0 when the developer says so, then Stage 5.6. PORTFOLIO.md is in place; the hand-in (Dec 26) is with the developer.
+Next: release 0.7.0 when the developer says so, then Stage 5.6. The project was handed in on Dec 26, with PORTFOLIO.md and the demo video.
 Developer, still open: `vercel logout` (the CLI uses an old account).
 
 ## Open
@@ -45,6 +45,7 @@ Developer, still open: `vercel logout` (the CLI uses an old account).
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] Project handed in by the developer on Dec 26: PORTFOLIO.md with the demo video, PR #36 and #37 (0.6.0)
 - [x] Stage 5.8, 2FA for panel staff (N18), PR #35: optional, checked in the panel and in the database; 295 tests, 38 browser and API checks on a local database; the developer connected it on the live site and signed in with password and code. Known risk accepted: question 44 (0.7.0)
 - [x] Release 0.6.0: PR #29 merged after the developer accepted the look; 333 of 333 read-only checks on the live site, Lighthouse of the home page measured 5 times in each language, README screenshots renewed (0.6.0)
 - [x] Stage 5.3a: shop, map, search, promotions and privacy pages in the new look, PR #29 (0.6.0)
