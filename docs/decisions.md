@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-26 — Shop import from CSV/Excel waits for the mall's real shop list (supersedes "moves to 0.4" of 2026-12-18)
+Why: the developer: there are 12 shops, and they are entered by hand. 0.4 to 0.7 came out without the import, so the PRD still promised something that is not there. The TZ lists the import in sections 7–8, not in the MVP table, so it is postponed, not dropped.
+Rejected: building it now (file checks and error messages for a list nobody has, and we would guess its columns).
+Revisit when: the mall sends its real shop list (question 2).
+
 ## 2026-12-26 — 2FA ships with the known risk of guessing codes at Supabase directly (question 44)
 Why: the developer accepted it after the review. Today a stolen password alone opens the panel; with 2FA the thief must also guess a code, and only someone who already has the password can try. A stolen password is changed at once.
 Rejected: checking the codes ourselves instead of Supabase (every try would be counted, but we would keep the secrets, and it needs a new review); the Team plan (cost).

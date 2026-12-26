@@ -7,7 +7,7 @@
 
 - **Versiya:** 0.2 (Faza 3, batafsil) · **Sana:** 2026-12-18 · **Holat:** tasdiqlangan
 - **1-qism** (1–3-bo'limlar): dasturchi o'qidi, tuzatildi. **2-qism** (4, 5 va 8-bo'limlar): dasturchi o'qidi, tuzatildi. **3-qism** (6, 7 va 10-bo'limlar): dasturchi o'qidi, tuzatildi.
-- **0.2 da nima qo'shildi:** versiyalar kunlari, N5, N6 va N17 ni tekshirish usuli, 9-bo'lim (texnik yo'nalish), yangi xavflar X10 va X11, CSV import 0.4 ga. Dasturchi o'qidi, 2026-12-26.
+- **0.2 da nima qo'shildi:** versiyalar kunlari, N5, N6 va N17 ni tekshirish usuli, 9-bo'lim (texnik yo'nalish), yangi xavflar X10 va X11, CSV import keyingi versiyada, haqiqiy do'konlar ro'yxati kelganda (2026-12-26 da o'zgardi, oldin 0.4 edi). Dasturchi o'qidi, 2026-12-26.
 
 ## 1. Muammo
 Savdo markaziga kelgan xaridor kerakli do'kon qaysi qavatda va qayerda ekanini bilmaydi.
@@ -68,10 +68,10 @@ Saytga kirish markazga kelish degani emas, ularni alohida hisoblaymiz (TZ, 10-bo
 | 0.1 | Sayt: bosh sahifa, qidiruv, xarita, do'kon sahifasi (aksiyalarsiz). 18–21-dekabr | F1–F17, F37 | M1–M4 |
 | 0.2 | Admin panel, bot, aksiyalar, 2FA (N18). 22–24-dekabr | F18–F30, F35, F36 | M5 |
 | 0.3 | Analitika. 25-dekabr | F31–F34, F38 | — |
-| 0.4 | Avval qolib ketgan ishlar, CSV import, keyin xaritada "Siz shu yerdasiz" belgisi | — | — |
+| 0.4 | Avval qolib ketgan ishlar, keyin xaritada "Siz shu yerdasiz" belgisi | — | — |
 | 0.5 | Brend va logotip, fotolar, bosh sahifada aksiyalar, ulashish tugmasi, sitemap, maxfiylik sahifasi. 23-dekabr | F3, F5, N10, N17 | — |
 | 0.6 | Topilgan kamchiliklar, tartibi `STAGES.md` Stage 5 da; 2FA oxirida, vaqt qolsa (dasturchi qarori, 2026-12-25) | F39, F40, F11, F37, F25, F35, F36, N4, N5, N8, N11, N18 | — |
-| Keyingi versiya | Mahsulot va narx: TZ da ham 2-bosqich (dasturchi qarori, 2026-12-25) | — | — |
+| Keyingi versiya | Mahsulot va narx: TZ da ham 2-bosqich (dasturchi qarori, 2026-12-25). CSV/Excel import: haqiqiy do'konlar ro'yxati kelganda (dasturchi qarori, 2026-12-26) | — | — |
 
 **Eslatma (2026-12-23):** 0.2–0.4 qatorlari dastlabki reja. Amalda bot orqali aksiya yuborish 0.3.0 da, analitika 0.4.0 da chiqdi. Amaldagi reja: `STAGES.md`.
 
@@ -213,7 +213,7 @@ Qisqarsa, TZ dan chetga chiqish sifatida `decisions.md` ga yoziladi.
 | F34 | Hech narsa topilmagan qidiruvlar ro'yxati | Could | |
 | F38 | Ma'lumoti to'liq do'konlar ulushi | Could | |
 
-**CSV/Excel import:** 0.4 da (savol 21). Ungacha demo do'konlar qo'lda kiritiladi.
+**CSV/Excel import:** keyingi versiyada, haqiqiy do'konlar ro'yxati kelganda (savol 21). Ungacha 12 ta demo do'kon qo'lda kiritiladi.
 
 ## 6. Nofunksional talablar
 Must, Should, Could va yulduzcha (*) ma'nosi 5-bo'limdagidek. Darajalarni AI taklif qildi, dasturchi ko'rib chiqdi (2026-12-17).
@@ -267,7 +267,7 @@ N17 demo uchun Should, lekin **haqiqiy do'konchilar ulanishidan oldin shart**.
 | Lighthouse ≥80 · Core Web Vitals kuzatuvi · 99.5% | N2 · N1, N4 · N3 |
 | Sinovlar: qidiruv, filtr, qavat almashish, to'g'ri do'kon | F6, F7 · F8 · F12 · F13 |
 | Sinovlar: ikki til, aksiya muddati, do'konchi huquqi, botdan saytga o'tish | F4, F23 · F19 · F24 · F21 |
-| CSV/Excel import | 0.4 da (savol 21) |
+| CSV/Excel import | Keyingi versiyada, haqiqiy do'konlar ro'yxati kelganda (savol 21) |
 | Qo'llanma | N11 |
 | 2 soatlik trening, 30 kunlik kafolat | Qilmaymiz, 7-bo'lim |
 
@@ -286,7 +286,7 @@ N17 demo uchun Should, lekin **haqiqiy do'konchilar ulanishidan oldin shart**.
 | Do'konchi chiqib turgan aksiyani tasdiqsiz o'zgartirishi | Bekor qilib, tuzatilganini qayta yuboradi (F35) | Rejada yo'q |
 | Bot ichida xarita, bo'limlar va aksiyalar | Bular saytni ochadi | Rejada yo'q |
 | Qavat rejasini panelda chizish | Reja kam o'zgaradi | Rejada yo'q |
-| Do'konlarni CSV/Excel dan import qilish | 10–15 demo do'kon qo'lda kiritiladi (savol 21) | 0.4 (QAROR) |
+| Do'konlarni CSV/Excel dan import qilish | 12 ta demo do'kon qo'lda kiritiladi (savol 21) | Keyingi versiyada, haqiqiy do'konlar ro'yxati kelganda (QAROR, 2026-12-26) |
 | Pullik hosting va haqiqiy domen | Demo bepul tarifda ishlaydi, Vercel'ning bepul tarifi tijorat uchun emas (savol 14) | Haqiqiy ishga tushirishda |
 | Yangiliklar, tadbirlar, fikr-mulohaza | MVP da yo'q (savol 5) | Buyurtmachi javobidan keyin |
 | Dron videosi, haqiqiy do'konlar va rasmlar | Markaz bermagan. 2 qavat va 10–15 ta demo do'kon ishlatamiz (savol 2, 10) | Markaz berganda |
