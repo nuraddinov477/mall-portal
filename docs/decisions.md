@@ -30,7 +30,7 @@ Rejected: a new status (a migration on the live database for one word).
 Revisit when: two shopkeepers of one shop need to manage each other's promotions.
 
 ## 2026-12-26 — The bot reads a whole sentence by keeping the words it knows (F21)
-Why: people write "krossovka qayerda sotiladi", and a search for all the words finds nothing. The bot leaves out about 150 question words, compares the rest with the words shops are found by, also with other endings ("krossovkani", "книгу"), and shows the shops with the most matches. 60 sentences were tried; goods the mall does not have give no answer.
+Why: people write "krossovka qayerda sotiladi", and a search for all the words finds nothing. The bot leaves out about 200 question words, compares the rest with the words shops are found by, also with other endings ("krossovkani", "книгу"), and shows the shops with the most matches. 60 sentences were tried; goods the mall does not have give no answer.
 Known limit: it looks at words, not at meaning. "Telefon raqamingiz nechchi" (what is your number) still offers the phone shop.
 Rejected: an AI model (cost, delay, and the visitor's text would go to another company).
 Revisit when: many questions in the bot end with "not found".
