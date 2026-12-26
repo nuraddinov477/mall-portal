@@ -191,7 +191,7 @@ Qisqarsa, TZ dan chetga chiqish sifatida `decisions.md` ga yoziladi.
 | F23 | Bot o'zbek va rus tilida | Must | Til almashsa, menyu va javoblar o'zgaradi |
 | F24 | Do'konchi faqat o'z do'koni uchun aksiya yuboradi: rasm, shart, muddat | Must | Huquqi yo'q odam yubora olmaydi; do'konchi boshqa do'konni tanlay olmaydi |
 | F25 | Do'konchiga aksiyasi tasdiqlangani yoki rad etilgani va sababi yoziladi | Should | |
-| F35 | Do'konchi o'z aksiyasini bekor qilib, tuzatilganini qayta yuboradi, kontent-menejer yana tasdiqlaydi. **ASSUMPTION:** bekor qilingani darhol yo'qoladi | Should* | |
+| F35 | Do'konchi o'z aksiyasini bekor qilib, tuzatilganini qayta yuboradi, kontent-menejer yana tasdiqlaydi. Bekor qilingani darhol yo'qoladi, xodim uni qaytara olmaydi (`decisions.md`, 2026-12-26) | Should* | |
 | F26 | "Biz haqimizda" tugmasi | Could | |
 
 ### Admin panel

@@ -8,12 +8,15 @@ Do'konchi aksiyani Telegram botdan yuboradi, u **Aksiyalar** sahifasidagi **Teks
 2. Matn ikkala tilda ham bo'lsin. Bittasi bo'sh qolsa, panel ogohlantiradi va saytda ikkinchi til matni chiqadi.
 3. **Tasdiqlash** ni bosing. Aksiya boshlanish kunidan saytda ko'rinadi, muddati tugasa o'zi yo'qoladi.
 
-Aksiya to'g'ri kelmasa, sababini yozib **Rad etish** ni bosing. Sababsiz rad etib bo'lmaydi. Bot do'konchiga natijani hali yubormaydi, shuning uchun unga o'zingiz ayting.
+Aksiya to'g'ri kelmasa, sababini yozib **Rad etish** ni bosing. Sababsiz rad etib bo'lmaydi. Sababni do'konchiga tushunarli qilib yozing: bot uni o'zgartirmasdan yuboradi.
+
+Tasdiqlasangiz, rad etsangiz, to'xtatsangiz yoki qaytarsangiz, bot do'konchiga o'zi xabar beradi. Do'konchi botni bloklagan bo'lsa, xabar bormaydi, qaroringiz esa baribir ishlaydi.
 
 ## 2. Xato aksiyani to'xtatish
 **Aksiyalar** sahifasi, **Tasdiqlangan aksiyalar** ro'yxati:
 - **To'xtatish:** aksiya saytdan darhol yo'qoladi, lekin o'chib ketmaydi.
 - **Qaytarish:** adashib to'xtatgan bo'lsangiz, shu joydagi tugma uni qaytaradi.
+- **"Do'konchi bekor qilgan":** do'konchi aksiyani botda o'zi bekor qilgan. Uni qaytarib bo'lmaydi, u yangisini yuboradi.
 - **Tuzatish:** matn yoki sanani o'zgartirib, **Saqlash** ni bosing.
 
 ## 3. Rasm almashtirish

@@ -535,6 +535,14 @@
 - **Tekshiruv savoli:** Aksiyalar rasmiga nega "−20%" deb yozmadik?
 - **Holat:** needs review
 
+## 2026-12-26 — Asosiy ish va yordamchi ishni ajratish: `after()`
+- **Faza / stage:** 5 (Ship), 5.4
+- **Qaror / vaziyat:** Aksiya tasdiqlanganda do'konchiga Telegram xabari ketishi kerak, lekin Telegram ishlamasa ham tasdiqlash buzilmasligi shart.
+- **Nega:** Avval qaror bazaga yoziladi va xodimga javob qaytadi, xabar shundan keyin yuboriladi (`after()`). Xabardagi xato ushlanadi va faqat jurnalga yoziladi, qarorga ta'sir qilmaydi.
+- **Muqobil:** Xabarni navbatga yozib, ketmaguncha qayta urinish. Ishonchliroq, lekin yangi jadval va yangi jarayon kerak.
+- **Tekshiruv savoli:** Xabarni bazaga yozishdan oldin yuborsak, qanday xato bo'lishi mumkin?
+- **Holat:** needs review
+
 ## 2026-12-26 — Xato yozilgan so'zni topish: harflar soni va eshitilishi
 - **Faza / stage:** 5 (Ship), qidiruv (F11)
 - **Qaror / vaziyat:** "krasofka" yozgan xaridorga krossovka sotadigan do'konlarni taklif qilish kerak edi. Bu so'z to'g'risidan 3 ta harf bilan farq qiladi, bizning chegara esa 2 ta.
