@@ -4,7 +4,6 @@ Next: release 0.7.0 when the developer says so, then Stage 5.6. PORTFOLIO.md is 
 Developer, still open: `vercel logout` (the CLI uses an old account).
 
 ## Open
-- [ ] PORTFOLIO.md: put in the link of the demo video when the developer gives it
 - [ ] Release 0.7.0 for PR #31–#35: VERSION, CHANGELOG, README and the tag (the developer decides when; the live site still says 0.6.0)
 - [ ] Remove the old banner code and photos: the look is accepted, but the developer keeps them for now (Dec 26); later: a shorter home page on a phone
 - [ ] Developer: set the new picture of the Telegram bot in BotFather (`docs/design/logo-telegram.png`)
