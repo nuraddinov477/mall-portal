@@ -5,9 +5,9 @@
 > **QAROR** — dasturchi hal qilgan. **ASSUMPTION** — hali tasdiqlanmagan taxmin.
 > "Savol 12" kabi raqamlar `OPEN_QUESTIONS.md` dagi savollarga ishora qiladi.
 
-- **Versiya:** 0.2 (Faza 3, batafsil) · **Sana:** 2026-12-18 · **Holat:** draft
+- **Versiya:** 0.2 (Faza 3, batafsil) · **Sana:** 2026-12-18 · **Holat:** tasdiqlangan
 - **1-qism** (1–3-bo'limlar): dasturchi o'qidi, tuzatildi. **2-qism** (4, 5 va 8-bo'limlar): dasturchi o'qidi, tuzatildi. **3-qism** (6, 7 va 10-bo'limlar): dasturchi o'qidi, tuzatildi.
-- **0.2 da nima qo'shildi:** versiyalar kunlari, N5, N6 va N17 ni tekshirish usuli, 9-bo'lim (texnik yo'nalish), yangi xavflar X10 va X11, CSV import 0.4 ga. Dasturchi hali o'qimagan.
+- **0.2 da nima qo'shildi:** versiyalar kunlari, N5, N6 va N17 ni tekshirish usuli, 9-bo'lim (texnik yo'nalish), yangi xavflar X10 va X11, CSV import 0.4 ga. Dasturchi o'qidi, 2026-12-26.
 
 ## 1. Muammo
 Savdo markaziga kelgan xaridor kerakli do'kon qaysi qavatda va qayerda ekanini bilmaydi.
