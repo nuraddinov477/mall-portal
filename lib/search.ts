@@ -27,8 +27,9 @@ export function fold(text: string): string {
 
 export type SearchIndex = { shop: Shop; name: string; text: string }[];
 
-// What a shop can be found by: its name in both alphabets, keywords,
-// and the names of its sections in both languages (F6, F9).
+// What a shop can be found by: its name in both alphabets, keywords, the names of its sections
+// and "what it sells" in both languages (F6, F9). Without the last one "kiyim" (clothes) found
+// the shoe shops, but not the shops that sell clothes.
 export function buildIndex(shops: Shop[], categories: Category[]): SearchIndex {
   const byId = new Map(categories.map((c) => [c.id, c]));
   return shops.map((shop) => {
@@ -37,7 +38,7 @@ export function buildIndex(shops: Shop[], categories: Category[]): SearchIndex {
       return c ? [c.name_uz, c.name_ru] : [];
     });
     const name = fold(`${shop.name} ${shop.name_alt ?? ""}`);
-    return { shop, name, text: [name, fold(shop.keywords.join(" ")), fold(sections.join(" "))].join(" ") };
+    return { shop, name, text: [name, fold(shop.keywords.join(" ")), fold(sections.join(" ")), fold(`${shop.description_uz ?? ""} ${shop.description_ru ?? ""}`)].join(" ") };
   });
 }
 
@@ -67,27 +68,43 @@ export function editDistance(a: string, b: string): number {
   return d[a.length][b.length];
 }
 
-const MAX_SIMILAR = 3;
+// One spelling for what sounds the same: "krasofka" and "krossovka", "абувь" and "обувь".
+// a and o without stress, v and f, and double letters are what people mix up most.
+const sound = (word: string) => word.replace(/o/g, "a").replace(/v/g, "f").replace(/(.)\1+/g, "$1");
 
-// Shops with a name like the typed one (F11), closest first. Only for a search that found
-// nothing, and shown as a guess. A long word may have 2 mistakes, a short one 1; up to 3
-// letters none, because there almost every word is one letter away from another.
+// Mistakes between a typed word and a known one. Words that only sound the same differ by one.
+const mistakesIn = (typed: string, known: string) => Math.min(editDistance(typed, known), editDistance(sound(typed), sound(known)) + 1);
+
+const MAX_SIMILAR = 5;
+
+// Shops for a misspelled name, product or section (F11). Only for a search that found nothing,
+// and shown as a guess. A long word may have 2 mistakes, a short one 1; up to 3 letters none,
+// because there almost every word is one letter away from another. Only the closest shops are
+// shown: a wrong guess misleads more than a missing one. A name comes before a product.
 export function similarShops(index: SearchIndex, query: string): Shop[] {
   const words = fold(query).split(" ").filter(Boolean);
   if (words.length === 0 || query.length > 60 || searchShops(index, query).length > 0) return [];
   const near = index.flatMap(({ shop, name, text }) => {
+    const names = new Set(name.split(" "));
+    const known = [...new Set(text.split(" "))];
     let mistakes = 0;
+    let product = 0;
     for (const word of words) {
       if (text.includes(word)) continue;
       const allowed = word.length < 4 ? 0 : word.length < 8 ? 1 : 2;
-      const best = Math.min(...name.split(" ").map((part) => editDistance(word, part)));
+      if (allowed === 0) return [];
+      const options = known.map((part) => ({ part, by: mistakesIn(word, part) }));
+      const best = Math.min(...options.map((n) => n.by));
       if (best > allowed) return [];
       mistakes += best;
+      if (!options.some((n) => n.by === best && names.has(n.part))) product = 1;
     }
-    return [{ shop, mistakes }];
+    return [{ shop, mistakes, product }];
   });
+  const fewest = Math.min(...near.map((n) => n.mistakes));
   return near
-    .sort((a, b) => a.mistakes - b.mistakes || a.shop.name.localeCompare(b.shop.name))
+    .filter((n) => n.mistakes === fewest)
+    .sort((a, b) => a.product - b.product || a.shop.name.localeCompare(b.shop.name))
     .slice(0, MAX_SIMILAR)
     .map((entry) => entry.shop);
 }

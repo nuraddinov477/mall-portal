@@ -91,6 +91,26 @@ describe("similarShops (F11)", () => {
     expect(similar("Джентелмен")).toEqual(["gentleman"]);
     expect(similar("modda line")).toEqual(["moda-line"]);
   });
+  it("suggests shops for a misspelled product or section, in either alphabet", () => {
+    const shoes = ["kids-step", "qadam", "sport-pro"];
+    for (const typed of ["krasofka", "krosovka", "красовки"]) expect(similar(typed).sort(), typed).toEqual(shoes);
+    expect(similar("poyafzal")).toEqual(["qadam"]);
+    expect(similar("абувь").sort()).toEqual(shoes);
+    expect(similar("kasmetika").sort()).toEqual(["atir-olami", "gul-kosmetik"]); // both are in that section
+    expect(similar("telfon")).toEqual(["telefon-markaz"]);
+    // "kiyim" is found in what the shops sell, so its misspelling offers clothes too, five at most.
+    expect(slugs("kiyim")).toEqual(expect.arrayContaining(["moda-line", "gentleman"]));
+    expect(similar("kiyimm")).toHaveLength(5);
+    expect(similar("kiyimm")).toEqual(expect.arrayContaining(["moda-line", "gentleman"]));
+  });
+  it("offers only the closest shops, and none for goods the mall does not sell", () => {
+    for (const typed of ["muzlatgich", "televizor", "mebel", "dorixona", "gilam", "velosiped", "аптека", "мебель", "холодильник", "хлеб", "sut", "non", "bank", "soat"])
+      expect(similar(typed), typed).toEqual([]);
+  });
+  it("never offers a guess when something was found", () => {
+    for (const { shop, text } of index)
+      for (const word of [shop.name, ...text.split(" ")]) expect(similar(word), word).toEqual([]);
+  });
   it("suggests nothing for a found name, a very short word, nonsense or an emoji", () => {
     for (const typed of ["qadam", "oyoq kiyim", "zzz", "qwerty12345", "😀", ""]) expect(similar(typed), typed).toEqual([]);
   });
